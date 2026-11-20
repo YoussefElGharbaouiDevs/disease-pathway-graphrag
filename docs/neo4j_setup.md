@@ -27,7 +27,7 @@ There are 1,853 nodes and 10,550 connections overall. Trajectory-position and st
 
 Relationship direction follows diagnosis 1 to diagnosis 2. Patient counts and relative risks belong to that study-specific connection. Full trajectories remain separate; their counts have not been added to pair counts or counted as independent replication.
 
-The user-facing relationship caption is **Associated with a later diagnosis of**, stored in `display_label`. The technical type remains `TEMPORALLY_ASSOCIATED_WITH` so existing queries keep working. The importer preserves this display label on subsequent imports. In Neo4j Browser, select the relationship type in the graph details panel and choose `display_label` as its caption. A reusable GraSS rule is saved at `src/graph/browser_style.grass`. Browser captions are display settings; the project application has not yet been built.
+The user-facing relationship caption is **Associated with a later diagnosis of**, stored in `display_label`. The technical type remains `TEMPORALLY_ASSOCIATED_WITH` so existing queries keep working. The importer preserves this display label on subsequent imports. In Neo4j Browser, select the relationship type in the graph details panel and choose `display_label` as its caption. A reusable GraSS rule is saved at `src/graph/browser_style.grass`. Browser captions are display settings; the project explorer has its own link inspector.
 
 Every imported CSV record is retained exactly in `source_record_json`, alongside useful typed properties. Relative risks also retain `relative_risk_reported`, and timing retains the original reported text alongside numeric fields. Less-than p-values and reported zeros remain intact. The ambiguous trajectory column P remains `count_final_reported`.
 
@@ -90,7 +90,7 @@ python src/graph/explore.py N18 --direction both --depth 2 --limit 10
 
 CLI result lists start at the queried diagnosis. In backward mode, the list then visits its predecessors; stored relationship arrows still point from the earlier diagnosis to the later one. Depth is bounded to 1–3 hops. A path assembled by traversing pair connections is not automatically a full sequence observed in the same patients. Use the separate trajectory records for that question.
 
-Browser queries are in `src/graph/example_queries.cypher`. The Browser is a database exploration interface; a project application and GraphRAG explanation service have not yet been implemented.
+Browser queries are in `src/graph/example_queries.cypher`. The Browser is a database exploration interface. A [local graph-plus-paper retriever and cited extractive answerer](paper_evidence.md) has since been added; the local web explorer uses this retriever, and LLM synthesis remains pending. The counts above describe the original Jensen graph; the paper evidence adds separate supporting nodes and links.
 
 ## Technical references
 

@@ -1,0 +1,232 @@
+"""Local graph-plus-paper retrieval with cited, source-checked extractive answers.
+
+No LLM/API is called. Free-text question routing is deliberately bounded.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "src/graph"))
+from neo4j_client import Client, PROJECT_ID
+
+ALIASES = {
+    "copd": "J44", "chronic obstructive pulmonary disease": "J44",
+    "type 2 diabetes": "E11", "type ii diabetes": "E11", "chronic kidney disease": "N18",
+    "chronic renal failure": "N18", "ckd": "N18", "breast cancer": "C50",
+    "hypertension": "I10", "atherosclerosis": "I70", "obesity": "E66",
+    "carpal tunnel syndrome": "G56", "dyspepsia": "K30", "cholelithiasis": "K80",
+    "gallstones": "K80", "heart failure": "I50", "pneumonia": "J18",
+    "mafld": "K76", "fatty liver disease": "K76",
+}
+STOP = set("a an and are as at be been by can cause causes could diagnosed disease diseases do does effects explain "
+           "for from get have how i in is it later me might my of on or patient patients possible probable related "
+           "the them these this to what when which why with would recorded diagnosis diagnoses other chronic".split())
+
+
+def words(text):
+    return re.findall(r"[a-z0-9]+", text.lower())
+
+
+def resolve_code(question, diagnoses, explicit=None):
+    known = {row["code"] for row in diagnoses}
+    if explicit is not None:
+        if explicit.upper() not in known:
+            raise ValueError("Diagnosis code is not present in the graph")
+        return explicit.upper()
+    exact = {row["code"] for row in diagnoses if question.strip().casefold() == row["name"].casefold()}
+    if len(exact) == 1:
+        return exact.pop()
+    normalized = " " + " ".join(words(question)) + " "
+    matches = {value for key, value in ALIASES.items() if " " + " ".join(words(key)) + " " in normalized}
+    matches.update(code.upper() for code in re.findall(r"\b[A-Za-z][0-9]{2}\b", question) if code.upper() in known)
+    for row in diagnoses:
+        if " " + " ".join(words(row["name"])) + " " in normalized:
+            matches.add(row["code"])
+    if len(matches) != 1:
+        description = ", ".join(sorted(matches)) or "none"
+        raise ValueError(f"Please select one diagnosis with --code (recognized matches: {description}). "
+                         "The prototype does not guess an ambiguous diagnosis.")
+    return matches.pop()
+
+
+def lucene_query(question, name):
+    tokens = list(dict.fromkeys(token for token in words(question + " " + name) if len(token) > 2 and token not in STOP))[:24]
+    return " OR ".join('"' + token + '"' for token in tokens) or '"trajectory"'
+
+
+def select_claims(claims, code, path_ids):
+    """Do not mistake mention of a condition for an explanation of that condition."""
+    target = []
+    for claim in claims:
+        direct = bool(set(claim["relationship_ids"]) & set(path_ids))
+        relevant = code in claim["explanation_target_codes"]
+        if claim["claim_type"] != "study_limitation" and (direct or relevant):
+            target.append(dict(claim, relevance="direct_path_annotation" if direct else "directional_disease_context"))
+    by_id = {claim["claim_id"]: claim for claim in claims}
+    selected_ids = {claim["claim_id"] for claim in target}
+    for claim in list(target):
+        for companion in claim.get("companion_claim_ids", []):
+            if companion not in selected_ids:
+                target.append(dict(by_id[companion], relevance="required_conflicting_evidence"))
+                selected_ids.add(companion)
+    sources = {claim["source_id"] for claim in target}
+    limitations = [claim for claim in claims if claim["claim_type"] == "study_limitation"
+                   and ("S006" in claim["study_scope"] or sources.intersection(claim["study_scope"])
+                        or code in claim["diagnosis_codes"])]
+    return target, limitations
+
+
+def list_diagnoses(client):
+    return client.query("MATCH (d:Diagnosis {project_id:$project}) RETURN d.code AS code,d.name AS name ORDER BY name,code",
+                        {"project": PROJECT_ID})
+
+
+def graph_paths(client, code, depth, limit, annotated_ids):
+    if depth not in (1, 2, 3) or not 1 <= limit <= 10:
+        raise ValueError("Use depth 1-3 and limit 1-10")
+    # Reserve a place for each requested length, so dense one-step results cannot hide longer paths.
+    groups = []
+    for hops in range(1, depth + 1):
+        query = (f"MATCH p=(earlier:Diagnosis)-[:TEMPORALLY_ASSOCIATED_WITH*{hops}]->(d:Diagnosis {{diagnosis_id:$id}}) "
+                 "WHERE all(r IN relationships(p) WHERE r.project_id=$project) "
+                 "AND all(n IN nodes(p) WHERE single(m IN nodes(p) WHERE m=n)) "
+                 "WITH p, [r IN relationships(p) | r.relationship_id] AS relationship_ids "
+                 "RETURN [n IN nodes(p)|n.code] AS codes,[n IN nodes(p)|n.name] AS names, relationship_ids, "
+                 "[r IN relationships(p)|r.relative_risk_reported] AS relative_risks_reported, "
+                 "[r IN relationships(p)|r.n_patients] AS patient_counts, "
+                 "[r IN relationships(p)|r.source_row] AS source_rows,length(p) AS hops "
+                 "ORDER BY size([id IN relationship_ids WHERE id IN $annotated]) DESC, "
+                 "patient_counts[-1] DESC, codes, relationship_ids LIMIT $limit")
+        candidates = client.query(query, {"id": "S006:ICD10:" + code, "project": PROJECT_ID,
+                                          "limit": limit, "annotated": sorted(annotated_ids)})
+        for path in candidates:
+            path.update(direction="backward", composed_from_pairs=hops > 1)
+        groups.append(candidates)
+    return [group[i] for i in range(limit) for group in groups if i < len(group)][:limit]
+
+
+def retrieve(question, code=None, direction=None, depth=1, limit=3, client=None):
+    if direction not in (None, "backward"):
+        raise ValueError("The final-disease search only accepts backward paths.")
+    direction = "backward"
+    client = client or Client()
+    diagnoses = list_diagnoses(client)
+    code = resolve_code(question, diagnoses, code)
+    diagnosis = next(row for row in diagnoses if row["code"] == code)
+    rows = client.query("MATCH (c:EvidenceClaim {project_id:$project})-[:SUPPORTED_BY]->(p:Passage)-[:FROM_SOURCE]->(s:Study) "
+                        "RETURN properties(c) AS c,p.text AS source_text,p.pdf_page AS page,s.doi AS doi, "
+                        "s.source_id AS source_id,p.source_sha256 AS sha,p.source_file AS file", {"project": PROJECT_ID})
+    claims = []
+    for row in rows:
+        claim = row["c"]
+        if (claim["quote"] != row["source_text"][claim["quote_start_char"]:claim["quote_end_char"]]
+                or claim["pdf_page"] != row["page"] or claim["source_doi"] != row["doi"]
+                or claim["source_id"] != row["source_id"] or claim["source_sha256"] != row["sha"]
+                or claim["source_file"] != row["file"]):
+            raise ValueError("Graph contains an unresolved or changed evidence citation")
+        claims.append(claim)
+    if not claims:
+        raise ValueError("Import the paper evidence before asking for explanations")
+    claims.sort(key=lambda claim: claim["claim_id"])
+    annotated_ids = {rid for claim in claims for rid in claim["relationship_ids"]}
+    paths = graph_paths(client, code, depth, limit, annotated_ids)
+    path_ids = {rid for path in paths for rid in path["relationship_ids"]}
+    selected, limitations = select_claims(claims, code, path_ids)
+    supported_pages = sorted({c["passage_id"] for c in selected + limitations})
+    query = lucene_query(question, diagnosis["name"])
+    hits = client.query("CALL db.index.fulltext.queryNodes('paper_passages',$query) YIELD node,score "
+                        "WHERE node.project_id=$project AND node.passage_id IN $pages RETURN node.passage_id AS passage_id,node.source_id AS source_id, "
+                        "node.pdf_page AS pdf_page,node.title AS title,node.doi AS doi,score ORDER BY score DESC, passage_id LIMIT 5",
+                        {"query": query, "project": PROJECT_ID, "pages": supported_pages})
+    trajectories = client.query("MATCH (t:Trajectory {project_id:$project}) "
+                                "WHERE t.diagnosis_4_id=$id AND NOT $id IN [t.diagnosis_1_id,t.diagnosis_2_id,t.diagnosis_3_id] "
+                                "RETURN t.trajectory_record_id AS id,t.trajectory_id AS sequence,t.source_row AS source_row "
+                                "ORDER BY t.source_row LIMIT 3", {"id": "S006:ICD10:" + code, "project": PROJECT_ID}) if depth == 3 else []
+    mechanisms = [c for c in selected if c["claim_type"] in ("proposed_mechanism", "contributing_factor")]
+    qualified = {rid for claim in selected for rid in claim["relationship_ids"]}
+    return {
+        "question": question, "diagnosis": diagnosis, "direction": direction, "depth": depth,
+        "answer_mode": "local_extractively_grounded_no_llm", "clinical_review_status": "not_reviewed",
+        "paths": paths, "claims": selected, "related_context": [], "limitations": limitations,
+        "observed_trajectories": trajectories, "unreviewed_search_hits": hits,
+        "coverage": {"directly_annotated_relationship_ids": sorted(path_ids & qualified),
+                     "unannotated_relationship_ids": sorted(path_ids - qualified),
+                     "has_target_mechanism_or_factor_context": bool(mechanisms)},
+        "path_selection": "Lengths interleaved; within each length prefer annotated paths, then final pair patient count.",
+        "search_method": "Neo4j Lucene lexical full-text search; scores are relevance, not evidence certainty.",
+    }
+
+
+def citation(claim):
+    return f"[{claim['source_id']}, PDF p. {claim['pdf_page']}](https://doi.org/{claim['source_doi']})"
+
+
+def render_answer(packet):
+    diagnosis = packet["diagnosis"]
+    lines = [f"# {diagnosis['name']} ({diagnosis['code']})", "", f"Question: {packet['question']}", "",
+             f"Exploration: **{packet['direction']}**, up to {packet['depth']} step(s).", "",
+             "## Observed diagnosis paths", ""]
+    if not packet["paths"]:
+        lines.append("No matching temporal paths were found within the requested bounds.")
+    for path in packet["paths"]:
+        labels = " → ".join(f"{name} ({code})" for name, code in zip(path["names"], path["codes"]))
+        rows = ", ".join(str(row) for row in path["source_rows"])
+        risks = ", ".join(f"{float(value):.3g}" for value in path["relative_risks_reported"])
+        counts = ", ".join(str(n) for n in path["patient_counts"])
+        lines.append(f"- {labels}. Pair patient counts: {counts}; reported relative risks: {risks}. "
+                     f"[Jensen, Supplementary Data 1, Excel row(s) {rows}](https://doi.org/10.1038/ncomms5022).")
+        if path["composed_from_pairs"]:
+            lines.append("  This multi-step path is assembled from pair records; it is not proof that the same patients followed the complete sequence.")
+    lines += ["", "Relative risks are study comparison measures, not individual probabilities. Paths are selected to expose available evidence, not rank a patient's risk.", ""]
+    groups = [
+        ("Mechanisms and contributing factors discussed in papers", {"proposed_mechanism", "contributing_factor"}),
+        ("Other research findings", {"association_context", "intervention_result"}),
+        ("Conflicting findings", {"conflicting_evidence"}),
+    ]
+    for title, types in groups:
+        selected = [c for c in packet["claims"] if c["claim_type"] in types]
+        if selected:
+            lines += ["## " + title, ""]
+            for claim in selected:
+                lines += [f"- **{claim['claim_type'].replace('_', ' ')}:** {claim['statement']} {citation(claim)}",
+                          f"  Scope: {claim['scope_note']}"]
+            lines.append("")
+    lines += ["## Limitations", ""]
+    for claim in packet["limitations"]:
+        lines.append(f"- {claim['statement']} {citation(claim)}")
+    lines += ["", "## Evidence gaps", ""]
+    if not packet["coverage"]["has_target_mechanism_or_factor_context"]:
+        lines.append("The current checked evidence set contains no targeted biological mechanism or contributing-factor explanation for this diagnosis in the requested direction. This is a coverage gap, not evidence that no mechanism exists.")
+    missing = packet["coverage"]["unannotated_relationship_ids"]
+    if missing:
+        lines.append(f"{len(missing)} displayed pair connection(s) have no direct checked paper annotation. General disease context does not fill those edge-specific gaps.")
+    if packet["observed_trajectories"]:
+        lines += ["", "## Separately observed complete trajectories", ""]
+        for row in packet["observed_trajectories"]:
+            lines.append(f"- {row['sequence'].replace('_', ' → ')}. [Jensen, Supplementary Data 2, Excel row {row['source_row']}](https://doi.org/10.1038/ncomms5022).")
+    lines += ["", "Answer assembled locally from stored paths and assistant-checked paraphrases. "
+              "No LLM was called; clinical review remains pending. Unreviewed full-text hits are search leads, not accepted explanations.", ""]
+    return "\n".join(lines)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("question")
+    parser.add_argument("--code")
+    parser.add_argument("--direction", choices=("backward",))
+    parser.add_argument("--depth", type=int, choices=(1, 2, 3), default=1)
+    parser.add_argument("--limit", type=int, default=3)
+    parser.add_argument("--json", action="store_true")
+    args = parser.parse_args()
+    try:
+        packet = retrieve(args.question, args.code, args.direction, args.depth, args.limit)
+    except (ValueError, RuntimeError, OSError) as exc:
+        parser.exit(2, f"Could not answer: {exc}\n")
+    sys.stdout.reconfigure(encoding="utf-8")
+    print(json.dumps(packet, indent=2, ensure_ascii=False) if args.json else render_answer(packet))

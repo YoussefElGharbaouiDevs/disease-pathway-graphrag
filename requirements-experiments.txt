@@ -1,0 +1,8 @@
+# Optional chunking benchmark dependencies. Install an appropriate PyTorch
+# CPU/CUDA build for the host before using this file.
+-r requirements.txt
+torch==2.12.1
+numpy==2.4.5
+sentence-transformers==5.5.0
+transformers==5.8.1
+requests==2.34.2

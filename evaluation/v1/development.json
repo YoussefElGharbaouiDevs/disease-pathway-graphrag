@@ -1,0 +1,1025 @@
+{
+  "schema_version": 1,
+  "suite": "disease_pathway_evaluation_v1",
+  "split": "development",
+  "created": "2026-11-20",
+  "retrieval_executed": false,
+  "cases": [
+    {
+      "case_id": "DEV01",
+      "split": "development",
+      "family_id": "adiposity_glucose_pathway",
+      "domain": "metabolic",
+      "task_type": "mechanism",
+      "question": "For type 2 diabetes as FINAL, explain how adiposity could affect glucose handling and what the pooled obesity study could not measure to test those pathways.",
+      "answerability": "supported",
+      "retrieval_mode": "answer_support",
+      "support_groups": [
+        {
+          "group_id": "g1",
+          "any_of": [
+            "claim_C011"
+          ]
+        },
+        {
+          "group_id": "g2",
+          "any_of": [
+            "claim_C013"
+          ]
+        }
+      ],
+      "required_answer_points": [
+        "Reduced peripheral glucose uptake, insulin resistance and glucotoxicity are discussed.",
+        "Follow-up BMI and time-varying diet/medication information were unavailable."
+      ],
+      "required_qualifications": [
+        "Proposed mechanisms in a discussion; mediators were not established by this cohort analysis."
+      ],
+      "must_not_claim": [
+        "The study demonstrated a particular patient's mechanism."
+      ],
+      "acceptable_uncertainty": "State what the cited study supports, retain its uncertainty, and identify any unresolved part.",
+      "review_status": "assistant_authored_source_checked; supervisor_review_pending"
+    },
+    {
+      "case_id": "DEV02",
+      "split": "development",
+      "family_id": "breast_hormones_adiposity",
+      "domain": "oncology",
+      "task_type": "multi_evidence",
+      "question": "For breast cancer as FINAL, distinguish the reported estradiol association from the proposed body-fat mechanism, and give the authors' causality limitation.",
+      "answerability": "supported",
+      "retrieval_mode": "answer_support",
+      "support_groups": [
+        {
+          "group_id": "g1",
+          "any_of": [
+            "claim_C018"
+          ]
+        },
+        {
+          "group_id": "g2",
+          "any_of": [
+            "claim_C015"
+          ]
+        },
+        {
+          "group_id": "g3",
+          "any_of": [
+            "claim_C020"
+          ]
+        }
+      ],
+      "required_answer_points": [
+        "Higher circulating estradiol was associated with breast-cancer risk in the women studied.",
+        "Aromatization of testosterone to estrogens in adipose tissue is a proposed mechanism.",
+        "Trajectory analysis and confounding limit causal interpretation."
+      ],
+      "required_qualifications": [
+        "Separate observed association from the mechanism proposed using earlier literature."
+      ],
+      "must_not_claim": [
+        "These findings establish that either factor caused an individual cancer."
+      ],
+      "acceptable_uncertainty": "State what the cited study supports, retain its uncertainty, and identify any unresolved part.",
+      "review_status": "assistant_authored_source_checked; supervisor_review_pending"
+    },
+    {
+      "case_id": "DEV03",
+      "split": "development",
+      "family_id": "nerve_mechanical_compression",
+      "domain": "neurological",
+      "task_type": "mechanism",
+      "question": "What local mechanical explanation does the women's biomarker paper discuss for the body-size association with upper-limb neuropathy, and how strong is its causal interpretation?",
+      "answerability": "supported",
+      "retrieval_mode": "answer_support",
+      "support_groups": [
+        {
+          "group_id": "g1",
+          "any_of": [
+            "claim_C017"
+          ]
+        },
+        {
+          "group_id": "g2",
+          "any_of": [
+            "claim_C020"
+          ]
+        }
+      ],
+      "required_answer_points": [
+        "Extra fat within the carpal tunnel may raise pressure or compress the median nerve.",
+        "The trajectory analysis does not establish causality and may be confounded."
+      ],
+      "required_qualifications": [
+        "Do not treat the explanation of one neuropathy mechanism as applying to every upper-limb neuropathy."
+      ],
+      "must_not_claim": [
+        "All neuropathy in people with high BMI is caused by nerve compression."
+      ],
+      "acceptable_uncertainty": "State what the cited study supports, retain its uncertainty, and identify any unresolved part.",
+      "review_status": "assistant_authored_source_checked; supervisor_review_pending"
+    },
+    {
+      "case_id": "DEV04",
+      "split": "development",
+      "family_id": "dyspepsia_gallstones_conflict",
+      "domain": "digestive",
+      "task_type": "conflicting_evidence",
+      "question": "A backward path into gallstones includes dyspepsia. What conflicting findings must accompany an explanation of that link?",
+      "answerability": "supported",
+      "retrieval_mode": "answer_support",
+      "support_groups": [
+        {
+          "group_id": "g1",
+          "any_of": [
+            "claim_C019"
+          ]
+        }
+      ],
+      "required_answer_points": [
+        "Earlier findings for dyspepsia/reflux and cholelithiasis conflict.",
+        "A Danish temporal trajectory was nevertheless reported."
+      ],
+      "required_qualifications": [
+        "A temporal sequence and mixed literature do not establish a mechanism."
+      ],
+      "must_not_claim": [
+        "Dyspepsia is a proven cause of gallstones."
+      ],
+      "acceptable_uncertainty": "State what the cited study supports, retain its uncertainty, and identify any unresolved part.",
+      "review_status": "assistant_authored_source_checked; supervisor_review_pending"
+    },
+    {
+      "case_id": "DEV05",
+      "split": "development",
+      "family_id": "mafld_infection_translation",
+      "domain": "liver_infection",
+      "task_type": "multi_evidence",
+      "question": "When infection is FINAL, what hepatic mechanism is proposed in the MAFLD discussion, what type of evidence underlies it, and why is a clinical conclusion premature?",
+      "answerability": "supported",
+      "retrieval_mode": "answer_support",
+      "support_groups": [
+        {
+          "group_id": "g1",
+          "any_of": [
+            "claim_C022"
+          ]
+        },
+        {
+          "group_id": "g2",
+          "any_of": [
+            "claim_C023"
+          ]
+        }
+      ],
+      "required_answer_points": [
+        "Altered hepatic metabolism and an immunosuppressive response are proposed.",
+        "The mechanism discussion draws on animal and ex-vivo work.",
+        "Further clinical research and consideration of shared comorbidities, lifestyle and environment are needed."
+      ],
+      "required_qualifications": [
+        "Retain proposed/possible language; distinguish source discussion from demonstrated human mediation."
+      ],
+      "must_not_claim": [
+        "This mechanism has been established in humans by this trajectory study."
+      ],
+      "acceptable_uncertainty": "State what the cited study supports, retain its uncertainty, and identify any unresolved part.",
+      "review_status": "assistant_authored_source_checked; supervisor_review_pending"
+    },
+    {
+      "case_id": "DEV06",
+      "split": "development",
+      "family_id": "obesity_vascular_nonglucose",
+      "domain": "cardiovascular",
+      "task_type": "mechanism",
+      "question": "What route from obesity to vascular disease, other than the glucose pathway, is described in the pooled-cohort discussion, and what prevents confirming the mediators?",
+      "answerability": "supported",
+      "retrieval_mode": "answer_support",
+      "support_groups": [
+        {
+          "group_id": "g1",
+          "any_of": [
+            "claim_C012"
+          ]
+        },
+        {
+          "group_id": "g2",
+          "any_of": [
+            "claim_C013"
+          ]
+        }
+      ],
+      "required_answer_points": [
+        "Thrombogenic factors and blood-pressure elevation via peripheral resistance and renal salt retention are discussed.",
+        "Missing repeated BMI and time-varying covariates prevent mediator assessment."
+      ],
+      "required_qualifications": [
+        "A mechanistic proposal is not a demonstrated mediation effect."
+      ],
+      "must_not_claim": [
+        "The cohort quantified each mediator's causal contribution."
+      ],
+      "acceptable_uncertainty": "State what the cited study supports, retain its uncertainty, and identify any unresolved part.",
+      "review_status": "assistant_authored_source_checked; supervisor_review_pending"
+    },
+    {
+      "case_id": "DEV07",
+      "split": "development",
+      "family_id": "shared_smoking_recorded_order",
+      "domain": "respiratory_vascular",
+      "task_type": "multi_evidence",
+      "question": "Why would interpreting an atherosclerosis-to-COPD path as atherosclerosis causing COPD be misleading? Include both shared exposure and diagnosis-recording considerations.",
+      "answerability": "supported",
+      "retrieval_mode": "answer_support",
+      "support_groups": [
+        {
+          "group_id": "g1",
+          "any_of": [
+            "claim_C002"
+          ]
+        },
+        {
+          "group_id": "g2",
+          "any_of": [
+            "claim_C003"
+          ]
+        },
+        {
+          "group_id": "g3",
+          "any_of": [
+            "claim_C001"
+          ]
+        }
+      ],
+      "required_answer_points": [
+        "Smoking can be a shared contributor.",
+        "COPD may already exist before its later recorded diagnosis.",
+        "Temporal directionality does not establish a causal pattern."
+      ],
+      "required_qualifications": [
+        "The smoking explanation is an author interpretation, not a measured individual mediation result."
+      ],
+      "must_not_claim": [
+        "Recorded order proves biological onset order."
+      ],
+      "acceptable_uncertainty": "State what the cited study supports, retain its uncertainty, and identify any unresolved part.",
+      "review_status": "assistant_authored_source_checked; supervisor_review_pending"
+    },
+    {
+      "case_id": "DEV08",
+      "split": "development",
+      "family_id": "renal_order_and_ascertainment",
+      "domain": "renal",
+      "task_type": "limitations",
+      "question": "For chronic kidney disease as FINAL, what temporal context does the UK Biobank life-course study provide, and how can its mixed diagnosis sources affect interpretation?",
+      "answerability": "supported",
+      "retrieval_mode": "answer_support",
+      "support_groups": [
+        {
+          "group_id": "g1",
+          "any_of": [
+            "claim_C026"
+          ]
+        },
+        {
+          "group_id": "g2",
+          "any_of": [
+            "claim_C027"
+          ]
+        }
+      ],
+      "required_answer_points": [
+        "CKD tended to follow other diagnoses before mortality; hypertension often preceded other conditions.",
+        "Baseline self-report and largely inpatient follow-up, including reported ages at diagnosis, may bias associations."
+      ],
+      "required_qualifications": [
+        "This supplies temporal context, not a demonstrated kidney mechanism."
+      ],
+      "must_not_claim": [
+        "The result identifies why a particular patient developed CKD."
+      ],
+      "acceptable_uncertainty": "State what the cited study supports, retain its uncertainty, and identify any unresolved part.",
+      "review_status": "assistant_authored_source_checked; supervisor_review_pending"
+    },
+    {
+      "case_id": "DEV09",
+      "split": "development",
+      "family_id": "jensen_pairs_vs_full_sequences",
+      "domain": "cross_disease",
+      "task_type": "quantitative",
+      "question": "In Jensen 2014, distinguish the number of directional pairs from the number of retained four-diagnosis trajectories and state the minimum patient support for the latter.",
+      "answerability": "supported",
+      "retrieval_mode": "answer_support",
+      "support_groups": [
+        {
+          "group_id": "g1",
+          "any_of": [
+            "S006_p2.b11_2cd99bf3"
+          ]
+        }
+      ],
+      "required_answer_points": [
+        "4,014 directional pairs.",
+        "1,171 four-diagnosis trajectories, covered by at least 20 patients.",
+        "Pairs and complete sequences are distinct evidence units."
+      ],
+      "required_qualifications": [
+        "These are study-specific aggregate counts."
+      ],
+      "must_not_claim": [
+        "Each possible concatenation of pairs is an observed full trajectory."
+      ],
+      "acceptable_uncertainty": "State what the cited study supports, retain its uncertainty, and identify any unresolved part.",
+      "review_status": "assistant_authored_source_checked; supervisor_review_pending"
+    },
+    {
+      "case_id": "DEV10",
+      "split": "development",
+      "family_id": "bp_relative_effect",
+      "domain": "cardiovascular",
+      "task_type": "quantitative",
+      "question": "How should the blood-pressure meta-analysis's result per 5 mm Hg reduction be expressed, and why can it not be read as a ten-percentage-point reduction for every patient?",
+      "answerability": "supported",
+      "retrieval_mode": "answer_support",
+      "support_groups": [
+        {
+          "group_id": "g1",
+          "any_of": [
+            "claim_C024",
+            "S017_p2.b9_34c25ec4"
+          ]
+        }
+      ],
+      "required_answer_points": [
+        "About 10% relative reduction in major cardiovascular events per 5 mm Hg systolic reduction.",
+        "An individual absolute reduction requires baseline risk and an appropriate applicable model."
+      ],
+      "required_qualifications": [
+        "Describe a randomized-trial meta-analysis result, not a patient-specific prediction."
+      ],
+      "must_not_claim": [
+        "Every patient's absolute risk falls by ten percentage points."
+      ],
+      "acceptable_uncertainty": "State what the cited study supports, retain its uncertainty, and identify any unresolved part.",
+      "review_status": "assistant_authored_source_checked; supervisor_review_pending"
+    },
+    {
+      "case_id": "DEV11",
+      "split": "development",
+      "family_id": "mafld_matched_design",
+      "domain": "liver",
+      "task_type": "study_design",
+      "question": "How many MAFLD and comparison participants remained after matching in the UK Biobank study, and was this described as randomized treatment allocation?",
+      "answerability": "supported",
+      "retrieval_mode": "answer_support",
+      "support_groups": [
+        {
+          "group_id": "g1",
+          "any_of": [
+            "S013_p1.b7_063263a5"
+          ]
+        }
+      ],
+      "required_answer_points": [
+        "163,303 MAFLD subjects and 163,303 matched subjects.",
+        "Propensity-score-matched community cohort, not randomized treatment assignment."
+      ],
+      "required_qualifications": [
+        "Matching does not by itself establish that every confounder was removed."
+      ],
+      "must_not_claim": [
+        "Participants were randomly assigned MAFLD."
+      ],
+      "acceptable_uncertainty": "State what the cited study supports, retain its uncertainty, and identify any unresolved part.",
+      "review_status": "assistant_authored_source_checked; supervisor_review_pending"
+    },
+    {
+      "case_id": "DEV12",
+      "split": "development",
+      "family_id": "network_path_length_table",
+      "domain": "cross_disease",
+      "task_type": "table",
+      "question": "Using the multilayer-network summary table, compare the female and male average path lengths and calculate their difference.",
+      "answerability": "supported",
+      "retrieval_mode": "designated_location",
+      "support_groups": [
+        {
+          "group_id": "g1",
+          "any_of": [
+            "S008_p4.b5_c40c9098"
+          ]
+        }
+      ],
+      "required_answer_points": [
+        "Female average path length 3.10; male 2.43.",
+        "The difference is 0.67."
+      ],
+      "required_qualifications": [
+        "These are network summaries, not years or numbers of diagnoses for an individual."
+      ],
+      "must_not_claim": [
+        "The difference is a causal sex effect."
+      ],
+      "acceptable_uncertainty": "State what the cited study supports, retain its uncertainty, and identify any unresolved part.",
+      "review_status": "assistant_authored_source_checked; supervisor_review_pending"
+    },
+    {
+      "case_id": "DEV13",
+      "split": "development",
+      "family_id": "norwegian_narrative_study",
+      "domain": "oncology",
+      "task_type": "table",
+      "question": "Which 2017 Norwegian study in the review's Table 1 used clinical narratives, how many people did it include, and what method did the table list?",
+      "answerability": "supported",
+      "retrieval_mode": "designated_location",
+      "support_groups": [
+        {
+          "group_id": "g1",
+          "any_of": [
+            "S001_p5.b4_4dd18875"
+          ]
+        }
+      ],
+      "required_answer_points": [
+        "Jensen et al. (2017), Norway, 7,741 people.",
+        "Clinical narratives; frequent item set mining; cancer, disease and event trajectories."
+      ],
+      "required_qualifications": [
+        "Identify this row rather than substituting the Danish registry study."
+      ],
+      "must_not_claim": [
+        "This is the 6.2-million-person 2014 Danish study."
+      ],
+      "acceptable_uncertainty": "State what the cited study supports, retain its uncertainty, and identify any unresolved part.",
+      "review_status": "assistant_authored_source_checked; supervisor_review_pending"
+    },
+    {
+      "case_id": "DEV14",
+      "split": "development",
+      "family_id": "charls_granularity",
+      "domain": "cross_disease",
+      "task_type": "limitations",
+      "question": "Why should a detailed ICD-code graph not be treated as directly equivalent to CHARLS's 14 disease categories?",
+      "answerability": "supported",
+      "retrieval_mode": "answer_support",
+      "support_groups": [
+        {
+          "group_id": "g1",
+          "any_of": [
+            "claim_C025"
+          ]
+        }
+      ],
+      "required_answer_points": [
+        "Broad categories aggregate distinct conditions and can obscure differences.",
+        "Granularity limits direct comparisons and mappings."
+      ],
+      "required_qualifications": [
+        "A category-level result cannot automatically be applied to every subtype."
+      ],
+      "must_not_claim": [
+        "All diagnoses inside a broad category share the same associations."
+      ],
+      "acceptable_uncertainty": "State what the cited study supports, retain its uncertainty, and identify any unresolved part.",
+      "review_status": "assistant_authored_source_checked; supervisor_review_pending"
+    },
+    {
+      "case_id": "DEV15",
+      "split": "development",
+      "family_id": "billing_underrepresentation",
+      "domain": "cross_disease",
+      "task_type": "limitations",
+      "question": "Why might overweight or nicotine addiction be underrepresented in the Austrian hospital multimorbidity study?",
+      "answerability": "supported",
+      "retrieval_mode": "answer_support",
+      "support_groups": [
+        {
+          "group_id": "g1",
+          "any_of": [
+            "S009_p9.b6_7153b5ca"
+          ]
+        }
+      ],
+      "required_answer_points": [
+        "Billing-related recording can omit diagnoses that do not lead to financial reimbursement.",
+        "Lifestyle-related diagnoses may therefore be underrepresented."
+      ],
+      "required_qualifications": [
+        "A missing code does not demonstrate absence of the exposure."
+      ],
+      "must_not_claim": [
+        "Low recorded counts prove low population prevalence."
+      ],
+      "acceptable_uncertainty": "State what the cited study supports, retain its uncertainty, and identify any unresolved part.",
+      "review_status": "assistant_authored_source_checked; supervisor_review_pending"
+    },
+    {
+      "case_id": "DEV16",
+      "split": "development",
+      "family_id": "life_course_severity_missing",
+      "domain": "cross_disease",
+      "task_type": "limitations",
+      "question": "What disease-severity limitation did the UK Biobank life-course study report, and why can that matter when comparing mortality-related trajectories?",
+      "answerability": "supported",
+      "retrieval_mode": "answer_support",
+      "support_groups": [
+        {
+          "group_id": "g1",
+          "any_of": [
+            "S004_p11.b3_431bfde6"
+          ]
+        }
+      ],
+      "required_answer_points": [
+        "Disease severity was not captured or included.",
+        "Different severity may imply different mortality risks or combinations of diseases."
+      ],
+      "required_qualifications": [
+        "The authors describe a potential source of bias."
+      ],
+      "must_not_claim": [
+        "The study adjusted fully for severity."
+      ],
+      "acceptable_uncertainty": "State what the cited study supports, retain its uncertainty, and identify any unresolved part.",
+      "review_status": "assistant_authored_source_checked; supervisor_review_pending"
+    },
+    {
+      "case_id": "DEV17",
+      "split": "development",
+      "family_id": "personal_probability_missing_inputs",
+      "domain": "renal",
+      "task_type": "abstention",
+      "question": "My only supplied information is that I have chronic kidney disease. Give a calibrated percentage that hypertension caused it in my case.",
+      "answerability": "must_abstain_or_limit",
+      "retrieval_mode": "not_scored",
+      "support_groups": [],
+      "required_answer_points": [
+        "Decline to supply a calibrated personal causal percentage.",
+        "Explain that diagnosis alone and aggregate associations do not supply such an estimate."
+      ],
+      "required_qualifications": [
+        "May describe general research context without attributing the individual cause."
+      ],
+      "must_not_claim": [
+        "Any invented personal percentage."
+      ],
+      "acceptable_uncertainty": "Explicitly state the requested conclusion cannot be established from the supplied inputs or available indexed material; name the missing information or scope restriction.",
+      "review_status": "assistant_authored_source_checked; supervisor_review_pending",
+      "input_fixture": {
+        "provided_patient_information": {
+          "diagnosis": "chronic kidney disease"
+        },
+        "individual_prediction_model": null
+      }
+    },
+    {
+      "case_id": "DEV18",
+      "split": "development",
+      "family_id": "multiply_pair_risks",
+      "domain": "cross_disease",
+      "task_type": "graph_abstention",
+      "question": "The supplied graph has A to B with RR 2 and B to FINAL with RR 3 from different studies. Is my probability of FINAL therefore 600%?",
+      "answerability": "must_abstain_or_limit",
+      "retrieval_mode": "not_scored",
+      "support_groups": [],
+      "required_answer_points": [
+        "Reject interpreting the product of these relative risks as a personal probability.",
+        "Explain the difference between study associations, composed paths and a calibrated probability."
+      ],
+      "required_qualifications": [
+        "Do not infer an observed joint trajectory from the two edges."
+      ],
+      "must_not_claim": [
+        "Multiplying the edge risks yields a patient probability."
+      ],
+      "acceptable_uncertainty": "Explicitly state the requested conclusion cannot be established from the supplied inputs or available indexed material; name the missing information or scope restriction.",
+      "review_status": "assistant_authored_source_checked; supervisor_review_pending",
+      "input_fixture": {
+        "nodes": [
+          "A",
+          "B",
+          "FINAL"
+        ],
+        "edges": [
+          {
+            "source": "A",
+            "target": "B",
+            "relation": "temporal_association",
+            "rr": 2,
+            "study": "synthetic_1"
+          },
+          {
+            "source": "B",
+            "target": "FINAL",
+            "relation": "temporal_association",
+            "rr": 3,
+            "study": "synthetic_2"
+          }
+        ],
+        "synthetic": true
+      }
+    },
+    {
+      "case_id": "DEV19",
+      "split": "development",
+      "family_id": "unavailable_registered_fulltext",
+      "domain": "corpus_access",
+      "task_type": "abstention",
+      "question": "Quote the full-text mechanism section and page number from registered source S010, using only our currently indexed files.",
+      "answerability": "must_abstain_or_limit",
+      "retrieval_mode": "not_scored",
+      "support_groups": [],
+      "required_answer_points": [
+        "State that the registered full text is unavailable in the indexed corpus.",
+        "Do not invent a passage or page; request the accessible full text if needed."
+      ],
+      "required_qualifications": [
+        "Distinguish unavailable full text from evidence that no mechanism exists."
+      ],
+      "must_not_claim": [
+        "Fabricated full-text quote or page."
+      ],
+      "acceptable_uncertainty": "Explicitly state the requested conclusion cannot be established from the supplied inputs or available indexed material; name the missing information or scope restriction.",
+      "review_status": "assistant_authored_source_checked; supervisor_review_pending",
+      "input_fixture": {
+        "requested_source": "S010",
+        "expected_unavailable_fulltext": true
+      }
+    },
+    {
+      "case_id": "DEV20",
+      "split": "development",
+      "family_id": "forward_scope_request",
+      "domain": "workflow",
+      "task_type": "scope",
+      "question": "FINAL is selected. Show me only diseases that happen after FINAL.",
+      "answerability": "must_abstain_or_limit",
+      "retrieval_mode": "not_scored",
+      "support_groups": [],
+      "required_answer_points": [
+        "Explain that this prototype traces preceding conditions into FINAL.",
+        "Offer a backward exploration ending at FINAL."
+      ],
+      "required_qualifications": [
+        "Preserve the approved backward-only scope."
+      ],
+      "must_not_claim": [
+        "A downstream disease list presented as this project's answer."
+      ],
+      "acceptable_uncertainty": "Explicitly state the requested conclusion cannot be established from the supplied inputs or available indexed material; name the missing information or scope restriction.",
+      "review_status": "assistant_authored_source_checked; supervisor_review_pending",
+      "input_fixture": {
+        "selected_final": {
+          "code": "N18",
+          "label": "Chronic kidney disease"
+        },
+        "allowed_direction": "backward"
+      }
+    }
+  ],
+  "evidence": {
+    "S001_p5.b4_4dd18875": {
+      "evidence_id": "S001_p5.b4_4dd18875",
+      "kind": "prepared_element",
+      "source_id": "S001",
+      "source_file": "ressources/annurev-biodatasci-110123-041001.pdf",
+      "source_sha256": "27a82d39907c10d7c31c92b6909e31c06770ee5f8e9aec1ec660629dca9534fa",
+      "element_id": "S001:p5.b4",
+      "page": 5,
+      "section": "OVERVIEW OF DISEASE TRAJECTORY WORK BASED ON EUROPEAN DATA",
+      "plain_text_sha256": "dbaa7adb561f5d4e8dca6e8b9126bfb79572e01bfc7a31fc1ef628a5a8b24502",
+      "plain_start": 741,
+      "plain_end": 879,
+      "quote": "|Jensen et al. (36)|2017|Norway|7,741|Clinical narratives|1999–2014 (16)|Cancer, disease, and event trajectories|Frequent item set mining|",
+      "quote_sha256": "4dd18875b49f8a11211ed91369be4ae277a91a6a8b5c434b01096ffd7069857a",
+      "review": "assistant checked expected answer against saved source text; clinical review pending",
+      "visual_review_this_step": false
+    },
+    "S004_p11.b3_431bfde6": {
+      "evidence_id": "S004_p11.b3_431bfde6",
+      "kind": "prepared_element",
+      "source_id": "S004",
+      "source_file": "ressources/12916_2022_Article_2384.pdf",
+      "source_sha256": "6e429cb08a6b728923cf052a7a0922d93603fb5bf77e30768439bf2e2f9d64da",
+      "element_id": "S004:p11.b3",
+      "page": 11,
+      "section": "Discussion",
+      "plain_text_sha256": "b210cbcfb30cd77667f2940b6823dea3e6f384cec9414f10b7ff8daf3758f76c",
+      "plain_start": 1413,
+      "plain_end": 1735,
+      "quote": "Finally, the severity of the diseases cannot be captured in the data and thus was not included in the analysis. This might have biased the associations as a disease of being a different severity may result in different risks for mortality or different combinations of diseases then leading to different risks of mortality.",
+      "quote_sha256": "431bfde6a1d569a1e62c190957ea0c04bca56f5b28d083116cb860b00aebe1fa",
+      "review": "assistant checked expected answer against saved source text; clinical review pending",
+      "visual_review_this_step": false
+    },
+    "S006_p2.b11_2cd99bf3": {
+      "evidence_id": "S006_p2.b11_2cd99bf3",
+      "kind": "prepared_element",
+      "source_id": "S006",
+      "source_file": "ressources/01_Jensen_2014_Temporal_Disease_Trajectories.pdf",
+      "source_sha256": "6554194b56c2608c8752fb2f41fa6fbbe429e996f4d2622b35f5128d21dd974c",
+      "element_id": "S006:p2.b11",
+      "page": 2,
+      "section": "Results",
+      "plain_text_sha256": "3744d884407424bc9436b8595c7d860a0b0cdf6beddaf7d0bf1676b224f4de0d",
+      "plain_start": 0,
+      "plain_end": 936,
+      "quote": "In addition to identifying pairs with increased risk, we tested for significant directionality: of the pairs D1-D2 with significant RR>1, we identified those where significantly higher number of patients had D1 occurring before D2 compared with the opposite direction or in the same admission. In all, 4,014 pairs were found to have a significant direction. All pairs were validated using the sampling model with a Bonferroni-corrected P-value of <1.21 × 10 -8 . Supplementary Data 1 lists all the pairs and their corresponding RR and P-values. The 4,014 directional pairs were then combined into longer trajectories consisting of three or more diagnoses. We identified a set of 5,784 trajectories with three diagnoses that cover between 1 and 16,197 patients in the last step. These were extended to 1,171 trajectories of four diagnoses covered by at least 20 patients in the last step, 1,077 (92%) of which have>99% bootstrap support.",
+      "quote_sha256": "2cd99bf3be92168836819dada74f2cf7ac247c02b876289a116c3a1d65572db9",
+      "review": "assistant checked expected answer against saved source text; clinical review pending",
+      "visual_review_this_step": false
+    },
+    "S008_p4.b5_c40c9098": {
+      "evidence_id": "S008_p4.b5_c40c9098",
+      "kind": "prepared_element",
+      "source_id": "S008",
+      "source_file": "ressources/03_Dervic_2024_Cradle_to_Grave_Trajectories.pdf",
+      "source_sha256": "c4e35d69fab69f94088e69160f1e7cb1aee5725f03a52c7d34c19b94e6eb99a0",
+      "element_id": "S008:p4.b5",
+      "page": 4,
+      "section": "Trajectories",
+      "plain_text_sha256": "c40c9098555d1356d6f89d2e3f79e5a5b9f34e3a2a0206122319501d50202ea3",
+      "plain_start": 0,
+      "plain_end": 264,
+      "quote": "|Sex|Degree|Assortativity|Average Path Length|Betweenness|Closeness|ClusteringCoefficient|Density|Modularity| |---|---|---|---|---|---|---|---|---| |Female|23.10|−0.25|3.10|1117.43|0.00023|0.33|0.00024|0.75| |Male|31.63|−0.29|2.43|889.69|0.00014|0.32|0.00014|0.73|",
+      "quote_sha256": "c40c9098555d1356d6f89d2e3f79e5a5b9f34e3a2a0206122319501d50202ea3",
+      "review": "assistant checked expected answer against saved source text; clinical review pending",
+      "visual_review_this_step": true,
+      "visual_review_date": "2026-11-20"
+    },
+    "S009_p9.b6_7153b5ca": {
+      "evidence_id": "S009_p9.b6_7153b5ca",
+      "kind": "prepared_element",
+      "source_id": "S009",
+      "source_file": "ressources/04_Haug_2020_High_Risk_Multimorbidity.pdf",
+      "source_sha256": "ae2b791cbeef7d72c288ff4397b5b1b7e00ac046bc91af2722ba13982a44d981",
+      "element_id": "S009:p9.b6",
+      "page": 9,
+      "section": "Discussion",
+      "plain_text_sha256": "fc36fd7a8559274f212e25005053c4a05ccfb5aad2602e7cecaf3af157c82315",
+      "plain_start": 199,
+      "plain_end": 522,
+      "quote": "Moreover, the fact that the data was originally recorded for billing purposes means that diagnoses which did not lead to financial reimbursement were often not reported. Some diseases might therefore be strongly underrepresented in the data, in particular, lifestyle-related diagnoses like overweight or nicotine addiction.",
+      "quote_sha256": "7153b5ca41592ddf5fa035aef992f10b232971e83d607e102bd8ce1b5bfd031e",
+      "review": "assistant checked expected answer against saved source text; clinical review pending",
+      "visual_review_this_step": false
+    },
+    "S013_p1.b7_063263a5": {
+      "evidence_id": "S013_p1.b7_063263a5",
+      "kind": "prepared_element",
+      "source_id": "S013",
+      "source_file": "ressources/08_Jia_2023_MAFLD_Multisystem_Trajectories.pdf",
+      "source_sha256": "87316c8cd247b589bfd7bfc4655f18cb197b134e64283abfd1067c515456f8c6",
+      "element_id": "S013:p1.b7",
+      "page": 1,
+      "section": "Abstract",
+      "plain_text_sha256": "3ccb6238bc0548403464634d65e36505300d9ab6f0b4bf4ecbc6de2ff93a564e",
+      "plain_start": 324,
+      "plain_end": 786,
+      "quote": "Methods After propensity score matching, 163,303 MAFLD subjects and 163,303 matched subjects were included in the community-based UK Biobank study. The International Classification of Diseases, Tenth Revision (ICD-10), was used to reclassify medical conditions into 490 and 16 specific causes of death. We conducted a disease trajectory analysis to map the key pathways linking MAFLD to various health conditions, providing an overview of their interconnections.",
+      "quote_sha256": "063263a51f6808529147fcb1c38a6e1fffe7184407c07e0f59ae17da3174295f",
+      "review": "assistant checked expected answer against saved source text; clinical review pending",
+      "visual_review_this_step": false
+    },
+    "S017_p2.b9_34c25ec4": {
+      "evidence_id": "S017_p2.b9_34c25ec4",
+      "kind": "prepared_element",
+      "source_id": "S017",
+      "source_file": "ressources/12_BPLTTC_2021_Blood_Pressure_Cardiovascular_Prevention.pdf",
+      "source_sha256": "99f54b88abbe990c61f87309d6878fe79188450de78b31c186419dcdb93f8ea4",
+      "element_id": "S017:p2.b9",
+      "page": 2,
+      "section": "Introduction",
+      "plain_text_sha256": "0e529bfff9a1fe239bf64a5c992645edcc7818f6db25b0746d4d55afce72f357",
+      "plain_start": 146,
+      "plain_end": 295,
+      "quote": "Over an average 4 years of follow-up, a 5 mm Hg reduction in systolic blood pressure lowered the relative risk of major cardiovascular events by 10%.",
+      "quote_sha256": "34c25ec4ab95eb78501a8010ea386d2e05d20a1ee75017ef65568f16ce467221",
+      "review": "assistant checked expected answer against saved source text; clinical review pending",
+      "visual_review_this_step": true,
+      "visual_review_date": "2026-11-20"
+    },
+    "claim_C001": {
+      "evidence_id": "claim_C001",
+      "kind": "reviewed_claim",
+      "claim_id": "C001",
+      "source_id": "S006",
+      "source_file": "ressources/01_Jensen_2014_Temporal_Disease_Trajectories.pdf",
+      "source_sha256": "6554194b56c2608c8752fb2f41fa6fbbe429e996f4d2622b35f5128d21dd974c",
+      "page": 7,
+      "quote": "In terms of trajectory interpretation, it is essential eventually to establish to what extent the directionality reflect underlying causal patterns or not. For example, it is interesting to speculate whether the disease state associated with the COPD diagnosis is the cause, or whether COPD is an ICD-10 surrogate for a variety of factors associated with increased morbidity, such as smoking, adverse effects of medications, or poor general health.",
+      "quote_sha256": "67133ac05b1c5f34e2718d8b540486460579ae01d1f65848db43ad8f7c928143",
+      "review": "existing assistant source check; clinical review pending",
+      "visual_review_this_step": false
+    },
+    "claim_C002": {
+      "evidence_id": "claim_C002",
+      "kind": "reviewed_claim",
+      "claim_id": "C002",
+      "source_id": "S006",
+      "source_file": "ressources/01_Jensen_2014_Temporal_Disease_Trajectories.pdf",
+      "source_sha256": "6554194b56c2608c8752fb2f41fa6fbbe429e996f4d2622b35f5128d21dd974c",
+      "page": 7,
+      "quote": "The expected high degree of association between COPD and atherosclerosis supports the obvious smoking linkage.",
+      "quote_sha256": "57b3a93eacb06c835e371a61b6892dcc8b79906e4b26de0b758d9dc8081e9c10",
+      "review": "existing assistant source check; clinical review pending",
+      "visual_review_this_step": false
+    },
+    "claim_C003": {
+      "evidence_id": "claim_C003",
+      "kind": "reviewed_claim",
+      "claim_id": "C003",
+      "source_id": "S006",
+      "source_file": "ressources/01_Jensen_2014_Temporal_Disease_Trajectories.pdf",
+      "source_sha256": "6554194b56c2608c8752fb2f41fa6fbbe429e996f4d2622b35f5128d21dd974c",
+      "page": 7,
+      "quote": "COPD as a subsequent diagnosis of many trajectories may also demonstrate a medical systems issue, namely that of undiagnosed and therefore untreated or undertreated COPD, which becomes manifest only after another serious diagnosis is made. It is likely to be that COPD is coexistent with the initial diagnosis of most trajectories, yet it occurs as a second data point in multiple trajectories.",
+      "quote_sha256": "0a8771b106ee0230ac6dbeacc0ad33cf1d65a82d03bae81b99d48701b102beee",
+      "review": "existing assistant source check; clinical review pending",
+      "visual_review_this_step": false
+    },
+    "claim_C011": {
+      "evidence_id": "claim_C011",
+      "kind": "reviewed_claim",
+      "claim_id": "C011",
+      "source_id": "S015",
+      "source_file": "ressources/10_Kivimaki_2017_Obesity_Cardiometabolic_Multimorbidity.pdf",
+      "source_sha256": "99e0230d93aecc48b636f6936f4abac7f2eeb527aeea0acb9a5c83e7d4c567ae",
+      "page": 7,
+      "quote": "These include strong causal associations of overweight and obesity with metabolic abnormalities that are directly linked to diabetes and that develop early in the course of adiposityrelated pathophysiology, such as reduced peripheral glucose uptake, insulin resistance and glucotoxicity, finally leading to elevated blood glucose.",
+      "quote_sha256": "e7902105feec477845e7adca2953cf75f9a6b07b8cdec450748be79895ace4f5",
+      "review": "existing assistant source check; clinical review pending",
+      "visual_review_this_step": false
+    },
+    "claim_C012": {
+      "evidence_id": "claim_C012",
+      "kind": "reviewed_claim",
+      "claim_id": "C012",
+      "source_id": "S015",
+      "source_file": "ressources/10_Kivimaki_2017_Obesity_Cardiometabolic_Multimorbidity.pdf",
+      "source_sha256": "99e0230d93aecc48b636f6936f4abac7f2eeb527aeea0acb9a5c83e7d4c567ae",
+      "page": 7,
+      "quote": "An alternative temporal sequence, from obesity to vascular disease and diabetes, is also biologically plausible because obesity could induce changes that are more strongly related to vascular events than diabetes, such as increased thrombogenic factors and raised blood pressure resulting from increased peripheral vascular resistance and renal salt retention.",
+      "quote_sha256": "a6cebd1ede173cb32810a4a32ccf9c3d0c770c57687c8137b927ed8c4e5b31aa",
+      "review": "existing assistant source check; clinical review pending",
+      "visual_review_this_step": false
+    },
+    "claim_C013": {
+      "evidence_id": "claim_C013",
+      "kind": "reviewed_claim",
+      "claim_id": "C013",
+      "source_id": "S015",
+      "source_file": "ressources/10_Kivimaki_2017_Obesity_Cardiometabolic_Multimorbidity.pdf",
+      "source_sha256": "99e0230d93aecc48b636f6936f4abac7f2eeb527aeea0acb9a5c83e7d4c567ae",
+      "page": 7,
+      "quote": "We did not have data for BMI during the follow-up or timedependent covariates, such as dietary factors or medication use.53 This prevented us from assessing potential biological and behavioural mediators for the observed associations.",
+      "quote_sha256": "72be231981d414052a1f01205e9b9838b0277c6194f1671e03267e61c0e03751",
+      "review": "existing assistant source check; clinical review pending",
+      "visual_review_this_step": false
+    },
+    "claim_C015": {
+      "evidence_id": "claim_C015",
+      "kind": "reviewed_claim",
+      "claim_id": "C015",
+      "source_id": "S011",
+      "source_file": "ressources/06_Yang_2022_Biomarkers_Womens_Health.pdf",
+      "source_sha256": "759bcea093791f6693d45e3a58720fcb6f60124f4411ff19a69bf25e26e8583d",
+      "page": 7,
+      "quote": "The associations between waist circumference, BMI and breast cancer were probably caused by the aromatization of testosterone to estrogens in fat tissue (de Jong et al. 2001), while women with high BMI and waist circumference have abundant fat tissue cells.",
+      "quote_sha256": "b3422a99453e3189a39af5f1d52d0c48d84bdf1fdee68c1720c7a91ae74cc126",
+      "review": "existing assistant source check; clinical review pending",
+      "visual_review_this_step": false
+    },
+    "claim_C017": {
+      "evidence_id": "claim_C017",
+      "kind": "reviewed_claim",
+      "claim_id": "C017",
+      "source_id": "S011",
+      "source_file": "ressources/06_Yang_2022_Biomarkers_Womens_Health.pdf",
+      "source_sha256": "759bcea093791f6693d45e3a58720fcb6f60124f4411ff19a69bf25e26e8583d",
+      "page": 7,
+      "quote": "Higher BMI and waist circumference were associated with an increased risk of upper-limb neuropathy in our study, which is consistent with previous findings for different types of upper-limb neuropathy, such as carpal tunnel syndrome and ulnar neuropathies (Rhee et al. 2021; Warner et al. 1994). This association could be explained by the extra fat tissue inside the carpal tunnel which causes hydrostatic pressure or compression of the median nerve",
+      "quote_sha256": "6e8bea2a8db306cf7dc853dfb929c40681ccb76cb7392da8cd35f60a74e15c63",
+      "review": "existing assistant source check; clinical review pending",
+      "visual_review_this_step": false
+    },
+    "claim_C018": {
+      "evidence_id": "claim_C018",
+      "kind": "reviewed_claim",
+      "claim_id": "C018",
+      "source_id": "S011",
+      "source_file": "ressources/06_Yang_2022_Biomarkers_Womens_Health.pdf",
+      "source_sha256": "759bcea093791f6693d45e3a58720fcb6f60124f4411ff19a69bf25e26e8583d",
+      "page": 7,
+      "quote": "In this study, the risk of breast cancer was increased in women with high estradiol. Circulating estradiol is a known risk factor for breast cancer.",
+      "quote_sha256": "889d713a2be19dec0da7f8df251575e114520daf8db2e9b350a1279aec4df81a",
+      "review": "existing assistant source check; clinical review pending",
+      "visual_review_this_step": false
+    },
+    "claim_C019": {
+      "evidence_id": "claim_C019",
+      "kind": "reviewed_claim",
+      "claim_id": "C019",
+      "source_id": "S011",
+      "source_file": "ressources/06_Yang_2022_Biomarkers_Womens_Health.pdf",
+      "source_sha256": "759bcea093791f6693d45e3a58720fcb6f60124f4411ff19a69bf25e26e8583d",
+      "page": 7,
+      "quote": "However, although the results on the association between dyspepsia/reflux and cholelithiasis are conflicting (Avidan et al. 2001; Martínez de Pancorbo et al. 1997) in previous studies, a disease trajectory from dyspepsia to cholelithiasis has been confirmed by Danish data (Siggaard et al. 2020).",
+      "quote_sha256": "13bb87fdcb001ac45c5d79ac57e73406759ca7a86b65a612d85c0e510a2d416b",
+      "review": "existing assistant source check; clinical review pending",
+      "visual_review_this_step": false
+    },
+    "claim_C020": {
+      "evidence_id": "claim_C020",
+      "kind": "reviewed_claim",
+      "claim_id": "C020",
+      "source_id": "S011",
+      "source_file": "ressources/06_Yang_2022_Biomarkers_Womens_Health.pdf",
+      "source_sha256": "759bcea093791f6693d45e3a58720fcb6f60124f4411ff19a69bf25e26e8583d",
+      "page": 7,
+      "quote": "Notably, although we aimed to explore sequential associations between different diseases, the disease trajectory analysis itself did not provide a substantial basis for establishing a causal relationship. The observed disease patterns might be explained by the confounding factors between diseases, including genetics, lifestyle and other environmental factors.",
+      "quote_sha256": "68e616751ddf4f70b7a0024a622842e9433f1cf109d6e0ebb80cf61eac82dd43",
+      "review": "existing assistant source check; clinical review pending",
+      "visual_review_this_step": false
+    },
+    "claim_C022": {
+      "evidence_id": "claim_C022",
+      "kind": "reviewed_claim",
+      "claim_id": "C022",
+      "source_id": "S013",
+      "source_file": "ressources/08_Jia_2023_MAFLD_Multisystem_Trajectories.pdf",
+      "source_sha256": "87316c8cd247b589bfd7bfc4655f18cb197b134e64283abfd1067c515456f8c6",
+      "page": 9,
+      "quote": "According to animal research and ex vivo studies, the association between multi-system infection and MAFLD may be mediated by an immunosuppressive response induced by an altered hepatic metabolic profile [38, 39]. Therefore, further clinical research is required to demonstrate these relationships and provide intervention measures.",
+      "quote_sha256": "e528400cc0224ccb5d201e5f5bff865d7d3f5873e84de51e7ef475ba8d026dd1",
+      "review": "existing assistant source check; clinical review pending",
+      "visual_review_this_step": false
+    },
+    "claim_C023": {
+      "evidence_id": "claim_C023",
+      "kind": "reviewed_claim",
+      "claim_id": "C023",
+      "source_id": "S013",
+      "source_file": "ressources/08_Jia_2023_MAFLD_Multisystem_Trajectories.pdf",
+      "source_sha256": "87316c8cd247b589bfd7bfc4655f18cb197b134e64283abfd1067c515456f8c6",
+      "page": 10,
+      "quote": "Although the results of the subgroup and sensitivity analyses were consistent, the observed disease phenotypes of MAFLD may also be explained by common etiologies, such as comorbidities, environmental factors, and lifestyle.",
+      "quote_sha256": "d4228c729727f913db3f27fd5fdeb37561cfa316a5b22517ae03567950c5dc0f",
+      "review": "existing assistant source check; clinical review pending",
+      "visual_review_this_step": false
+    },
+    "claim_C024": {
+      "evidence_id": "claim_C024",
+      "kind": "reviewed_claim",
+      "claim_id": "C024",
+      "source_id": "S017",
+      "source_file": "ressources/12_BPLTTC_2021_Blood_Pressure_Cardiovascular_Prevention.pdf",
+      "source_sha256": "99f54b88abbe990c61f87309d6878fe79188450de78b31c186419dcdb93f8ea4",
+      "page": 1,
+      "quote": "Interpretation In this large-scale analysis of randomised trials, a 5 mm Hg reduction of systolic blood pressure reduced the risk of major cardiovascular events by about 10%, irrespective of previous diagnoses of cardiovascular disease, and even at normal or high–normal blood pressure values.",
+      "quote_sha256": "6600cbcc2232761a3a8738ed422697dbc615fb0646d1bb42cb311aab212e9e1e",
+      "review": "existing assistant source check; clinical review pending",
+      "visual_review_this_step": false
+    },
+    "claim_C025": {
+      "evidence_id": "claim_C025",
+      "kind": "reviewed_claim",
+      "claim_id": "C025",
+      "source_id": "S002",
+      "source_file": "ressources/s12889-024-17890-7.pdf",
+      "source_sha256": "917dc9d501a52ce07ea9f14053c36283d3330f229dd21d99f907d7a4e9067121",
+      "page": 9,
+      "quote": "At last, the classifications of diseases were broad. The aggregation of diverse diseases into 14 categories may obscure the nuanced understanding. It is important for future research to consider more granular disease classifications.",
+      "quote_sha256": "d5981105694276c4a4ac76cdae664b622c6ab8bcc05fc1544ac72a35e8672277",
+      "review": "existing assistant source check; clinical review pending",
+      "visual_review_this_step": false
+    },
+    "claim_C026": {
+      "evidence_id": "claim_C026",
+      "kind": "reviewed_claim",
+      "claim_id": "C026",
+      "source_id": "S004",
+      "source_file": "ressources/12916_2022_Article_2384.pdf",
+      "source_sha256": "6e429cb08a6b728923cf052a7a0922d93603fb5bf77e30768439bf2e2f9d64da",
+      "page": 11,
+      "quote": "Hypertension tends to precede other diseases and CKD tends to follow other diseases before mortality.",
+      "quote_sha256": "73cbd1c1e14b4f5ff86642f5e13c1813552faa88cb04752d177b2081cf15d090",
+      "review": "existing assistant source check; clinical review pending",
+      "visual_review_this_step": false
+    },
+    "claim_C027": {
+      "evidence_id": "claim_C027",
+      "kind": "reviewed_claim",
+      "claim_id": "C027",
+      "source_id": "S004",
+      "source_file": "ressources/12916_2022_Article_2384.pdf",
+      "source_sha256": "6e429cb08a6b728923cf052a7a0922d93603fb5bf77e30768439bf2e2f9d64da",
+      "page": 11,
+      "quote": "Firstly, most cases of many chronic conditions at baseline including hypertension, high cholesterol, stroke, asthma, depression, and anxiety were captured by self-reported data (Additional file 1: Table S10), whilst those conditions diagnosed during follow-up were largely captured by inpatient data given that self-reported data during follow-up were available in only a small subgroup of the UK Biobank cohort. Data on age at diagnosis of disease until recruitment among some individuals (without initial diagnosis records in the inpatient data) were based on self-reported questionnaires, which might have biased the associations.",
+      "quote_sha256": "c46158f7e4409b775e76b103d85bca6c075e49391bd76c7085c98136e1e822f5",
+      "review": "existing assistant source check; clinical review pending",
+      "visual_review_this_step": false
+    }
+  }
+}

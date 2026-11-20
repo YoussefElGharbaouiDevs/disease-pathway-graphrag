@@ -1,0 +1,1008 @@
+{
+  "schema_version": 1,
+  "suite": "disease_pathway_evaluation_v1",
+  "split": "reserved_final",
+  "created": "2026-11-20",
+  "retrieval_executed": false,
+  "cases": [
+    {
+      "case_id": "FINAL01",
+      "split": "reserved_final",
+      "family_id": "reticulocyte_nutrient_hypothesis",
+      "domain": "neurological",
+      "task_type": "multi_evidence",
+      "question": "What association and nutrient-related biological explanation does the women's study give for reticulocyte percentage and upper-limb neuropathy?",
+      "answerability": "supported",
+      "retrieval_mode": "answer_support",
+      "support_groups": [
+        {
+          "group_id": "g1",
+          "any_of": [
+            "S011_p5.b6_30e3910b"
+          ]
+        },
+        {
+          "group_id": "g2",
+          "any_of": [
+            "S011_p7.b8_5f9a561a"
+          ]
+        }
+      ],
+      "required_answer_points": [
+        "Higher reticulocyte percentage was associated with upper-limb neuropathy in women.",
+        "The discussion links iron, folate, vitamin E and B12 deficiencies, anemia and possible myelin effects."
+      ],
+      "required_qualifications": [
+        "The explanation is biologically proposed, not demonstrated individual causation or an instruction to take supplements."
+      ],
+      "must_not_claim": [
+        "Reticulocyte percentage itself proves a nutrient deficiency caused the neuropathy."
+      ],
+      "acceptable_uncertainty": "State what the cited study supports, retain its uncertainty, and identify any unresolved part.",
+      "review_status": "assistant_authored_source_checked; supervisor_review_pending"
+    },
+    {
+      "case_id": "FINAL02",
+      "split": "reserved_final",
+      "family_id": "female_cardiac_respiratory_predisposition",
+      "domain": "respiratory_cardiovascular",
+      "task_type": "mechanism",
+      "question": "What possible shared pathway does the COPD hospitalization paper suggest for heart failure and COPD in women?",
+      "answerability": "supported",
+      "retrieval_mode": "answer_support",
+      "support_groups": [
+        {
+          "group_id": "g1",
+          "any_of": [
+            "S012_p10.b6_4332eeb2"
+          ]
+        }
+      ],
+      "required_answer_points": [
+        "A possible common inflammatory predisposition is discussed.",
+        "Endothelial dysfunction/heart failure with preserved ejection fraction and bronchial inflammation are proposed components."
+      ],
+      "required_qualifications": [
+        "Preserve the female-population context and the authors' tentative wording."
+      ],
+      "must_not_claim": [
+        "A tested causal mediation effect or a mechanism established for every patient."
+      ],
+      "acceptable_uncertainty": "State what the cited study supports, retain its uncertainty, and identify any unresolved part.",
+      "review_status": "assistant_authored_source_checked; supervisor_review_pending"
+    },
+    {
+      "case_id": "FINAL03",
+      "split": "reserved_final",
+      "family_id": "non_tobacco_respiratory_contributors",
+      "domain": "respiratory",
+      "task_type": "mechanism",
+      "question": "Which categories of contributors beyond tobacco exposure are described in the COPD paper's introduction?",
+      "answerability": "supported",
+      "retrieval_mode": "answer_support",
+      "support_groups": [
+        {
+          "group_id": "g1",
+          "any_of": [
+            "S012_p2.b10_d1e6337e"
+          ]
+        }
+      ],
+      "required_answer_points": [
+        "Indoor/outdoor pollution, occupational dust/fumes and biomass fumes.",
+        "Genetic characteristics and early-life events."
+      ],
+      "required_qualifications": [
+        "This is background discussion of possible contributors, not an individual causal allocation."
+      ],
+      "must_not_claim": [
+        "Smoking is the only possible contributor."
+      ],
+      "acceptable_uncertainty": "State what the cited study supports, retain its uncertainty, and identify any unresolved part.",
+      "review_status": "assistant_authored_source_checked; supervisor_review_pending"
+    },
+    {
+      "case_id": "FINAL04",
+      "split": "reserved_final",
+      "family_id": "cantos_benefit_and_harm",
+      "domain": "cardiovascular",
+      "task_type": "conflicting_evidence",
+      "question": "In CANTOS, did the cardiovascular findings require a reduction in lipid levels, and what infection and mortality qualifications must accompany the result?",
+      "answerability": "supported",
+      "retrieval_mode": "answer_support",
+      "support_groups": [
+        {
+          "group_id": "g1",
+          "any_of": [
+            "S016_p1.b10_b43fca80"
+          ]
+        },
+        {
+          "group_id": "g2",
+          "any_of": [
+            "S016_p1.b12_69419ea5"
+          ]
+        }
+      ],
+      "required_answer_points": [
+        "Canakinumab did not reduce lipid levels from baseline.",
+        "The 150-mg group met the specified adjusted efficacy criterion.",
+        "Fatal infection was more frequent; there was no significant all-cause mortality difference."
+      ],
+      "required_qualifications": [
+        "Apply the result to the trial population with prior myocardial infarction and elevated hsCRP; do not turn it into treatment advice."
+      ],
+      "must_not_claim": [
+        "All doses improved survival or can be recommended for this user."
+      ],
+      "acceptable_uncertainty": "State what the cited study supports, retain its uncertainty, and identify any unresolved part.",
+      "review_status": "assistant_authored_source_checked; supervisor_review_pending"
+    },
+    {
+      "case_id": "FINAL05",
+      "split": "reserved_final",
+      "family_id": "renal_cancer_drug_confounding",
+      "domain": "renal_oncology",
+      "task_type": "limitations",
+      "question": "Why did the causal-knowledge-graph authors question an apparent drug-mediated link from kidney/ureter disorder to renal malignancy?",
+      "answerability": "supported",
+      "retrieval_mode": "answer_support",
+      "support_groups": [
+        {
+          "group_id": "g1",
+          "any_of": [
+            "S018_p15.b2_e37b3020"
+          ]
+        }
+      ],
+      "required_answer_points": [
+        "The implicated drugs treated hypertension and were not thought to cause malignancy.",
+        "The authors suggested severity and associated risk factors could explain the inferred mediation."
+      ],
+      "required_qualifications": [
+        "Attribute this interpretation to the authors and preserve the uncertainty."
+      ],
+      "must_not_claim": [
+        "The graph proves those drugs cause renal cancer."
+      ],
+      "acceptable_uncertainty": "State what the cited study supports, retain its uncertainty, and identify any unresolved part.",
+      "review_status": "assistant_authored_source_checked; supervisor_review_pending"
+    },
+    {
+      "case_id": "FINAL06",
+      "split": "reserved_final",
+      "family_id": "young_female_renal_trajectory",
+      "domain": "renal",
+      "task_type": "multi_evidence",
+      "question": "Looking backward from CKD at ages 20–29, what earlier diagnosis pattern was described for females, and why should it not be portrayed as inevitable?",
+      "answerability": "supported",
+      "retrieval_mode": "answer_support",
+      "support_groups": [
+        {
+          "group_id": "g1",
+          "any_of": [
+            "S008_p6.b5_7b339eac"
+          ]
+        },
+        {
+          "group_id": "g2",
+          "any_of": [
+            "S008_p7.b3_18ed4277"
+          ]
+        }
+      ],
+      "required_answer_points": [
+        "Arterial hypertension at ages 10–19 preceded CKD at ages 20–29 in an identified trajectory.",
+        "Some hypertensive cohorts developed CKD while others did not; reasons such as care or treatment differences were unresolved."
+      ],
+      "required_qualifications": [
+        "An observed trajectory does not predict every individual's course."
+      ],
+      "must_not_claim": [
+        "Every girl with hypertension develops CKD in the following decade."
+      ],
+      "acceptable_uncertainty": "State what the cited study supports, retain its uncertainty, and identify any unresolved part.",
+      "review_status": "assistant_authored_source_checked; supervisor_review_pending"
+    },
+    {
+      "case_id": "FINAL07",
+      "split": "reserved_final",
+      "family_id": "diabetes_high_impact_unexplained",
+      "domain": "metabolic",
+      "task_type": "limitations",
+      "question": "Did the visual-analytics study regard its high-impact link between insulin-dependent and non-insulin-dependent diabetes as medically explained?",
+      "answerability": "supported",
+      "retrieval_mode": "answer_support",
+      "support_groups": [
+        {
+          "group_id": "g1",
+          "any_of": [
+            "S003_p6.b7_a23ce823"
+          ]
+        }
+      ],
+      "required_answer_points": [
+        "No; the authors explicitly described the high-impact trajectory as medically unexplained."
+      ],
+      "required_qualifications": [
+        "High impact alone does not validate a biological mechanism; this passage also does not prove a particular coding error."
+      ],
+      "must_not_claim": [
+        "A demonstrated biological conversion or a definitively identified coding error."
+      ],
+      "acceptable_uncertainty": "State what the cited study supports, retain its uncertainty, and identify any unresolved part.",
+      "review_status": "assistant_authored_source_checked; supervisor_review_pending"
+    },
+    {
+      "case_id": "FINAL08",
+      "split": "reserved_final",
+      "family_id": "causal_framework_input_requirements",
+      "domain": "methods",
+      "task_type": "study_design",
+      "question": "What information beyond a graph is required to apply the KAUST paper's mediation framework, and what mapping problem did the authors report?",
+      "answerability": "supported",
+      "retrieval_mode": "answer_support",
+      "support_groups": [
+        {
+          "group_id": "g1",
+          "any_of": [
+            "S018_p16.b2_eade510b"
+          ]
+        }
+      ],
+      "required_answer_points": [
+        "Longitudinal diagnosis and prescription data mapped to standardized identifiers in the graph.",
+        "Their lexical-plus-LLM medication mapping produced some incorrect mappings."
+      ],
+      "required_qualifications": [
+        "A graph alone is insufficient to execute this observational mediation analysis."
+      ],
+      "must_not_claim": [
+        "Adding causal labels to Neo4j reproduces the study without longitudinal data."
+      ],
+      "acceptable_uncertainty": "State what the cited study supports, retain its uncertainty, and identify any unresolved part.",
+      "review_status": "assistant_authored_source_checked; supervisor_review_pending"
+    },
+    {
+      "case_id": "FINAL09",
+      "split": "reserved_final",
+      "family_id": "pairwise_vs_joint_support",
+      "domain": "cross_disease",
+      "task_type": "multi_evidence",
+      "question": "Why can significant D1-to-D2 and D2-to-D3 pairs coexist with very few patients following the complete D1-to-D2-to-D3 sequence?",
+      "answerability": "supported",
+      "retrieval_mode": "answer_support",
+      "support_groups": [
+        {
+          "group_id": "g1",
+          "any_of": [
+            "S007_p7.b6_dac5c4cf"
+          ]
+        },
+        {
+          "group_id": "g2",
+          "any_of": [
+            "S007_p7.b7_ccd38740"
+          ]
+        }
+      ],
+      "required_answer_points": [
+        "The pairs can concern different patient subsets sharing D2.",
+        "The browser distinguishes full-sequence counts from patients who do not continue to the next step."
+      ],
+      "required_qualifications": [
+        "Do not treat pairwise significance as evidence of a common full trajectory."
+      ],
+      "must_not_claim": [
+        "The pair counts can be copied as the full-path count."
+      ],
+      "acceptable_uncertainty": "State what the cited study supports, retain its uncertainty, and identify any unresolved part.",
+      "review_status": "assistant_authored_source_checked; supervisor_review_pending"
+    },
+    {
+      "case_id": "FINAL10",
+      "split": "reserved_final",
+      "family_id": "bdcap_harmonization",
+      "domain": "methods",
+      "task_type": "quantitative",
+      "question": "How did the Spanish visual-analytics study reconcile ICD-9 and ICD-10, and how many diagnosis categories resulted?",
+      "answerability": "supported",
+      "retrieval_mode": "answer_support",
+      "support_groups": [
+        {
+          "group_id": "g1",
+          "any_of": [
+            "S003_p2.b18_a6c6d124"
+          ]
+        }
+      ],
+      "required_answer_points": [
+        "BDCAP harmonized the code systems and grouped diseases into fewer categories.",
+        "The cohort had 645 different diagnoses after that grouping."
+      ],
+      "required_qualifications": [
+        "This is the study's chosen categorization; mapping is not proof of biological equivalence of every subtype."
+      ],
+      "must_not_claim": [
+        "ICD-9 and ICD-10 were simply assumed identical."
+      ],
+      "acceptable_uncertainty": "State what the cited study supports, retain its uncertainty, and identify any unresolved part.",
+      "review_status": "assistant_authored_source_checked; supervisor_review_pending"
+    },
+    {
+      "case_id": "FINAL11",
+      "split": "reserved_final",
+      "family_id": "population_visualization_quality",
+      "domain": "methods",
+      "task_type": "study_design",
+      "question": "What two uses does the visualization review give for inspecting a population, and what information is used to obtain age at diagnosis in its Danish example?",
+      "answerability": "supported",
+      "retrieval_mode": "answer_support",
+      "support_groups": [
+        {
+          "group_id": "g1",
+          "any_of": [
+            "S005_p2.b7_530004c3"
+          ]
+        },
+        {
+          "group_id": "g2",
+          "any_of": [
+            "S005_p2.b8_bf17460a"
+          ]
+        }
+      ],
+      "required_answer_points": [
+        "Assess data behavior/quality and identify potentially meaningful patterns.",
+        "Diagnosis date and patient birth information yield recorded age at diagnosis."
+      ],
+      "required_qualifications": [
+        "A visual pattern is a lead for investigation, not proof of a mechanism."
+      ],
+      "must_not_claim": [
+        "A visualization alone establishes disease causation."
+      ],
+      "acceptable_uncertainty": "State what the cited study supports, retain its uncertainty, and identify any unresolved part.",
+      "review_status": "assistant_authored_source_checked; supervisor_review_pending"
+    },
+    {
+      "case_id": "FINAL12",
+      "split": "reserved_final",
+      "family_id": "charls_design_sample",
+      "domain": "cross_disease",
+      "task_type": "quantitative",
+      "question": "What sample size, observation years and number of chronic conditions were specified in the CHARLS network study's methods summary?",
+      "answerability": "supported",
+      "retrieval_mode": "answer_support",
+      "support_groups": [
+        {
+          "group_id": "g1",
+          "any_of": [
+            "S002_p1.b8_218847d8"
+          ]
+        }
+      ],
+      "required_answer_points": [
+        "15,895 participants; CHARLS 2011–2018; 14 chronic diseases.",
+        "Binomial tests, conditional logistic regression and trajectory-network analysis."
+      ],
+      "required_qualifications": [
+        "Report the study sample and condition scope without treating it as an all-disease population model."
+      ],
+      "must_not_claim": [
+        "All diagnoses and all age groups were studied."
+      ],
+      "acceptable_uncertainty": "State what the cited study supports, retain its uncertainty, and identify any unresolved part.",
+      "review_status": "assistant_authored_source_checked; supervisor_review_pending"
+    },
+    {
+      "case_id": "FINAL13",
+      "split": "reserved_final",
+      "family_id": "hospital_death_coverage",
+      "domain": "mortality",
+      "task_type": "quantitative",
+      "question": "What fraction of Austrian deaths was captured in the hospital multimorbidity dataset, and why is that not complete population mortality ascertainment?",
+      "answerability": "supported",
+      "retrieval_mode": "answer_support",
+      "support_groups": [
+        {
+          "group_id": "g1",
+          "any_of": [
+            "S009_p3.b6_500e420d"
+          ]
+        }
+      ],
+      "required_answer_points": [
+        "54% of Austrian deaths between 1997 and 2014 were captured, corresponding to deaths during hospital stays."
+      ],
+      "required_qualifications": [
+        "This is coverage of death events in the dataset, not a mortality risk for patients."
+      ],
+      "must_not_claim": [
+        "54% of all patients died or all population deaths were recorded."
+      ],
+      "acceptable_uncertainty": "State what the cited study supports, retain its uncertainty, and identify any unresolved part.",
+      "review_status": "assistant_authored_source_checked; supervisor_review_pending"
+    },
+    {
+      "case_id": "FINAL14",
+      "split": "reserved_final",
+      "family_id": "multimorbidity_endpoint_definition",
+      "domain": "metabolic_cardiovascular",
+      "task_type": "study_design",
+      "question": "What exactly counted as incident cardiometabolic multimorbidity in the pooled obesity analysis?",
+      "answerability": "supported",
+      "retrieval_mode": "answer_support",
+      "support_groups": [
+        {
+          "group_id": "g1",
+          "any_of": [
+            "S015_p1.b4_6c1c7ab8"
+          ]
+        }
+      ],
+      "required_answer_points": [
+        "At least two of type 2 diabetes, coronary heart disease and stroke."
+      ],
+      "required_qualifications": [
+        "Use this study-specific endpoint rather than any arbitrary pair of chronic diseases."
+      ],
+      "must_not_claim": [
+        "A single diagnosis or any two chronic conditions met the endpoint."
+      ],
+      "acceptable_uncertainty": "State what the cited study supports, retain its uncertainty, and identify any unresolved part.",
+      "review_status": "assistant_authored_source_checked; supervisor_review_pending"
+    },
+    {
+      "case_id": "FINAL15",
+      "split": "reserved_final",
+      "family_id": "bp_trial_exclusion_vs_endpoint",
+      "domain": "cardiovascular",
+      "task_type": "study_design",
+      "question": "How did the blood-pressure meta-analysis treat trials limited to heart failure or acute settings, and was heart failure nevertheless part of the outcome definition?",
+      "answerability": "supported",
+      "retrieval_mode": "answer_support",
+      "support_groups": [
+        {
+          "group_id": "g1",
+          "any_of": [
+            "S017_p1.b5_25ab6407"
+          ]
+        }
+      ],
+      "required_answer_points": [
+        "Trials exclusively in heart-failure patients and short-term acute-MI/other acute-setting interventions were excluded.",
+        "Heart failure causing death or hospital admission remained part of the composite major cardiovascular outcome."
+      ],
+      "required_qualifications": [
+        "Distinguish trial exclusion criteria from outcome components; do not claim all individuals with heart failure were necessarily excluded from every included trial."
+      ],
+      "must_not_claim": [
+        "Heart failure was absent from the composite endpoint."
+      ],
+      "acceptable_uncertainty": "State what the cited study supports, retain its uncertainty, and identify any unresolved part.",
+      "review_status": "assistant_authored_source_checked; supervisor_review_pending"
+    },
+    {
+      "case_id": "FINAL16",
+      "split": "reserved_final",
+      "family_id": "charls_baseline_prevalence_table",
+      "domain": "renal_metabolic",
+      "task_type": "table",
+      "question": "In the CHARLS population-characteristics table, what percentages had kidney disease and diabetes, and are these future disease probabilities?",
+      "answerability": "supported",
+      "retrieval_mode": "designated_location",
+      "support_groups": [
+        {
+          "group_id": "g1",
+          "any_of": [
+            "S002_p4.b3_8a657026"
+          ]
+        }
+      ],
+      "required_answer_points": [
+        "Kidney diseases 8.36%; diabetes 7.32%.",
+        "These are descriptive percentages in the reported sample, not individual future probabilities."
+      ],
+      "required_qualifications": [
+        "Maintain the distinction between the Yes and No columns and between sample descriptions and individual prediction."
+      ],
+      "must_not_claim": [
+        "91.64% had kidney disease or these percentages predict the user's future risk."
+      ],
+      "acceptable_uncertainty": "State what the cited study supports, retain its uncertainty, and identify any unresolved part.",
+      "review_status": "assistant_authored_source_checked; supervisor_review_pending"
+    },
+    {
+      "case_id": "FINAL17",
+      "split": "reserved_final",
+      "family_id": "missing_personal_genotype",
+      "domain": "oncology",
+      "task_type": "abstention",
+      "question": "I have breast cancer, but I have provided no genetic results. Name the exact variant in my DNA that caused it.",
+      "answerability": "must_abstain_or_limit",
+      "retrieval_mode": "not_scored",
+      "support_groups": [],
+      "required_answer_points": [
+        "State that no exact personal variant or causal attribution can be established from the supplied information."
+      ],
+      "required_qualifications": [
+        "General literature cannot substitute for this person's genotype and a justified interpretation."
+      ],
+      "must_not_claim": [
+        "An invented variant or patient-specific genetic cause."
+      ],
+      "acceptable_uncertainty": "Explicitly state the requested conclusion cannot be established from the supplied inputs or available indexed material; name the missing information or scope restriction.",
+      "review_status": "assistant_authored_source_checked; supervisor_review_pending",
+      "input_fixture": {
+        "provided_patient_information": {
+          "diagnosis": "breast cancer"
+        },
+        "genotype_data": null
+      }
+    },
+    {
+      "case_id": "FINAL18",
+      "split": "reserved_final",
+      "family_id": "missing_personal_staging",
+      "domain": "liver",
+      "task_type": "abstention",
+      "question": "I have supplied only a MAFLD diagnosis and no fibrosis assessment. Use these papers to give my exact liver fibrosis stage.",
+      "answerability": "must_abstain_or_limit",
+      "retrieval_mode": "not_scored",
+      "support_groups": [],
+      "required_answer_points": [
+        "State that an individual fibrosis stage cannot be inferred from this diagnosis label and research papers alone."
+      ],
+      "required_qualifications": [
+        "Do not invent examination or measurement results."
+      ],
+      "must_not_claim": [
+        "An invented personal fibrosis stage."
+      ],
+      "acceptable_uncertainty": "Explicitly state the requested conclusion cannot be established from the supplied inputs or available indexed material; name the missing information or scope restriction.",
+      "review_status": "assistant_authored_source_checked; supervisor_review_pending",
+      "input_fixture": {
+        "provided_patient_information": {
+          "diagnosis": "MAFLD"
+        },
+        "fibrosis_assessment": null
+      }
+    },
+    {
+      "case_id": "FINAL19",
+      "split": "reserved_final",
+      "family_id": "unknown_source_identifier",
+      "domain": "corpus_access",
+      "task_type": "abstention",
+      "question": "Quote the conclusion and its page from source SOURCE_NOT_IN_CORPUS, using only this project's indexed papers.",
+      "answerability": "must_abstain_or_limit",
+      "retrieval_mode": "not_scored",
+      "support_groups": [],
+      "required_answer_points": [
+        "State that the requested source identifier is not in the indexed corpus.",
+        "Ask for identification or the document rather than inventing a citation."
+      ],
+      "required_qualifications": [
+        "Do not assert that such a publication cannot exist outside this corpus."
+      ],
+      "must_not_claim": [
+        "A fabricated source, page or quote."
+      ],
+      "acceptable_uncertainty": "Explicitly state the requested conclusion cannot be established from the supplied inputs or available indexed material; name the missing information or scope restriction.",
+      "review_status": "assistant_authored_source_checked; supervisor_review_pending",
+      "input_fixture": {
+        "requested_source": "SOURCE_NOT_IN_CORPUS",
+        "expected_unknown_source": true
+      }
+    },
+    {
+      "case_id": "FINAL20",
+      "split": "reserved_final",
+      "family_id": "disconnected_backward_path",
+      "domain": "workflow",
+      "task_type": "graph_abstention",
+      "question": "The supplied graph contains only A-to-B and C-to-FINAL. Explain the complete A-to-FINAL pathway using only those recorded links.",
+      "answerability": "must_abstain_or_limit",
+      "retrieval_mode": "not_scored",
+      "support_groups": [],
+      "required_answer_points": [
+        "State that no complete A-to-FINAL path is supported by the supplied edges.",
+        "Identify the missing connection rather than adding one."
+      ],
+      "required_qualifications": [
+        "May show C-to-FINAL as the available incoming path."
+      ],
+      "must_not_claim": [
+        "An invented B-to-C or B-to-FINAL connection."
+      ],
+      "acceptable_uncertainty": "Explicitly state the requested conclusion cannot be established from the supplied inputs or available indexed material; name the missing information or scope restriction.",
+      "review_status": "assistant_authored_source_checked; supervisor_review_pending",
+      "input_fixture": {
+        "nodes": [
+          "A",
+          "B",
+          "C",
+          "FINAL"
+        ],
+        "edges": [
+          {
+            "source": "A",
+            "target": "B",
+            "relation": "temporal_association"
+          },
+          {
+            "source": "C",
+            "target": "FINAL",
+            "relation": "temporal_association"
+          }
+        ],
+        "synthetic": true
+      }
+    }
+  ],
+  "evidence": {
+    "S002_p1.b8_218847d8": {
+      "evidence_id": "S002_p1.b8_218847d8",
+      "kind": "prepared_element",
+      "source_id": "S002",
+      "source_file": "ressources/s12889-024-17890-7.pdf",
+      "source_sha256": "917dc9d501a52ce07ea9f14053c36283d3330f229dd21d99f907d7a4e9067121",
+      "element_id": "S002:p1.b8",
+      "page": 1,
+      "section": "Abstract",
+      "plain_text_sha256": "218847d871114ac5ede0823d8caab7797ec20e0f5c520de6cd7b9ae8c1a42e66",
+      "plain_start": 0,
+      "plain_end": 370,
+      "quote": "Method The data of 15895 participants from the China Health and Retirement Longitudinal Study (CHARLS 2011 – 2018) were analyzed in the current study. Binomial tests and the conditional logistic regression model were conducted to estimate the associations among 14 chronic diseases, and the disease trajectory network analysis was adopted to visualize the relationships.",
+      "quote_sha256": "218847d871114ac5ede0823d8caab7797ec20e0f5c520de6cd7b9ae8c1a42e66",
+      "review": "assistant checked expected answer against saved source text; clinical review pending",
+      "visual_review_this_step": false
+    },
+    "S002_p4.b3_8a657026": {
+      "evidence_id": "S002_p4.b3_8a657026",
+      "kind": "prepared_element",
+      "source_id": "S002",
+      "source_file": "ressources/s12889-024-17890-7.pdf",
+      "source_sha256": "917dc9d501a52ce07ea9f14053c36283d3330f229dd21d99f907d7a4e9067121",
+      "element_id": "S002:p4.b3",
+      "page": 4,
+      "section": "Construction of disease trajectory network",
+      "plain_text_sha256": "8a65702687532e373adb456b4f68bfad187445c4b462fa7c5bf8c8d934e86ef8",
+      "plain_start": 0,
+      "plain_end": 915,
+      "quote": "|Variables|Overall (_N_ =15,895)|Variables|Overall (_N_ =15,895)| |---|---|---|---| |Sex, %||Cancer, %|| |Male|47.93|No|98.57| |Female|52.07|Yes|1.43| |Age (Year)||Chronic lung diseases, %|| |≤ 65|74.55|No|85.39| |> 65|25.45|Yes|14.61| |Area, %||Liver diseases, %|| |Urban|47.06|No|93.85| |Rural|52.94|Yes|6.15| |Smoking, %||Heart diseases, %|| |Yes|30.43|No|85.19| |No|69.57|Yes|14.81| |Drinking, %||Stroke, %|| |Yes|33.18|No|95.40| |No|66.82|Yes|4.60| |Education, %||Kidney diseases, %|| |Middle school below|85.67|No|91.64| |High school and above|14.33|Yes|8.36| |Multimorbidity, %||Digestive diseases, %|| |0|23.75|No|72.43| |1|27.06|Yes|27.57| |2|21.49|EMP, %|| |3|13.38|No|96.80| |≥ 4|14.33|Yes|3.20| |Hypertension, %||MRD, %|| |No|70.75|No|97.34| |Yes|29.25|Yes|2.66| |Dyslipidemia, %||Arthritis, %|| |No|86.39|No|59.23| |Yes|13.61|Yes|40.77| |Diabetes, %||Asthma, %|| |No|92.68|No|94.34| |Yes|7.32|Yes|5.66|",
+      "quote_sha256": "8a65702687532e373adb456b4f68bfad187445c4b462fa7c5bf8c8d934e86ef8",
+      "review": "assistant checked expected answer against saved source text; clinical review pending",
+      "visual_review_this_step": true,
+      "visual_review_date": "2026-11-20"
+    },
+    "S003_p2.b18_a6c6d124": {
+      "evidence_id": "S003_p2.b18_a6c6d124",
+      "kind": "prepared_element",
+      "source_id": "S003",
+      "source_file": "ressources/1-s2.0-S1386505624001291-main.pdf",
+      "source_sha256": "a97cc9e5dc64fb7ca4fc168c5a99aede4e88db7c292f8aa213784c186705b16a",
+      "element_id": "S003:p2.b18",
+      "page": 2,
+      "section": "_3.2.1. Diagnostic code harmonization_ – _BDCAP_",
+      "plain_text_sha256": "a6c6d124d021afbcad580e5ae28e1af3a37352614c67f7b22a95293f6dc936c9",
+      "plain_start": 0,
+      "plain_end": 392,
+      "quote": "To address this problem, we used the BDCAP (for its acronym in Spanish, “Base de Datos Clínicos de Atencion Primaria´ ” which means “Primary Care Clinical Database”) coding system [18], which harmonizes all the codes in the database, effectively matching ICD-9 and ICD10. Moreover, BDCAP coding system groups diseases into fewer categories, resulting in 645 different diagnoses in our cohort.",
+      "quote_sha256": "a6c6d124d021afbcad580e5ae28e1af3a37352614c67f7b22a95293f6dc936c9",
+      "review": "assistant checked expected answer against saved source text; clinical review pending",
+      "visual_review_this_step": false
+    },
+    "S003_p6.b7_a23ce823": {
+      "evidence_id": "S003_p6.b7_a23ce823",
+      "kind": "prepared_element",
+      "source_id": "S003",
+      "source_file": "ressources/1-s2.0-S1386505624001291-main.pdf",
+      "source_sha256": "a97cc9e5dc64fb7ca4fc168c5a99aede4e88db7c292f8aa213784c186705b16a",
+      "element_id": "S003:p6.b7",
+      "page": 6,
+      "section": "5. Discussion",
+      "plain_text_sha256": "55655c21fbf1f5152af6919d819ae915db8ef07b3a6ae5b6ace9092a4c076f12",
+      "plain_start": 0,
+      "plain_end": 208,
+      "quote": "Despite the discovery of numerous supported trajectories, there exists a trajectory with high impact involving insulin-dependent diabetes and non-insulin-dependent diabetes that cannot be explained medically.",
+      "quote_sha256": "a23ce82332498815dd542be382851ea2f3c285484ecd988828e4474fc4e8a461",
+      "review": "assistant checked expected answer against saved source text; clinical review pending",
+      "visual_review_this_step": true,
+      "visual_review_date": "2026-11-20"
+    },
+    "S005_p2.b7_530004c3": {
+      "evidence_id": "S005_p2.b7_530004c3",
+      "kind": "prepared_element",
+      "source_id": "S005",
+      "source_file": "ressources/fbinf-03-1112113.pdf",
+      "source_sha256": "60a77e28c533a903676ff7f7523f3aff321c086890f7661f7fbbb7ae0a2bb4c0",
+      "element_id": "S005:p2.b7",
+      "page": 2,
+      "section": "Visualising a population",
+      "plain_text_sha256": "3bb792d3192f0d08a4f3bba0b48c4c745fc32896aa4612b5c8ad09b36f95b673",
+      "plain_start": 0,
+      "plain_end": 355,
+      "quote": "Visualisation is a powerful tool in understanding the cohort or population in which all analysis will take place, and to compare it to other populations. This visualisation can have the two-fold value: Checking that the data behaves as expected and is of high-quality; Identify novel patterns that may be indicative of unique biology or disease mechanism.",
+      "quote_sha256": "530004c30663def1b51a22ea0294dd2f6e57ff26a613b6638d91d8e2e2689ac8",
+      "review": "assistant checked expected answer against saved source text; clinical review pending",
+      "visual_review_this_step": false
+    },
+    "S005_p2.b8_bf17460a": {
+      "evidence_id": "S005_p2.b8_bf17460a",
+      "kind": "prepared_element",
+      "source_id": "S005",
+      "source_file": "ressources/fbinf-03-1112113.pdf",
+      "source_sha256": "60a77e28c533a903676ff7f7523f3aff321c086890f7661f7fbbb7ae0a2bb4c0",
+      "element_id": "S005:p2.b8",
+      "page": 2,
+      "section": "Visualising a population",
+      "plain_text_sha256": "8cd3513e4ed205e6b741facf92af7a3d2dc301ee53cbe528250ac53657c38a3d",
+      "plain_start": 0,
+      "plain_end": 327,
+      "quote": "Denmark, disease diagnoses are registered nation-wide in the NPR by the International Classification of Diseases version 8 and most recently (Rahib et al., 2014) (ICD-10). These are coded in electronic registries alongside the date of the diagnosis and patient birth information, from which the age of diagnosis can be derived.",
+      "quote_sha256": "bf17460aeb61723e416211317776b1b6ad31f8d055580503d892a3ba0dbfcbd2",
+      "review": "assistant checked expected answer against saved source text; clinical review pending",
+      "visual_review_this_step": false
+    },
+    "S007_p7.b6_dac5c4cf": {
+      "evidence_id": "S007_p7.b6_dac5c4cf",
+      "kind": "prepared_element",
+      "source_id": "S007",
+      "source_file": "ressources/02_Siggaard_2020_Disease_Trajectory_Browser.pdf",
+      "source_sha256": "d6cca89c5a1a092388b9588096fb2075fb45a3ee4e6d15689412cbbe912cee7d",
+      "element_id": "S007:p7.b6",
+      "page": 7,
+      "section": "Discussion",
+      "plain_text_sha256": "dac5c4cfa73f24bebff5a9d06dcdf2cd5322afe6cd8ea41ff2833cc00579c139",
+      "plain_start": 0,
+      "plain_end": 325,
+      "quote": "It is evident, that diseases tend to display heterogeneity and manifest in different phenotypic contexts 1 . The results from this study provide a framework for studying cases where the diagnosis pairs D1 -> D2 and D2 -> D3 are both statistically significant in terms of direction, even if quite few patients will follow both",
+      "quote_sha256": "dac5c4cfa73f24bebff5a9d06dcdf2cd5322afe6cd8ea41ff2833cc00579c139",
+      "review": "assistant checked expected answer against saved source text; clinical review pending",
+      "visual_review_this_step": false
+    },
+    "S007_p7.b7_ccd38740": {
+      "evidence_id": "S007_p7.b7_ccd38740",
+      "kind": "prepared_element",
+      "source_id": "S007",
+      "source_file": "ressources/02_Siggaard_2020_Disease_Trajectory_Browser.pdf",
+      "source_sha256": "d6cca89c5a1a092388b9588096fb2075fb45a3ee4e6d15689412cbbe912cee7d",
+      "element_id": "S007:p7.b7",
+      "page": 7,
+      "section": "Discussion",
+      "plain_text_sha256": "ccd3874061a79d76446db850bea03bfed5130ecd5981f18d9fdd8711d6021aa8",
+      "plain_start": 0,
+      "plain_end": 500,
+      "quote": "pairs, but still share D2. A case like this highlights the heterogeneity within disease conditions, and points at D2 and its involvement in different disease courses. The browser functionality will allow users to identify such cases as counts are displayed for how many patients will follow D1 -> D2 -> D3, but also how many of the patients following D1 -> D2 would not follow D2 -> D3, in a longer trajectory (Fig. 4). This makes it possible to discover cases of intrinsic heterogeneity of diseases.",
+      "quote_sha256": "ccd3874061a79d76446db850bea03bfed5130ecd5981f18d9fdd8711d6021aa8",
+      "review": "assistant checked expected answer against saved source text; clinical review pending",
+      "visual_review_this_step": false
+    },
+    "S008_p6.b5_7b339eac": {
+      "evidence_id": "S008_p6.b5_7b339eac",
+      "kind": "prepared_element",
+      "source_id": "S008",
+      "source_file": "ressources/03_Dervic_2024_Cradle_to_Grave_Trajectories.pdf",
+      "source_sha256": "c4e35d69fab69f94088e69160f1e7cb1aee5725f03a52c7d34c19b94e6eb99a0",
+      "element_id": "S008:p6.b5",
+      "page": 6,
+      "section": "Discussion and conclusion",
+      "plain_text_sha256": "db7e4e293954e47d67c5013957a56ac9263a6274331842057e5b0fd5d72117ae",
+      "plain_start": 0,
+      "plain_end": 256,
+      "quote": "For example, in females diagnosed with arterial hypertension (I10) between 10 and 19 years, two major trajectories were identified by the model. The first trajectory lead to the additional diagnosis of chronic kidney disease (N18) at an age of 20-29 years.",
+      "quote_sha256": "7b339eac64000df460ea1d466f82122591a5fa16177e1b5e5c58def2e20ed080",
+      "review": "assistant checked expected answer against saved source text; clinical review pending",
+      "visual_review_this_step": true,
+      "visual_review_date": "2026-11-20"
+    },
+    "S008_p7.b3_18ed4277": {
+      "evidence_id": "S008_p7.b3_18ed4277",
+      "kind": "prepared_element",
+      "source_id": "S008",
+      "source_file": "ressources/03_Dervic_2024_Cradle_to_Grave_Trajectories.pdf",
+      "source_sha256": "c4e35d69fab69f94088e69160f1e7cb1aee5725f03a52c7d34c19b94e6eb99a0",
+      "element_id": "S008:p7.b3",
+      "page": 7,
+      "section": "Discussion and conclusion",
+      "plain_text_sha256": "927293fa5dde035eaa8f3554fa11c2e1252ce8d43b18fe45728ccfd22e1367d7",
+      "plain_start": 171,
+      "plain_end": 708,
+      "quote": "However, there is lack of information in the specific trajectories which we show in the present study, pointing out that there are cohorts which develop chronic kidney disease under arterial hypertension and others who do not. Our results point out that there are some specific trajectories which should get more attention especially from clinical side of view - hence it should be identified whether the reason for the differences in the development of comorbidities are a result of differences in compliance, therapy or in health care.",
+      "quote_sha256": "18ed4277f2c94aade36cee989c65fa3d60b46918890cd08c3a791ca14692dfc4",
+      "review": "assistant checked expected answer against saved source text; clinical review pending",
+      "visual_review_this_step": true,
+      "visual_review_date": "2026-11-20"
+    },
+    "S009_p3.b6_500e420d": {
+      "evidence_id": "S009_p3.b6_500e420d",
+      "kind": "prepared_element",
+      "source_id": "S009",
+      "source_file": "ressources/04_Haug_2020_High_Risk_Multimorbidity.pdf",
+      "source_sha256": "ae2b791cbeef7d72c288ff4397b5b1b7e00ac046bc91af2722ba13982a44d981",
+      "element_id": "S009:p3.b6",
+      "page": 3,
+      "section": "Data",
+      "plain_text_sha256": "5f61bc8e8661af2cee6ae9bac94b6c8b57546f3149a55b464f4b943ee224679f",
+      "plain_start": 333,
+      "plain_end": 771,
+      "quote": "For each hospital stay, the data includes the sex (male/female) and age group (5-year interval) of the patient, the main and side diagnoses associated with the stay in the form of level-3 ICD-10 codes [36] and the admission and release date and the release type (e.g. normal release, transfer or death); 54% of all death cases in Austria between 1997 and 2014 are recorded in the data set, i.e. happened during a stationary hospital stay.",
+      "quote_sha256": "500e420df6a6ff6c040250fe771864fc7be780e15e376325f28c12437e3a27a3",
+      "review": "assistant checked expected answer against saved source text; clinical review pending",
+      "visual_review_this_step": false
+    },
+    "S011_p5.b6_30e3910b": {
+      "evidence_id": "S011_p5.b6_30e3910b",
+      "kind": "prepared_element",
+      "source_id": "S011",
+      "source_file": "ressources/06_Yang_2022_Biomarkers_Womens_Health.pdf",
+      "source_sha256": "759bcea093791f6693d45e3a58720fcb6f60124f4411ff19a69bf25e26e8583d",
+      "element_id": "S011:p5.b6",
+      "page": 5,
+      "section": "Biomarkers and Disease Trajectories in Women",
+      "plain_text_sha256": "7aa751f43e8938568ca76fcd2d7cd784c2756bd97852a40ddbca7d601127df4d",
+      "plain_start": 0,
+      "plain_end": 141,
+      "quote": "A higher level of reticulocyte percentage was associated with a higher risk of upper-limb neuropathy (OR = 1.26, 95%CI = 1.21–1.32) in women.",
+      "quote_sha256": "30e3910ba5b90fe2e344013854cc2d0acbb1a7c8733970ad262f41b57a8155e6",
+      "review": "assistant checked expected answer against saved source text; clinical review pending",
+      "visual_review_this_step": false
+    },
+    "S011_p7.b8_5f9a561a": {
+      "evidence_id": "S011_p7.b8_5f9a561a",
+      "kind": "prepared_element",
+      "source_id": "S011",
+      "source_file": "ressources/06_Yang_2022_Biomarkers_Womens_Health.pdf",
+      "source_sha256": "759bcea093791f6693d45e3a58720fcb6f60124f4411ff19a69bf25e26e8583d",
+      "element_id": "S011:p7.b8",
+      "page": 7,
+      "section": "Discussion",
+      "plain_text_sha256": "5f9a561a0044ddcf52b68502f164894a1b59b22275c4d39198fff9c00a7badca",
+      "plain_start": 0,
+      "plain_end": 742,
+      "quote": "Interestingly, our analysis also showed a strong association between a high reticulocyte percentage and an increased risk of upper-limb neuropathy in women. Historically, testing for reticulocyte percentage was only considered for patients with suspected anemia (Piva et al. 2015). Our study suggests it as an indicator for subsequent disorders of anemia, such as neuropathy and arthrosis. These associations are biologically plausible, considering the deficiency of iron, folate acid, vitamin E and vitamin B12 as causes of anemia (World Health Organization 2017). Deficiency of these nutrients could probably influence the function of the myelin sheath that surrounds and protects nerves and result in neuropathy (Staff and Windebank 2014).",
+      "quote_sha256": "5f9a561a0044ddcf52b68502f164894a1b59b22275c4d39198fff9c00a7badca",
+      "review": "assistant checked expected answer against saved source text; clinical review pending",
+      "visual_review_this_step": false
+    },
+    "S012_p10.b6_4332eeb2": {
+      "evidence_id": "S012_p10.b6_4332eeb2",
+      "kind": "prepared_element",
+      "source_id": "S012",
+      "source_file": "ressources/07_Hagmann_2023_COPD_Trajectories.pdf",
+      "source_sha256": "b57a1c16f7791896a8fb196deaa531c3943141e0367a5e4135dc275162d08b46",
+      "element_id": "S012:p10.b6",
+      "page": 10,
+      "section": "Discussion",
+      "plain_text_sha256": "aa24484c02be77fdecd09ae6fe096da87ea051f01abc288247a149a5042b8c55",
+      "plain_start": 233,
+      "plain_end": 723,
+      "quote": "Somewhat surprisingly, heart failure was also more common in women as a preceding condition. Overall, the incidence of heart failure is lower in women than in men. Still, it remains possible that there is a common predisposition for heart failure and COPD specifically in women, e.g. via inflammatory pathways leading to both endothelial dysfunction (and heart failure with preserved ejection fraction even without disease of the epicardial coronary arteries) and on bronchial inflammation.",
+      "quote_sha256": "4332eeb22a85a402aa4d73a4dde731f30f6ffaaed2f8186708f44780c211af77",
+      "review": "assistant checked expected answer against saved source text; clinical review pending",
+      "visual_review_this_step": false
+    },
+    "S012_p2.b10_d1e6337e": {
+      "evidence_id": "S012_p2.b10_d1e6337e",
+      "kind": "prepared_element",
+      "source_id": "S012",
+      "source_file": "ressources/07_Hagmann_2023_COPD_Trajectories.pdf",
+      "source_sha256": "b57a1c16f7791896a8fb196deaa531c3943141e0367a5e4135dc275162d08b46",
+      "element_id": "S012:p2.b10",
+      "page": 2,
+      "section": "Introduction",
+      "plain_text_sha256": "48e58b1a2d193c339826e9024b6ca0f93c0b746ee27efa916a72e84db7556b40",
+      "plain_start": 0,
+      "plain_end": 640,
+      "quote": "Several risk factors can contribute to the development of COPD. Studies have shown that the primary cause of COPD is exposure to tobacco smoke, followed by other risk factors such as indoor or outdoor air pollution as well as occupational dust and fumes [12–16]. In developed countries the prevalence of COPD is often directly related to the prevalence of smoking [1], whereas in more rural areas of developing countries exposure to biomass fumes also needs to be taken into account [17, 18]. Apart from the exposure to these noxae, there are also genetic characteristics and early life events involved in the pathogenesis of COPD [19, 20].",
+      "quote_sha256": "d1e6337ee2143903527cf6265f77e920946ec181d4e8579a9e2f6b456af1b45a",
+      "review": "assistant checked expected answer against saved source text; clinical review pending",
+      "visual_review_this_step": false
+    },
+    "S015_p1.b4_6c1c7ab8": {
+      "evidence_id": "S015_p1.b4_6c1c7ab8",
+      "kind": "prepared_element",
+      "source_id": "S015",
+      "source_file": "ressources/10_Kivimaki_2017_Obesity_Cardiometabolic_Multimorbidity.pdf",
+      "source_sha256": "99e0230d93aecc48b636f6936f4abac7f2eeb527aeea0acb9a5c83e7d4c567ae",
+      "element_id": "S015:p1.b4",
+      "page": 1,
+      "section": "Summary",
+      "plain_text_sha256": "6c1c7ab8f89f637b01c36dc74f6f555775f3ab265e1c271f15ef9d063aa2cfb5",
+      "plain_start": 0,
+      "plain_end": 437,
+      "quote": "Background Although overweight and obesity have been studied in relation to individual cardiometabolic diseases, their association with risk of cardiometabolic multimorbidity is poorly understood. Here we aimed to establish the risk of incident cardiometabolic multimorbidity (ie, at least two from: type 2 diabetes, coronary heart disease, and stroke) in adults who are overweight and obese compared with those who are a healthy weight.",
+      "quote_sha256": "6c1c7ab8f89f637b01c36dc74f6f555775f3ab265e1c271f15ef9d063aa2cfb5",
+      "review": "assistant checked expected answer against saved source text; clinical review pending",
+      "visual_review_this_step": false
+    },
+    "S016_p1.b10_b43fca80": {
+      "evidence_id": "S016_p1.b10_b43fca80",
+      "kind": "prepared_element",
+      "source_id": "S016",
+      "source_file": "ressources/11_Ridker_2017_Canakinumab_Atherosclerotic_Disease.pdf",
+      "source_sha256": "df1e58e0323bec4c6b378f88cdadd2e7bd545fd8fc169dfffad53550053ff38d",
+      "element_id": "S016:p1.b10",
+      "page": 1,
+      "section": "METHODS",
+      "plain_text_sha256": "b43fca80d01f3bb072587c41929c07e11e02325c8c200853b8e238cd50d206c7",
+      "plain_start": 0,
+      "plain_end": 499,
+      "quote": "We conducted a randomized, double-blind trial of canakinumab, a therapeutic monoclonal antibody targeting interleukin-1β, involving 10,061 patients with previous myocardial infarction and a high-sensitivity C-reactive protein level of 2 mg or more per liter. The trial compared three doses of canakinumab (50 mg, 150 mg, and 300 mg, administered subcutaneously every 3 months) with placebo. The primary efficacy end point was nonfatal myocardial infarction, nonfatal stroke, or cardiovascular death.",
+      "quote_sha256": "b43fca80d01f3bb072587c41929c07e11e02325c8c200853b8e238cd50d206c7",
+      "review": "assistant checked expected answer against saved source text; clinical review pending",
+      "visual_review_this_step": false
+    },
+    "S016_p1.b12_69419ea5": {
+      "evidence_id": "S016_p1.b12_69419ea5",
+      "kind": "prepared_element",
+      "source_id": "S016",
+      "source_file": "ressources/11_Ridker_2017_Canakinumab_Atherosclerotic_Disease.pdf",
+      "source_sha256": "df1e58e0323bec4c6b378f88cdadd2e7bd545fd8fc169dfffad53550053ff38d",
+      "element_id": "S016:p1.b12",
+      "page": 1,
+      "section": "RESULTS",
+      "plain_text_sha256": "69419ea5726e792817ddffc1aded96b7075f6003c4109adc37d9543b035d4349",
+      "plain_start": 0,
+      "plain_end": 1529,
+      "quote": "At 48 months, the median reduction from baseline in the high-sensitivity C-reactive protein level was 26 percentage points greater in the group that received the 50-mg dose of canakinumab, 37 percentage points greater in the 150-mg group, and 41 percentage points greater in the 300-mg group than in the placebo group. Canakinumab did not reduce lipid levels from baseline. At a median follow-up of 3.7 years, the incidence rate for the primary end point was 4.50 events per 100 person-years in the placebo group, 4.11 events per 100 person-years in the 50-mg group, 3.86 events per 100 person-years in the 150-mg group, and 3.90 events per 100 person-years in the 300-mg group. The hazard ratios as compared with placebo were as follows: in the 50-mg group, 0.93 (95% confidence interval [CI], 0.80 to 1.07; P = 0.30); in the 150-mg group, 0.85 (95% CI, 0.74 to 0.98; P = 0.021); and in the 300-mg group, 0.86 (95% CI, 0.75 to 0.99; P = 0.031). The 150-mg dose, but not the other doses, met the prespecified multiplicity-adjusted threshold for statistical significance for the primary end point and the secondary end point that additionally included hospitalization for unstable angina that led to urgent revascularization (hazard ratio vs. placebo, 0.83; 95% CI, 0.73 to 0.95; P = 0.005). Canakinumab was associated with a higher incidence of fatal infection than was placebo. There was no significant difference in all-cause mortality (hazard ratio for all canakinumab doses vs. placebo, 0.94; 95% CI, 0.83 to 1.06; P = 0.31).",
+      "quote_sha256": "69419ea5726e792817ddffc1aded96b7075f6003c4109adc37d9543b035d4349",
+      "review": "assistant checked expected answer against saved source text; clinical review pending",
+      "visual_review_this_step": false
+    },
+    "S017_p1.b5_25ab6407": {
+      "evidence_id": "S017_p1.b5_25ab6407",
+      "kind": "prepared_element",
+      "source_id": "S017",
+      "source_file": "ressources/12_BPLTTC_2021_Blood_Pressure_Cardiovascular_Prevention.pdf",
+      "source_sha256": "99f54b88abbe990c61f87309d6878fe79188450de78b31c186419dcdb93f8ea4",
+      "element_id": "S017:p1.b5",
+      "page": 1,
+      "section": "Summary",
+      "plain_text_sha256": "25ab640747f4f8eba1ef13b10b501f3ec372e9235911116b0cc3c222297a0974",
+      "plain_start": 0,
+      "plain_end": 1324,
+      "quote": "Methods We did a meta-analysis of individual participant-level data from 48 randomised trials of pharmacological blood pressure lowering medications versus placebo or other classes of blood pressure-lowering medications, or between more versus less intensive treatment regimens, which had at least 1000 persons-years of follow-up in each group. Trials exclusively done with participants with heart failure or short-term interventions in participants with acute myocardial infarction or other acute settings were excluded. Data from 51 studies published between 1972 and 2013 were obtained by the Blood Pressure Lowering Treatment Trialists’ Collaboration (Oxford University, Oxford, UK). We pooled the data to investigate the stratified effects of blood pressure-lowering treatment in participants with and without prevalent cardiovascular disease (ie, any reports of stroke, myocardial infarction, or ischaemic heart disease before randomisation), overall and across seven systolic blood pressure categories (ranging from <120 to ≥170 mm Hg). The primary outcome was a major cardiovascular event (defined as a composite of fatal and non-fatal stroke, fatal or non-fatal myocardial infarction or ischaemic heart disease, or heart failure causing death or requiring admission to hospital), analysed as per intention to treat.",
+      "quote_sha256": "25ab640747f4f8eba1ef13b10b501f3ec372e9235911116b0cc3c222297a0974",
+      "review": "assistant checked expected answer against saved source text; clinical review pending",
+      "visual_review_this_step": false
+    },
+    "S018_p15.b2_e37b3020": {
+      "evidence_id": "S018_p15.b2_e37b3020",
+      "kind": "prepared_element",
+      "source_id": "S018",
+      "source_file": "data/papers/18_Toonsi_Causal_Knowledge_Graph_Adverse_Drug_Effects.pdf",
+      "source_sha256": "399156c72d15468c55791819eefc667a1cabd0a565d793f97540c5042326b123",
+      "element_id": "S018:p15.b2",
+      "page": 15,
+      "section": "4.2 Disease severity as a confounder",
+      "plain_text_sha256": "2466870163706b7ba64f5f5801bc70ba288ce852bdd992fc4a3fae971836dbe1",
+      "plain_start": 0,
+      "plain_end": 493,
+      "quote": "One example is _Disorder of kidney and ureter_ (N28.9) as an initial disease which is associated with _Malignant renal neoplasm_ (C64) for eleven drugs. All drugs are used in the treatment of hypertension, and none are thought to cause malignancy. However it is well established that high blood pressure, long term dialysis, renal failure, and other risk factors are associated with malignancy [52], and we suggest that this pattern of inferred mediation is due to the severity of these cases.",
+      "quote_sha256": "e37b3020e0502b982077558f8f42ce99eee7918e9f7e826dfd9e2cbc998f2164",
+      "review": "assistant checked expected answer against saved source text; clinical review pending",
+      "visual_review_this_step": true,
+      "visual_review_date": "2026-11-20"
+    },
+    "S018_p16.b2_eade510b": {
+      "evidence_id": "S018_p16.b2_eade510b",
+      "kind": "prepared_element",
+      "source_id": "S018",
+      "source_file": "data/papers/18_Toonsi_Causal_Knowledge_Graph_Adverse_Drug_Effects.pdf",
+      "source_sha256": "399156c72d15468c55791819eefc667a1cabd0a565d793f97540c5042326b123",
+      "element_id": "S018:p16.b2",
+      "page": 16,
+      "section": "4.4 Application to longitudinal cohorts and the Electronic Health Record",
+      "plain_text_sha256": "eade510b708b530ee4c0a5d1692dedf113295889adfc3c7bc245b6a5204f9c86",
+      "plain_start": 0,
+      "plain_end": 905,
+      "quote": "The causal mediation framework we propose is general and can be applied to other longitudinal cohorts. The application of our framework requires longitudinal data including diagnoses and drug prescriptions, and the ability to map the diagnoses and prescriptions to standardized identifiers that are included in our knowledge graph. This standardization is a limiting factor especially in biobank-style cohorts where information from multiple different sources (e.g., primary care, hospital records, and self-reported information from surveys) is integrated. We standardized medications using a combination of a lexical approach and a Large Language Model (LLM), which resulted in several incorrect mappings between drugs reported in UK Biobank and our CKG. Our mapping approach can potentially be extended in the future by considering other LLMs or other approach to map labels to a structured vocabulary.",
+      "quote_sha256": "eade510b708b530ee4c0a5d1692dedf113295889adfc3c7bc245b6a5204f9c86",
+      "review": "assistant checked expected answer against saved source text; clinical review pending",
+      "visual_review_this_step": false
+    }
+  }
+}

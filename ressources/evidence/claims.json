@@ -1,0 +1,753 @@
+{
+  "schema_version": 1,
+  "reviewer": "Codex (assistant)",
+  "review_scope": "Paraphrases checked against the specified PDF passages; clinical review pending.",
+  "claims": [
+    {
+      "claim_id": "C001",
+      "source_id": "S006",
+      "pdf_page": 7,
+      "claim_type": "study_limitation",
+      "statement": "Jensen's temporal directionality does not itself establish an underlying causal pattern. Shared exposures, medication effects and general health can help explain observed associations.",
+      "quote_start": "In terms of trajectory interpretation,",
+      "quote_end": "or poor general health.",
+      "diagnosis_codes": [],
+      "target_pairs": [],
+      "study_scope": [
+        "S006"
+      ],
+      "concepts": [
+        "confounding",
+        "causal interpretation"
+      ],
+      "source_basis": "author_interpretation",
+      "scope_note": "Applies to interpretation of the Jensen graph; does not identify an individual's cause.",
+      "explanation_target_codes": [],
+      "explanation_source_codes": []
+    },
+    {
+      "claim_id": "C002",
+      "source_id": "S006",
+      "pdf_page": 7,
+      "claim_type": "contributing_factor",
+      "statement": "The authors interpret the COPD-atherosclerosis association as consistent with a shared smoking exposure, rather than demonstrating that atherosclerosis causes COPD.",
+      "quote_start": "The expected high degree of association between COPD and",
+      "quote_end": "supports the obvious smoking linkage.",
+      "diagnosis_codes": [
+        "I70",
+        "J44"
+      ],
+      "target_pairs": [
+        [
+          "I70",
+          "J44"
+        ]
+      ],
+      "study_scope": [],
+      "concepts": [
+        "smoking"
+      ],
+      "source_basis": "author_interpretation",
+      "scope_note": "A proposed shared risk factor, not a tested causal mediation result.",
+      "explanation_target_codes": [
+        "J44",
+        "I70"
+      ],
+      "explanation_source_codes": []
+    },
+    {
+      "claim_id": "C003",
+      "source_id": "S006",
+      "pdf_page": 7,
+      "claim_type": "study_limitation",
+      "statement": "A later COPD code can reflect previously undiagnosed or undertreated COPD becoming apparent after another serious diagnosis; recorded order need not equal biological onset order.",
+      "quote_start": "COPD as a subsequent diagnosis of many trajectories",
+      "quote_end": "as a second data point in multiple trajectories.",
+      "diagnosis_codes": [
+        "J44"
+      ],
+      "target_pairs": [],
+      "study_scope": [],
+      "concepts": [
+        "diagnostic delay"
+      ],
+      "source_basis": "author_interpretation",
+      "scope_note": "A medical-recording explanation for some trajectories, not a finding for every incoming COPD edge.",
+      "explanation_target_codes": [
+        "J44"
+      ],
+      "explanation_source_codes": []
+    },
+    {
+      "claim_id": "C004",
+      "source_id": "S006",
+      "pdf_page": 7,
+      "claim_type": "association_context",
+      "statement": "Jensen discusses prior evidence of pneumonia hospitalization in people with COPD or heart failure. This supplies clinical context but is not an independent replication of each Jensen pair.",
+      "quote_start": "Hospitalization for pneumonia in the setting of underlying chronic",
+      "quote_end": "within a relatively short time span.",
+      "diagnosis_codes": [
+        "J44",
+        "I50"
+      ],
+      "target_pairs": [],
+      "study_scope": [],
+      "concepts": [
+        "pneumonia"
+      ],
+      "source_basis": "discussion_of_prior_studies",
+      "scope_note": "The passage discusses pneumonia broadly; it is not automatically evidence specific to bacterial-pneumonia code J15.",
+      "explanation_target_codes": [],
+      "explanation_source_codes": [
+        "J44",
+        "I50"
+      ]
+    },
+    {
+      "claim_id": "C005",
+      "source_id": "S012",
+      "pdf_page": 2,
+      "claim_type": "contributing_factor",
+      "statement": "The paper discusses tobacco smoke, indoor/outdoor air pollution, occupational dust and fumes, biomass exposure, genetic characteristics and early-life events as contributors to COPD development.",
+      "quote_start": "Several risk factors can contribute to the development of COPD.",
+      "quote_end": "involved in the pathogenesis of COPD [19, 20].",
+      "diagnosis_codes": [
+        "J44"
+      ],
+      "target_pairs": [],
+      "study_scope": [],
+      "concepts": [
+        "smoking",
+        "air pollution",
+        "occupational dust and fumes",
+        "biomass fumes",
+        "genetic susceptibility",
+        "early-life events"
+      ],
+      "source_basis": "discussion_of_prior_studies",
+      "scope_note": "Background literature summary, not causal effects estimated by this retrospective trajectory study.",
+      "explanation_target_codes": [
+        "J44"
+      ],
+      "explanation_source_codes": []
+    },
+    {
+      "claim_id": "C006",
+      "source_id": "S012",
+      "pdf_page": 10,
+      "claim_type": "proposed_mechanism",
+      "statement": "The discussion proposes systemic inflammation, including TNF, IL-6 and IL-8, as one possible link between hepatitis C and COPD. The paper also reports conflicting evidence about whether hepatitis C is an independent contributor.",
+      "quote_start": "In a review, Merkov and colleagues suggested",
+      "quote_end": "important role in the pathogenesis of COPD.",
+      "diagnosis_codes": [
+        "J44"
+      ],
+      "target_pairs": [],
+      "study_scope": [],
+      "concepts": [
+        "hepatitis C",
+        "systemic inflammation",
+        "TNF",
+        "IL-6",
+        "IL-8"
+      ],
+      "companion_claim_ids": [
+        "C007"
+      ],
+      "source_basis": "discussion_of_prior_studies",
+      "scope_note": "Hypothesized and contested mechanism. Hepatitis-C-specific code B182 is not silently equated to the broader Jensen B18 category.",
+      "explanation_target_codes": [
+        "J44"
+      ],
+      "explanation_source_codes": []
+    },
+    {
+      "claim_id": "C007",
+      "source_id": "S012",
+      "pdf_page": 10,
+      "claim_type": "conflicting_evidence",
+      "statement": "The paper contrasts reports of a direct hepatitis C-COPD link with evidence that smoking and injection-drug use may confound the association; hepatitis C alone might not be an independent risk factor.",
+      "quote_start": "Fischer and colleagues report that HCV is not an independent",
+      "quote_end": "increased prevalence of obstructive lung diseases.",
+      "diagnosis_codes": [
+        "J44"
+      ],
+      "target_pairs": [],
+      "study_scope": [],
+      "concepts": [
+        "hepatitis C",
+        "smoking",
+        "confounding"
+      ],
+      "source_basis": "discussion_of_conflicting_studies",
+      "scope_note": "Retained alongside the proposed inflammatory explanation rather than resolving the conflict by assumption.",
+      "explanation_target_codes": [
+        "J44"
+      ],
+      "explanation_source_codes": []
+    },
+    {
+      "claim_id": "C008",
+      "source_id": "S012",
+      "pdf_page": 10,
+      "claim_type": "proposed_mechanism",
+      "statement": "The authors propose a possible shared inflammatory predisposition to heart failure and COPD in women, involving endothelial dysfunction and bronchial inflammation.",
+      "quote_start": "Still, it remains possible that there is a common predisposition",
+      "quote_end": "and on bronchial inflammation.",
+      "diagnosis_codes": [
+        "I50",
+        "J44"
+      ],
+      "target_pairs": [],
+      "study_scope": [],
+      "concepts": [
+        "inflammation",
+        "endothelial dysfunction"
+      ],
+      "source_basis": "author_hypothesis",
+      "scope_note": "Sex-specific proposed explanation; it is not proof of an I50-to-J44 cause in the Jensen population.",
+      "explanation_target_codes": [
+        "J44",
+        "I50"
+      ],
+      "explanation_source_codes": []
+    },
+    {
+      "claim_id": "C009",
+      "source_id": "S012",
+      "pdf_page": 11,
+      "claim_type": "study_limitation",
+      "statement": "The COPD analysis is retrospective, depends on hospitalization coding, and lacks detailed COPD diagnostic information; incomplete or inaccurate coding can affect case identification.",
+      "quote_start": "Our study has several limitations.",
+      "quote_end": "current hospitalization database.",
+      "diagnosis_codes": [
+        "J44"
+      ],
+      "target_pairs": [],
+      "study_scope": [
+        "S012"
+      ],
+      "concepts": [
+        "coding bias",
+        "retrospective study"
+      ],
+      "source_basis": "study_limitation",
+      "scope_note": "Limitations of this COPD paper, not evidence that every graph relationship is invalid.",
+      "explanation_target_codes": [
+        "J44"
+      ],
+      "explanation_source_codes": []
+    },
+    {
+      "claim_id": "C010",
+      "source_id": "S015",
+      "pdf_page": 7,
+      "claim_type": "proposed_mechanism",
+      "statement": "The discussion identifies dyslipidaemia and systemic inflammation as possible common pathways linking obesity to diabetes and vascular disease.",
+      "quote_start": "Obesity increases the risk of dyslipidaemia",
+      "quote_end": "development of both diabetes and vascular disease.",
+      "diagnosis_codes": [
+        "E66",
+        "E11",
+        "I25",
+        "I63"
+      ],
+      "target_pairs": [],
+      "study_scope": [],
+      "concepts": [
+        "obesity",
+        "dyslipidaemia",
+        "systemic inflammation"
+      ],
+      "source_basis": "discussion_of_prior_studies",
+      "scope_note": "Proposed biological explanation in a pooled cohort discussion, not mediation measured in this analysis.",
+      "explanation_target_codes": [
+        "E11",
+        "I25",
+        "I63"
+      ],
+      "explanation_source_codes": [
+        "E66"
+      ]
+    },
+    {
+      "claim_id": "C011",
+      "source_id": "S015",
+      "pdf_page": 7,
+      "claim_type": "proposed_mechanism",
+      "statement": "Reduced peripheral glucose uptake, insulin resistance and glucotoxicity are discussed as pathways from adiposity toward elevated blood glucose and diabetes.",
+      "quote_start": "These include strong causal associations of overweight and obesity",
+      "quote_end": "finally leading to elevated blood glucose.",
+      "diagnosis_codes": [
+        "E66",
+        "E11"
+      ],
+      "target_pairs": [],
+      "study_scope": [],
+      "concepts": [
+        "obesity",
+        "insulin resistance",
+        "glucotoxicity",
+        "glucose uptake"
+      ],
+      "source_basis": "discussion_of_prior_studies",
+      "scope_note": "Context for type 2 diabetes; not automatically a mechanism for every diabetes subtype or every Jensen E14 association.",
+      "explanation_target_codes": [
+        "E11"
+      ],
+      "explanation_source_codes": [
+        "E66"
+      ]
+    },
+    {
+      "claim_id": "C012",
+      "source_id": "S015",
+      "pdf_page": 7,
+      "claim_type": "proposed_mechanism",
+      "statement": "The authors describe an alternative obesity-to-vascular-disease pathway involving thrombogenic factors and raised blood pressure from peripheral vascular resistance and renal salt retention.",
+      "quote_start": "An alternative temporal sequence, from obesity",
+      "quote_end": "peripheral vascular resistance and renal salt retention.",
+      "diagnosis_codes": [
+        "E66",
+        "I10",
+        "I25",
+        "I63"
+      ],
+      "target_pairs": [],
+      "study_scope": [],
+      "concepts": [
+        "obesity",
+        "blood pressure",
+        "thrombogenic factors",
+        "renal salt retention"
+      ],
+      "source_basis": "author_hypothesis",
+      "scope_note": "Biologically plausible pathway proposed in discussion, not a measured individual trajectory.",
+      "explanation_target_codes": [
+        "I10",
+        "I25",
+        "I63"
+      ],
+      "explanation_source_codes": [
+        "E66"
+      ]
+    },
+    {
+      "claim_id": "C013",
+      "source_id": "S015",
+      "pdf_page": 7,
+      "claim_type": "study_limitation",
+      "statement": "The pooled obesity study lacked follow-up BMI and time-varying information such as diet and medication use, preventing assessment of potential biological and behavioural mediators.",
+      "quote_start": "We did not have data for BMI during the follow-up",
+      "quote_end": "mediators for the observed associations.",
+      "diagnosis_codes": [
+        "E66",
+        "E11",
+        "I25",
+        "I63"
+      ],
+      "target_pairs": [],
+      "study_scope": [
+        "S015"
+      ],
+      "concepts": [
+        "mediation uncertainty"
+      ],
+      "source_basis": "study_limitation",
+      "scope_note": "Must accompany proposed mechanisms drawn from this study's discussion.",
+      "explanation_target_codes": [],
+      "explanation_source_codes": []
+    },
+    {
+      "claim_id": "C014",
+      "source_id": "S015",
+      "pdf_page": 6,
+      "claim_type": "association_context",
+      "statement": "In the pooled cohort analysis, overweight and obesity were associated with cardiometabolic multimorbidity even after accounting for reported lifestyle behaviours.",
+      "quote_start": "Obesity is associated with unhealthy lifestyles",
+      "quote_end": "cardiometabolic multimorbidity remained strong.",
+      "diagnosis_codes": [
+        "E66",
+        "E11",
+        "I25",
+        "I63"
+      ],
+      "target_pairs": [],
+      "study_scope": [],
+      "concepts": [
+        "obesity",
+        "cardiometabolic multimorbidity"
+      ],
+      "source_basis": "observational_study_result",
+      "scope_note": "Population-level association from pooled cohorts; not an individual's disease probability.",
+      "explanation_target_codes": [
+        "E11",
+        "I25",
+        "I63"
+      ],
+      "explanation_source_codes": [
+        "E66"
+      ]
+    },
+    {
+      "claim_id": "C015",
+      "source_id": "S011",
+      "pdf_page": 7,
+      "claim_type": "proposed_mechanism",
+      "statement": "The authors propose aromatization of testosterone to estrogens in adipose tissue as an explanation for associations of BMI and waist circumference with breast cancer.",
+      "quote_start": "The associations between waist circumference, BMI and breast cancer",
+      "quote_end": "have abundant fat tissue cells.",
+      "diagnosis_codes": [
+        "C50",
+        "E66"
+      ],
+      "target_pairs": [],
+      "study_scope": [],
+      "concepts": [
+        "BMI",
+        "waist circumference",
+        "aromatization",
+        "estrogen"
+      ],
+      "source_basis": "discussion_of_prior_studies",
+      "scope_note": "Women's-health context; a proposed pathway rather than a causal effect established by the trajectory analysis.",
+      "explanation_target_codes": [
+        "C50"
+      ],
+      "explanation_source_codes": [
+        "E66"
+      ]
+    },
+    {
+      "claim_id": "C016",
+      "source_id": "S011",
+      "pdf_page": 7,
+      "claim_type": "proposed_mechanism",
+      "statement": "The discussion links IGF-1 and breast cancer to possible mitogenic and anti-apoptotic effects, drawing on earlier literature.",
+      "quote_start": "The association between IGF-1 and breast cancer",
+      "quote_end": "mitogenic and anti-apoptotic effects (Pollak 2008).",
+      "diagnosis_codes": [
+        "C50"
+      ],
+      "target_pairs": [],
+      "study_scope": [],
+      "concepts": [
+        "IGF-1",
+        "mitogenic effects",
+        "anti-apoptotic effects"
+      ],
+      "source_basis": "discussion_of_prior_studies",
+      "scope_note": "A literature-supported mechanism discussed by the authors, not a newly verified causal chain in our graph.",
+      "explanation_target_codes": [
+        "C50"
+      ],
+      "explanation_source_codes": []
+    },
+    {
+      "claim_id": "C017",
+      "source_id": "S011",
+      "pdf_page": 7,
+      "claim_type": "proposed_mechanism",
+      "statement": "Extra fat tissue within the carpal tunnel and compression of the median nerve are proposed to explain part of the association between higher BMI/waist circumference and upper-limb neuropathy.",
+      "quote_start": "Higher BMI and waist circumference were associated",
+      "quote_end": "compression of the median nerve",
+      "diagnosis_codes": [
+        "G56",
+        "E66"
+      ],
+      "target_pairs": [],
+      "study_scope": [],
+      "concepts": [
+        "BMI",
+        "waist circumference",
+        "median nerve compression",
+        "carpal tunnel"
+      ],
+      "source_basis": "author_interpretation",
+      "scope_note": "Carpal tunnel syndrome is narrower than all G56 neuropathies; women in the studied cohort.",
+      "explanation_target_codes": [
+        "G56"
+      ],
+      "explanation_source_codes": [
+        "E66"
+      ]
+    },
+    {
+      "claim_id": "C018",
+      "source_id": "S011",
+      "pdf_page": 7,
+      "claim_type": "contributing_factor",
+      "statement": "Higher circulating estradiol was associated with increased breast-cancer risk in the study's women; the discussion also relates this to earlier studies.",
+      "quote_start": "In this study, the risk of breast cancer was increased",
+      "quote_end": "a known risk factor for breast cancer.",
+      "diagnosis_codes": [
+        "C50"
+      ],
+      "target_pairs": [],
+      "study_scope": [],
+      "concepts": [
+        "estradiol",
+        "sex hormones"
+      ],
+      "source_basis": "observational_study_result",
+      "scope_note": "A biomarker association, not a patient-specific diagnosis or a treatment recommendation.",
+      "explanation_target_codes": [
+        "C50"
+      ],
+      "explanation_source_codes": []
+    },
+    {
+      "claim_id": "C019",
+      "source_id": "S011",
+      "pdf_page": 7,
+      "claim_type": "conflicting_evidence",
+      "statement": "The authors report conflicting earlier findings for dyspepsia/reflux and cholelithiasis, while noting a Danish temporal trajectory. This qualifies the K30-to-K80 association rather than explaining it as an established cause.",
+      "quote_start": "However, although the results on the association between dyspepsia/reflux",
+      "quote_end": "confirmed by Danish data (Siggaard et al. 2020).",
+      "diagnosis_codes": [
+        "K30",
+        "K80"
+      ],
+      "target_pairs": [
+        [
+          "K30",
+          "K80"
+        ]
+      ],
+      "study_scope": [],
+      "concepts": [
+        "dyspepsia",
+        "reflux",
+        "conflicting evidence"
+      ],
+      "source_basis": "discussion_of_conflicting_studies",
+      "scope_note": "Danish work cited in another paper is not counted as independent confirmation of the Jensen data.",
+      "explanation_target_codes": [
+        "K80"
+      ],
+      "explanation_source_codes": [
+        "K30"
+      ]
+    },
+    {
+      "claim_id": "C020",
+      "source_id": "S011",
+      "pdf_page": 7,
+      "claim_type": "study_limitation",
+      "statement": "The authors state that trajectory analysis does not provide a substantial basis for causality and that genetics, lifestyle and environmental factors can confound the observed patterns.",
+      "quote_start": "Notably, although we aimed to explore sequential associations",
+      "quote_end": "including genetics, lifestyle and other environmental factors.",
+      "diagnosis_codes": [
+        "C50",
+        "G56",
+        "K30",
+        "K80"
+      ],
+      "target_pairs": [],
+      "study_scope": [
+        "S011"
+      ],
+      "concepts": [
+        "confounding",
+        "causal interpretation"
+      ],
+      "source_basis": "study_limitation",
+      "scope_note": "Limits mechanisms and associations discussed in this paper.",
+      "explanation_target_codes": [],
+      "explanation_source_codes": []
+    },
+    {
+      "claim_id": "C021",
+      "source_id": "S013",
+      "pdf_page": 9,
+      "claim_type": "proposed_mechanism",
+      "statement": "The discussion proposes shared metabolic conditions, including diabetes, obesity, hypertension and dyslipidemia, as explanations for MAFLD-cardiovascular links, with possible inflammatory and thrombotic involvement.",
+      "quote_start": "Consistent with a previous",
+      "quote_end": "development of MAFLD in cardiovascular disease.",
+      "diagnosis_codes": [
+        "K76",
+        "I25",
+        "E11",
+        "E66",
+        "I10"
+      ],
+      "target_pairs": [],
+      "study_scope": [],
+      "concepts": [
+        "MAFLD",
+        "metabolic dysfunction",
+        "inflammation",
+        "thrombosis"
+      ],
+      "source_basis": "author_interpretation",
+      "scope_note": "MAFLD-specific context is narrower than the whole K76 category; no automatic K76 causal edge is asserted.",
+      "explanation_target_codes": [
+        "K76",
+        "I25"
+      ],
+      "explanation_source_codes": [
+        "K76"
+      ]
+    },
+    {
+      "claim_id": "C022",
+      "source_id": "S013",
+      "pdf_page": 9,
+      "claim_type": "proposed_mechanism",
+      "statement": "The authors discuss an altered hepatic metabolic profile and an immunosuppressive response as a possible MAFLD-infection link, based on animal and ex-vivo studies; they explicitly call for further clinical research.",
+      "quote_start": "According to animal research and ex vivo studies,",
+      "quote_end": "relationships and provide intervention measures.",
+      "diagnosis_codes": [
+        "K76",
+        "J18",
+        "A41"
+      ],
+      "target_pairs": [],
+      "study_scope": [],
+      "concepts": [
+        "MAFLD",
+        "immunosuppression",
+        "infection"
+      ],
+      "source_basis": "discussion_of_preclinical_studies",
+      "scope_note": "Preclinical hypothesis; not demonstrated as a human causal mechanism by the cohort analysis.",
+      "explanation_target_codes": [
+        "K76",
+        "J18",
+        "A41"
+      ],
+      "explanation_source_codes": [
+        "K76"
+      ]
+    },
+    {
+      "claim_id": "C023",
+      "source_id": "S013",
+      "pdf_page": 10,
+      "claim_type": "study_limitation",
+      "statement": "The paper acknowledges that shared comorbidities, environmental factors and lifestyle can explain observed MAFLD-associated disease patterns.",
+      "quote_start": "Although the results of the subgroup and sensitivity analyses were consistent,",
+      "quote_end": "comorbidities, environmental factors, and lifestyle.",
+      "diagnosis_codes": [
+        "K76"
+      ],
+      "target_pairs": [],
+      "study_scope": [
+        "S013"
+      ],
+      "concepts": [
+        "MAFLD",
+        "confounding"
+      ],
+      "source_basis": "study_limitation",
+      "scope_note": "Retained with proposed MAFLD mechanisms; not proof of each broader K76 relationship.",
+      "explanation_target_codes": [],
+      "explanation_source_codes": []
+    },
+    {
+      "claim_id": "C024",
+      "source_id": "S017",
+      "pdf_page": 1,
+      "claim_type": "intervention_result",
+      "statement": "In this individual-participant meta-analysis of randomized trials, a 5 mm Hg pharmacological reduction in systolic blood pressure reduced major cardiovascular events by about 10% relatively. This is an intervention result, not a patient's absolute risk or proof of a particular Jensen edge.",
+      "quote_start": "Interpretation In this large-scale analysis of randomised trials,",
+      "quote_end": "even at normal or high–normal blood pressure values.",
+      "diagnosis_codes": [
+        "I10",
+        "I25",
+        "I63",
+        "I50"
+      ],
+      "target_pairs": [],
+      "study_scope": [],
+      "concepts": [
+        "blood pressure lowering",
+        "cardiovascular events"
+      ],
+      "source_basis": "randomized_trial_meta_analysis",
+      "scope_note": "Composite cardiovascular endpoint; treatment effects are not directly transferable to an individual. Heart-failure-only trials and acute-setting trials were excluded.",
+      "explanation_target_codes": [
+        "I25",
+        "I63",
+        "I50"
+      ],
+      "explanation_source_codes": [
+        "I10"
+      ]
+    },
+    {
+      "claim_id": "C025",
+      "source_id": "S002",
+      "pdf_page": 9,
+      "claim_type": "study_limitation",
+      "statement": "The CHARLS paper cautions that aggregating diseases into 14 broad categories can obscure differences, limiting direct comparison with more granular diagnosis-code studies.",
+      "quote_start": "At last, the classifications of diseases were broad.",
+      "quote_end": "consider more granular disease classifications.",
+      "diagnosis_codes": [],
+      "target_pairs": [],
+      "study_scope": [
+        "S002"
+      ],
+      "concepts": [
+        "diagnosis granularity",
+        "cross-study mapping"
+      ],
+      "source_basis": "study_limitation",
+      "scope_note": "Broad CHARLS categories have not been equated to Jensen ICD-10 categories.",
+      "explanation_target_codes": [],
+      "explanation_source_codes": []
+    },
+    {
+      "claim_id": "C026",
+      "source_id": "S004",
+      "pdf_page": 11,
+      "claim_type": "association_context",
+      "statement": "In the UK Biobank life-course analysis, hypertension tended to precede other diseases and chronic kidney disease tended to follow other diseases before mortality. This adds temporal context, not a renal biological mechanism.",
+      "quote_start": "Hypertension tends to precede other diseases and CKD tends",
+      "quote_end": "other diseases before mortality.",
+      "diagnosis_codes": [
+        "I10",
+        "N18"
+      ],
+      "target_pairs": [],
+      "study_scope": [],
+      "concepts": [
+        "chronic kidney disease",
+        "life-course disease order"
+      ],
+      "source_basis": "observational_study_result",
+      "scope_note": "Independent cohort with different definitions and follow-up; not a specific explanation of the E11-to-N18 pair.",
+      "explanation_target_codes": [
+        "N18"
+      ],
+      "explanation_source_codes": [
+        "I10"
+      ]
+    },
+    {
+      "claim_id": "C027",
+      "source_id": "S004",
+      "pdf_page": 11,
+      "claim_type": "study_limitation",
+      "statement": "The UK Biobank analysis mixed self-reported baseline conditions with largely inpatient follow-up diagnoses, and some ages at diagnosis came from questionnaires, which may bias associations.",
+      "quote_start": "Firstly, most cases of many chronic conditions at baseline",
+      "quote_end": "which might have biased the associations.",
+      "diagnosis_codes": [
+        "I10",
+        "N18"
+      ],
+      "target_pairs": [],
+      "study_scope": [
+        "S004"
+      ],
+      "concepts": [
+        "ascertainment bias",
+        "self-reported diagnoses"
+      ],
+      "source_basis": "study_limitation",
+      "scope_note": "Limits interpretation of the cohort context supplied by C026.",
+      "explanation_target_codes": [],
+      "explanation_source_codes": []
+    }
+  ]
+}

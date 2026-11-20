@@ -2,7 +2,7 @@
 
 **Project:** Disease Pathway GraphRAG
 
-**Last updated:** 9 November 2026
+**Last updated:** 10 November 2026
 
 This log records completed work and confirmed project decisions. Entries are added as work is completed.
 
@@ -221,6 +221,113 @@ Completed on **9 November 2026**:
 
 Credentials, the running database, downloaded runtime, generated CSVs and local review reports remain excluded through Git ignore rules. The source materials and scripts needed to regenerate the tables are in the repository.
 
-## 16 Current completed-work status
+## 16 Paper evidence and local cited retrieval implemented
 
-The project now has a running local Neo4j research graph with checked source-to-extraction accuracy, preserved pair and full-trajectory evidence, complete source references, repeatable import, bounded backward/forward exploration and readable association captions. A guided Browser walkthrough has been completed. Clinical review remains pending; observed temporal paths are not established individual causes. A project application and GraphRAG explanation service have not yet been implemented.
+Completed on **9 November 2026**:
+
+- Added `src/extraction/extract_papers.py` and pinned `pypdfium2==5.14.0`. Extracted **165 physical PDF pages from 14 available papers**, with source IDs, DOI/title metadata, physical page numbers and original PDF/text checksums. Verified that the original PDFs remained unchanged. Skipped the two pending-access sources and the source registered as link-only.
+- Updated source-register processing status and page counts for the processed papers. Retained acquisition information, licenses and existing source identifiers.
+- Created `ressources/evidence/claims.json` with **27 assistant-checked seed statements from eight papers**: ten proposed mechanisms, three contributing-factor statements, three association-context statements, two discussions of conflicting findings, eight study limitations and one randomized-intervention result.
+- Covered selected metabolic/obesity, lung/environmental exposure, hormonal/biomarker, liver/infection and cardiovascular topics, plus kidney-disease temporal context. Did not treat the user's earlier stress/depression examples as a required focus.
+- Read the relevant source pages, rendered and inspected all **12 distinct supporting pages**, and checked the paraphrases and quotation boundaries. Distinguished physical PDF pages from printed article page numbers and retained qualifiers from the authors' discussions.
+- Added `src/extraction/prepare_evidence.py` to resolve every statement to an exact quotation and normalized-text character range, check source PDF hashes, validate diagnosis references and reject nonexistent directed pair targets. Stored scope, source basis, reviewer and pending clinical-review status with each claim.
+- Declared diagnosis context, backward explanation targets and forward explanation sources separately. Preserved required conflicting companion evidence rather than selecting only a proposed mechanism.
+- Added `src/graph/import_evidence.py` and imported **165 Passage nodes**, **27 EvidenceClaim nodes**, **56 EvidenceConcept topic nodes**, and bibliographic metadata for **14 Study nodes**. Added source, quotation-support, diagnosis-context, topic and study-scope links. These evidence links did not create new causal disease relationships.
+- Added Neo4j full-text indexes and verified every imported passage/claim property and supporting quotation, including exact page-to-study and claim-to-diagnosis references. Verified an unchanged re-import created zero duplicate nodes or links. Existing record-ID removal requires an explicit migration, and updates retire only stale managed evidence links.
+- Added `src/retrieval/answer.py`, combining bounded graph paths, direction-scoped checked evidence, study limitations, required conflicting findings, separately observed trajectories and lexical full-text search leads. It produces Markdown or JSON with DOI/PDF-page citations and table-row citations.
+- Implemented explicit coverage gaps. **Two existing pair relationships** currently have direct checked annotations: the shared-smoking interpretation of `I70 -> J44`, and conflicting literature qualifying `K30 -> K80`. General disease context is not presented as an explanation of every graph edge.
+- Kept unreviewed search hits separate from accepted explanations, preserved population/study scope, did not convert relative risks to patient probabilities or multiply risks along paths, and labelled paths composed from pairs separately from observed full trajectories.
+- Tested **seven live scenarios**: COPD, breast cancer, kidney disease, obesity forward, type 2 diabetes, gallstones and hypertension forward. Checked citations, direction, conflict retention and missing-evidence behaviour. In particular, the kidney-disease answer reports temporal context while explicitly identifying the absence of a checked targeted biological mechanism in the current selection.
+- Added eight evidence tests, bringing the suite to **21 passing tests**. They cover exact source quotations, invalid quotations/pairs, ambiguous diagnoses, directional scope, distinction between related context and explanation, required conflicting evidence and honest coverage gaps.
+- Reverified the original **681 diagnoses, 4,014 temporal associations and 1,171 complete trajectories**, including their properties and source references, after adding the evidence layer.
+- Saved generated page/claim files, manifests, import verification and evaluation reports in the local extracted/reviewed data folders. Saved readable example answers and their evidence packets under the chat workspace's `outputs/paper_evidence_examples/` folder.
+- Demonstrated a live query, **What could contribute to COPD?**, returning two graph paths, five checked statements and three source limitations. Opened its output in a local read-only HTML result viewer and expanded a supporting quotation with its paper/page citation. Saved the live Markdown/JSON output, HTML view and screenshot in `outputs/paper_evidence_examples/`. The viewer displays a completed CLI query result; it does not accept new questions.
+- Added `docs/paper_evidence.md` and a curated-evidence README, and updated the main README and Neo4j documentation with the implemented scripts, schema, rerun commands, coverage and limits.
+
+Answers are currently assembled locally from checked paraphrases and retrieved graph/text evidence. No language-model API, paid model or embedding model was called, and no web application was created. This is the GraphRAG retrieval foundation and a cited extractive prototype; clinical review and free-form LLM synthesis remain unimplemented. The new work is local and has not been committed or pushed.
+
+## 17 Larger Neo4j graph view demonstrated
+
+Completed on **10 November 2026**:
+
+- Confirmed the existing local Neo4j instance was running and reopened its Browser workspace.
+- Executed a read-only query selecting **80 diagnosis nodes and 250 observed directional associations** around `N18`, including diagnoses within two graph steps.
+- Preserved a connecting path for each displayed diagnosis and independently verified that all 80 nodes belonged to the same connected view.
+- Returned individual association records for graph display, expanded the result to fullscreen and fitted the network into view. Left the larger graph tab available to the user.
+- Saved the reusable query as `outputs/neo4j_walkthrough/larger_view.cypher` and the screenshot as `outputs/neo4j_walkthrough/larger-view-80.png` in the chat workspace.
+
+This demonstration queried the existing dataset without changing database records or source files. No commit or push was performed.
+
+## 18 Current completed-work status
+
+The project has a running local Neo4j research graph, preserved pair/full-trajectory evidence, readable association captions, a searchable paper-page corpus, checked and scoped seed explanations, and local graph-plus-paper retrieval producing cited extractive answers with explicit evidence gaps. A guided Browser walkthrough has been completed. Clinical review remains pending; observed temporal paths are not established individual causes. A project web application and LLM-generated explanations have not yet been implemented.
+
+
+## 19 Final disease scope revised
+
+On 12 November 2026, revised the English specification to v0.4 after supervisor feedback. Defined a backward-only search ending at FINAL, updated the architecture and added acceptance checks for downstream exclusion. Documented possible roles for BigQuery, MIMIC-IV v3.1, the KAUST drug-effects study and CauseNet. Updated the scope summary and README. This entry records a specification change.
+
+## 20 Backward disease explorer and cited evidence
+
+On 17 November 2026, connected a local disease-selection interface to the existing Neo4j and paper retriever. The answer CLI, web interface and Markdown export trace up to three incoming steps ending at the selected diagnosis. The retriever omits repeated nodes and selects observed four-diagnosis trajectories only when the last diagnosis matches FINAL and the depth permits three steps. The full published trajectories remain preserved in the database.
+
+The interface opens on COPD. Selecting an arrow shows the Jensen workbook row, pair count, reported relative risk and available checked paper passage. Diagnosis-level evidence and conflicting findings are listed separately. The extractor and paper-based retrieval run locally. Free-form LLM synthesis and clinical review remain pending.
+
+Ran all 21 project tests. Verified the live evidence endpoint for COPD, gallstones, chronic kidney disease and obesity at depths one, two and three, plus the Markdown citation export and invalid inputs. Opened the local explorer and verified that the I70 → J44 citation expands to the shared-smoking passage on physical PDF page 7, alongside the reference to Supplementary Data 1, row 2134.
+
+## 21 Paper coverage audit
+
+On 17 November 2026, reconciled the 17 registered sources against the extracted page index and checked-claim records. Documented all 17 plus the separately supplied KAUST preprint in [the paper coverage inventory](docs/paper_coverage.md). Six indexed papers currently contribute zero checked statements. The audit also identified the answer-stage filter that limits returned search hits to pages already associated with selected evidence.
+
+## 22 Retrieval chunk comparison
+
+On 17 November 2026, tested nine chunking strategies on all 165 indexed pages. Compared first-five retrieval results for 14 questions, verified the offsets of all 27 checked quotations and inspected the treatment of a PDF table, figure caption and bibliography. The 320-word sentence-aware windows with approximately 64 words of overlap matched whole pages on complete evidence for 7 of 14 questions while reducing median retrieved text from 3,757.5 to 1,404 words. Recorded the [benchmark and per-question results](docs/chunking_benchmark.md). The experiment used in-memory indexes.
+
+## 23 Semantic, hierarchical and contextual chunking compared
+
+Completed on **19 November 2026**:
+
+- Reused the saved structured extraction for **16 available PDFs, covering 200 pages**, with the existing source corrections. The detailed visual audit remains deferred at the user's request.
+- Implemented and tested **11 configurations**: cleaned pages, five structure-based sizes, two semantic thresholds, two-level child-to-parent retrieval, metadata contextualization and generated contextualization. Tables and linked captions retain the existing structural handling. Every source span remains traceable, and excluded reference/backmatter material stays outside searchable chunks.
+- Compared BM25, dense vector retrieval and their reciprocal-rank fusion on the same **23 development questions**, with at most five returned passages and a **4,096-token budget**. Counted expanded hierarchical parents against the budget. Separately checked whether all 27 reviewed quotations remained intact within returnable chunks. Generated prefixes cannot satisfy source-evidence checks.
+- Used local **all-MiniLM-L6-v2** embeddings and **Qwen2-0.5B-Instruct Q8_0** contextual generation through llama.cpp b12521. Generated and cached all **689** passage contexts. Long embedding inputs use token-weighted window pooling so their tails are retained. No external inference API was called.
+- Found and fixed a semantic sentence-boundary bug that split author-year citations at `et al. 2021`. Added regression tests for citations, PDF line wraps, abbreviations and cross-element source offsets, then regenerated the semantic candidates and reran the comparison. Preliminary results were superseded by this corrected run.
+- Final hybrid retrieval scores were **18/23 for semantic p90**, **17/23 for semantic p95, structure 240, structure 640 and hierarchical retrieval**, **16/23 for both contextual variants and structure 160**, and **15/23 for pages, structure 320 and structure 480**. Semantic p90 retained 25/27 quotations intact, semantic p95 retained 26/27, and structure 240/640 and hierarchical retrieval retained all 27. These strict quote-preservation checks are distinct from retrieval scores.
+- Inspected a small sample of generated contexts. Some were generic, copied source wording or ended unfinished. All 689 were nonempty; 68 exceeded the requested soft limit of 45 words. Retained these outputs as generated for an honest evaluation of this small model. The recorded generation timer includes long laptop interruptions and is unsuitable for speed comparisons.
+- Passed the **31 existing tests** and **three new regression tests**. Checked source offsets, excluded roles, unique final chunk IDs, hierarchical parent references, parent deduplication, budget accounting and rejection of generated-prefix-only evidence. Compiled the new Python modules and passed the Git whitespace check.
+- Saved [the full comparison](docs/chunking_methods_comparison.md), including per-question outcomes, indexing token volume, model settings, limitations and stronger-machine rerun commands. Added optional dependencies in `requirements-experiments.txt`. Saved candidate data, context/embedding caches, source fingerprints and an evaluation manifest under `.local/chunking_comparison/`. Stopped the temporary inference server after generation.
+
+The semantic p90 lead is one development question; this does not establish general superiority. Structure 240 provides a useful comparison baseline with 17/23 retrieval success, all 27 quotations intact and a median 1,250 returned tokens. A stronger context/embedding model and independent questions may change the ranking. This experiment did not replace the live retrieval index or modify Neo4j. Detailed source review and clinical validation remain pending. No commit or push was performed.
+
+## 24 Panel saved and shared retrieval failures investigated
+
+Investigated on **19 November** and finalized on **20 November 2026**:
+
+- Saved the complete fictional [panel discussion](docs/panel_review_1.md), including the Maestro response, and a separate [what_to_do_1 plan](docs/what_to_do_1.md). Kept the proposed plan distinct from completed work.
+- Investigated the four questions missed by every budgeted hybrid configuration. Reproduced saved result IDs and pass/fail outcomes for **132 question/configuration/retriever combinations**, and recorded gold-passage ranks, token sizes, query text and returned evidence.
+- Rendered and visually checked five relevant source pages, covering the causality limitation, shared-condition explanation, Jensen study identification and trial group-size table. The full visual corpus audit remains deferred.
+- Confirmed that all four expected evidence targets survive in returnable chunks in every configuration. Diagnosed separate ranking/candidate-pool, context-budget and evaluation-target issues. The causality query's lexical filter discards `cause`; retaining it alone moves the structure-240 passage from no BM25 result to rank 76, which does not solve retrieval. No production query-policy change was made from that single example.
+- Clarified that the Jensen study-identification question can retrieve the correct primary article while failing the designated review-table test. Preserved the historical strict scores and documented why they must not be interpreted as general answer accuracy.
+- Repaired the trial table's split `Canakin` / `umab` spanning heading using the rendered PDF. Added a hash-pinned correction that restores drug-to-dose labels while preserving sample sizes, every data row and footnotes. Original PDFs and parser caches remain unchanged.
+- Evaluated this correction independently using structure-240 chunks. Exactly **one chunk** changed. Trial-table ranks improved from **32 to 25 for BM25**, **16 to 15 for dense**, and **22 to 19 for hybrid**; it still falls outside the top five. Overall hybrid success remains **17/23**. All 23 original-control outcomes reproduced for each retriever.
+- Confirmed that the existing answer-selection code includes the Jensen causality limitation independently of full-text ranking. Added regression tests for that behavior and for the repaired table header/data mapping. **All 36 tests passed.**
+- Added `src/retrieval/audit_retrieval_failures.py` and saved the [step-1 findings](docs/retrieval_failure_audit_1.md). Detailed diagnostics, controlled results, source fingerprints, the pre-repair correction-file snapshot and inspected page renders are in `.local/chunking_comparison/failure_audit/`.
+
+Step 1 is complete as a failure investigation with one extraction repair. The remaining retrieval weaknesses are documented, not solved. The current correction is applied by the next structured-index build; the live paper index and Neo4j were not modified. Historical benchmark snapshots remain unchanged. Independent evaluation questions and subsequent retrieval selection remain later steps. No commit or push was performed.
+
+## 25 Development and reserved evaluation sets prepared
+
+Completed on **20 November 2026**:
+
+- Created and froze **40 questions**, split into **20 development and 20 reserved final cases** in `evaluation/v1/`. Each split has **16 supported questions and four abstention/scope cases**. Neither new split has been run through retrieval or answer generation.
+- Defined expected answer points, required qualifications, prohibited claims, acceptable uncertainty and supporting evidence for each case. Covered mechanisms, contributing factors, conflicting findings, study limitations, numerical/table interpretation, multi-passage support, missing information and backward-only graph scope.
+- Anchored **45 evidence records across all 16 available papers** to exact source quotations and physical PDF pages. Preserved source PDF hashes and either existing reviewed-claim references or prepared-element IDs, hashes and text offsets. The development split contains 24 evidence records; the reserved split contains 21.
+- Checked expected answers against saved passages and existing reviewed claims. Visually inspected **seven targeted PDF pages**, including table headings and numerical group mappings. This targeted check does not replace the deferred full visual corpus audit or clinical review.
+- Added a frozen rubric separating corpus quote integrity, strict retrieved quote coverage, collective source-span coverage and human assessment of answer sufficiency/citations. Positive retrieval metrics use 16 cases per split; abstention and scope behavior are assessed separately. Kept the five-passage/4,096-token comparison budget with a fixed reference tokenizer.
+- Supported alternative evidence locations with AND/OR evidence groups, including an explicit alternative passage in the blood-pressure development question. Marked questions requiring a particular table as designated-location cases. Defined a separate adjudication process for other scientifically adequate passages without silently changing historical strict scores.
+- Recorded question-file, rubric and project-input hashes in a frozen manifest. Added `src/evaluation/validate_suite.py` to check split structure, duplicates, source availability, exact quotation spans, page references and hashes without running the questions.
+- Added `src/evaluation/suite.py`, which returns questions and input fixtures without gold answers. It defaults to development; reserved loading requires a configuration explicitly locked to the suite manifest. This is an accidental-use guard, not filesystem access control. No final configuration has been released.
+- Added five safeguard tests. **All 41 project tests passed**, and source-integrity validation passed for all 45 evidence records with **zero evaluation queries executed**. These are software/source checks, not retrieval or answer-quality scores.
+- Saved the [evaluation protocol](evaluation/v1/README.md) and [readable development review sheet](docs/evaluation_development_v1.md), and linked them from the README.
+
+This is a prospectively reserved question-level evaluation within a familiar corpus. The assistant authored both sets, some source contexts overlap, and supervisor review remains pending; it is not a blind external or clinical benchmark. Step 2 is complete as dataset and rubric preparation. An end-to-end scorer and development-only configuration comparison remain subsequent work. The live index and Neo4j were not changed, and no commit or push was performed.

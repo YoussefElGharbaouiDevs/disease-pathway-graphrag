@@ -1,0 +1,30 @@
+:root {color-scheme: light; font: 16px/1.5 "Source Sans 3","Segoe UI",sans-serif; color:#203934; background:#f4f6f3}
+* {box-sizing:border-box}
+body {margin:0}
+header {display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid #cdd8d3; padding:16px max(5vw,24px); background:#153f38; color:#fff}
+header strong {font-size:20px} header span {color:#dbebe3}
+main {max-width:1450px; margin:auto; padding:30px 4vw}
+form,.card {padding:22px; background:#fff; border:1px solid #d2dbd5; border-radius:10px}
+form {display:flex; gap:18px; align-items:flex-end; flex-wrap:wrap}
+label {display:grid; gap:4px; font-size:14px; font-weight:600}
+input,select,button {font:inherit; border:1px solid #acbeb4; min-height:42px; border-radius:6px; padding:7px 12px}
+input {width:min(360px,72vw)}button {cursor:pointer; background:#155747; color:white; border-color:#155747}
+.heading {display:flex; align-items:center; justify-content:space-between; gap:16px; margin:28px 0 18px}
+h1,h2,h3,p,dl {margin:0 0 12px} h1 {font:clamp(26px,3vw,42px)/1.12 Georgia,serif; margin:5px 0} h2 {font-size:21px} h3 {font-size:19px}
+a {color:#146350;text-underline-offset:3px} a:hover {color:#0b3e31}
+.columns {display:grid; grid-template-columns:minmax(0,1.65fr) minmax(280px,1fr); align-items:start; gap:16px}
+.card {margin-bottom:16px; min-width:0}
+.path {display:flex; align-items:center; overflow-x:auto; padding:12px 1px; gap:5px; border-top:1px solid #e6ece7}
+.node {display:grid; flex:1 0 95px; max-width:220px; border:1px solid #cbd9d1; border-radius:6px; padding:8px 9px; line-height:1.25; font-size:14px}
+.node b,small {font:600 12px/1.6 "IBM Plex Mono",Consolas,monospace; letter-spacing:.04em; color:#42665a}
+.node.final {background:#def0e7; border-color:#81b69e}
+.arrow {text-decoration:none; font-size:24px; padding:0 4px; border-radius:5px}
+.arrow[aria-current=true] {background:#195746;color:white}
+.muted,.foot {color:#51675e;font-size:14px}.foot {margin:14px 0 0}
+dt {font-size:13px;color:#51675e}dd {margin:0;font-weight:600}
+dl {display:grid; grid-template-columns:1fr auto; gap:3px 12px; background:#f1f5f1; padding:10px 12px}
+article {border-top:1px solid #dde5df; padding:14px 0 4px; margin-top:12px}article p {margin:4px 0 8px}
+summary {cursor:pointer; font-weight:600;color:#235644}blockquote {margin:12px 0; padding:4px 14px; border-left:3px solid #99b8a7;color:#43594e}
+:focus-visible {outline:3px solid #bc6d24;outline-offset:2px}
+@media(max-width:820px){.columns {grid-template-columns:minmax(0,1fr)}main {padding:18px 12px}.heading {align-items:start;flex-direction:column}header span {display:none}.card {padding:16px}.path {gap:2px}}
+

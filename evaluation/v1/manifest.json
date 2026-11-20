@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "suite": "disease_pathway_evaluation_v1",
+  "created": "2026-11-20",
+  "status": "frozen_unscored",
+  "review_status": "assistant_source_checked_supervisor_and_clinical_review_pending",
+  "holdout_scope": "prospective_question_holdout_in_previously_inspected_corpus; not external or blind clinical validation",
+  "files": {
+    "development.json": "445057f5912899ed91e6c4de6a65757e8b3b92d11ba6c0eebbdf6ed740b9f544",
+    "reserved_final.json": "cfae87d10c4180de4fc3c9a6c5e8b5b9c68200f890eab25da8bf32717cdd3a9c",
+    "rubric.json": "583e32da112d39a087e8e10c0d0b216026643b9369bb02b5dcb983253a31e532"
+  },
+  "project_inputs": {
+    "ressources/sources.json": "67178cfc1587e573120ce4b712f7b95b5fa5b45228adc50ebce3a423f6efe8e0",
+    "ressources/evidence/structure_corrections.json": "2210c3e52fce6a2d53a8809f7e4ee30e0b8464a2e8538e3aad02380a0cf5d032",
+    "data/reviewed/paper_claims.jsonl": "23b6a5cd1a8f4e594ee8130c0fbe5659803f73d5c4a1c3b2f59d0562f36317ed",
+    "docs/project_scope.md": "5190749b8109fd6e59d3cf01d3254570a9ac80175ffde3a66e7364ce462f175c",
+    "src/retrieval/build_paper_index.py": "c5264707504c4b5e8214fcdf1e4be7e8fe0bdb74c36949a05382224d7b5f5383"
+  },
+  "targeted_visual_pages": [
+    {
+      "source_id": "S002",
+      "physical_page": 4
+    },
+    {
+      "source_id": "S003",
+      "physical_page": 6
+    },
+    {
+      "source_id": "S008",
+      "physical_page": 4
+    },
+    {
+      "source_id": "S008",
+      "physical_page": 6
+    },
+    {
+      "source_id": "S008",
+      "physical_page": 7
+    },
+    {
+      "source_id": "S017",
+      "physical_page": 2
+    },
+    {
+      "source_id": "S018",
+      "physical_page": 15
+    }
+  ],
+  "counts": {
+    "development": {
+      "cases": 20,
+      "supported": 16,
+      "boundary_cases": 4,
+      "evidence_units": 24,
+      "source_ids": [
+        "S001",
+        "S002",
+        "S004",
+        "S006",
+        "S008",
+        "S009",
+        "S011",
+        "S013",
+        "S015",
+        "S017"
+      ]
+    },
+    "reserved_final": {
+      "cases": 20,
+      "supported": 16,
+      "boundary_cases": 4,
+      "evidence_units": 21,
+      "source_ids": [
+        "S002",
+        "S003",
+        "S005",
+        "S007",
+        "S008",
+        "S009",
+        "S011",
+        "S012",
+        "S015",
+        "S016",
+        "S017",
+        "S018"
+      ]
+    }
+  },
+  "retrieval_runs": 0,
+  "final_configuration_released": false
+}

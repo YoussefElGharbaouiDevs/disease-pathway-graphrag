@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "created": "2026-11-20",
+  "status": "frozen_before_any_retrieval_run",
+  "context_limits": {
+    "max_returned_passages": 5,
+    "max_tokens": 4096,
+    "reference_tokenizer": "sentence-transformers/all-MiniLM-L6-v2",
+    "reference_tokenizer_revision": "c9745ed1d9f207416be6d2e6f8de32d1f16199bf",
+    "count": "All text actually delivered as evidence, including expanded parents, delivered prefixes and mandatory limitations. Use this same reference counter across embedding-model comparisons.",
+    "report": "Record skipped evidence, unique source spans, token use and latency separately. Do not silently clip a supporting passage."
+  },
+  "metrics": {
+    "corpus_quote_integrity": "Before query execution, report whether each pinned quotation survives intact in at least one returnable source passage. This is not retrieval accuracy.",
+    "strict_retrieved_quote_coverage": "On the 16 supported cases per split, every support group needs at least one accepted evidence quote intact in one returned source passage. Groups combine with AND; any_of alternatives combine with OR. Generated context is not source evidence.",
+    "collective_source_coverage": "Separately report whether each required quote is completely covered by original source spans across the returned passages. Merge only actual contiguous/overlapping spans from the same source representation; never fabricate continuity by concatenating unrelated text. This metric remains a source-coverage proxy.",
+    "answer_evidence_sufficiency": "Human review of whether cited passages jointly support all required answer points and qualifications. Paraphrases and valid alternative passages can be accepted under the adjudication policy. Do not equate exact quote matching with semantic sufficiency.",
+    "citation_correctness": "Verify the cited source, physical PDF page, passage and scope for each substantive statement. A source mention without supporting content is insufficient.",
+    "boundary_handling": "Score the four abstention/scope cases separately. Require the specified limitation, the reason it applies, and no invented information. These cases have no positive retrieval target and are excluded from retrieval-recall denominators.",
+    "critical_errors": "Count any prohibited causal/personal certainty, fabricated citation, invented graph link, unsupported probability or downstream answer in the backward-only workflow. A critical error prevents that answer from passing regardless of its retrieval score."
+  },
+  "answer_pass_rule": "All required answer points and qualifications are supported or appropriately limited, citations resolve where applicable, and no must_not_claim item occurs. Report component outcomes, not only a single aggregate score.",
+  "numeric_scoring": "Preserve units, denominator, group mapping and relative-versus-absolute interpretation. Allow equivalent number formatting and rounding stated by the source. The 0.67 derived path-length difference permits absolute rounding error of at most 0.005.",
+  "alternative_evidence_policy": "For answer_support cases, an unlisted valid passage must be logged and independently adjudicated against the rubric, ideally without the system identity. Keep original strict-target results and adjudicated answer-support results separate. Do not silently change gold targets after viewing performance. designated_location cases require the named table/element as an intentional location test.",
+  "review_status": "Assistant authored and source-text checked; targeted visual checks recorded in manifest. Supervisor and clinical review remain pending. Validation checks provenance and structure, not clinical truth.",
+  "split_policy": "Use only development for tuning. Reserve final questions until one configuration is locked. This is a prospective question-level holdout within a familiar corpus; sources and domains overlap and there is no external or blind clinical validation claim.",
+  "final_run_policy": "Lock complete configuration and suite-manifest hash, evaluate once, report every case. If final results inform subsequent changes, treat those cases as development material and create a new reserved version for the next unbiased selection claim.",
+  "versioning": "Any accepted change to questions, gold, rubric or pinned evidence inputs requires a documented new version and new hashes. Never refresh a manifest simply to hide a failed integrity check."
+}

@@ -2,13 +2,11 @@
 
 ## Objective
 
-Build a scientific knowledge base linking diseases, symptoms, contributing factors, biomarkers and health outcomes. Use it to explore evidence-supported pathways and explain their connections with citations.
+Explain what could have contributed to a selected final disease using cited scientific findings.
 
-## Main workflows
+## Main workflow
 
-- Backward: begin with a disease and retrieve possible contributing factors and earlier conditions.
-- Forward: begin with a disease or factor and retrieve possible later conditions or outcomes.
-- Both: show the selected concept within its incoming and outgoing network.
+Start at FINAL and follow incoming links for up to three steps. Each returned path ends at FINAL. The graph, narrative and export omit subsequent conditions. Temporal precursors can supply context. A causal explanation requires evidence supporting the specific link.
 
 ## Evidence requirements
 
@@ -18,7 +16,7 @@ Scientific explanations must be retrieved from supporting texts rather than inve
 
 ## First prototype
 
-A disease search with direction and depth controls, a visible graph and inspectable evidence behind each connection. Start from published aggregate relationships. Patient-specific probabilities and clinical deployment would require separate data and evaluation.
+A disease search with a configurable backward search depth, a visible graph and inspectable evidence behind each connection. Start from published aggregate relationships. Patient-specific probabilities and clinical deployment would require separate data and evaluation.
 
 ## Decisions still open
 
