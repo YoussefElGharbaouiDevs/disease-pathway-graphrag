@@ -111,9 +111,42 @@ def graph_paths(client, code, depth, limit, annotated_ids):
     return [group[i] for i in range(limit) for group in groups if i < len(group)][:limit]
 
 
-def retrieve(question, code=None, direction=None, depth=1, limit=3, client=None):
+def squeeze(text):
+    return re.sub(r"\s+", "", text)
+
+
+def label_candidates(passages, claim_map, claims, shown_claim_ids):
+    """Mark retrieved passages that contain a reviewed claim, so nothing appears twice as different evidence.
+
+    A passage overlaps a claim when every element the claim maps to is in the passage and the
+    claim's quote (whitespace-insensitive) is inside the passage text.
+    """
+    by_id = {c["claim_id"]: c for c in claims}
+    claim_pages = {(c["source_id"], c["pdf_page"]) for c in claims if c["claim_id"] in shown_claim_ids}
+    labelled = []
+    for passage in passages:
+        elements = set(passage["element_ids"])
+        overlaps = sorted(m["claim_id"] for m in claim_map["mappings"]
+                          if m["claim_id"] in by_id and m["source_id"] == passage["source_id"] and m["spans"]
+                          and {s["element_id"] for s in m["spans"]} <= elements
+                          and squeeze(by_id[m["claim_id"]]["quote"]) in squeeze(passage["text"]))
+        shown = [cid for cid in overlaps if cid in shown_claim_ids]
+        labelled.append(dict(passage, overlaps_reviewed_claims=overlaps, overlapping_claims_shown_above=shown,
+                             outside_claim_backed_pages=not any((passage["source_id"], page) in claim_pages
+                                                                for page in passage["pages"])))
+    return labelled
+
+
+def load_claim_map(paper_retriever):
+    from claim_mapping import load
+    return load(index=paper_retriever.index)
+
+
+def retrieve(question, code=None, direction=None, depth=1, limit=3, client=None, paper_retriever=None, claim_map=None):
     if direction not in (None, "backward"):
         raise ValueError("The final-disease search only accepts backward paths.")
+    if paper_retriever is None:
+        raise ValueError("A shared paper retriever is required; construct paper_retriever.PaperRetriever once at startup")
     direction = "backward"
     client = client or Client()
     diagnoses = list_diagnoses(client)
@@ -138,12 +171,15 @@ def retrieve(question, code=None, direction=None, depth=1, limit=3, client=None)
     paths = graph_paths(client, code, depth, limit, annotated_ids)
     path_ids = {rid for path in paths for rid in path["relationship_ids"]}
     selected, limitations = select_claims(claims, code, path_ids)
-    supported_pages = sorted({c["passage_id"] for c in selected + limitations})
-    query = lucene_query(question, diagnosis["name"])
-    hits = client.query("CALL db.index.fulltext.queryNodes('paper_passages',$query) YIELD node,score "
-                        "WHERE node.project_id=$project AND node.passage_id IN $pages RETURN node.passage_id AS passage_id,node.source_id AS source_id, "
-                        "node.pdf_page AS pdf_page,node.title AS title,node.doi AS doi,score ORDER BY score DESC, passage_id LIMIT 5",
-                        {"query": query, "project": PROJECT_ID, "pages": supported_pages})
+    # Text search covers every eligible indexed paper, not only pages that back the selected claims.
+    search = paper_retriever.search(question, diagnosis["name"])
+    claim_map = claim_map or load_claim_map(paper_retriever)
+    shown = {c["claim_id"] for c in selected + limitations}
+    candidates = dict({key: value for key, value in search.items() if key != "passages"},
+                      passages=label_candidates(search["passages"], claim_map, claims, shown),
+                      review_status="unreviewed_candidate_evidence",
+                      meaning=("Search results from the indexed corpus. They are not reviewed explanations and are "
+                               "not attached to any displayed connection."))
     trajectories = client.query("MATCH (t:Trajectory {project_id:$project}) "
                                 "WHERE t.diagnosis_4_id=$id AND NOT $id IN [t.diagnosis_1_id,t.diagnosis_2_id,t.diagnosis_3_id] "
                                 "RETURN t.trajectory_record_id AS id,t.trajectory_id AS sequence,t.source_row AS source_row "
@@ -154,17 +190,39 @@ def retrieve(question, code=None, direction=None, depth=1, limit=3, client=None)
         "question": question, "diagnosis": diagnosis, "direction": direction, "depth": depth,
         "answer_mode": "local_extractively_grounded_no_llm", "clinical_review_status": "not_reviewed",
         "paths": paths, "claims": selected, "related_context": [], "limitations": limitations,
-        "observed_trajectories": trajectories, "unreviewed_search_hits": hits,
+        "observed_trajectories": trajectories, "candidate_evidence": candidates,
         "coverage": {"directly_annotated_relationship_ids": sorted(path_ids & qualified),
                      "unannotated_relationship_ids": sorted(path_ids - qualified),
                      "has_target_mechanism_or_factor_context": bool(mechanisms)},
         "path_selection": "Lengths interleaved; within each length prefer annotated paths, then final pair patient count.",
-        "search_method": "Neo4j Lucene lexical full-text search; scores are relevance, not evidence certainty.",
+        "search_method": (f"Shared paper retriever ({search['mode']}, profile {search['profile']}) over "
+                          f"{len(search['sources_searched'])} indexed papers; ranks are relevance, not evidence certainty."),
     }
 
 
 def citation(claim):
     return f"[{claim['source_id']}, PDF p. {claim['pdf_page']}](https://doi.org/{claim['source_doi']})"
+
+
+def candidate_section(candidates):
+    lines = ["", "## Unreviewed candidate passages (search results, not explanations)", "",
+             f"Retrieved by the shared paper retriever — mode **{candidates['mode']}**, profile **{candidates['profile']}**, "
+             f"{len(candidates['sources_searched'])} indexed papers, index `{candidates['index_id']}` "
+             f"({candidates['index_status']}). These passages have not been reviewed. They are not attached to any "
+             "connection above and do not explain it.", ""]
+    if not candidates["passages"]:
+        lines.append("No passage was retrieved within the context budget.")
+    for passage in candidates["passages"]:
+        pages = ", ".join(map(str, passage["pages"]))
+        link = f"[{passage['source_id']}, PDF p. {pages}]({passage['url']})" if passage["url"] else f"{passage['source_id']}, PDF p. {pages}"
+        if passage["overlapping_claims_shown_above"]:
+            lines.append(f"- {link} — contains reviewed statement(s) {', '.join(passage['overlapping_claims_shown_above'])} "
+                         "shown above; not repeated here.")
+            continue
+        lines.append(f"- {link} · {passage['title']} · elements {', '.join(passage['element_ids'])} · "
+                     "status: unreviewed candidate")
+        lines.append("  > " + passage["text"].replace("\n", " "))
+    return lines
 
 
 def render_answer(packet):
@@ -201,17 +259,25 @@ def render_answer(packet):
     for claim in packet["limitations"]:
         lines.append(f"- {claim['statement']} {citation(claim)}")
     lines += ["", "## Evidence gaps", ""]
+    candidates = packet.get("candidate_evidence")  # absent in packets saved before step 1
     if not packet["coverage"]["has_target_mechanism_or_factor_context"]:
         lines.append("The current checked evidence set contains no targeted biological mechanism or contributing-factor explanation for this diagnosis in the requested direction. This is a coverage gap, not evidence that no mechanism exists.")
+    scope = (f"the {len(candidates['sources_searched'])} papers indexed in this project" if candidates
+             else "only the papers indexed in this project")
+    lines.append(f"Search covered {scope}, not the scientific literature in general. "
+                 "Finding no supporting explanation here means no reviewed explanation was found in the indexed corpus; "
+                 "it is not evidence against a relationship.")
     missing = packet["coverage"]["unannotated_relationship_ids"]
     if missing:
         lines.append(f"{len(missing)} displayed pair connection(s) have no direct checked paper annotation. General disease context does not fill those edge-specific gaps.")
+    if candidates:
+        lines += candidate_section(candidates)
     if packet["observed_trajectories"]:
         lines += ["", "## Separately observed complete trajectories", ""]
         for row in packet["observed_trajectories"]:
             lines.append(f"- {row['sequence'].replace('_', ' → ')}. [Jensen, Supplementary Data 2, Excel row {row['source_row']}](https://doi.org/10.1038/ncomms5022).")
     lines += ["", "Answer assembled locally from stored paths and assistant-checked paraphrases. "
-              "No LLM was called; clinical review remains pending. Unreviewed full-text hits are search leads, not accepted explanations.", ""]
+              "No LLM was called; clinical review remains pending. Unreviewed candidate passages are search leads, not accepted explanations.", ""]
     return "\n".join(lines)
 
 
@@ -223,9 +289,13 @@ if __name__ == "__main__":
     parser.add_argument("--depth", type=int, choices=(1, 2, 3), default=1)
     parser.add_argument("--limit", type=int, default=3)
     parser.add_argument("--json", action="store_true")
+    parser.add_argument("--profile", required=True, choices=("local", "public"))
+    parser.add_argument("--mode", choices=("hybrid", "bm25_diagnostic"), default="hybrid")
     args = parser.parse_args()
     try:
-        packet = retrieve(args.question, args.code, args.direction, args.depth, args.limit)
+        from paper_retriever import PaperRetriever
+        retriever = PaperRetriever(profile=args.profile, mode=args.mode)
+        packet = retrieve(args.question, args.code, args.direction, args.depth, args.limit, paper_retriever=retriever)
     except (ValueError, RuntimeError, OSError) as exc:
         parser.exit(2, f"Could not answer: {exc}\n")
     sys.stdout.reconfigure(encoding="utf-8")

@@ -9,7 +9,8 @@ from urllib.parse import parse_qs, urlencode, urlsplit
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "src/retrieval"))
-from answer import ALIASES, Client, list_diagnoses, render_answer, resolve_code, retrieve
+from answer import ALIASES, Client, list_diagnoses, load_claim_map, render_answer, resolve_code, retrieve
+from paper_retriever import MODES, PaperRetriever
 
 JENSEN = "https://doi.org/10.1038/ncomms5022"
 
@@ -59,6 +60,29 @@ def path_view(packet):
             '<aside class="card"><h2>Link evidence</h2>' + ''.join(panels.values()) + '</aside></div>')
 
 
+def candidate_view(candidates):
+    """Disease-level search results. Deliberately separate from the arrow panels."""
+    items = []
+    for c in candidates["passages"]:
+        pages = ", ".join(map(str, c["pages"]))
+        cite = (f'<a href="{h(c["url"])}">{h(c["title"])} ↗</a>' if c["url"] else h(c["title"]))
+        if c["overlapping_claims_shown_above"]:
+            items.append(f'<article class="candidate"><small>Contains reviewed statement '
+                         f'{h(", ".join(c["overlapping_claims_shown_above"]))} shown above</small>'
+                         f'<p class="muted">{h(c["source_id"])} · PDF p. {h(pages)} — not repeated here.</p></article>')
+            continue
+        items.append(f'<article class="candidate"><small class="badge">Unreviewed candidate · not an explanation</small>'
+                     f'<p><b>{h(c["source_id"])}</b> · PDF p. {h(pages)} · {cite}</p>'
+                     f'<details><summary>Read retrieved passage</summary><blockquote>{h(c["text"])}</blockquote>'
+                     f'<p class="muted">Elements: {h(", ".join(c["element_ids"]))}</p></details></article>')
+    body = ''.join(items) or '<p>No passage was retrieved within the context budget.</p>'
+    return (f'<section class="card candidates"><h2>Unreviewed candidate passages</h2>'
+            f'<p class="muted">Search results from {len(candidates["sources_searched"])} indexed papers '
+            f'(mode: <b>{h(candidates["mode"])}</b>, profile: {h(candidates["profile"])}). '
+            'Not reviewed, not attached to any arrow, and not evidence that a connection is explained. '
+            'Finding nothing here would describe this corpus, not science in general.</p>' + body + '</section>')
+
+
 def screen(packet, diagnoses, depth):
     code, name = packet["diagnosis"]["code"], packet["diagnosis"]["name"]
     options = ''.join(f'<option value="{h(d["code"])}">{h(d["name"])}</option>' for d in diagnoses)
@@ -80,6 +104,7 @@ def screen(packet, diagnoses, depth):
             f'<a href="/export?{args}">Export cited answer ↓</a></div>{path_view(packet)}'
             '<section class="card"><h2>Research on this diagnosis</h2>'
             + (context or '<p>No additional checked explanation for this diagnosis.</p>') + '</section>'
+            + candidate_view(packet["candidate_evidence"])
             + trajectory_view + '<details class="card"><summary>Study limitations</summary>' + limits + '</details>'
             '<p class="foot">Study-level associations. Clinical review is pending.</p></main>')
 
@@ -112,7 +137,8 @@ class Handler(BaseHTTPRequestHandler):
             diagnoses = list_diagnoses(client)
             term = params.get("disease", ["J44"])[0]
             code = resolve_code(term, diagnoses)
-            packet = retrieve(f"What could have contributed to {code}?", code, depth=depth, limit=3, client=client)
+            packet = retrieve(f"What could have contributed to {code}?", code, depth=depth, limit=3, client=client,
+                              paper_retriever=self.server.paper_retriever, claim_map=self.server.claim_map)
         except ValueError as exc:
             message = "Choose one disease name or ICD code from the list." if "recognized matches" in str(exc) else str(exc)
             return self.send(400, f'<p>{h(message)}</p><a href="/">Return to explorer</a>'.encode())
@@ -132,8 +158,18 @@ class Handler(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=8765)
-    port = parser.parse_args().port
-    with ThreadingHTTPServer(("127.0.0.1", port), Handler) as server:
-        print(f"Disease explorer: http://127.0.0.1:{port}", flush=True)
+    parser.add_argument("--profile", choices=("local", "public"), default="local",
+                        help="Source eligibility profile. Use public for anything published or shared.")
+    parser.add_argument("--mode", choices=MODES, default="hybrid",
+                        help="hybrid (default) fails if the dense model is unavailable; bm25_diagnostic is lexical only.")
+    args = parser.parse_args()
+    # Loaded once; a hybrid start without the pinned dense model stops here instead of degrading silently.
+    retriever = PaperRetriever(profile=args.profile, mode=args.mode)
+    with ThreadingHTTPServer(("127.0.0.1", args.port), Handler) as server:
+        server.paper_retriever = retriever
+        server.claim_map = load_claim_map(retriever)
+        print(f"Paper retriever ready: {args.mode}, profile {args.profile}, {len(retriever.sources)} papers, "
+              f"{len(retriever.chunks)} passages", flush=True)
+        print(f"Disease explorer: http://127.0.0.1:{args.port}", flush=True)
         server.serve_forever()
 

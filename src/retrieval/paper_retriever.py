@@ -1,0 +1,206 @@
+"""The single paper-passage retriever shared by the explorer and the evaluation runner.
+
+Provisional baseline (step 1): structure-240 index, BM25 + MiniLM dense, reciprocal-rank
+fusion with the same parameters as the saved chunking comparison. Not a selected
+configuration; selection happens later on development questions only.
+
+Modes are explicit. `hybrid` needs the pinned MiniLM snapshot and fails loudly when it is
+unavailable; it never falls back. `bm25_diagnostic` is lexical only and is labelled as such.
+The context budget is counted with an independently loaded, pinned reference tokenizer, so
+changing the embedding model cannot change the budget.
+"""
+from contextlib import closing
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import sqlite3
+import sys
+import threading
+
+ROOT = Path(__file__).resolve().parents[2]
+for folder in ("src/retrieval", "src/extraction"):
+    if str(ROOT / folder) not in sys.path:
+        sys.path.insert(0, str(ROOT / folder))
+from build_paper_index import plain
+from eligibility import check_profile, is_eligible
+
+DEFAULT_INDEX = ROOT / "data/extracted/paper_index_structure240.sqlite"
+MODES = ("hybrid", "bm25_diagnostic")
+# Same values as the saved comparison (compare_chunking_methods.py) and evaluation/v1/rubric.json.
+FUSION = {"method": "reciprocal_rank_fusion", "k": 60, "candidates_per_ranker": 50, "weights": "equal"}
+MAX_PASSAGES = 5
+MAX_TOKENS = 4096
+EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
+EMBEDDING_REVISION = "c9745ed1d9f207416be6d2e6f8de32d1f16199bf"
+REFERENCE_TOKENIZER = "sentence-transformers/all-MiniLM-L6-v2"
+REFERENCE_TOKENIZER_REVISION = "c9745ed1d9f207416be6d2e6f8de32d1f16199bf"
+VECTOR_CACHE = ROOT / ".local/retrieval_cache"
+
+
+class RetrieverUnavailable(RuntimeError):
+    """A requested retrieval mode cannot run; never answered by silently switching modes."""
+
+
+def sha(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def pinned_snapshot(model, revision):
+    """Locate the exact pinned revision in the local Hugging Face cache; never pick 'latest'."""
+    roots = []
+    if os.environ.get("HF_HUB_CACHE"):
+        roots.append(Path(os.environ["HF_HUB_CACHE"]))
+    if os.environ.get("HF_HOME"):
+        roots.append(Path(os.environ["HF_HOME"]) / "hub")
+    roots.append(Path.home() / ".cache/huggingface/hub")
+    for root in roots:
+        path = root / ("models--" + model.replace("/", "--")) / "snapshots" / revision
+        if (path / "config.json").is_file():
+            return path
+    raise RetrieverUnavailable(f"Pinned snapshot {model}@{revision} is not in the local Hugging Face cache "
+                               f"(searched: {', '.join(map(str, roots))})")
+
+
+class ReferenceTokenizer:
+    """Budget counter, loaded separately from whatever embedding model is in use."""
+
+    def __init__(self):
+        try:
+            from transformers import AutoTokenizer
+        except ImportError as error:
+            raise RetrieverUnavailable("transformers is required to count the context budget") from error
+        path = pinned_snapshot(REFERENCE_TOKENIZER, REFERENCE_TOKENIZER_REVISION)
+        self.tokenizer = AutoTokenizer.from_pretrained(str(path), local_files_only=True)
+        self.description = {"name": REFERENCE_TOKENIZER, "revision": REFERENCE_TOKENIZER_REVISION}
+
+    def count(self, text):
+        return len(self.tokenizer.encode(text, add_special_tokens=False, truncation=False, verbose=False))
+
+
+def load_dense_encoder():
+    """The comparison's encoder (token-weighted window pooling), on the pinned snapshot."""
+    path = pinned_snapshot(EMBEDDING_MODEL, EMBEDDING_REVISION)
+    try:
+        from experiment_models import Encoder
+    except ImportError as error:
+        raise RetrieverUnavailable("Hybrid mode needs torch and sentence-transformers "
+                                   "(install requirements-experiments.txt in the project .venv)") from error
+    VECTOR_CACHE.mkdir(parents=True, exist_ok=True)
+    encoder = Encoder(str(path), "cpu", VECTOR_CACHE / f"minilm_{EMBEDDING_REVISION[:12]}.sqlite")
+    encoder.description = {"name": EMBEDDING_MODEL, "revision": EMBEDDING_REVISION, "device": "cpu",
+                           "pooling": "token-weighted windows (experiment_models.Encoder)"}
+    return encoder
+
+
+def lexical_query(question, diagnosis_name=None):
+    """Baseline stop-list query, plus the complete diagnosis name kept as one phrase."""
+    from answer import lucene_query  # same query builder as the comparison
+    query = lucene_query(question, "")
+    if diagnosis_name:
+        words = re.findall(r"[a-z0-9]+", diagnosis_name.lower())
+        if words:
+            query += ' OR "' + " ".join(words) + '"'
+    return query
+
+
+class PaperRetriever:
+    """Load once (model, vectors, lexical index); then call search() per question."""
+
+    def __init__(self, index=DEFAULT_INDEX, *, profile, mode="hybrid", encoder=None, tokenizer=None,
+                 register=ROOT / "ressources/sources.json"):
+        if mode not in MODES:
+            raise ValueError(f"Unknown retrieval mode {mode!r}; choose one of {MODES}")
+        self.profile = check_profile(profile)
+        self.mode = mode
+        self.index = Path(index)
+        if not self.index.is_file():
+            raise RetrieverUnavailable(f"Paper index not found: {self.index}")
+        statuses = {s["source_id"]: s for s in json.loads(Path(register).read_text(encoding="utf-8"))["sources"]}
+        self.urls = {sid: ("https://doi.org/" + s["doi"]) if s.get("doi") else s.get("publication_url")
+                     for sid, s in statuses.items()}
+        self.lock = threading.Lock()
+        with closing(sqlite3.connect(self.index.resolve().as_uri() + "?mode=ro", uri=True)) as db:
+            self.manifest = json.loads(db.execute("SELECT value FROM metadata WHERE key='manifest'").fetchone()[0])
+            chunks = [json.loads(payload) for (payload,) in db.execute("SELECT payload FROM chunks ORDER BY rowid")]
+        # Eligibility is re-applied at query time, so a local index can still serve a public profile safely.
+        self.chunks = [c for c in chunks if is_eligible(statuses[c["source_id"]], self.profile)]
+        self.sources = sorted({c["source_id"] for c in self.chunks})
+        self.texts = [plain(c["text"]) for c in self.chunks]
+        self.tokenizer = tokenizer or ReferenceTokenizer()
+        self.tokens = [self.tokenizer.count(text) for text in self.texts]
+        self.lexical = sqlite3.connect(":memory:", check_same_thread=False)
+        self.lexical.execute("CREATE VIRTUAL TABLE passages USING fts5(text)")
+        self.lexical.executemany("INSERT INTO passages(rowid,text) VALUES (?,?)",
+                                 [(i + 1, text) for i, text in enumerate(self.texts)])
+        self.encoder = None
+        if mode == "hybrid":
+            self.encoder = encoder or load_dense_encoder()
+            self.vectors = self.encoder.encode(self.texts)
+        self.index_sha256 = sha(self.index)
+
+    def describe(self):
+        return {"mode": self.mode, "profile": self.profile,
+                "index": self.index.resolve().relative_to(ROOT).as_posix() if self.index.resolve().is_relative_to(ROOT)
+                         else str(self.index),
+                "index_id": self.manifest.get("index_id"), "index_status": self.manifest.get("status"),
+                "index_sha256": self.index_sha256, "sources_searched": self.sources,
+                "fusion": FUSION if self.mode == "hybrid" else None,
+                "embedding": getattr(self.encoder, "description", None) if self.encoder else None,
+                "budget": {"max_passages": MAX_PASSAGES, "max_tokens": MAX_TOKENS,
+                           "tokenizer": getattr(self.tokenizer, "description", "injected")}}
+
+    def bm25_ranking(self, query):
+        return [rowid - 1 for (rowid,) in self.lexical.execute(
+            "SELECT rowid FROM passages WHERE passages MATCH ? ORDER BY bm25(passages), rowid", (query,))]
+
+    def dense_ranking(self, question):
+        import numpy as np
+        scores = self.encoder.encode([question])[0] @ self.vectors.T
+        return [int(i) for i in np.argsort(-scores, kind="stable")]
+
+    @staticmethod
+    def fuse(lexical, dense):
+        scores = {}
+        for ranking in (lexical[:FUSION["candidates_per_ranker"]], dense[:FUSION["candidates_per_ranker"]]):
+            for rank, index in enumerate(ranking, 1):
+                scores[index] = scores.get(index, 0.0) + 1 / (FUSION["k"] + rank)
+        return sorted(scores, key=lambda index: (-scores[index], index))
+
+    def search(self, question, diagnosis_name=None):
+        """Return a self-describing packet of at most 5 passages within 4,096 reference tokens."""
+        with self.lock:
+            return self._search(question, diagnosis_name)
+
+    def _search(self, question, diagnosis_name):
+        query = lexical_query(question, diagnosis_name)
+        lexical = self.bm25_ranking(query)
+        dense = self.dense_ranking(question) if self.mode == "hybrid" else None
+        ranking = self.fuse(lexical, dense) if self.mode == "hybrid" else lexical
+        positions = {"bm25": {i: r for r, i in enumerate(lexical, 1)},
+                     "dense": {i: r for r, i in enumerate(dense, 1)} if dense else {}}
+        passages, skipped, used, skipped_count = [], [], 0, 0
+        for rank, index in enumerate(ranking, 1):
+            cost = self.tokens[index]
+            if used + cost > MAX_TOKENS:
+                # Whole passages only: never clip evidence to fit.
+                skipped_count += 1
+                if len(skipped) < 20:
+                    skipped.append({"chunk_id": self.chunks[index]["chunk_id"], "rank": rank, "tokens": cost})
+                continue
+            chunk = self.chunks[index]
+            passages.append({
+                "chunk_id": chunk["chunk_id"], "position": index, "source_id": chunk["source_id"], "title": chunk["title"],
+                "doi": chunk.get("doi", ""), "url": self.urls.get(chunk["source_id"]), "pages": chunk["pages"], "section": chunk.get("section", ""),
+                "kind": chunk.get("kind"), "element_ids": [s["element_id"] for s in chunk["spans"]],
+                "text": self.texts[index], "tokens": cost, "rank": rank,
+                "bm25_rank": positions["bm25"].get(index), "dense_rank": positions["dense"].get(index),
+                "review_status": "unreviewed_candidate_evidence"})
+            used += cost
+            if len(passages) == MAX_PASSAGES:
+                break
+        return {**self.describe(), "question": question, "diagnosis_phrase": diagnosis_name,
+                "lexical_query": query, "tokens_used": used, "skipped_over_budget": skipped,
+                "skipped_over_budget_count": skipped_count,
+                "passages": passages}
