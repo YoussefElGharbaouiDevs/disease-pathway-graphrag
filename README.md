@@ -27,7 +27,7 @@ docs/                Project requirements, scope and reading list
 
 ## Research corpus
 
-The source register contains 17 papers: five original project references and twelve PubMed additions. This public repository includes 14 open-licensed PDFs, one additional source as a link, and two papers awaiting full-text access. See [ressources](ressources/README.md) and [attribution](ressources/ATTRIBUTION.md).
+The source register contains 18 papers: five original project references, twelve PubMed additions and the supervisor-supplied KAUST preprint (S018). This public repository includes 14 open-licensed PDFs. Two local research copies (S016 and S018) are used on the research machine only and are not redistributed; two papers await full-text access. The [corpus inventory](ressources/corpus_inventory.json) records which papers each index contains. See [ressources](ressources/README.md) and [attribution](ressources/ATTRIBUTION.md).
 
 Two Jensen supplementary workbooks provide 4,014 published directional diagnosis pairs and 1,171 four-diagnosis trajectories. They have been checked against the sources and imported into the local prototype graph. Extraction accuracy has been reviewed; clinical and causal interpretations remain unreviewed.
 
@@ -54,19 +54,23 @@ Two Jensen supplementary workbooks provide 4,014 published directional diagnosis
 - [Step 1 — Retrieval failure investigation](docs/retrieval_failure_audit_1.md)
 - [Step 2 — Evaluation protocol and frozen question sets](evaluation/v1/README.md)
 - [Development questions and expected answers](docs/evaluation_development_v1.md)
+- [Revised step 1 — Corpus reconciliation and the shared paper retriever](docs/step1_shared_retriever.md)
+- [Evaluation v1.1 — metadata revision of the frozen suite](evaluation/v1_1/README.md)
 - [Completed project work](PROJECT_LOG.md)
 
 ## Development status
 
-The local prototype graph retains 681 diagnosis nodes, 4,014 temporal associations and 1,171 complete trajectories, now accompanied by paper-page and checked-claim evidence. Source checks, graph read-back, repeat-import verification and bounded searches passed. The retrieval CLI produces cited answers using checked paraphrases, retaining conflicting evidence and reporting missing explanations. Two pair connections currently have direct annotations; general disease context does not explain the remaining connections automatically. The web explorer displays incoming paths and cited evidence per connection. Clinical review and LLM synthesis remain pending. See the linked instructions for commands. Credentials, runtime files and generated data remain outside version control.
+The local prototype graph retains 681 diagnosis nodes, 4,014 temporal associations and 1,171 complete trajectories, now accompanied by paper-page and checked-claim evidence. Source checks, graph read-back, repeat-import verification and bounded searches passed. The retrieval CLI produces cited answers using checked paraphrases, retaining conflicting evidence and reporting missing explanations. Two pair connections currently have direct annotations; general disease context does not explain the remaining connections automatically. The web explorer displays incoming paths and cited evidence per connection. Since step 1, the explorer and the evaluation runner share one paper retriever (provisional structure-240 hybrid baseline) that searches all eligible indexed papers; its results are shown separately as unreviewed candidate passages, never as explanations. Clinical review and LLM synthesis remain pending. See the linked instructions for commands. Credentials, runtime files and generated data remain outside version control.
 
 ## Open the disease explorer
 
 From the project directory:
 
 ~~~powershell
-python src/graph/local_neo4j.py start
-python app/explorer.py
+.\.venv\Scripts\python.exe src/graph/local_neo4j.py start
+.\.venv\Scripts\python.exe app/explorer.py
 ~~~
+
+The explorer loads the pinned MiniLM model once at startup and stops if it is unavailable (`--mode bm25_diagnostic` runs lexical search only, labelled as such). `--profile local` is the default on this machine; use `--profile public` for anything shared.
 
 Open [the local explorer](http://127.0.0.1:8765/). It opens on COPD (J44). Select a disease and depth, then click an arrow to inspect the Jensen pair and any checked paper passage. Export the cited answer from the results. The local retrieval API at `/evidence.json?disease=J44&depth=2` returns the same evidence for future answer generation.

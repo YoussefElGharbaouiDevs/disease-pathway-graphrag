@@ -331,3 +331,22 @@ Completed on **20 November 2026**:
 - Saved the [evaluation protocol](evaluation/v1/README.md) and [readable development review sheet](docs/evaluation_development_v1.md), and linked them from the README.
 
 This is a prospectively reserved question-level evaluation within a familiar corpus. The assistant authored both sets, some source contexts overlap, and supervisor review remains pending; it is not a blind external or clinical benchmark. Step 2 is complete as dataset and rubric preparation. An end-to-end scorer and development-only configuration comparison remain subsequent work. The live index and Neo4j were not changed, and no commit or push was performed.
+
+## 26 Corpus reconciled and one shared paper retriever connected
+
+Implemented on **20 November 2026** (revised step 1). Codex completed the verified backup of untracked data (611 files, all SHA-256 matches) and the local checkpoint commit `89b81b6`, and created the project `.venv`; the pinned dependencies were installed in it (Python 3.14.5, `torch 2.12.1+cpu`, `sentence-transformers 5.5.0`, `pip check` clean). The remaining work was implemented as follows.
+
+- Copied every input pinned by evaluation v1 byte-for-byte to `evaluation/v1/pinned_inputs/` and verified all five hashes **before** any edit. Marked `/evaluation/v1/**` as `-text`, because the v1 hashes cover CRLF working files that Git previously stored as LF.
+- Added one eligibility policy with explicit `local` / `public` profiles, used by both the page and structured pipelines. File existence no longer makes a source eligible; unknown statuses are rejected.
+- Replaced the stale register `processing_status` with per-stage state derived from artifacts, and added a versioned corpus inventory. S016/S018 and the Jensen supplements now report their actual stages. No source identity field changed.
+- Built the **provisional structure-240 index** (16 papers, 200 pages, 780 chunks) with current corrections, alongside the superseded 320-word index. All 28 `prepared_element` anchors resolve.
+- Mapped all **27 reviewed claims** to index elements without editing them: 24 exact, 2 whitespace-normalized, 1 multi-element.
+- Added the shared hybrid retriever (BM25 + pinned MiniLM, RRF k = 60, top 50 per ranker, 5 passages / 4,096 reference tokens) with an explicit lexical diagnostic mode and no silent fallback. Connected it to the answer path and explorer. Text search now covers every eligible paper; results appear only as labelled unreviewed candidate passages, never on arrows, and are deduplicated against reviewed claims.
+- Added a development-only runner reporting retrieved, deterministically supplied and combined evidence separately.
+- Created evaluation **v1.1** with an amendment record. Questions, evidence and rubric are identical to v1; it is not a fresh holdout. v1 validates from its snapshot and v1.1 from the corrected inputs, with zero queries executed.
+- **63 tests passed** in a Linux Python 3.14 mirror (41 existing, 22 new), using a fake graph client and a stub dense encoder. The live Windows acceptance run followed:
+  - **63/63 tests passed** in the project `.venv`. Neo4j started with no recovery messages, and a read-only check confirmed **681 diagnoses, 4,014 associations and 1,171 trajectories**.
+  - The explorer loaded the pinned MiniLM once and ran in **hybrid** mode over 16 papers. For COPD it returned five labelled unreviewed candidate passages, including pages outside the claim-backed set (S015 p. 4 and 8, S004 p. 9, S012 p. 3), while the I70 → J44 arrow panel showed only the Jensen pair and the reviewed smoking claim.
+  - **Development baseline** (provisional structure-240 hybrid, development split only, saved under `.local/evaluation_runs/development_20261120T232421Z/`): corpus quote integrity **23/24**; retrieved strict **7/16**; retrieved collective **7/16**; supplied by claim selection **3/16**; combined **11/16**; four boundary cases not scored. The one non-intact quote (DEV09, 936 characters) is longer than a 240-word window and is split across two chunks. These figures use a different question set and scorer from the historical 17/23 and are not comparable with it.
+
+Found, not fixed: the explorer's question template pulls an "Author’s contributions" section, and backmatter detection misses the curly-apostrophe form. No tuning, reserved-split use, Neo4j change, new claim or LLM call was made. See [step 1](docs/step1_shared_retriever.md).

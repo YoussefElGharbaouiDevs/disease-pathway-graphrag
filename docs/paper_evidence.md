@@ -31,7 +31,7 @@ python src/graph/local_neo4j.py start
 The Jensen graph must already be imported. Then run these in order:
 
 ```powershell
-python src/extraction/extract_papers.py
+python src/extraction/extract_papers.py --profile public
 python src/extraction/prepare_evidence.py
 python src/graph/import_evidence.py
 ```
@@ -39,13 +39,15 @@ python src/graph/import_evidence.py
 Ask a question using a known diagnosis name or an explicit code:
 
 ```powershell
-python src/retrieval/answer.py "What could contribute to COPD?"
-python src/retrieval/answer.py "What mechanisms are discussed for breast cancer?" --code C50 --direction backward
-python src/retrieval/answer.py "What could contribute to obesity?" --code E66 --direction backward
-python src/retrieval/answer.py "What might explain chronic kidney disease?" --code N18 --direction backward
+python src/retrieval/answer.py "What could contribute to COPD?" --profile local
+python src/retrieval/answer.py "What mechanisms are discussed for breast cancer?" --code C50 --direction backward --profile local
+python src/retrieval/answer.py "What could contribute to obesity?" --code E66 --direction backward --profile local
+python src/retrieval/answer.py "What might explain chronic kidney disease?" --code N18 --direction backward --profile local
 ```
 
-Use `--depth 1`, `2` or `3` and `--limit 1` through `10` to bound graph results. `--json` returns the complete evidence packet, including exact supporting quotations and unreviewed search leads. An ambiguous diagnosis produces a request to select `--code`; the prototype does not guess a clinical diagnosis.
+Since step 1, `extract_papers.py` requires an explicit eligibility profile; `--profile public` reproduces the 14-paper Neo4j page corpus, while `--profile local` would add S016 and S018 and change the Neo4j import. Answers search the structured index through the shared paper retriever (`--mode hybrid` by default, `--mode bm25_diagnostic` for lexical only); retrieved passages are reported as unreviewed candidates. See [step 1](step1_shared_retriever.md).
+
+Use `--depth 1`, `2` or `3` and `--limit 1` through `10` to bound graph results. `--json` returns the complete evidence packet, including exact supporting quotations and unreviewed candidate passages. An ambiguous diagnosis produces a request to select `--code`; the prototype does not guess a clinical diagnosis.
 
 The question parser recognizes a small set of aliases and stored diagnosis names. This is not general-purpose language understanding or patient-specific prediction. A model provider remains to be selected/configured if free-form LLM synthesis is added.
 
