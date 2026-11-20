@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "suite": "disease_pathway_evaluation_v1.1",
+  "created": "2026-11-20",
+  "status": "frozen_unscored_metadata_revision",
+  "successor_of": {
+    "manifest": "evaluation/v1/manifest.json",
+    "manifest_sha256": "36ea2a5b0da60c897e45eab3178ac0f699e2cb10d6c9fc238fa9110024d27fbc"
+  },
+  "holdout_note": "Questions, gold evidence and rubric are byte-identical to v1. This revision only re-pins corrected project inputs after the source-register and builder changes of step 1. It is not a fresh holdout and inherits every v1 limitation: assistant-authored, prospective question-level holdout within a familiar corpus, supervisor and clinical review pending.",
+  "hash_policy": {
+    "files_and_inputs": "sha256 over file bytes after converting CRLF to LF, so hashes hold on any Git checkout",
+    "ressources/sources.json#identity": "sha256 of canonical JSON (sort_keys, UTF-8) of the per-source fields source_id, status, file, sha256, doi, title; derived processing state is excluded because it changes whenever an index is built"
+  },
+  "eligibility_profile": "local",
+  "files": {
+    "evaluation/v1/development.json": "f8ee0f3a7434322187d67c89b04678c5254b407cabd244f0c4a20995432acfc8",
+    "evaluation/v1/reserved_final.json": "e52689226c511f7a044b3ae994ac73445e112f5aff9a0fd9277603488ddd71a7",
+    "evaluation/v1/rubric.json": "583e32da112d39a087e8e10c0d0b216026643b9369bb02b5dcb983253a31e532"
+  },
+  "project_inputs": {
+    "tracked": {
+      "ressources/sources.json#identity": "447683e38b1464a10b7b268c6c190b35e1d5d64acb5730bc5fa5e138ef83a917",
+      "ressources/evidence/structure_corrections.json": "905883da84b9e817a8c3d68ae54dcdd44b1aec89b39d6a495c02dd0124613129",
+      "ressources/evidence/claims.json": "30518c1178242ef6a4b2126e39179fb0ff21100c149e845a86bbb028314bf004",
+      "docs/project_scope.md": "dacb69ac5cbaffac8d7bb65e16118dd27b36e0ff064622781120aa1b2d3f2f98",
+      "src/retrieval/build_paper_index.py": "a09b645ec0e8bc701e3cc68cb495161576f79657d58e3cdb263b09b4def73d0a",
+      "src/extraction/extract_structured_papers.py": "853c27dd34c05301b99a9e7a67d4a67d6f67cf738bb2ac865d980d1eaa5485ea",
+      "src/extraction/eligibility.py": "d356f618a8e0cbba5721612001fb328f4a7e2dec01c3914127a0c2ea8af8f470"
+    },
+    "local_generated": {
+      "data/reviewed/paper_claims.jsonl": "17d9eef5ac4ed5e5e184e5c3bbec9bf1adacbc8b7c7345f080a4cbd1ca39441d"
+    }
+  },
+  "amendment": "evaluation/v1_1/amendment.json",
+  "counts": {
+    "development": {
+      "cases": 20,
+      "supported": 16,
+      "boundary_cases": 4,
+      "evidence_units": 24,
+      "source_ids": [
+        "S001",
+        "S002",
+        "S004",
+        "S006",
+        "S008",
+        "S009",
+        "S011",
+        "S013",
+        "S015",
+        "S017"
+      ]
+    },
+    "reserved_final": {
+      "cases": 20,
+      "supported": 16,
+      "boundary_cases": 4,
+      "evidence_units": 21,
+      "source_ids": [
+        "S002",
+        "S003",
+        "S005",
+        "S007",
+        "S008",
+        "S009",
+        "S011",
+        "S012",
+        "S015",
+        "S016",
+        "S017",
+        "S018"
+      ]
+    }
+  },
+  "retrieval_runs": 0,
+  "final_configuration_released": false
+}

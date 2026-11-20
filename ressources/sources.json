@@ -9,12 +9,33 @@
       "status": "available",
       "file": "ressources/annurev-biodatasci-110123-041001.pdf",
       "sha256": "27a82d39907c10d7c31c92b6909e31c06770ee5f8e9aec1ec660629dca9534fa",
-      "processing_status": "page_text_extracted",
       "review_status": "not_reviewed_for_graph",
       "license": "CC BY 4.0",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "changes": "None; original PDF bytes preserved.",
-      "extracted_pdf_pages": 26
+      "processing": {
+        "page_extraction": {
+          "state": "done",
+          "pages": 26
+        },
+        "structured_extraction": {
+          "state": "done",
+          "pages": 26,
+          "parser_version": "2.1"
+        },
+        "structured_index": [
+          "data/extracted/paper_index.sqlite",
+          "data/extracted/paper_index_structure240.sqlite"
+        ],
+        "neo4j_import": {
+          "state": "pages_imported",
+          "pages": 26
+        },
+        "claim_review": {
+          "checked_claims": 0,
+          "review": "none"
+        }
+      }
     },
     {
       "source_id": "S002",
@@ -25,15 +46,32 @@
       "status": "available",
       "file": "ressources/s12889-024-17890-7.pdf",
       "sha256": "917dc9d501a52ce07ea9f14053c36283d3330f229dd21d99f907d7a4e9067121",
-      "processing_status": "page_text_extracted",
       "review_status": "not_reviewed_for_graph",
       "license": "CC BY 4.0",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "changes": "None; original PDF bytes preserved.",
-      "extracted_pdf_pages": 11,
-      "evidence_processing": {
-        "selected_claims": 1,
-        "review_status": "selected_passages_checked_by_assistant_clinical_unreviewed"
+      "processing": {
+        "page_extraction": {
+          "state": "done",
+          "pages": 11
+        },
+        "structured_extraction": {
+          "state": "done",
+          "pages": 11,
+          "parser_version": "2.1"
+        },
+        "structured_index": [
+          "data/extracted/paper_index.sqlite",
+          "data/extracted/paper_index_structure240.sqlite"
+        ],
+        "neo4j_import": {
+          "state": "pages_imported",
+          "pages": 11
+        },
+        "claim_review": {
+          "checked_claims": 1,
+          "review": "assistant_checked_clinical_unreviewed"
+        }
       }
     },
     {
@@ -45,12 +83,33 @@
       "status": "available",
       "file": "ressources/1-s2.0-S1386505624001291-main.pdf",
       "sha256": "a97cc9e5dc64fb7ca4fc168c5a99aede4e88db7c292f8aa213784c186705b16a",
-      "processing_status": "page_text_extracted",
       "review_status": "not_reviewed_for_graph",
       "license": "CC BY-NC 4.0",
       "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "changes": "None; original PDF bytes preserved.",
-      "extracted_pdf_pages": 8
+      "processing": {
+        "page_extraction": {
+          "state": "done",
+          "pages": 8
+        },
+        "structured_extraction": {
+          "state": "done",
+          "pages": 8,
+          "parser_version": "2.1"
+        },
+        "structured_index": [
+          "data/extracted/paper_index.sqlite",
+          "data/extracted/paper_index_structure240.sqlite"
+        ],
+        "neo4j_import": {
+          "state": "pages_imported",
+          "pages": 8
+        },
+        "claim_review": {
+          "checked_claims": 0,
+          "review": "none"
+        }
+      }
     },
     {
       "source_id": "S004",
@@ -61,15 +120,32 @@
       "status": "available",
       "file": "ressources/12916_2022_Article_2384.pdf",
       "sha256": "6e429cb08a6b728923cf052a7a0922d93603fb5bf77e30768439bf2e2f9d64da",
-      "processing_status": "page_text_extracted",
       "review_status": "not_reviewed_for_graph",
       "license": "CC BY 4.0",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "changes": "None; original PDF bytes preserved.",
-      "extracted_pdf_pages": 13,
-      "evidence_processing": {
-        "selected_claims": 2,
-        "review_status": "selected_passages_checked_by_assistant_clinical_unreviewed"
+      "processing": {
+        "page_extraction": {
+          "state": "done",
+          "pages": 13
+        },
+        "structured_extraction": {
+          "state": "done",
+          "pages": 13,
+          "parser_version": "2.1"
+        },
+        "structured_index": [
+          "data/extracted/paper_index.sqlite",
+          "data/extracted/paper_index_structure240.sqlite"
+        ],
+        "neo4j_import": {
+          "state": "pages_imported",
+          "pages": 13
+        },
+        "claim_review": {
+          "checked_claims": 2,
+          "review": "assistant_checked_clinical_unreviewed"
+        }
       }
     },
     {
@@ -81,12 +157,33 @@
       "status": "available",
       "file": "ressources/fbinf-03-1112113.pdf",
       "sha256": "60a77e28c533a903676ff7f7523f3aff321c086890f7661f7fbbb7ae0a2bb4c0",
-      "processing_status": "page_text_extracted",
       "review_status": "not_reviewed_for_graph",
       "license": "CC BY",
       "license_url": "https://www.frontiersin.org/journals/bioinformatics/articles/10.3389/fbinf.2023.1112113/full",
       "changes": "None; original PDF bytes preserved.",
-      "extracted_pdf_pages": 5
+      "processing": {
+        "page_extraction": {
+          "state": "done",
+          "pages": 5
+        },
+        "structured_extraction": {
+          "state": "done",
+          "pages": 5,
+          "parser_version": "2.1"
+        },
+        "structured_index": [
+          "data/extracted/paper_index.sqlite",
+          "data/extracted/paper_index_structure240.sqlite"
+        ],
+        "neo4j_import": {
+          "state": "pages_imported",
+          "pages": 5
+        },
+        "claim_review": {
+          "checked_claims": 0,
+          "review": "none"
+        }
+      }
     },
     {
       "source_id": "S006",
@@ -96,7 +193,6 @@
       "pmcid": "PMC4090719",
       "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/24959948/",
       "origin": "pubmed_expansion",
-      "processing_status": "page_text_extracted",
       "review_status": "not_reviewed_for_graph",
       "screening_notes": "PubMed abstract and relevant full-text sections screened; both supplementary workbooks retrieved and structurally checked.",
       "status": "available",
@@ -107,10 +203,28 @@
       "license": "CC BY 3.0",
       "license_url": "https://creativecommons.org/licenses/by/3.0/",
       "changes": "None; original PDF bytes preserved.",
-      "extracted_pdf_pages": 10,
-      "evidence_processing": {
-        "selected_claims": 4,
-        "review_status": "selected_passages_checked_by_assistant_clinical_unreviewed"
+      "processing": {
+        "page_extraction": {
+          "state": "done",
+          "pages": 10
+        },
+        "structured_extraction": {
+          "state": "done",
+          "pages": 10,
+          "parser_version": "2.1"
+        },
+        "structured_index": [
+          "data/extracted/paper_index.sqlite",
+          "data/extracted/paper_index_structure240.sqlite"
+        ],
+        "neo4j_import": {
+          "state": "pages_imported",
+          "pages": 10
+        },
+        "claim_review": {
+          "checked_claims": 4,
+          "review": "assistant_checked_clinical_unreviewed"
+        }
       }
     },
     {
@@ -121,7 +235,6 @@
       "pmcid": "PMC7532164",
       "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/33009368/",
       "origin": "pubmed_expansion",
-      "processing_status": "page_text_extracted",
       "review_status": "not_reviewed_for_graph",
       "screening_notes": "PubMed abstract screened; PMC full-text link identified.",
       "status": "available",
@@ -132,7 +245,29 @@
       "license": "CC BY 4.0",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "changes": "None; original PDF bytes preserved.",
-      "extracted_pdf_pages": 10
+      "processing": {
+        "page_extraction": {
+          "state": "done",
+          "pages": 10
+        },
+        "structured_extraction": {
+          "state": "done",
+          "pages": 10,
+          "parser_version": "2.1"
+        },
+        "structured_index": [
+          "data/extracted/paper_index.sqlite",
+          "data/extracted/paper_index_structure240.sqlite"
+        ],
+        "neo4j_import": {
+          "state": "pages_imported",
+          "pages": 10
+        },
+        "claim_review": {
+          "checked_claims": 0,
+          "review": "none"
+        }
+      }
     },
     {
       "source_id": "S008",
@@ -142,7 +277,6 @@
       "pmcid": "PMC10920888",
       "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/38454004/",
       "origin": "pubmed_expansion",
-      "processing_status": "page_text_extracted",
       "review_status": "not_reviewed_for_graph",
       "screening_notes": "PubMed abstract and relevant full-text methods, results and availability sections screened.",
       "status": "available",
@@ -153,7 +287,29 @@
       "license": "CC BY 4.0",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "changes": "None; original PDF bytes preserved.",
-      "extracted_pdf_pages": 12
+      "processing": {
+        "page_extraction": {
+          "state": "done",
+          "pages": 12
+        },
+        "structured_extraction": {
+          "state": "done",
+          "pages": 12,
+          "parser_version": "2.1"
+        },
+        "structured_index": [
+          "data/extracted/paper_index.sqlite",
+          "data/extracted/paper_index_structure240.sqlite"
+        ],
+        "neo4j_import": {
+          "state": "pages_imported",
+          "pages": 12
+        },
+        "claim_review": {
+          "checked_claims": 0,
+          "review": "none"
+        }
+      }
     },
     {
       "source_id": "S009",
@@ -163,7 +319,6 @@
       "pmcid": "PMC7063814",
       "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/32151252/",
       "origin": "pubmed_expansion",
-      "processing_status": "page_text_extracted",
       "review_status": "not_reviewed_for_graph",
       "screening_notes": "PubMed abstract screened; PMC full-text link identified.",
       "status": "available",
@@ -174,7 +329,29 @@
       "license": "CC BY 4.0",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "changes": "None; original PDF bytes preserved.",
-      "extracted_pdf_pages": 12
+      "processing": {
+        "page_extraction": {
+          "state": "done",
+          "pages": 12
+        },
+        "structured_extraction": {
+          "state": "done",
+          "pages": 12,
+          "parser_version": "2.1"
+        },
+        "structured_index": [
+          "data/extracted/paper_index.sqlite",
+          "data/extracted/paper_index_structure240.sqlite"
+        ],
+        "neo4j_import": {
+          "state": "pages_imported",
+          "pages": 12
+        },
+        "claim_review": {
+          "checked_claims": 0,
+          "review": "none"
+        }
+      }
     },
     {
       "source_id": "S010",
@@ -184,12 +361,27 @@
       "pmcid": "",
       "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/30591553/",
       "origin": "pubmed_expansion",
-      "processing_status": "not_extracted",
       "review_status": "not_reviewed_for_graph",
       "screening_notes": "PubMed abstract screened; publisher full-text link identified; no PMC identifier in the PubMed record.",
       "status": "pending_access",
       "file": null,
-      "access_note": "No accessible PDF retrieved from publisher or publicly indexed repository sources during this run."
+      "access_note": "No accessible PDF retrieved from publisher or publicly indexed repository sources during this run.",
+      "processing": {
+        "page_extraction": {
+          "state": "not_done"
+        },
+        "structured_extraction": {
+          "state": "not_done"
+        },
+        "structured_index": [],
+        "neo4j_import": {
+          "state": "not_imported"
+        },
+        "claim_review": {
+          "checked_claims": 0,
+          "review": "none"
+        }
+      }
     },
     {
       "source_id": "S011",
@@ -199,7 +391,6 @@
       "pmcid": "PMC9096057",
       "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/35578620/",
       "origin": "pubmed_expansion",
-      "processing_status": "page_text_extracted",
       "review_status": "not_reviewed_for_graph",
       "screening_notes": "PubMed abstract screened; PMC full-text link identified.",
       "status": "available",
@@ -210,10 +401,28 @@
       "license": "CC BY 4.0",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "changes": "None; original PDF bytes preserved.",
-      "extracted_pdf_pages": 10,
-      "evidence_processing": {
-        "selected_claims": 6,
-        "review_status": "selected_passages_checked_by_assistant_clinical_unreviewed"
+      "processing": {
+        "page_extraction": {
+          "state": "done",
+          "pages": 10
+        },
+        "structured_extraction": {
+          "state": "done",
+          "pages": 10,
+          "parser_version": "2.1"
+        },
+        "structured_index": [
+          "data/extracted/paper_index.sqlite",
+          "data/extracted/paper_index_structure240.sqlite"
+        ],
+        "neo4j_import": {
+          "state": "pages_imported",
+          "pages": 10
+        },
+        "claim_review": {
+          "checked_claims": 6,
+          "review": "assistant_checked_clinical_unreviewed"
+        }
       }
     },
     {
@@ -224,7 +433,6 @@
       "pmcid": "PMC10328310",
       "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/37418429/",
       "origin": "pubmed_expansion",
-      "processing_status": "page_text_extracted",
       "review_status": "not_reviewed_for_graph",
       "screening_notes": "PubMed abstract and relevant full-text results and validation sections screened.",
       "status": "available",
@@ -235,10 +443,28 @@
       "license": "CC BY",
       "license_url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0288237",
       "changes": "None; original PDF bytes preserved.",
-      "extracted_pdf_pages": 14,
-      "evidence_processing": {
-        "selected_claims": 5,
-        "review_status": "selected_passages_checked_by_assistant_clinical_unreviewed"
+      "processing": {
+        "page_extraction": {
+          "state": "done",
+          "pages": 14
+        },
+        "structured_extraction": {
+          "state": "done",
+          "pages": 14,
+          "parser_version": "2.1"
+        },
+        "structured_index": [
+          "data/extracted/paper_index.sqlite",
+          "data/extracted/paper_index_structure240.sqlite"
+        ],
+        "neo4j_import": {
+          "state": "pages_imported",
+          "pages": 14
+        },
+        "claim_review": {
+          "checked_claims": 5,
+          "review": "assistant_checked_clinical_unreviewed"
+        }
       }
     },
     {
@@ -249,7 +475,6 @@
       "pmcid": "PMC10590000",
       "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/37864216/",
       "origin": "pubmed_expansion",
-      "processing_status": "page_text_extracted",
       "review_status": "not_reviewed_for_graph",
       "screening_notes": "PubMed abstract and relevant full-text supplement descriptions screened; tables located but not yet downloaded or curated.",
       "status": "available",
@@ -260,10 +485,28 @@
       "license": "CC BY 4.0",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "changes": "None; original PDF bytes preserved.",
-      "extracted_pdf_pages": 13,
-      "evidence_processing": {
-        "selected_claims": 3,
-        "review_status": "selected_passages_checked_by_assistant_clinical_unreviewed"
+      "processing": {
+        "page_extraction": {
+          "state": "done",
+          "pages": 13
+        },
+        "structured_extraction": {
+          "state": "done",
+          "pages": 13,
+          "parser_version": "2.1"
+        },
+        "structured_index": [
+          "data/extracted/paper_index.sqlite",
+          "data/extracted/paper_index_structure240.sqlite"
+        ],
+        "neo4j_import": {
+          "state": "pages_imported",
+          "pages": 13
+        },
+        "claim_review": {
+          "checked_claims": 3,
+          "review": "assistant_checked_clinical_unreviewed"
+        }
       }
     },
     {
@@ -274,12 +517,27 @@
       "pmcid": "",
       "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/24603162/",
       "origin": "pubmed_expansion",
-      "processing_status": "not_extracted",
       "review_status": "not_reviewed_for_graph",
       "screening_notes": "PubMed abstract screened through the NCBI record; publisher full text remains to be obtained.",
       "status": "pending_access",
       "file": null,
-      "access_note": "No accessible PDF retrieved from publisher or publicly indexed repository sources during this run."
+      "access_note": "No accessible PDF retrieved from publisher or publicly indexed repository sources during this run.",
+      "processing": {
+        "page_extraction": {
+          "state": "not_done"
+        },
+        "structured_extraction": {
+          "state": "not_done"
+        },
+        "structured_index": [],
+        "neo4j_import": {
+          "state": "not_imported"
+        },
+        "claim_review": {
+          "checked_claims": 0,
+          "review": "none"
+        }
+      }
     },
     {
       "source_id": "S015",
@@ -289,7 +547,6 @@
       "pmcid": "PMC5463032",
       "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/28626830/",
       "origin": "pubmed_expansion",
-      "processing_status": "page_text_extracted",
       "review_status": "not_reviewed_for_graph",
       "screening_notes": "PubMed abstract screened; PMC full-text link identified.",
       "status": "available",
@@ -300,10 +557,28 @@
       "license": "CC BY 4.0",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "changes": "None; original PDF bytes preserved.",
-      "extracted_pdf_pages": 9,
-      "evidence_processing": {
-        "selected_claims": 5,
-        "review_status": "selected_passages_checked_by_assistant_clinical_unreviewed"
+      "processing": {
+        "page_extraction": {
+          "state": "done",
+          "pages": 9
+        },
+        "structured_extraction": {
+          "state": "done",
+          "pages": 9,
+          "parser_version": "2.1"
+        },
+        "structured_index": [
+          "data/extracted/paper_index.sqlite",
+          "data/extracted/paper_index_structure240.sqlite"
+        ],
+        "neo4j_import": {
+          "state": "pages_imported",
+          "pages": 9
+        },
+        "claim_review": {
+          "checked_claims": 5,
+          "review": "assistant_checked_clinical_unreviewed"
+        }
       }
     },
     {
@@ -314,7 +589,6 @@
       "pmcid": "",
       "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/28845751/",
       "origin": "pubmed_expansion",
-      "processing_status": "awaiting_structured_extraction",
       "review_status": "not_reviewed_for_graph",
       "screening_notes": "PubMed abstract screened; publisher full-text link identified; no PMC identifier in the PubMed record.",
       "status": "local_research",
@@ -322,7 +596,28 @@
       "sha256": "df1e58e0323bec4c6b378f88cdadd2e7bd545fd8fc169dfffad53550053ff38d",
       "pages": 13,
       "download_url": "https://ueaeprints.uea.ac.uk/id/eprint/64820/1/Published_manuscript.pdf",
-      "access_note": "Local research copy is excluded from the public repository. The PDF states personal use only and no other uses without permission."
+      "access_note": "Local research copy is excluded from the public repository. The PDF states personal use only and no other uses without permission.",
+      "processing": {
+        "page_extraction": {
+          "state": "not_done"
+        },
+        "structured_extraction": {
+          "state": "done",
+          "pages": 13,
+          "parser_version": "2.1"
+        },
+        "structured_index": [
+          "data/extracted/paper_index.sqlite",
+          "data/extracted/paper_index_structure240.sqlite"
+        ],
+        "neo4j_import": {
+          "state": "not_imported"
+        },
+        "claim_review": {
+          "checked_claims": 0,
+          "review": "none"
+        }
+      }
     },
     {
       "source_id": "S017",
@@ -332,7 +627,6 @@
       "pmcid": "PMC8102467",
       "pubmed_url": "https://pubmed.ncbi.nlm.nih.gov/33933205/",
       "origin": "pubmed_expansion",
-      "processing_status": "page_text_extracted",
       "review_status": "not_reviewed_for_graph",
       "screening_notes": "PubMed abstract screened; PMC full-text link identified.",
       "status": "available",
@@ -343,10 +637,28 @@
       "license": "CC BY 4.0",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "changes": "None; original PDF bytes preserved.",
-      "extracted_pdf_pages": 12,
-      "evidence_processing": {
-        "selected_claims": 1,
-        "review_status": "selected_passages_checked_by_assistant_clinical_unreviewed"
+      "processing": {
+        "page_extraction": {
+          "state": "done",
+          "pages": 12
+        },
+        "structured_extraction": {
+          "state": "done",
+          "pages": 12,
+          "parser_version": "2.1"
+        },
+        "structured_index": [
+          "data/extracted/paper_index.sqlite",
+          "data/extracted/paper_index_structure240.sqlite"
+        ],
+        "neo4j_import": {
+          "state": "pages_imported",
+          "pages": 12
+        },
+        "claim_review": {
+          "checked_claims": 1,
+          "review": "assistant_checked_clinical_unreviewed"
+        }
       }
     },
     {
@@ -359,8 +671,28 @@
       "sha256": "399156c72d15468c55791819eefc667a1cabd0a565d793f97540c5042326b123",
       "publication_url": "https://hdl.handle.net/10754/704088",
       "publication_type": "preprint",
-      "processing_status": "awaiting_structured_extraction",
-      "review_status": "not_reviewed_for_graph"
+      "review_status": "not_reviewed_for_graph",
+      "processing": {
+        "page_extraction": {
+          "state": "not_done"
+        },
+        "structured_extraction": {
+          "state": "done",
+          "pages": 22,
+          "parser_version": "2.1"
+        },
+        "structured_index": [
+          "data/extracted/paper_index.sqlite",
+          "data/extracted/paper_index_structure240.sqlite"
+        ],
+        "neo4j_import": {
+          "state": "not_imported"
+        },
+        "claim_review": {
+          "checked_claims": 0,
+          "review": "none"
+        }
+      }
     }
   ],
   "supplements": [
@@ -371,10 +703,13 @@
       "format": "Excel workbook distributed with .zip extension",
       "reported_records": 4014,
       "sha256": "9810a31099e6938db79f8ae823dc2381800dd565a40b567f7b15f93947c2e0d6",
-      "processing_status": "not_imported",
       "license": "CC BY 3.0",
       "license_url": "https://creativecommons.org/licenses/by/3.0/",
-      "changes": "None; original workbook bytes and publisher filename preserved."
+      "changes": "None; original workbook bytes and publisher filename preserved.",
+      "processing": {
+        "extraction": "extracted_not_reviewed_for_graph",
+        "neo4j_import": "imported_and_verified"
+      }
     },
     {
       "source_id": "S006",
@@ -383,10 +718,13 @@
       "format": "Excel workbook distributed with .zip extension",
       "reported_records": 1171,
       "sha256": "16678feddc22a4f8bfe7d3dce3b2947a660c90051c8341c77f7c283f74cabaf4",
-      "processing_status": "not_imported",
       "license": "CC BY 3.0",
       "license_url": "https://creativecommons.org/licenses/by/3.0/",
-      "changes": "None; original workbook bytes and publisher filename preserved."
+      "changes": "None; original workbook bytes and publisher filename preserved.",
+      "processing": {
+        "extraction": "extracted_not_reviewed_for_graph",
+        "neo4j_import": "imported_and_verified"
+      }
     }
   ]
 }

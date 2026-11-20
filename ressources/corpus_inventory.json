@@ -1,0 +1,168 @@
+{
+  "inventory_version": 1,
+  "register": "ressources/sources.json",
+  "register_sha256": "a94cfc711fa6a10110251ff17cf598a2489e69315c1d386605f958462e83ccb3",
+  "basis": "Derived from on-disk manifests and indexes. Neo4j contents come from the saved verified import report, not a live database query.",
+  "register_statuses": {
+    "S001": "available",
+    "S002": "available",
+    "S003": "available",
+    "S004": "available",
+    "S005": "available",
+    "S006": "available",
+    "S007": "available",
+    "S008": "available",
+    "S009": "available",
+    "S010": "pending_access",
+    "S011": "available",
+    "S012": "available",
+    "S013": "available",
+    "S014": "pending_access",
+    "S015": "available",
+    "S016": "local_research",
+    "S017": "available",
+    "S018": "local_research"
+  },
+  "page_text_extraction": {
+    "sources": [
+      "S001",
+      "S002",
+      "S003",
+      "S004",
+      "S005",
+      "S006",
+      "S007",
+      "S008",
+      "S009",
+      "S011",
+      "S012",
+      "S013",
+      "S015",
+      "S017"
+    ],
+    "pages": 165,
+    "profile": "unrecorded (extracted before profiles; available-only rule)"
+  },
+  "neo4j_paper_import": {
+    "sources": [
+      "S001",
+      "S002",
+      "S003",
+      "S004",
+      "S005",
+      "S006",
+      "S007",
+      "S008",
+      "S009",
+      "S011",
+      "S012",
+      "S013",
+      "S015",
+      "S017"
+    ],
+    "pages": 165,
+    "claims": 27,
+    "imported_at_utc": "2026-11-09T23:03:39.386110+00:00"
+  },
+  "structured_extraction": {
+    "sources": [
+      "S001",
+      "S002",
+      "S003",
+      "S004",
+      "S005",
+      "S006",
+      "S007",
+      "S008",
+      "S009",
+      "S011",
+      "S012",
+      "S013",
+      "S015",
+      "S016",
+      "S017",
+      "S018"
+    ],
+    "pages": 200
+  },
+  "structured_indexes": {
+    "data/extracted/paper_index.sqlite": {
+      "usable": true,
+      "size_words": 320,
+      "overlap_words": 64,
+      "eligibility_profile": "unrecorded (built before profiles)",
+      "corrections_sha256": null,
+      "builder_sha256": null,
+      "chunks": 706,
+      "file_sha256": "fc1b00239d1101679b5407dd976a80231a62d10e32c1458a48086b1a213df8ea",
+      "status": "superseded",
+      "sources": {
+        "S001": 26,
+        "S002": 11,
+        "S003": 8,
+        "S004": 13,
+        "S005": 5,
+        "S006": 10,
+        "S007": 10,
+        "S008": 12,
+        "S009": 12,
+        "S011": 10,
+        "S012": 14,
+        "S013": 13,
+        "S015": 9,
+        "S016": 13,
+        "S017": 12,
+        "S018": 22
+      },
+      "superseded_by": [
+        "data/extracted/paper_index_structure240.sqlite"
+      ],
+      "page_total": 200
+    },
+    "data/extracted/paper_index_structure240.sqlite": {
+      "usable": true,
+      "size_words": 240,
+      "overlap_words": 48,
+      "eligibility_profile": "local",
+      "corrections_sha256": "2210c3e52fce6a2d53a8809f7e4ee30e0b8464a2e8538e3aad02380a0cf5d032",
+      "builder_sha256": "a09b645ec0e8bc701e3cc68cb495161576f79657d58e3cdb263b09b4def73d0a",
+      "chunks": 780,
+      "file_sha256": "924f7772040bd23ff741e4ae597a7919aa943ef84f71af9837dd1d7a3d574b47",
+      "status": "provisional_baseline",
+      "sources": {
+        "S001": 26,
+        "S002": 11,
+        "S003": 8,
+        "S004": 13,
+        "S005": 5,
+        "S006": 10,
+        "S007": 10,
+        "S008": 12,
+        "S009": 12,
+        "S011": 10,
+        "S012": 14,
+        "S013": 13,
+        "S015": 9,
+        "S016": 13,
+        "S017": 12,
+        "S018": 22
+      },
+      "supersedes": "data/extracted/paper_index.sqlite (320-word windows, built before the S016 correction and profiles)",
+      "page_total": 200
+    },
+    "data/extracted/tmp5fnwzxyy.sqlite": {
+      "usable": false,
+      "reason": "no manifest or tables (empty/temporary file)"
+    }
+  },
+  "claim_review": {
+    "S002": 1,
+    "S004": 2,
+    "S006": 4,
+    "S011": 6,
+    "S012": 5,
+    "S013": 3,
+    "S015": 5,
+    "S017": 1
+  }
+}

@@ -19,7 +19,7 @@ class StructuredPaperTests(unittest.TestCase):
     def setUpClass(cls):
         cls.directory = tempfile.TemporaryDirectory()
         cls.path = Path(cls.directory.name) / "index.sqlite"
-        cls.records, cls.missing = builder.corpus()
+        cls.records, cls.missing = builder.corpus(profile="local")
         cls.manifest = builder.create_database(cls.path, cls.records, 640, cls.missing)
         with closing(sqlite3.connect(cls.path)) as db:
             cls.elements = {key: json.loads(payload) for key, payload in db.execute("SELECT * FROM elements")}
@@ -127,7 +127,7 @@ class StructuredPaperTests(unittest.TestCase):
             with patch.object(builder, "corpus", return_value=([], [])):
                 with patch.object(builder, "create_database", side_effect=RuntimeError("injected failure")):
                     with self.assertRaisesRegex(RuntimeError, "injected failure"):
-                        builder.build(640, root)
+                        builder.build(640, root, profile="local")
             self.assertEqual(target.read_bytes(), b"previous-index")
             self.assertEqual(list(target.parent.iterdir()), [target])
 

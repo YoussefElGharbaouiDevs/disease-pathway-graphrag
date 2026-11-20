@@ -1,4 +1,16 @@
-"""Validate frozen cases and source anchors without running any evaluation query."""
+"""Validate frozen cases and source anchors without running any evaluation query.
+
+Two manifests are supported:
+
+* v1   — the original frozen manifest. Its pinned project inputs are checked against the
+         byte-for-byte snapshot in evaluation/v1/pinned_inputs/, so v1 stays verifiable after
+         the corrected register was written. Hashes are over raw bytes (the original CRLF files).
+* v1.1 — the successor manifest. Same questions, evidence and rubric; re-pins corrected
+         inputs. Hashes are over content with CRLF normalized to LF, so they hold on any checkout.
+
+`--hashes-only` checks the manifests without the local PDF corpus (e.g. on a fresh clone).
+"""
+import argparse
 from collections import Counter
 import hashlib
 import json
@@ -12,9 +24,28 @@ from benchmark_chunks import QUESTIONS
 from benchmark_structured_papers import LAYOUT_QUESTIONS
 from suite import SUITE, file_hash
 
+MANIFESTS = {"v1": SUITE / "manifest.json", "v1.1": ROOT / "evaluation/v1_1/manifest.json"}
+PINNED_SNAPSHOT = SUITE / "pinned_inputs"
+REGISTER_IDENTITY = "ressources/sources.json#identity"
+IDENTITY_FIELDS = ("source_id", "status", "file", "sha256", "doi", "title")
+# The suite's evidence spans papers that only the local profile includes (S016, S018).
+SUITE_PROFILE = "local"
+
 
 def text_hash(text):
     return hashlib.sha256(text.encode()).hexdigest()
+
+
+def lf_hash(path):
+    """Line-ending-independent content hash used by v1.1."""
+    return hashlib.sha256(Path(path).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+
+
+def register_identity_hash(path):
+    """Hash only what defines the corpus, not derived processing state that changes with every build."""
+    register = json.loads(Path(path).read_text(encoding="utf-8"))
+    identity = [{field: source.get(field) for field in IDENTITY_FIELDS} for source in register["sources"]]
+    return hashlib.sha256(json.dumps(identity, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()
 
 
 def validate_shapes(payloads):
@@ -65,31 +96,73 @@ def validate_shapes(payloads):
         raise ValueError("Identical gold evidence crosses the split")
 
 
-def validate(directory=SUITE):
-    directory = Path(directory)
-    manifest = json.loads((directory / "manifest.json").read_text(encoding="utf-8"))
+def check_v1_hashes():
+    """Original manifest: raw-byte hashes; project inputs read from the pinned snapshot."""
+    manifest = json.loads(MANIFESTS["v1"].read_text(encoding="utf-8"))
     for filename, expected in manifest["files"].items():
-        if file_hash(directory / filename) != expected:
+        if file_hash(SUITE / filename) != expected:
             raise ValueError("Frozen file changed: " + filename)
     for filename, expected in manifest["project_inputs"].items():
-        if file_hash(ROOT / filename) != expected:
+        snapshot = PINNED_SNAPSHOT / filename
+        if not snapshot.is_file() or file_hash(snapshot) != expected:
+            raise ValueError("Pinned v1 input snapshot missing or changed: " + filename)
+    return {split: SUITE / (split + ".json") for split in ("development", "reserved_final")}, \
+        PINNED_SNAPSHOT / "data/reviewed/paper_claims.jsonl", []
+
+
+def check_v11_hashes(require_local=True):
+    manifest = json.loads(MANIFESTS["v1.1"].read_text(encoding="utf-8"))
+    v1 = json.loads(MANIFESTS["v1"].read_text(encoding="utf-8"))
+    for filename, expected in manifest["files"].items():
+        if lf_hash(ROOT / filename) != expected:
+            raise ValueError("Frozen file changed: " + filename)
+    # Questions, evidence and rubric must stay identical to v1 (same bytes on the original checkout).
+    for filename in v1["files"]:
+        if (ROOT / "evaluation/v1" / filename).as_posix() not in {(ROOT / f).as_posix() for f in manifest["files"]}:
+            raise ValueError("Successor omits a v1 file: " + filename)
+    for filename, expected in manifest["project_inputs"]["tracked"].items():
+        actual = register_identity_hash(ROOT / "ressources/sources.json") if filename == REGISTER_IDENTITY \
+            else lf_hash(ROOT / filename)
+        if actual != expected:
             raise ValueError("Pinned project input changed: " + filename)
-    payloads = {split: json.loads((directory / (split + ".json")).read_text(encoding="utf-8"))
-                for split in ("development", "reserved_final")}
+    missing = []
+    for filename, expected in manifest["project_inputs"]["local_generated"].items():
+        path = ROOT / filename
+        if not path.is_file():
+            missing.append(filename)
+        elif lf_hash(path) != expected:
+            raise ValueError("Pinned local input changed: " + filename)
+    if missing and require_local:
+        raise ValueError("Local generated inputs missing: " + ", ".join(missing))
+    return {split: ROOT / f"evaluation/v1/{split}.json" for split in ("development", "reserved_final")}, \
+        ROOT / "data/reviewed/paper_claims.jsonl", missing
+
+
+def validate(version="v1.1", hashes_only=False):
+    if version not in MANIFESTS:
+        raise ValueError("Unknown evaluation version")
+    if version == "v1":
+        files, claims_path, missing = check_v1_hashes()
+    else:
+        files, claims_path, missing = check_v11_hashes(require_local=not hashes_only)
+    payloads = {split: json.loads(path.read_text(encoding="utf-8")) for split, path in files.items()}
     validate_shapes(payloads)
+    result = dict(version=version, queries_executed=0)
+    if hashes_only:
+        return dict(result, validation="hashes_and_shapes_passed", local_inputs_missing=missing,
+                    note="Source anchors not checked: requires the local PDF corpus.")
     legacy = {normalized(q) for q, _ in QUESTIONS} | {normalized(q) for q, *_ in LAYOUT_QUESTIONS}
-    records, missing = corpus()
+    records, unavailable = corpus(profile=SUITE_PROFILE)
     sources = {s["source_id"]: s for s, _, _, _ in records}
     elements = {e["element_id"]: e for _, _, es, _ in records for e in es}
-    claims = {c["claim_id"]: c for c in map(json.loads,
-        (ROOT / "data/reviewed/paper_claims.jsonl").read_text(encoding="utf-8").splitlines())}
+    claims = {c["claim_id"]: c for c in map(json.loads, claims_path.read_text(encoding="utf-8").splitlines())}
     summary = {}
     for split, data in payloads.items():
         for c in data["cases"]:
             if normalized(c["question"]) in legacy:
                 raise ValueError("Exact legacy question reused")
             fixture = c.get("input_fixture", {})
-            if fixture.get("expected_unavailable_fulltext") and fixture["requested_source"] not in missing:
+            if fixture.get("expected_unavailable_fulltext") and fixture["requested_source"] not in unavailable:
                 raise ValueError("Unavailable-source premise no longer holds")
             if fixture.get("expected_unknown_source") and fixture["requested_source"] in sources:
                 raise ValueError("Unknown-source premise no longer holds")
@@ -120,8 +193,12 @@ def validate(directory=SUITE):
             task_types=dict(Counter(c["task_type"] for c in data["cases"])),
             source_ids=sorted({e["source_id"] for e in data["evidence"].values()}),
             evidence_units=len(data["evidence"]))
-    return dict(validation="passed", queries_executed=0, splits=summary)
+    return dict(result, validation="passed", splits=summary)
 
 
 if __name__ == "__main__":
-    print(json.dumps(validate(), indent=2))
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--version", choices=sorted(MANIFESTS), default="v1.1")
+    parser.add_argument("--hashes-only", action="store_true")
+    args = parser.parse_args()
+    print(json.dumps(validate(args.version, args.hashes_only), indent=2))

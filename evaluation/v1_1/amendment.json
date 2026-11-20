@@ -1,0 +1,240 @@
+{
+  "schema_version": 1,
+  "created": "2026-11-20",
+  "from": "evaluation/v1/manifest.json",
+  "to": "evaluation/v1_1/manifest.json",
+  "questions_evidence_rubric_changed": false,
+  "fresh_holdout": false,
+  "v1_preservation": "evaluation/v1/ files and hashes are unchanged. Every v1 project input was copied byte-for-byte to evaluation/v1/pinned_inputs/ and verified against the v1 manifest before any edit; v1 validates from that snapshot.",
+  "line_endings": "The v1 hashes were computed on CRLF working files, while .gitattributes stored .json/.md as LF in Git, so a fresh clone could not reproduce the hashed bytes. .gitattributes now marks /evaluation/v1/** as -text so Git stores exact bytes (the v1 files must be re-staged with --renormalize once). v1.1 hashes are computed after CRLF->LF normalization and are checkout-independent.",
+  "changed_inputs": [
+    {
+      "file": "ressources/sources.json",
+      "v1_sha256": "67178cfc1587e573120ce4b712f7b95b5fa5b45228adc50ebce3a423f6efe8e0",
+      "new_sha256_raw": "a94cfc711fa6a10110251ff17cf598a2489e69315c1d386605f958462e83ccb3",
+      "v1_1_pin": "ressources/sources.json#identity = 447683e38b1464a10b7b268c6c190b35e1d5d64acb5730bc5fa5e138ef83a917",
+      "reason": "The single processing_status field was stale (S016 and S018 read 'awaiting_structured_extraction' although both were structurally extracted and indexed; the Jensen supplements read 'not_imported' although imported into Neo4j). It is replaced by a per-stage 'processing' object derived from on-disk artifacts by src/extraction/corpus_inventory.py. extracted_pdf_pages and evidence_processing were folded into that object. No identity field changed: source IDs, statuses, files, PDF hashes, DOIs and titles are identical to v1.",
+      "source_field_changes": [
+        {
+          "source_id": "S001",
+          "removed_fields": [
+            "extracted_pdf_pages",
+            "processing_status"
+          ],
+          "added_fields": [
+            "processing"
+          ],
+          "previous_processing_status": "page_text_extracted"
+        },
+        {
+          "source_id": "S002",
+          "removed_fields": [
+            "evidence_processing",
+            "extracted_pdf_pages",
+            "processing_status"
+          ],
+          "added_fields": [
+            "processing"
+          ],
+          "previous_processing_status": "page_text_extracted"
+        },
+        {
+          "source_id": "S003",
+          "removed_fields": [
+            "extracted_pdf_pages",
+            "processing_status"
+          ],
+          "added_fields": [
+            "processing"
+          ],
+          "previous_processing_status": "page_text_extracted"
+        },
+        {
+          "source_id": "S004",
+          "removed_fields": [
+            "evidence_processing",
+            "extracted_pdf_pages",
+            "processing_status"
+          ],
+          "added_fields": [
+            "processing"
+          ],
+          "previous_processing_status": "page_text_extracted"
+        },
+        {
+          "source_id": "S005",
+          "removed_fields": [
+            "extracted_pdf_pages",
+            "processing_status"
+          ],
+          "added_fields": [
+            "processing"
+          ],
+          "previous_processing_status": "page_text_extracted"
+        },
+        {
+          "source_id": "S006",
+          "removed_fields": [
+            "evidence_processing",
+            "extracted_pdf_pages",
+            "processing_status"
+          ],
+          "added_fields": [
+            "processing"
+          ],
+          "previous_processing_status": "page_text_extracted"
+        },
+        {
+          "source_id": "S007",
+          "removed_fields": [
+            "extracted_pdf_pages",
+            "processing_status"
+          ],
+          "added_fields": [
+            "processing"
+          ],
+          "previous_processing_status": "page_text_extracted"
+        },
+        {
+          "source_id": "S008",
+          "removed_fields": [
+            "extracted_pdf_pages",
+            "processing_status"
+          ],
+          "added_fields": [
+            "processing"
+          ],
+          "previous_processing_status": "page_text_extracted"
+        },
+        {
+          "source_id": "S009",
+          "removed_fields": [
+            "extracted_pdf_pages",
+            "processing_status"
+          ],
+          "added_fields": [
+            "processing"
+          ],
+          "previous_processing_status": "page_text_extracted"
+        },
+        {
+          "source_id": "S010",
+          "removed_fields": [
+            "processing_status"
+          ],
+          "added_fields": [
+            "processing"
+          ],
+          "previous_processing_status": "not_extracted"
+        },
+        {
+          "source_id": "S011",
+          "removed_fields": [
+            "evidence_processing",
+            "extracted_pdf_pages",
+            "processing_status"
+          ],
+          "added_fields": [
+            "processing"
+          ],
+          "previous_processing_status": "page_text_extracted"
+        },
+        {
+          "source_id": "S012",
+          "removed_fields": [
+            "evidence_processing",
+            "extracted_pdf_pages",
+            "processing_status"
+          ],
+          "added_fields": [
+            "processing"
+          ],
+          "previous_processing_status": "page_text_extracted"
+        },
+        {
+          "source_id": "S013",
+          "removed_fields": [
+            "evidence_processing",
+            "extracted_pdf_pages",
+            "processing_status"
+          ],
+          "added_fields": [
+            "processing"
+          ],
+          "previous_processing_status": "page_text_extracted"
+        },
+        {
+          "source_id": "S014",
+          "removed_fields": [
+            "processing_status"
+          ],
+          "added_fields": [
+            "processing"
+          ],
+          "previous_processing_status": "not_extracted"
+        },
+        {
+          "source_id": "S015",
+          "removed_fields": [
+            "evidence_processing",
+            "extracted_pdf_pages",
+            "processing_status"
+          ],
+          "added_fields": [
+            "processing"
+          ],
+          "previous_processing_status": "page_text_extracted"
+        },
+        {
+          "source_id": "S016",
+          "removed_fields": [
+            "processing_status"
+          ],
+          "added_fields": [
+            "processing"
+          ],
+          "previous_processing_status": "awaiting_structured_extraction"
+        },
+        {
+          "source_id": "S017",
+          "removed_fields": [
+            "evidence_processing",
+            "extracted_pdf_pages",
+            "processing_status"
+          ],
+          "added_fields": [
+            "processing"
+          ],
+          "previous_processing_status": "page_text_extracted"
+        },
+        {
+          "source_id": "S018",
+          "removed_fields": [
+            "processing_status"
+          ],
+          "added_fields": [
+            "processing"
+          ],
+          "previous_processing_status": "awaiting_structured_extraction"
+        }
+      ],
+      "supplements": "processing_status replaced by processing {extraction, neo4j_import}"
+    },
+    {
+      "file": "src/retrieval/build_paper_index.py",
+      "v1_sha256": "c5264707504c4b5e8214fcdf1e4be7e8fe0bdb74c36949a05382224d7b5f5383",
+      "new_sha256_raw": "a09b645ec0e8bc701e3cc68cb495161576f79657d58e3cdb263b09b4def73d0a",
+      "reason": "corpus() and build() now require an explicit eligibility profile; build() accepts an explicit output path so a new index is written alongside the old one; the index manifest records the profile. Element preparation, cleaning and chunking logic are unchanged. All 28 prepared_element anchors still validate."
+    }
+  ],
+  "unchanged_inputs": {
+    "ressources/evidence/structure_corrections.json": "2210c3e52fce6a2d53a8809f7e4ee30e0b8464a2e8538e3aad02380a0cf5d032",
+    "data/reviewed/paper_claims.jsonl": "23b6a5cd1a8f4e594ee8130c0fbe5659803f73d5c4a1c3b2f59d0562f36317ed",
+    "docs/project_scope.md": "5190749b8109fd6e59d3cf01d3254570a9ac80175ffde3a66e7364ce462f175c"
+  },
+  "newly_pinned_inputs": {
+    "ressources/evidence/claims.json": "tracked source of the generated reviewed-claims file",
+    "src/extraction/extract_structured_papers.py": "loader now applies the shared eligibility policy",
+    "src/extraction/eligibility.py": "single deployment-profile eligibility policy"
+  }
+}

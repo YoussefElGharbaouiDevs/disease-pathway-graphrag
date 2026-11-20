@@ -36,7 +36,7 @@ def cached_model(name):
 
 
 def read_corpus():
-    sources, unavailable = load_sources()
+    sources, unavailable = load_sources(profile="local")
     corrections_path = ROOT / "ressources/evidence/structure_corrections.json"
     corrections = json.loads(corrections_path.read_text(encoding="utf-8"))
     records = []

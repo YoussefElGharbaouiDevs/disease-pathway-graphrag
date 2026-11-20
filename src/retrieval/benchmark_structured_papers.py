@@ -36,7 +36,7 @@ LAYOUT_QUESTIONS = [
 
 
 def main():
-    records, missing = corpus()
+    records, missing = corpus(profile="local")
     claims = {c["claim_id"]: c for c in
               map(json.loads, (ROOT / "data/reviewed/paper_claims.jsonl").read_text(encoding="utf-8").splitlines())}
     runs = {}

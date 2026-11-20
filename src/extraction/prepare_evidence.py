@@ -99,14 +99,7 @@ def prepare(root=ROOT):
         "output": output.relative_to(root).as_posix(), "output_sha256": sha(output),
     }
     (destination / "paper_claims_manifest.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
-    register_path = root / "ressources/sources.json"
-    register = json.loads(register_path.read_text(encoding="utf-8"))
-    counts = Counter(claim["source_id"] for claim in claims)
-    for source in register["sources"]:
-        if source["source_id"] in counts:
-            source["evidence_processing"] = {"selected_claims": counts[source["source_id"]],
-                "review_status": "selected_passages_checked_by_assistant_clinical_unreviewed"}
-    register_path.write_text(json.dumps(register, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    # The register is not mutated here; claim-review state is derived by corpus_inventory.py.
     print(json.dumps({key: report[key] for key in ("claim_count", "source_count", "types", "directly_qualified_relationship_count")}, indent=2))
     return report
 

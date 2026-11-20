@@ -11,6 +11,8 @@ import tempfile
 import pymupdf
 import pymupdf4llm
 
+from eligibility import PROFILES, select_sources
+
 ROOT = Path(__file__).resolve().parents[2]
 PARSER_VERSION = version("pymupdf4llm")
 
@@ -32,25 +34,14 @@ def atomic_json(path, value):
         temporary.unlink(missing_ok=True)
 
 
-def load_sources(root=ROOT):
-    sources = json.loads((root / "ressources/sources.json").read_text(encoding="utf-8"))["sources"]
-    available, missing = [], []
-    seen = set()
-    for source in sources:
-        if not source.get("file"):
-            missing.append(source["source_id"])
-            continue
-        path = root / source["file"]
-        if not path.is_file():
-            raise FileNotFoundError(path)
-        digest = sha(path)
-        if digest != source["sha256"]:
-            raise ValueError(f"Source changed: {source['source_id']}")
-        if digest in seen:
-            raise ValueError(f"Duplicate PDF registered: {source['source_id']}")
-        seen.add(digest)
-        available.append(source)
-    return available, missing
+def load_sources(root=ROOT, *, profile):
+    """Eligible sources for an explicit deployment profile, plus excluded source IDs.
+
+    Eligibility comes from the shared register policy; file existence alone is not enough.
+    """
+    sources = json.loads((Path(root) / "ressources/sources.json").read_text(encoding="utf-8"))["sources"]
+    available, excluded = select_sources(sources, profile, root)
+    return available, [item["source_id"] for item in excluded]
 
 
 def extract(source, root=ROOT):
@@ -103,13 +94,15 @@ def extract(source, root=ROOT):
 
 
 def main():
-    argparse.ArgumentParser(description=__doc__).parse_args()
-    sources, missing = load_sources()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--profile", required=True, choices=sorted(PROFILES))
+    args = parser.parse_args()
+    sources, missing = load_sources(profile=args.profile)
     for source in sources:
         result = extract(source)
         print(f"{source['source_id']}: {result['pages']} pages, "
               f"{len(result['tables'])} tables, {len(result['figures'])} figures", flush=True)
-    print(f"{len(sources)} local papers extracted. Full text unavailable for {', '.join(missing)}.")
+    print(f"{len(sources)} papers extracted for profile {args.profile}. Excluded: {', '.join(missing) or 'none'}.")
 
 
 if __name__ == "__main__":

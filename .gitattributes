@@ -6,3 +6,6 @@
 *.pdf binary
 *.docx binary
 *.zip binary
+
+# Frozen evaluation files are hash-pinned over their exact bytes; never convert line endings.
+/evaluation/v1/** -text

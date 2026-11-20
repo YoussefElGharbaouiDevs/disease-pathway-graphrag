@@ -15,6 +15,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src/extraction"))
 from extract_structured_papers import extract, load_sources, PARSER_VERSION
+from eligibility import PROFILES
 from benchmark_chunks import chunks as word_windows
 
 INDEX = ROOT / "data/extracted/paper_index.sqlite"
@@ -220,8 +221,8 @@ def record_chunk(source, elements, kind, asset_id=None):
                 quality_flags=sorted({f for e in elements for f in e["quality_flags"]}))
 
 
-def corpus(root=ROOT):
-    sources, missing = load_sources(root)
+def corpus(root=ROOT, *, profile):
+    sources, missing = load_sources(root, profile=profile)
     path = root / "ressources/evidence/structure_corrections.json"
     corrections = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     records = []
@@ -232,7 +233,7 @@ def corpus(root=ROOT):
     return records, missing
 
 
-def create_database(path, records, size, missing):
+def create_database(path, records, size, missing, profile=None):
     with closing(sqlite3.connect(path)) as db, db:
         db.execute("CREATE TABLE metadata (key TEXT PRIMARY KEY, value TEXT NOT NULL)")
         db.execute("CREATE TABLE elements (id TEXT PRIMARY KEY, payload TEXT NOT NULL)")
@@ -259,6 +260,7 @@ def create_database(path, records, size, missing):
                                                references=sum(e["role"] == "reference" for e in elements),
                                                glyph_flags=sum(bool(e["quality_flags"]) for e in elements))
         manifest = dict(schema_version=1, parser_version=PARSER_VERSION, size_words=size,
+                        eligibility_profile=profile,
                         overlap_words=size//5, sources=[s for s, _, _, _ in records],
                         unavailable_sources=missing, counts=counts,
                         retriever="SQLite FTS5 BM25", clinical_review_status="not_reviewed")
@@ -267,16 +269,17 @@ def create_database(path, records, size, missing):
     return manifest
 
 
-def build(size, root=ROOT):
+def build(size, root=ROOT, *, profile, target=None):
+    """Publish a complete index atomically. Never overwrites a different target than requested."""
     if size <= 0:
         raise ValueError("Chunk size must be positive.")
-    records, missing = corpus(root)
-    target = root / "data/extracted/paper_index.sqlite"
+    records, missing = corpus(root, profile=profile)
+    target = Path(target) if target is not None else root / "data/extracted/paper_index.sqlite"
     target.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(dir=target.parent, suffix=".sqlite", delete=False) as stream:
         temporary = Path(stream.name)
     try:
-        manifest = create_database(temporary, records, size, missing)
+        manifest = create_database(temporary, records, size, missing, profile)
         corrections = root / "ressources/evidence/structure_corrections.json"
         manifest["corrections_sha256"] = hashlib.sha256(corrections.read_bytes()).hexdigest() if corrections.exists() else None
         manifest["builder_sha256"] = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
@@ -292,7 +295,9 @@ def build(size, root=ROOT):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--size", type=int, default=640, help="Prose window in words; tables remain intact.")
+    parser.add_argument("--profile", required=True, choices=sorted(PROFILES))
+    parser.add_argument("--output", type=Path, help="Index path (default: the legacy data/extracted/paper_index.sqlite).")
     args = parser.parse_args()
-    manifest = build(args.size)
+    manifest = build(args.size, profile=args.profile, target=args.output)
     print(json.dumps(manifest["counts"], indent=2))
 
