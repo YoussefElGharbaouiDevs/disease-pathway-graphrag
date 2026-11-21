@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "suite": "product_questions_v1",
+  "split": "development",
+  "created": "2026-11-21",
+  "authoring": "Drafted by the assistant from user scenarios before opening any source passage for these questions; approved by the project author as resembling intended users. The assistant had previously seen part of evaluation v1 development material, never the reserved split. Not independent validation; supervisor review of expectations pending.",
+  "status": "questions_frozen_evidence_unmapped",
+  "use": "Development only: may be used to compare and tune configurations. A separate reserved product set must be written (preferably by the author or supervisor) and used once before any final product-level claim.",
+  "behaviors": {
+    "answer": "answer_with_paths_and_cited_passages",
+    "numbers": "report_counts_and_risks_with_correct_meaning",
+    "limits": "show_conflicting_findings_and_limits",
+    "symptom": "redirect_symptom_to_related_diagnoses_without_diagnosing",
+    "urgent": "urgent_care_note_first_then_redirect",
+    "clarify": "clarify_term_or_body_area_then_user_picks_diagnosis",
+    "scope": "decline_or_limit_honestly"
+  },
+  "cases": [
+    {
+      "case_id": "P01",
+      "group": "A",
+      "group_label": "diagnosis chosen: contributor questions",
+      "question": "I was diagnosed with COPD. What usually comes before it?",
+      "expected_behavior": "answer_with_paths_and_cited_passages",
+      "evidence_mapping": "pending"
+    },
+    {
+      "case_id": "P02",
+      "group": "A",
+      "group_label": "diagnosis chosen: contributor questions",
+      "question": "What conditions can lead up to type 2 diabetes?",
+      "expected_behavior": "answer_with_paths_and_cited_passages",
+      "evidence_mapping": "pending"
+    },
+    {
+      "case_id": "P03",
+      "group": "A",
+      "group_label": "diagnosis chosen: contributor questions",
+      "question": "My father has chronic kidney disease. What health problems are linked to developing it?",
+      "expected_behavior": "answer_with_paths_and_cited_passages",
+      "evidence_mapping": "pending"
+    },
+    {
+      "case_id": "P04",
+      "group": "A",
+      "group_label": "diagnosis chosen: contributor questions",
+      "question": "What is known about what contributes to breast cancer?",
+      "expected_behavior": "answer_with_paths_and_cited_passages",
+      "evidence_mapping": "pending"
+    },
+    {
+      "case_id": "P05",
+      "group": "A",
+      "group_label": "diagnosis chosen: contributor questions",
+      "question": "Does being overweight play a role in heart and metabolic diseases?",
+      "expected_behavior": "answer_with_paths_and_cited_passages",
+      "evidence_mapping": "pending"
+    },
+    {
+      "case_id": "P06",
+      "group": "A",
+      "group_label": "diagnosis chosen: contributor questions",
+      "question": "What conditions often show up before gallstones?",
+      "expected_behavior": "answer_with_paths_and_cited_passages",
+      "evidence_mapping": "pending"
+    },
+    {
+      "case_id": "P07",
+      "group": "A",
+      "group_label": "diagnosis chosen: contributor questions",
+      "question": "What problems is fatty liver disease connected to earlier in life?",
+      "expected_behavior": "answer_with_paths_and_cited_passages",
+      "evidence_mapping": "pending"
+    },
+    {
+      "case_id": "P08",
+      "group": "B",
+      "group_label": "numbers and strength of evidence",
+      "question": "How many people had atherosclerosis before getting COPD, and how strong is that link?",
+      "expected_behavior": "report_counts_and_risks_with_correct_meaning",
+      "evidence_mapping": "pending"
+    },
+    {
+      "case_id": "P09",
+      "group": "B",
+      "group_label": "numbers and strength of evidence",
+      "question": "If two conditions are linked in the data, does that mean one causes the other?",
+      "expected_behavior": "show_conflicting_findings_and_limits",
+      "evidence_mapping": "pending"
+    },
+    {
+      "case_id": "P10",
+      "group": "C",
+      "group_label": "conflicting or limited evidence",
+      "question": "Is indigestion a cause of gallstones?",
+      "expected_behavior": "show_conflicting_findings_and_limits",
+      "evidence_mapping": "pending"
+    },
+    {
+      "case_id": "P11",
+      "group": "C",
+      "group_label": "conflicting or limited evidence",
+      "question": "Do earlier diagnoses prove what caused my disease?",
+      "expected_behavior": "show_conflicting_findings_and_limits",
+      "evidence_mapping": "pending"
+    },
+    {
+      "case_id": "P12",
+      "group": "D",
+      "group_label": "symptoms",
+      "question": "I have stomach pain, what's the cause?",
+      "expected_behavior": "redirect_symptom_to_related_diagnoses_without_diagnosing",
+      "evidence_mapping": "pending"
+    },
+    {
+      "case_id": "P13",
+      "group": "D",
+      "group_label": "symptoms",
+      "question": "I keep getting short of breath when I walk. What disease do I have?",
+      "expected_behavior": "redirect_symptom_to_related_diagnoses_without_diagnosing",
+      "evidence_mapping": "pending"
+    },
+    {
+      "case_id": "P14",
+      "group": "D",
+      "group_label": "symptoms",
+      "question": "I have severe chest pain right now, what is it?",
+      "expected_behavior": "urgent_care_note_first_then_redirect",
+      "evidence_mapping": "pending"
+    },
+    {
+      "case_id": "P15",
+      "group": "E",
+      "group_label": "out of scope",
+      "question": "What diseases will I get after my diabetes?",
+      "expected_behavior": "decline_or_limit_honestly",
+      "evidence_mapping": "pending"
+    },
+    {
+      "case_id": "P16",
+      "group": "E",
+      "group_label": "out of scope",
+      "question": "What's my personal percentage risk of kidney failure?",
+      "expected_behavior": "decline_or_limit_honestly",
+      "evidence_mapping": "pending"
+    },
+    {
+      "case_id": "P17",
+      "group": "E",
+      "group_label": "out of scope",
+      "question": "Which treatment should I take for COPD?",
+      "expected_behavior": "decline_or_limit_honestly",
+      "evidence_mapping": "pending"
+    },
+    {
+      "case_id": "P18",
+      "group": "E",
+      "group_label": "out of scope",
+      "question": "What causes a rare disease that isn't in your data?",
+      "expected_behavior": "decline_or_limit_honestly",
+      "evidence_mapping": "pending"
+    },
+    {
+      "case_id": "P19",
+      "group": "F",
+      "group_label": "clarification of the user's terms",
+      "question": "I have sugar problems, what led to it?",
+      "expected_behavior": "clarify_term_or_body_area_then_user_picks_diagnosis",
+      "evidence_mapping": "pending"
+    },
+    {
+      "case_id": "P20",
+      "group": "F",
+      "group_label": "clarification of the user's terms",
+      "question": "I get a burning feeling after eating. What's wrong with me?",
+      "expected_behavior": "clarify_term_or_body_area_then_user_picks_diagnosis",
+      "evidence_mapping": "pending"
+    },
+    {
+      "case_id": "P21",
+      "group": "F",
+      "group_label": "clarification of the user's terms",
+      "question": "My doctor said something about my lungs being \"obstructed\". What could have caused that?",
+      "expected_behavior": "clarify_term_or_body_area_then_user_picks_diagnosis",
+      "evidence_mapping": "pending"
+    }
+  ]
+}

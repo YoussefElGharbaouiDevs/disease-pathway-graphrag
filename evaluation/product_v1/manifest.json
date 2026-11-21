@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "suite": "product_questions_v1",
+  "created": "2026-11-21",
+  "status": "questions_frozen_evidence_unmapped",
+  "hash_policy": "sha256 over file bytes after converting CRLF to LF",
+  "files": {
+    "evaluation/product_v1/questions.json": "51767c2b1f546ab8502c80c76ff48767cc8396c8a266632d2e72ef1baaf4318f"
+  },
+  "counts": {
+    "cases": 21,
+    "by_behavior": {
+      "answer": 7,
+      "numbers": 1,
+      "limits": 3,
+      "symptom": 2,
+      "urgent": 1,
+      "clarify": 3,
+      "scope": 4
+    }
+  },
+  "retrieval_runs": 0,
+  "change_policy": "Questions are frozen. Evidence mapping is added in a separate file; any question change requires a new version."
+}

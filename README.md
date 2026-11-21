@@ -56,6 +56,8 @@ Two Jensen supplementary workbooks provide 4,014 published directional diagnosis
 - [Development questions and expected answers](docs/evaluation_development_v1.md)
 - [Revised step 1 — Corpus reconciliation and the shared paper retriever](docs/step1_shared_retriever.md)
 - [Evaluation v1.1 — metadata revision of the frozen suite](evaluation/v1_1/README.md)
+- [Product decisions — user input, symptoms and safety](docs/product_decisions.md)
+- [Scoped diseases — the 681 selectable diagnoses](scoped_diseases.md)
 - [Completed project work](PROJECT_LOG.md)
 
 ## Development status

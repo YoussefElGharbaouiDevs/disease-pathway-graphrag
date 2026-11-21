@@ -350,3 +350,11 @@ Implemented on **20 November 2026** (revised step 1). Codex completed the verifi
   - **Development baseline** (provisional structure-240 hybrid, development split only, saved under `.local/evaluation_runs/development_20261120T232421Z/`): corpus quote integrity **23/24**; retrieved strict **7/16**; retrieved collective **7/16**; supplied by claim selection **3/16**; combined **11/16**; four boundary cases not scored. The one non-intact quote (DEV09, 936 characters) is longer than a 240-word window and is split across two chunks. These figures use a different question set and scorer from the historical 17/23 and are not comparable with it.
 
 Found, not fixed: the explorer's question template pulls an "Author’s contributions" section, and backmatter detection misses the curly-apostrophe form. No tuning, reserved-split use, Neo4j change, new claim or LLM call was made. See [step 1](docs/step1_shared_retriever.md).
+
+## 27 Product input decisions and product questions frozen
+
+On **21 November 2026**, recorded the author's [product decisions](docs/product_decisions.md): exploration starts from a selected diagnosis, with a featured row chosen by evidence coverage; symptom or lay-language input leads to at most two clarifying rounds over a reviewed lookup table and ends with the user choosing a diagnosis, never a model diagnosis; red-flag terms show an urgent-care message first; every answer carries a medical disclaimer. Iterative questioning until the model "knows" the user's condition was considered and rejected as a diagnostic symptom checker.
+
+Listed all [681 selectable diagnoses](scoped_diseases.md) with incoming/outgoing Jensen pair counts and reviewed-context counts; 14 diagnoses currently have reviewed paper context.
+
+Froze **21 product development questions** in `evaluation/product_v1/` (hash-pinned) covering contributor questions, numbers, conflicting evidence, symptoms, urgent symptoms, clarification of lay terms and out-of-scope requests. They were drafted by the assistant from user scenarios before opening any passage for them and approved by the author. Evidence mapping is pending; no retrieval run has used them. A separate reserved product set is still required before any final product-level claim.
