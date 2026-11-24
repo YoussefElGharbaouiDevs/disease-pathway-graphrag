@@ -1,0 +1,1048 @@
+{
+  "schema_version": "symptom-lookup-1",
+  "status": "draft_unreviewed",
+  "drafted_by": "Claude (assistant), 24 November 2026",
+  "approval_needed": [
+    "Project author: wording, areas, red-flag terms and messages",
+    "Clinical reviewer (to be designated with the supervisor): red-flag list and messages before any public use"
+  ],
+  "rules": {
+    "source": "docs/product_decisions.md sections 2 and 3",
+    "max_clarifying_rounds": 2,
+    "round_1": "Body area (or a name translation when the text matches a lay diagnosis name)",
+    "round_2": "Part of that area (subgroup)",
+    "result": "A list of graph diagnoses in that subgroup that the user picks from; never a likely diagnosis",
+    "ordering": "Diagnoses with reviewed paper context first, then by number of incoming registry pairs; diagnoses with no incoming pairs are listed last because nothing can be shown before them",
+    "icd10_blocks": "Ranges are WHO ICD-10 (2019) block boundaries at three-character level; only codes present in the Jensen graph are shown",
+    "matching": "Lower-case word or phrase match on the user's text; red flags are checked first, on every message"
+  },
+  "red_flags": [
+    {
+      "id": "chest",
+      "terms": [
+        "chest pain",
+        "chest pressure",
+        "chest tightness",
+        "pain in my chest",
+        "crushing chest"
+      ],
+      "message": "urgent_care"
+    },
+    {
+      "id": "breathing",
+      "terms": [
+        "can't breathe",
+        "cannot breathe",
+        "difficulty breathing",
+        "struggling to breathe",
+        "short of breath",
+        "shortness of breath",
+        "choking"
+      ],
+      "message": "urgent_care"
+    },
+    {
+      "id": "consciousness",
+      "terms": [
+        "fainted",
+        "fainting",
+        "passed out",
+        "unconscious",
+        "blacked out",
+        "collapsed"
+      ],
+      "message": "urgent_care"
+    },
+    {
+      "id": "severe_or_sudden_pain",
+      "terms": [
+        "severe pain",
+        "severe",
+        "sudden pain",
+        "suddenly",
+        "worst pain",
+        "unbearable",
+        "excruciating"
+      ],
+      "message": "urgent_care"
+    },
+    {
+      "id": "bleeding",
+      "terms": [
+        "bleeding",
+        "vomiting blood",
+        "coughing blood",
+        "coughing up blood",
+        "blood in my stool",
+        "black stool",
+        "heavy bleeding"
+      ],
+      "message": "urgent_care"
+    },
+    {
+      "id": "stroke_signs",
+      "terms": [
+        "face drooping",
+        "slurred speech",
+        "can't speak",
+        "one side weak",
+        "weakness on one side",
+        "numb on one side",
+        "sudden confusion"
+      ],
+      "message": "urgent_care"
+    },
+    {
+      "id": "seizure",
+      "terms": [
+        "seizure",
+        "fit",
+        "convulsion",
+        "convulsing"
+      ],
+      "message": "urgent_care"
+    },
+    {
+      "id": "self_harm",
+      "terms": [
+        "suicide",
+        "suicidal",
+        "kill myself",
+        "end my life",
+        "self-harm",
+        "hurt myself",
+        "don't want to live"
+      ],
+      "message": "crisis"
+    }
+  ],
+  "messages": {
+    "urgent_care": "What you describe can be urgent. If it is happening now, is severe or is getting worse, call your local emergency number or seek medical care now. This tool cannot assess symptoms.",
+    "crisis": "If you are thinking about harming yourself or ending your life, please contact your local emergency number or a crisis line now, or tell someone you trust. You do not have to face this alone.",
+    "no_match": "This tool explores diagnoses, not symptoms. Did a doctor give you a diagnosis name? Type it or pick it from the list. You can also choose a body area.",
+    "result_frame": "Conditions involving {area} in the registry. This is a list to explore, not a list of what you might have."
+  },
+  "name_translations": [
+    {
+      "id": "diabetes",
+      "terms": [
+        "diabetes",
+        "diabetic",
+        "sugar problem",
+        "sugar problems",
+        "high sugar",
+        "blood sugar"
+      ],
+      "codes": [
+        "E10",
+        "E11",
+        "E14"
+      ],
+      "question": "Do you mean diabetes? Type 1 or type 2, if your doctor told you?"
+    },
+    {
+      "id": "heart_attack",
+      "terms": [
+        "heart attack",
+        "myocardial infarction"
+      ],
+      "codes": [
+        "I21",
+        "I22",
+        "I25"
+      ],
+      "question": "Do you mean a heart attack, or long-term heart disease from narrowed arteries?"
+    },
+    {
+      "id": "stroke",
+      "terms": [
+        "stroke",
+        "brain attack",
+        "mini stroke",
+        "tia"
+      ],
+      "codes": [
+        "I63",
+        "I64",
+        "I61",
+        "G45"
+      ],
+      "question": "Do you mean a stroke? A doctor may have said it was caused by a clot, a bleed, or a mini-stroke (TIA)."
+    },
+    {
+      "id": "blood_pressure",
+      "terms": [
+        "high blood pressure",
+        "hypertension",
+        "blood pressure"
+      ],
+      "codes": [
+        "I10",
+        "I11",
+        "I12",
+        "I13"
+      ],
+      "question": "Do you mean high blood pressure?"
+    },
+    {
+      "id": "copd",
+      "terms": [
+        "copd",
+        "emphysema",
+        "chronic bronchitis",
+        "smoker's lung",
+        "smokers lung"
+      ],
+      "codes": [
+        "J44",
+        "J43",
+        "J42"
+      ],
+      "question": "Do you mean COPD (long-term lung disease such as emphysema or chronic bronchitis)?"
+    },
+    {
+      "id": "asthma",
+      "terms": [
+        "asthma"
+      ],
+      "codes": [
+        "J45"
+      ],
+      "question": "Do you mean asthma?"
+    },
+    {
+      "id": "heart_failure",
+      "terms": [
+        "heart failure",
+        "weak heart"
+      ],
+      "codes": [
+        "I50"
+      ],
+      "question": "Do you mean heart failure?"
+    },
+    {
+      "id": "kidney_failure",
+      "terms": [
+        "kidney failure",
+        "kidney disease",
+        "renal failure",
+        "weak kidneys"
+      ],
+      "codes": [
+        "N18",
+        "N17",
+        "N19"
+      ],
+      "question": "Do you mean long-term (chronic) or sudden (acute) kidney failure, if your doctor told you?"
+    },
+    {
+      "id": "liver",
+      "terms": [
+        "fatty liver",
+        "liver disease",
+        "cirrhosis"
+      ],
+      "codes": [
+        "K76",
+        "K74",
+        "K70"
+      ],
+      "question": "Do you mean fatty liver, cirrhosis, or liver disease linked to alcohol?"
+    },
+    {
+      "id": "gallstones",
+      "terms": [
+        "gallstones",
+        "gallstone",
+        "gall bladder"
+      ],
+      "codes": [
+        "K80",
+        "K81"
+      ],
+      "question": "Do you mean gallstones or an inflamed gallbladder?"
+    },
+    {
+      "id": "breast_cancer",
+      "terms": [
+        "breast cancer"
+      ],
+      "codes": [
+        "C50"
+      ],
+      "question": "Do you mean breast cancer?"
+    },
+    {
+      "id": "depression",
+      "terms": [
+        "depression",
+        "depressed"
+      ],
+      "codes": [
+        "F32",
+        "F33"
+      ],
+      "question": "Do you mean depression diagnosed by a doctor?"
+    },
+    {
+      "id": "dementia",
+      "terms": [
+        "dementia",
+        "alzheimer",
+        "alzheimer's"
+      ],
+      "codes": [
+        "F00",
+        "F01",
+        "F03",
+        "G30"
+      ],
+      "question": "Do you mean dementia or Alzheimer's disease?"
+    },
+    {
+      "id": "arthritis",
+      "terms": [
+        "arthritis",
+        "rheumatism",
+        "rheumatoid",
+        "osteoarthritis"
+      ],
+      "codes": [
+        "M05",
+        "M06",
+        "M15",
+        "M16",
+        "M17"
+      ],
+      "question": "Do you mean rheumatoid arthritis or wear-and-tear arthritis (osteoarthritis)?"
+    },
+    {
+      "id": "gout",
+      "terms": [
+        "gout"
+      ],
+      "codes": [
+        "M10"
+      ],
+      "question": "Do you mean gout?"
+    },
+    {
+      "id": "thyroid",
+      "terms": [
+        "thyroid",
+        "underactive thyroid",
+        "overactive thyroid"
+      ],
+      "codes": [
+        "E03",
+        "E05",
+        "E04"
+      ],
+      "question": "Do you mean an underactive or overactive thyroid?"
+    },
+    {
+      "id": "obesity",
+      "terms": [
+        "obesity",
+        "obese",
+        "overweight"
+      ],
+      "codes": [
+        "E66"
+      ],
+      "question": "Do you mean obesity as a diagnosis?"
+    },
+    {
+      "id": "epilepsy",
+      "terms": [
+        "epilepsy",
+        "epileptic"
+      ],
+      "codes": [
+        "G40"
+      ],
+      "question": "Do you mean epilepsy?"
+    },
+    {
+      "id": "anaemia",
+      "terms": [
+        "anaemia",
+        "anemia",
+        "low iron",
+        "low blood"
+      ],
+      "codes": [
+        "D50",
+        "D51",
+        "D64"
+      ],
+      "question": "Do you mean anaemia? A doctor may have said it was from low iron or low vitamins."
+    },
+    {
+      "id": "reflux_ulcer",
+      "terms": [
+        "reflux",
+        "acid reflux",
+        "ulcer",
+        "stomach ulcer"
+      ],
+      "codes": [
+        "K21",
+        "K25",
+        "K26",
+        "K27"
+      ],
+      "question": "Do you mean acid reflux or a stomach ulcer?"
+    }
+  ],
+  "body_areas": [
+    {
+      "id": "digestive",
+      "label": "the stomach and belly",
+      "terms": [
+        "stomach",
+        "belly",
+        "tummy",
+        "abdomen",
+        "abdominal",
+        "bloating",
+        "bloated",
+        "nausea",
+        "vomiting",
+        "heartburn",
+        "indigestion",
+        "diarrhoea",
+        "diarrhea",
+        "constipation",
+        "bowel",
+        "mouth",
+        "teeth",
+        "tooth",
+        "gums"
+      ],
+      "subgroups": [
+        {
+          "id": "mouth",
+          "label": "Mouth and teeth",
+          "blocks": [
+            [
+              "K00",
+              "K14"
+            ]
+          ]
+        },
+        {
+          "id": "upper",
+          "label": "Gullet and stomach (heartburn, indigestion, ulcers)",
+          "blocks": [
+            [
+              "K20",
+              "K31"
+            ]
+          ]
+        },
+        {
+          "id": "bowel",
+          "label": "Bowel and intestines (diarrhoea, constipation, cramps)",
+          "blocks": [
+            [
+              "A00",
+              "A09"
+            ],
+            [
+              "K35",
+              "K38"
+            ],
+            [
+              "K40",
+              "K46"
+            ],
+            [
+              "K50",
+              "K52"
+            ],
+            [
+              "K55",
+              "K64"
+            ],
+            [
+              "K65",
+              "K67"
+            ],
+            [
+              "K90",
+              "K93"
+            ]
+          ]
+        },
+        {
+          "id": "gallbladder_pancreas",
+          "label": "Gallbladder and pancreas",
+          "blocks": [
+            [
+              "K80",
+              "K87"
+            ]
+          ]
+        },
+        {
+          "id": "liver",
+          "label": "Liver",
+          "blocks": [
+            [
+              "K70",
+              "K77"
+            ],
+            [
+              "B15",
+              "B19"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "heart_circulation",
+      "label": "the heart and blood vessels",
+      "terms": [
+        "heart",
+        "palpitations",
+        "racing heart",
+        "irregular heartbeat",
+        "blood pressure",
+        "swollen legs",
+        "circulation",
+        "veins"
+      ],
+      "subgroups": [
+        {
+          "id": "heart",
+          "label": "Heart (heart disease, rhythm, heart failure)",
+          "blocks": [
+            [
+              "I00",
+              "I09"
+            ],
+            [
+              "I20",
+              "I25"
+            ],
+            [
+              "I30",
+              "I52"
+            ]
+          ]
+        },
+        {
+          "id": "pressure",
+          "label": "Blood pressure",
+          "blocks": [
+            [
+              "I10",
+              "I15"
+            ]
+          ]
+        },
+        {
+          "id": "vessels",
+          "label": "Arteries and veins",
+          "blocks": [
+            [
+              "I70",
+              "I79"
+            ],
+            [
+              "I80",
+              "I89"
+            ],
+            [
+              "I95",
+              "I99"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lungs",
+      "label": "the lungs and breathing",
+      "terms": [
+        "lungs",
+        "lung",
+        "breathing",
+        "breathless",
+        "cough",
+        "coughing",
+        "wheezing",
+        "phlegm",
+        "nose",
+        "sinus",
+        "sinuses",
+        "throat",
+        "sore throat"
+      ],
+      "subgroups": [
+        {
+          "id": "upper_airway",
+          "label": "Nose, sinuses and throat",
+          "blocks": [
+            [
+              "J30",
+              "J39"
+            ]
+          ]
+        },
+        {
+          "id": "infections",
+          "label": "Chest and airway infections",
+          "blocks": [
+            [
+              "J00",
+              "J22"
+            ]
+          ]
+        },
+        {
+          "id": "chronic",
+          "label": "Long-term lung conditions (COPD, asthma)",
+          "blocks": [
+            [
+              "J40",
+              "J47"
+            ]
+          ]
+        },
+        {
+          "id": "other",
+          "label": "Other lung conditions and lung circulation",
+          "blocks": [
+            [
+              "J60",
+              "J99"
+            ],
+            [
+              "I26",
+              "I28"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "brain_nerves",
+      "label": "the brain and nerves",
+      "terms": [
+        "head",
+        "headache",
+        "migraine",
+        "dizzy",
+        "dizziness",
+        "memory",
+        "forgetful",
+        "numbness",
+        "tingling",
+        "nerves",
+        "tremor"
+      ],
+      "subgroups": [
+        {
+          "id": "stroke",
+          "label": "Stroke and blood vessels of the brain",
+          "blocks": [
+            [
+              "I60",
+              "I69"
+            ],
+            [
+              "G45",
+              "G46"
+            ]
+          ]
+        },
+        {
+          "id": "nervous_system",
+          "label": "Nervous system (epilepsy, migraine, nerve conditions)",
+          "blocks": [
+            [
+              "G00",
+              "G99"
+            ]
+          ]
+        },
+        {
+          "id": "memory",
+          "label": "Memory and dementia",
+          "blocks": [
+            [
+              "F00",
+              "F09"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mind",
+      "label": "mood, mind and behaviour",
+      "terms": [
+        "mood",
+        "anxious",
+        "anxiety",
+        "stress",
+        "sad",
+        "low mood",
+        "panic",
+        "sleep",
+        "alcohol",
+        "drinking",
+        "drugs",
+        "addiction"
+      ],
+      "subgroups": [
+        {
+          "id": "substances",
+          "label": "Alcohol and other substances",
+          "blocks": [
+            [
+              "F10",
+              "F19"
+            ]
+          ]
+        },
+        {
+          "id": "mood_anxiety",
+          "label": "Mood and anxiety",
+          "blocks": [
+            [
+              "F30",
+              "F39"
+            ],
+            [
+              "F40",
+              "F48"
+            ]
+          ]
+        },
+        {
+          "id": "other_mental",
+          "label": "Other mental health conditions",
+          "blocks": [
+            [
+              "F20",
+              "F29"
+            ],
+            [
+              "F50",
+              "F99"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "musculoskeletal",
+      "label": "the joints, bones and muscles",
+      "terms": [
+        "joint",
+        "joints",
+        "back pain",
+        "back",
+        "knee",
+        "hip",
+        "shoulder",
+        "bones",
+        "muscle",
+        "muscles",
+        "stiff",
+        "stiffness",
+        "neck"
+      ],
+      "subgroups": [
+        {
+          "id": "joints",
+          "label": "Joints (arthritis, gout)",
+          "blocks": [
+            [
+              "M00",
+              "M25"
+            ]
+          ]
+        },
+        {
+          "id": "back",
+          "label": "Back and spine",
+          "blocks": [
+            [
+              "M40",
+              "M54"
+            ]
+          ]
+        },
+        {
+          "id": "soft_tissue_bone",
+          "label": "Muscles, soft tissue and bones",
+          "blocks": [
+            [
+              "M30",
+              "M36"
+            ],
+            [
+              "M60",
+              "M79"
+            ],
+            [
+              "M80",
+              "M94"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kidneys_urinary",
+      "label": "the kidneys and bladder",
+      "terms": [
+        "kidney",
+        "kidneys",
+        "bladder",
+        "urine",
+        "urinating",
+        "peeing",
+        "pee",
+        "prostate"
+      ],
+      "subgroups": [
+        {
+          "id": "kidneys",
+          "label": "Kidneys",
+          "blocks": [
+            [
+              "N00",
+              "N29"
+            ]
+          ]
+        },
+        {
+          "id": "bladder",
+          "label": "Bladder and urinary tract",
+          "blocks": [
+            [
+              "N30",
+              "N39"
+            ]
+          ]
+        },
+        {
+          "id": "male",
+          "label": "Prostate and male organs",
+          "blocks": [
+            [
+              "N40",
+              "N51"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hormones_metabolism",
+      "label": "hormones, blood sugar and weight",
+      "terms": [
+        "sugar",
+        "thirsty",
+        "thirst",
+        "weight",
+        "weight gain",
+        "weight loss",
+        "hormones",
+        "thyroid",
+        "tired",
+        "tiredness",
+        "fatigue"
+      ],
+      "subgroups": [
+        {
+          "id": "diabetes",
+          "label": "Blood sugar (diabetes)",
+          "blocks": [
+            [
+              "E10",
+              "E14"
+            ]
+          ]
+        },
+        {
+          "id": "thyroid",
+          "label": "Thyroid",
+          "blocks": [
+            [
+              "E00",
+              "E07"
+            ]
+          ]
+        },
+        {
+          "id": "other_glands",
+          "label": "Other hormone glands",
+          "blocks": [
+            [
+              "E15",
+              "E35"
+            ]
+          ]
+        },
+        {
+          "id": "weight_metabolism",
+          "label": "Weight, nutrition and metabolism",
+          "blocks": [
+            [
+              "E40",
+              "E47"
+            ],
+            [
+              "E50",
+              "E64"
+            ],
+            [
+              "E65",
+              "E68"
+            ],
+            [
+              "E70",
+              "E90"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "skin",
+      "label": "the skin",
+      "terms": [
+        "skin",
+        "rash",
+        "itch",
+        "itchy",
+        "eczema",
+        "spots",
+        "psoriasis",
+        "wound"
+      ],
+      "subgroups": [
+        {
+          "id": "skin",
+          "label": "Skin conditions",
+          "blocks": [
+            [
+              "L00",
+              "L99"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "blood_immune",
+      "label": "the blood and immune system",
+      "terms": [
+        "blood",
+        "anaemia",
+        "anemia",
+        "bruising",
+        "bruise",
+        "infections",
+        "immune"
+      ],
+      "subgroups": [
+        {
+          "id": "blood",
+          "label": "Blood and immune system",
+          "blocks": [
+            [
+              "D50",
+              "D89"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eyes_ears",
+      "label": "the eyes and ears",
+      "terms": [
+        "eye",
+        "eyes",
+        "vision",
+        "sight",
+        "blurry",
+        "ear",
+        "ears",
+        "hearing"
+      ],
+      "subgroups": [
+        {
+          "id": "eyes",
+          "label": "Eyes",
+          "blocks": [
+            [
+              "H00",
+              "H59"
+            ]
+          ]
+        },
+        {
+          "id": "ears",
+          "label": "Ears",
+          "blocks": [
+            [
+              "H60",
+              "H95"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "womens_health",
+      "label": "the breasts and female organs",
+      "terms": [
+        "breast",
+        "breasts",
+        "period",
+        "periods",
+        "menstrual",
+        "vaginal",
+        "pelvic",
+        "womb",
+        "ovaries"
+      ],
+      "subgroups": [
+        {
+          "id": "breast",
+          "label": "Breast (non-cancer)",
+          "blocks": [
+            [
+              "N60",
+              "N64"
+            ]
+          ]
+        },
+        {
+          "id": "female",
+          "label": "Female organs",
+          "blocks": [
+            [
+              "N70",
+              "N77"
+            ],
+            [
+              "N80",
+              "N98"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -14,7 +14,7 @@ import json
 import re
 from html import escape
 
-PROMPT_VERSION = "explain-v9"
+PROMPT_VERSION = "explain-v10"
 DISCLAIMER = ("This summary describes population research and is not medical advice. It cannot tell you what you "
               "have or what caused your condition. Discuss these findings with a doctor.")
 SECTIONS = {
@@ -52,7 +52,6 @@ FORBIDDEN = [
     (r"\b(proven|proves|definitely|certainly|always leads)\b", "overstates certainty"),
     (r"\b(proceed\w*|subsequent\w*|progress(es|ed|ion)?|outcomes?|mortality|death|dies?|died)\b",
      "describes what happens after the selected diagnosis"),
-    (r"\b[PCUGT]\d{1,3}\b", "writes an evidence id in the text; cite it in the cite list instead"),
     (r"\b(lead|leads|leading|led) to\b|\bresult(s|ed)? in\b|\btrigger(s|ed)?\b|\bpathway leading\b",
      "implies one condition produces another"),
 ]
@@ -122,6 +121,33 @@ def path_sentences(items):
     return out
 
 
+MODEL_HIDDEN = {"path", "trajectory", "gap"}   # computed facts: stated by code, never sent to the model
+
+
+def overview_sentences(packet, items):
+    """Code-written overview: the conditions recorded directly before FINAL in the displayed paths.
+
+    Only the last pair of each path is used, so a composed path contributes its real final pair and
+    never the claim that its first condition preceded FINAL. Step 6 batch (v9): the model's overview
+    failed checks in 15 of 45 failed attempts and copied ICD codes the id check then misread."""
+    final = packet["diagnosis"]
+    seen, names, cites = set(), [], []
+    path_ids = [i["id"] for i in items if i["kind"] == "path"]
+    for pid, path in zip(path_ids, packet["paths"]):
+        code, name = path["codes"][-2], path["names"][-2]
+        cites.append(pid)
+        if code not in seen:
+            seen.add(code)
+            names.append(f"{name} ({code})")
+    if not names:
+        return []
+    listed = names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
+    verb = "was" if len(names) == 1 else "were"
+    return [{"section": "overview", "cite": cites, "written_by": "code",
+             "text": f"In the Danish registry, {listed} {verb} recorded directly before {final['name']} ({final['code']}). "
+                     "This order is a temporal association, not a cause."}]
+
+
 def gap_sentences(items):
     """The coverage gap (G1) is a fixed project fact; code states it verbatim. Live runs v5-v7 each
     paraphrased it wrongly ("sixteen papers ... many connections", "many potential studies unexamined")."""
@@ -181,13 +207,13 @@ def build_evidence(packet, include_unreviewed=False):
     return items
 
 
+CODE_SECTIONS = ("overview", "paths", "gaps", "unreviewed_leads")
 SYSTEM = f"""You explain population research about one selected diagnosis, called FINAL, to a non-specialist.
 Use ONLY the evidence items given. Never add knowledge from outside them.
 
 Rules:
 1. Every sentence cites one or more evidence ids from the list. No sentence without a citation.
 2. Keep each item's meaning as its label says:
-   - "recorded before": say a condition was recorded before FINAL in a registry. Never say it caused or led to FINAL.
    - association: say it was associated with FINAL in the population studied.
    - proposed mechanism: say the authors propose it as a possible explanation.
    - conflicting findings: say the findings conflict.
@@ -202,21 +228,20 @@ Rules:
 8. Describe each study only as its evidence item does; add no detail about study aims, populations or methods.
 9. At most {MAX_SENTENCES} sentences, each under {MAX_WORDS} words, plain language.
 
-Sections you may write: {", ".join(s for s in SECTIONS if s not in ("paths", "gaps", "unreviewed_leads"))}. The registry paths (P, T items) are listed by the
-application itself; you may cite them only in "overview", in at most one sentence. Never cite a path labelled
-"composed": it joins separate pairs, so it does not show that its first condition was recorded before FINAL.
+Sections you may write: {", ".join(s for s in SECTIONS if s not in CODE_SECTIONS)}. The application itself writes the
+overview, the registry paths and the coverage gap; do not write about registry paths or recorded order.
 10. Use only words and facts found in the evidence items you cite. Do not add new interpretations.
 11. Each section cites only these evidence kinds: contributors -> contributing factor, association or trial result;
    mechanisms -> proposed mechanism; conflicts -> conflicting findings; limitations -> limitation.
-   Never cite P or T items outside "overview", and never describe registry paths outside "overview".
-12. In the overview, name each recorded condition on its own; do not join conditions of one composed path with
-   "together with", "then" or similar words. Keep numbers as the evidence gives them; do not replace a count with "many".
+12. Keep numbers as the evidence gives them; do not replace a count with "many". Do not write evidence ids in the text.
 Return JSON only: {{"sentences": [{{"section": "<section>", "text": "<sentence>", "cite": ["<id>", ...]}}]}}"""
 
 
 def user_prompt(packet, items):
     # G1 is stated by code (gap_sentences); the model never sees it, so it cannot paraphrase it (v8 live run).
-    evidence = [{k: item[k] for k in ("id", "label", "text", "citation")} for item in items if item["kind"] != "gap"]
+    # Paths and G1 are stated by code; the model never sees them, so it cannot restate them (v8-v10 live runs).
+    evidence = [{k: item[k] for k in ("id", "label", "text", "citation")} for item in items
+                if item["kind"] not in MODEL_HIDDEN]
     return (f"FINAL diagnosis: {packet['diagnosis']['name']} ({packet['diagnosis']['code']}).\n"
             f"Evidence items:\n{json.dumps(evidence, ensure_ascii=False, indent=1)}")
 
@@ -249,6 +274,8 @@ def validate(content, items, vocabulary=()):
             errors.append(f"{where}: the paths section is written by the application; do not write it.")
         if section == "gaps":
             errors.append(f"{where}: the gaps section is written by the application; do not write it.")
+        if section == "overview":
+            errors.append(f"{where}: the overview is written by the application; do not write it.")
         if not text:
             errors.append(f"{where}: empty text.")
         if len(text.split()) > MAX_WORDS:
@@ -262,8 +289,11 @@ def validate(content, items, vocabulary=()):
         if unknown:
             errors.append(f"{where}: unknown evidence ids {unknown}.")
         cited = {kinds[c] for c in cite if c in kinds}
-        if cited & PATH_KINDS and section != "overview":
-            errors.append(f"{where}: registry paths (P, T items) may be cited only in the overview.")
+        if cited & PATH_KINDS:
+            errors.append(f"{where}: registry paths (P, T items) are stated by the application; do not cite them.")
+        written_ids = [t for t in re.findall(r"\b[A-Z]\d{1,3}\b", text) if t in kinds]
+        if written_ids:
+            errors.append(f"{where}: writes evidence ids {written_ids} in the text; cite them in the cite list instead.")
         if any(c in composed for c in cite):
             errors.append(f"{where}: cites a composed path; it joins separate pairs and is described by the application only.")
         if any(c in composed for c in cite) and SEQUENCE.search(text):
@@ -308,10 +338,12 @@ def explain(packet, client, max_attempts=3):
             record["attempts"].append({"attempt": attempt, "error": str(error)[:300]})
             return dict(record, status="fallback", reason="The language model request failed.", sentences=[])
         sentences, errors = validate(reply["content"], items, diagnosis_vocabulary(packet))
-        record["attempts"].append({"attempt": attempt, "errors": errors, "usage": reply.get("usage", {}),
+        record["attempts"].append({"attempt": attempt, "errors": errors, "content": reply["content"],
+                                   "usage": reply.get("usage", {}),
                                    "model_reported": reply.get("model")})
         if not errors:
-            return dict(record, status="generated", sentences=order(path_sentences(items) + gap_sentences(items) + sentences))
+            return dict(record, status="generated", sentences=order(overview_sentences(packet, items) + path_sentences(items)
+                                                               + gap_sentences(items) + sentences))
         messages += [{"role": "assistant", "content": reply["content"]},
                      {"role": "user", "content": "Your answer failed these checks. Fix every one and return the full JSON again:\n- "
                                                  + "\n- ".join(errors)}]

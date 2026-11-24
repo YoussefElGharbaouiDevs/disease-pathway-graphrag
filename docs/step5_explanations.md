@@ -78,3 +78,9 @@ The first v7 run passed with a correct one-sentence overview (no composed path),
 ## The model no longer sees the coverage gap, prompt v9 (24 November 2026)
 
 The first v8 run showed G1 correctly in the code-written gaps section, but the model moved its paraphrase into limitations ("only 16 indexed papers, leaving many studies unexamined", citing G1), which limitations were still allowed to cite. G1 is now withheld from the model entirely, citing it is rejected, and limitations must cite a paper limitation. The lesson: forbidding a section is not enough when the same fact can be cited elsewhere; a computed fact the model must not restate should not be given to the model at all.
+
+## First batch run and prompt v10 (24 November 2026)
+
+The step 6 runner (`src/evaluation/run_explanations.py`) ran v9 on the seven featured diagnoses (chosen in code by reviewed explanatory claims: I25, J44, I63, C50, E11, I50, K76) at depths 1-3. Of 17 completed runs, 11 were generated (4 on the first attempt) and 6 fell back; 4 hit Groq's free daily token limit and did not complete. The failed checks: 28 "evidence id in the text", 9 "too many path sentences", 6 "cites a composed path", 2 ungrounded words. The first was a bug in the check: the pattern for evidence ids also matched ICD codes, so "Malignant neoplasm of breast (C50)" was refused and every C50 run fell back. The next two came from the model writing the overview.
+
+v10: the id check flags only ids that exist in the run's evidence; the overview is written by code from the last pair of each displayed path (a composed path contributes only its real final pair); registry paths are no longer sent to the model, which now writes only the paper-claim sections; each attempt's raw reply is saved for audit. The v9 batch results are kept but not reviewed, because v10 changes which sentences the model writes. The runner refuses to resume across prompt versions.

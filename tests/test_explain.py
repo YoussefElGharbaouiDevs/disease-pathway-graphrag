@@ -29,7 +29,6 @@ def reply(sentences):
 
 
 GOOD = [
-    {"section": "overview", "text": "Atherosclerosis was recorded before COPD in the Danish registry.", "cite": ["P1"]},
     {"section": "contributors", "text": "The authors suggest a shared smoking exposure rather than atherosclerosis causing COPD.", "cite": ["C002"]},
     {"section": "limitations", "text": "Registry order does not establish an underlying causal pattern.", "cite": ["C001"]},
 ]
@@ -145,7 +144,7 @@ class ExplanationTests(unittest.TestCase):
             self.assertTrue(any(expected in e for e in errors), (sentence, errors))
         self.assertEqual(self.check({"section": "limitations", "text": "Temporal order does not establish that one condition causes another.",
                                      "cite": ["C001"]}), [])
-        missing = ex.validate(json.dumps({"sentences": GOOD[:2]}), self.items)[1]
+        missing = ex.validate(json.dumps({"sentences": GOOD[:1]}), self.items)[1]
         self.assertTrue(any("limitations" in e for e in missing))
         model_gap = {"section": "gaps", "text": "Only 16 papers were searched, leaving many studies unexamined.", "cite": ["G1"]}
         self.assertTrue(any("gaps section is written by the application" in e for e in self.check(model_gap)))
@@ -204,7 +203,7 @@ class LiveFailureRegressionTests(unittest.TestCase):
     def test_paths_cited_outside_overview_are_refused(self):
         bad = {"section": "contributors", "text": "Atherosclerosis was recorded before COPD in the Danish registry.",
                "cite": ["P1", "C002"]}
-        self.assertTrue(any("only in the overview" in e for e in self.errors(bad)))
+        self.assertTrue(any("stated by the application; do not cite" in e for e in self.errors(bad)))
 
     def test_composed_path_joined_with_together_with_is_refused(self):
         bad = {"section": "overview", "text": "Diabetes together with atherosclerosis was recorded before COPD.",
@@ -220,7 +219,36 @@ class LiveFailureRegressionTests(unittest.TestCase):
     def test_at_most_one_sentence_cites_paths(self):
         extra = {"section": "overview", "text": "Atherosclerosis was recorded before COPD in the Danish registry.",
                  "cite": ["P1"]}
-        self.assertTrue(any("at most one overview sentence" in e for e in self.errors(extra)))
+        self.assertTrue(any("at most one overview sentence" in e for e in self.errors(extra, extra)))
+
+    def test_icd_codes_are_not_mistaken_for_evidence_ids(self):
+        # Step 6 batch v9: "Malignant neoplasm of breast (C50)" failed every C50 run as an "evidence id".
+        ok = {"section": "contributors", "text": "The authors suggest a shared smoking exposure (C50, G45) rather than causation.",
+              "cite": ["C002"]}
+        self.assertFalse(any("evidence ids" in e for e in self.errors(ok)))
+        bad = dict(ok, text="The authors suggest a shared smoking exposure (C002) rather than causation.")
+        self.assertTrue(any("evidence ids ['C002']" in e for e in self.errors(bad)))
+
+    def test_overview_is_written_by_code_from_final_pairs_only(self):
+        overview = ex.overview_sentences(self.packet, self.items)
+        self.assertEqual(len(overview), 1)
+        text = overview[0]["text"]
+        self.assertIn("Atherosclerosis (I70)", text)
+        self.assertNotIn("Diabetes", text)          # composed path E11 -> I70 -> J44 contributes only I70
+        self.assertEqual(text.count("Atherosclerosis (I70)"), 1)
+        self.assertIn("not a cause", text)
+        model = {"section": "overview", "text": "Atherosclerosis was recorded before COPD.", "cite": ["C002"]}
+        self.assertTrue(any("overview is written by the application" in e for e in self.errors(model)))
+
+    def test_paths_never_reach_the_model_and_raw_replies_are_kept(self):
+        prompt = ex.user_prompt(self.packet, self.items)
+        self.assertNotIn('"P1"', prompt)
+        self.assertNotIn("Danish registry", prompt)
+        result = ex.explain(self.packet, FakeLLM(reply(GOOD)))
+        self.assertEqual(result["status"], "generated")
+        self.assertIn('"sentences"', result["attempts"][0]["content"])
+        self.assertEqual(result["sentences"][0]["section"], "overview")
+        self.assertEqual(result["sentences"][0]["written_by"], "code")
 
     def test_unicode_hyphens_are_normalised(self):
         sentences, errors = ex.validate(json.dumps({"sentences": GOOD + [
