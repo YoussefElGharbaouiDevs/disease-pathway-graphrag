@@ -5,7 +5,7 @@ relation label (recorded before, association, proposed mechanism, conflict, limi
 unreviewed search result). The model returns JSON sentences, each citing item ids. Code then
 checks every sentence: citations exist, section and evidence type agree, unreviewed passages
 stay in their own section, and wording that implies personal causation, prediction or
-certainty is refused. A failed check is retried once with the errors; after that the answer
+certainty is refused. A failed check is retried up to twice with the errors; after that the answer
 falls back to the reviewed extractive view. The medical disclaimer is added by code, never
 by the model. Generated text is never used as evidence.
 """
@@ -14,7 +14,7 @@ import json
 import re
 from html import escape
 
-PROMPT_VERSION = "explain-v4"
+PROMPT_VERSION = "explain-v9"
 DISCLAIMER = ("This summary describes population research and is not medical advice. It cannot tell you what you "
               "have or what caused your condition. Discuss these findings with a doctor.")
 SECTIONS = {
@@ -41,7 +41,7 @@ SECTION_NEEDS = {
     "contributors": {"contributing_factor", "association_context", "intervention_result"},
     "mechanisms": {"proposed_mechanism"},
     "conflicts": {"conflicting_evidence"},
-    "limitations": {"study_limitation", "gap"},
+    "limitations": {"study_limitation"},
     "gaps": {"gap"},
     "unreviewed_leads": {"unreviewed"},
 }
@@ -98,9 +98,13 @@ def diagnosis_vocabulary(packet):
         pass
     return words
 # Backward-only is enforced upstream: no evidence about conditions after FINAL is ever supplied.
+SEQUENCE = re.compile(r"\b(sequences?|trajector\w*|followed by|then|chain|progress\w*|together with|combined with|along with|in turn)\b", re.I)
 CAUSAL = re.compile(r"\bcaus(e|es|ed|ing|al)\b", re.I)
 NEGATION = re.compile(r"\b(not|no|cannot|can't|without|neither|nor|unclear|uncertain|rather than|instead of)\b", re.I)
 MAX_SENTENCES, MAX_WORDS = 18, 60
+# Unicode hyphens and dashes the model sometimes emits (e.g. U+2011 non-breaking hyphen).
+HYPHENS = str.maketrans({c: "-" for c in "\u2010\u2011\u2012\u2013\u2212"})
+PATH_KINDS = {"path", "trajectory"}
 
 
 def path_sentences(items):
@@ -108,12 +112,21 @@ def path_sentences(items):
     out = []
     for item in items:
         if item["kind"] == "path":
+            note = (" Each step is a separate registry pair; the chain is assembled from those pairs and was not observed "
+                    "as one sequence in the same patients." if item.get("composed") else "")
             out.append({"section": "paths", "text": item["text"] + " Recorded before the selected diagnosis in the Danish registry; "
-                        "this order is a temporal association, not a cause.", "cite": [item["id"]], "written_by": "code"})
+                        "this order is a temporal association, not a cause." + note, "cite": [item["id"]], "written_by": "code"})
         elif item["kind"] == "trajectory":
             out.append({"section": "paths", "text": f"Complete trajectory observed in the registry: {item['text']}.",
                         "cite": [item["id"]], "written_by": "code"})
     return out
+
+
+def gap_sentences(items):
+    """The coverage gap (G1) is a fixed project fact; code states it verbatim. Live runs v5-v7 each
+    paraphrased it wrongly ("sixteen papers ... many connections", "many potential studies unexamined")."""
+    return [{"section": "gaps", "text": item["text"], "cite": [item["id"]], "written_by": "code"}
+            for item in items if item["kind"] == "gap"]
 
 
 def build_evidence(packet, include_unreviewed=False):
@@ -135,7 +148,7 @@ def build_evidence(packet, include_unreviewed=False):
                                + ("; composed from separate pairs, not one observed patient sequence" if path["composed_from_pairs"] else ""),
                       "text": f"{steps}. {pairs}.",
                       "citation": f"Jensen 2014, Supplementary Data 1, rows {', '.join(map(str, path['source_rows']))}",
-                      "url": "https://doi.org/10.1038/ncomms5022"})
+                      "url": "https://doi.org/10.1038/ncomms5022", "composed": bool(path["composed_from_pairs"])})
     for i, t in enumerate(packet.get("observed_trajectories", []), 1):
         items.append({"id": f"T{i}", "kind": "trajectory", "label": "complete four-diagnosis trajectory observed in the registry",
                       "text": t["sequence"].replace("_", " → "), "citation": f"Jensen 2014, Supplementary Data 2, row {t['source_row']}",
@@ -184,19 +197,26 @@ Rules:
 4. No personal risk, percentages of risk, predictions, diagnoses or treatment advice.
 5. Only conditions that come BEFORE FINAL. Never mention conditions that occur after FINAL.
 6. Do not call anything a cause unless you are saying it is NOT established as one.
-7. Always include at least one "limitations" sentence and one "gaps" sentence (cite G1 for gaps).
-   The gaps sentence must keep G1's facts, including that missing evidence is not evidence against a relationship.
+7. If any limitation item is given, include at least one "limitations" sentence. Project coverage is stated by the
+   application itself; do not write about how many papers were searched or what was not examined.
 8. Describe each study only as its evidence item does; add no detail about study aims, populations or methods.
 9. At most {MAX_SENTENCES} sentences, each under {MAX_WORDS} words, plain language.
 
-Sections you may write: {", ".join(s for s in SECTIONS if s not in ("paths", "unreviewed_leads"))}. The registry paths (P, T items) are listed by the
-application itself; you may cite them only in "overview", in at most one sentence.
+Sections you may write: {", ".join(s for s in SECTIONS if s not in ("paths", "gaps", "unreviewed_leads"))}. The registry paths (P, T items) are listed by the
+application itself; you may cite them only in "overview", in at most one sentence. Never cite a path labelled
+"composed": it joins separate pairs, so it does not show that its first condition was recorded before FINAL.
 10. Use only words and facts found in the evidence items you cite. Do not add new interpretations.
+11. Each section cites only these evidence kinds: contributors -> contributing factor, association or trial result;
+   mechanisms -> proposed mechanism; conflicts -> conflicting findings; limitations -> limitation.
+   Never cite P or T items outside "overview", and never describe registry paths outside "overview".
+12. In the overview, name each recorded condition on its own; do not join conditions of one composed path with
+   "together with", "then" or similar words. Keep numbers as the evidence gives them; do not replace a count with "many".
 Return JSON only: {{"sentences": [{{"section": "<section>", "text": "<sentence>", "cite": ["<id>", ...]}}]}}"""
 
 
 def user_prompt(packet, items):
-    evidence = [{k: item[k] for k in ("id", "label", "text", "citation")} for item in items]
+    # G1 is stated by code (gap_sentences); the model never sees it, so it cannot paraphrase it (v8 live run).
+    evidence = [{k: item[k] for k in ("id", "label", "text", "citation")} for item in items if item["kind"] != "gap"]
     return (f"FINAL diagnosis: {packet['diagnosis']['name']} ({packet['diagnosis']['code']}).\n"
             f"Evidence items:\n{json.dumps(evidence, ensure_ascii=False, indent=1)}")
 
@@ -205,6 +225,7 @@ def validate(content, items, vocabulary=()):
     """Return (sentences, errors). Errors are short, specific and fed back on retry."""
     kinds = {item["id"]: item["kind"] for item in items}
     texts = {item["id"]: item["label"] + " " + item["text"] for item in items}
+    composed = {item["id"] for item in items if item.get("composed")}
     try:
         data = json.loads(content)
         sentences = data["sentences"]
@@ -219,12 +240,15 @@ def validate(content, items, vocabulary=()):
         if not isinstance(s, dict):
             errors.append(f"Sentence {n} is not an object.")
             continue
-        section, text, cite = s.get("section"), str(s.get("text", "")).strip(), s.get("cite") or []
+        section, cite = s.get("section"), s.get("cite") or []
+        text = str(s.get("text", "")).translate(HYPHENS).strip()
         where = f"Sentence {n} ({section})"
         if section not in SECTIONS:
             errors.append(f"{where}: unknown section.")
         if section == "paths":
             errors.append(f"{where}: the paths section is written by the application; do not write it.")
+        if section == "gaps":
+            errors.append(f"{where}: the gaps section is written by the application; do not write it.")
         if not text:
             errors.append(f"{where}: empty text.")
         if len(text.split()) > MAX_WORDS:
@@ -232,10 +256,18 @@ def validate(content, items, vocabulary=()):
         if not isinstance(cite, list) or not cite:
             errors.append(f"{where}: no citation.")
             cite = []
+        if any(kinds.get(c) == "gap" for c in cite):
+            errors.append(f"{where}: project coverage (G1) is stated by the application; do not cite or restate it.")
         unknown = [c for c in cite if c not in kinds]
         if unknown:
             errors.append(f"{where}: unknown evidence ids {unknown}.")
         cited = {kinds[c] for c in cite if c in kinds}
+        if cited & PATH_KINDS and section != "overview":
+            errors.append(f"{where}: registry paths (P, T items) may be cited only in the overview.")
+        if any(c in composed for c in cite):
+            errors.append(f"{where}: cites a composed path; it joins separate pairs and is described by the application only.")
+        if any(c in composed for c in cite) and SEQUENCE.search(text):
+            errors.append(f"{where}: describes a path assembled from separate pairs as one observed sequence.")
         extra = ungrounded(text, [texts[c] for c in cite if c in texts], vocabulary)
         if too_ungrounded(text, extra):
             errors.append(f"{where}: words not supported by the cited evidence: {', '.join(extra)}.")
@@ -252,15 +284,16 @@ def validate(content, items, vocabulary=()):
         if CAUSAL.search(text) and not NEGATION.search(text):
             errors.append(f"{where}: causal wording without negation; describe the evidence type instead.")
         clean.append({"section": section, "text": text, "cite": [c for c in cite if c in kinds]})
+    path_sentences_written = sum(1 for s in clean if {kinds[c] for c in s["cite"]} & PATH_KINDS)
+    if path_sentences_written > 1:
+        errors.append(f"{path_sentences_written} sentences cite registry paths; write at most one overview sentence for them.")
     present = {s["section"] for s in clean}
-    if "limitations" not in present:
+    if "limitations" not in present and "study_limitation" in kinds.values():
         errors.append("Missing a limitations sentence.")
-    if "gaps" not in present:
-        errors.append("Missing a gaps sentence citing G1.")
     return clean, errors
 
 
-def explain(packet, client, max_attempts=2):
+def explain(packet, client, max_attempts=3):
     items = build_evidence(packet)
     messages = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": user_prompt(packet, items)}]
     record = {"prompt_version": PROMPT_VERSION,
@@ -278,7 +311,7 @@ def explain(packet, client, max_attempts=2):
         record["attempts"].append({"attempt": attempt, "errors": errors, "usage": reply.get("usage", {}),
                                    "model_reported": reply.get("model")})
         if not errors:
-            return dict(record, status="generated", sentences=order(path_sentences(items) + sentences))
+            return dict(record, status="generated", sentences=order(path_sentences(items) + gap_sentences(items) + sentences))
         messages += [{"role": "assistant", "content": reply["content"]},
                      {"role": "user", "content": "Your answer failed these checks. Fix every one and return the full JSON again:\n- "
                                                  + "\n- ".join(errors)}]

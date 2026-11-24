@@ -58,3 +58,23 @@ Prompt v4 therefore **gives the model reviewed evidence and coverage facts only*
 ## Fourth live run, prompt v4 (24 November 2026)
 
 Passed all checks on the first attempt in about 4 seconds, with a third fewer prompt tokens than v3. Sentence-by-sentence review against the cited evidence: the overview, code-written paths, both contributors, both proposed mechanisms (kept as proposals), the hepatitis C conflict, both limitations and the gap sentence were faithful; nothing after COPD, no unreviewed content and no personal or causal wording appeared. One run on one diagnosis is not an evaluation: the product questions (step 6) test the remaining diagnoses and behaviours.
+
+## Composed paths, prompt v5 (24 November 2026)
+
+At depth 2 the explorer showed a path assembled from two registry pairs (diabetes → atherosclerosis → COPD). The code-written path sentence omitted the warning that such a chain was not observed in the same patients (a bug in step 5a), and the generated overview called it "a sequence". The path sentence now states that each step is a separate pair and the chain was not observed as one sequence, and any generated sentence citing a composed path is rejected if it calls it a sequence, trajectory or chain, or says one condition was followed by another.
+
+## Retries and section rules, prompt v6 (24 November 2026)
+
+A depth-2 COPD run in the explorer fell back after both attempts. A CLI rerun recorded why the first attempt failed: the overview called the composed path a sequence, and three contributors sentences retold registry paths and cited path items instead of contributing factors. The checks were right; the model was failing the first attempt too often. v6 states which evidence kinds each section may cite, refuses path citations outside the overview with an explicit error, treats "together with", "along with", "combined with" and "in turn" as sequence wording for composed paths, normalises Unicode hyphens before checking, and allows three attempts instead of two (the final attempt must still pass every check). Replaying the passing v5 output through v6 rejects its overview ("diabetes together with atherosclerosis"), which implied the two conditions were in the same patients.
+
+## Composed paths are not cited by the model, prompt v7 (24 November 2026)
+
+A v6 explorer run passed but its overview said "Non-insulin-dependent diabetes mellitus was recorded before COPD", citing the composed path diabetes → atherosclerosis → COPD. That path only shows diabetes before atherosclerosis and atherosclerosis before COPD as separate pairs; it does not show diabetes before COPD. The overview also had three path sentences although the prompt allows one. The model may no longer cite a composed path at all (only the code-written path sentence describes it), and code now rejects more than one sentence citing registry paths. 
+
+## The coverage gap is stated by code, prompt v8 (24 November 2026)
+
+The first v7 run passed with a correct one-sentence overview (no composed path), but its gaps sentence replaced G1's fact that two displayed connections have no reviewed explanation with "leaving many potential studies unexamined". This was the third consecutive run to misstate G1 (earlier: "many registry connections" for two, and "only sixteen" papers). G1 is a fixed fact computed by the application, so there is nothing for the model to explain: the gaps section is now written by code from G1 verbatim, like the paths section, and a model-written gaps sentence is rejected. The design rule this confirms: anything that is a computed project fact (paths, counts, coverage) is written by code; the model only rewrites reviewed paper claims, and its wording there remains a step 6 review item.
+
+## The model no longer sees the coverage gap, prompt v9 (24 November 2026)
+
+The first v8 run showed G1 correctly in the code-written gaps section, but the model moved its paraphrase into limitations ("only 16 indexed papers, leaving many studies unexamined", citing G1), which limitations were still allowed to cite. G1 is now withheld from the model entirely, citing it is rejected, and limitations must cite a paper limitation. The lesson: forbidding a section is not enough when the same fact can be cited elsewhere; a computed fact the model must not restate should not be given to the model at all.

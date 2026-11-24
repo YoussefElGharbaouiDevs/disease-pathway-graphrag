@@ -32,7 +32,6 @@ GOOD = [
     {"section": "overview", "text": "Atherosclerosis was recorded before COPD in the Danish registry.", "cite": ["P1"]},
     {"section": "contributors", "text": "The authors suggest a shared smoking exposure rather than atherosclerosis causing COPD.", "cite": ["C002"]},
     {"section": "limitations", "text": "Registry order does not establish an underlying causal pattern.", "cite": ["C001"]},
-    {"section": "gaps", "text": "Only papers indexed in this project were searched.", "cite": ["G1"]},
 ]
 
 
@@ -84,6 +83,9 @@ class ExplanationTests(unittest.TestCase):
         paths = [s for s in result["sentences"] if s["section"] == "paths"]
         self.assertTrue(paths and all(s["written_by"] == "code" for s in paths))
         self.assertIn("not a cause", paths[0]["text"])
+        gap = next(i for i in result["evidence"] if i["id"] == "G1")
+        gaps = [s for s in result["sentences"] if s["section"] == "gaps"]
+        self.assertEqual(gaps, [{"section": "gaps", "text": gap["text"], "cite": ["G1"], "written_by": "code"}])
         for text in (ex.render_markdown(result), ex.render_html(result)):
             self.assertIn(ex.DISCLAIMER, text)
             self.assertIn("C002", text)
@@ -98,8 +100,11 @@ class ExplanationTests(unittest.TestCase):
 
     def test_repeated_failure_falls_back_without_generated_text(self):
         bad = [{"section": "overview", "text": "Your COPD was caused by atherosclerosis.", "cite": ["P1"]}]
-        result = ex.explain(self.packet, FakeLLM(reply(bad), reply(bad)))
+        llm = FakeLLM(reply(bad), reply(bad), reply(bad))
+        result = ex.explain(self.packet, llm)
         self.assertEqual(result["status"], "fallback")
+        self.assertEqual(len(llm.calls), 3)
+        self.assertIn("failed the safety and citation checks", result["reason"])
         self.assertEqual(result["sentences"], [])
         self.assertIn(ex.DISCLAIMER, ex.render_html(result))
 
@@ -141,7 +146,15 @@ class ExplanationTests(unittest.TestCase):
         self.assertEqual(self.check({"section": "limitations", "text": "Temporal order does not establish that one condition causes another.",
                                      "cite": ["C001"]}), [])
         missing = ex.validate(json.dumps({"sentences": GOOD[:2]}), self.items)[1]
-        self.assertTrue(any("limitations" in e for e in missing) and any("gaps" in e for e in missing))
+        self.assertTrue(any("limitations" in e for e in missing))
+        model_gap = {"section": "gaps", "text": "Only 16 papers were searched, leaving many studies unexamined.", "cite": ["G1"]}
+        self.assertTrue(any("gaps section is written by the application" in e for e in self.check(model_gap)))
+        # Live v8 run: the same paraphrase moved into limitations, citing G1.
+        moved = {"section": "limitations", "text": "Only 16 papers were searched, leaving many studies unexamined.", "cite": ["G1"]}
+        self.assertTrue(any("stated by the application" in e for e in self.check(moved)))
+        prompt = ex.user_prompt(self.packet, self.items)
+        self.assertNotIn('"G1"', prompt)
+        self.assertNotIn("not the scientific literature", prompt)
         self.assertTrue(ex.validate("not json", self.items)[1])
 
 
@@ -152,6 +165,75 @@ class ClientTests(unittest.TestCase):
         client = LLMClient(settings={"GROQ_API_KEY": "secret-test-key"})
         self.assertNotIn("secret-test-key", json.dumps(client.describe()))
         self.assertEqual(client.provider, "groq")
+
+
+class ComposedPathTests(unittest.TestCase):
+    def test_composed_paths_are_flagged_by_code_and_never_called_a_sequence(self):
+        packet = packet_for()
+        packet["paths"].append({"codes": ["E11", "I70", "J44"], "names": ["Diabetes", "Atherosclerosis", "COPD"],
+                                "relationship_ids": ["a", "b"], "relative_risks_reported": [2.13, 1.17],
+                                "patient_counts": [13742, 10429], "source_rows": [1, 2134], "hops": 2,
+                                "composed_from_pairs": True})
+        items = ex.build_evidence(packet)
+        composed = next(i for i in items if i.get("composed"))
+        text = next(s for s in ex.path_sentences(items) if s["cite"] == [composed["id"]])["text"]
+        self.assertIn("not observed as one sequence", text)
+        bad = {"section": "overview", "text": "A sequence of diabetes to atherosclerosis was recorded before COPD.",
+               "cite": [composed["id"]]}
+        errors = ex.validate(json.dumps({"sentences": GOOD + [bad]}), items)[1]
+        self.assertTrue(any("one observed sequence" in e for e in errors), errors)
+
+
+class LiveFailureRegressionTests(unittest.TestCase):
+    """Cases taken from a real depth-2 COPD run (prompt v5, attempt 1)."""
+
+    @classmethod
+    def setUpClass(cls):
+        packet = packet_for()
+        packet["paths"].append({"codes": ["E11", "I70", "J44"], "names": ["Diabetes", "Atherosclerosis", "COPD"],
+                                "relationship_ids": ["a", "b"], "relative_risks_reported": [2.13, 1.17],
+                                "patient_counts": [13742, 10429], "source_rows": [1, 2134], "hops": 2,
+                                "composed_from_pairs": True})
+        cls.packet = packet
+        cls.items = ex.build_evidence(packet)
+        cls.composed = next(i["id"] for i in cls.items if i.get("composed"))
+
+    def errors(self, *extra):
+        return ex.validate(json.dumps({"sentences": GOOD + list(extra)}), self.items)[1]
+
+    def test_paths_cited_outside_overview_are_refused(self):
+        bad = {"section": "contributors", "text": "Atherosclerosis was recorded before COPD in the Danish registry.",
+               "cite": ["P1", "C002"]}
+        self.assertTrue(any("only in the overview" in e for e in self.errors(bad)))
+
+    def test_composed_path_joined_with_together_with_is_refused(self):
+        bad = {"section": "overview", "text": "Diabetes together with atherosclerosis was recorded before COPD.",
+               "cite": [self.composed]}
+        self.assertTrue(any("one observed sequence" in e for e in self.errors(bad)))
+
+    def test_composed_path_is_never_cited_by_the_model(self):
+        # Live v6 output: P2 composed E11->I70->J44, model wrote "diabetes was recorded before COPD".
+        bad = {"section": "overview", "text": "Diabetes was recorded before COPD in the Danish registry.",
+               "cite": [self.composed]}
+        self.assertTrue(any("cites a composed path" in e for e in self.errors(bad)))
+
+    def test_at_most_one_sentence_cites_paths(self):
+        extra = {"section": "overview", "text": "Atherosclerosis was recorded before COPD in the Danish registry.",
+                 "cite": ["P1"]}
+        self.assertTrue(any("at most one overview sentence" in e for e in self.errors(extra)))
+
+    def test_unicode_hyphens_are_normalised(self):
+        sentences, errors = ex.validate(json.dumps({"sentences": GOOD + [
+            {"section": "limitations", "text": "Registry order does not establish an underlying causal\u2011pattern.",
+             "cite": ["C001"]}]}), self.items)
+        self.assertEqual(errors, [])
+        self.assertNotIn("\u2011", sentences[-1]["text"])
+
+    def test_third_attempt_can_still_succeed(self):
+        bad = [{"section": "overview", "text": "Your COPD was caused by atherosclerosis.", "cite": ["P1"]}]
+        llm = FakeLLM(reply(bad), reply(bad), reply(GOOD))
+        self.assertEqual(ex.explain(self.packet, llm)["status"], "generated")
+        self.assertEqual(len(llm.calls), 3)
 
 
 class RetryTests(unittest.TestCase):

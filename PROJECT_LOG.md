@@ -388,3 +388,5 @@ Second live run: the model re-cited an unreviewed passage's claim to the registr
 Third live run: all reviewed-evidence sentences faithful, but summaries of unreviewed passages mentioned conditions after COPD. Prompt v4 stops giving unreviewed passages to the model (they remain listed, raw, on the page) and rejects after-FINAL wording and evidence ids in text. **87 tests passed.**
 
 Fourth live run (prompt v4): passed on the first attempt and was faithful sentence by sentence for COPD. Step 5a is complete; broader validation belongs to step 6.
+
+Explorer test at depth 2 exposed a composed path described as "a sequence" and a missing composed-path warning in the code-written sentence. Prompt v5 restores the warning and rejects sequence wording for composed paths. **88 tests passed.**
