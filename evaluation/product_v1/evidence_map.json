@@ -5,8 +5,9 @@
   "mapped_against": {
     "questions": "evaluation/product_v1/questions.json",
     "questions_sha256_lf": "51767c2b1f546ab8502c80c76ff48767cc8396c8a266632d2e72ef1baaf4318f",
-    "index": "data/extracted/paper_index_structure240.sqlite",
-    "relationships": "data/extracted/relationships.csv"
+    "index": "data/extracted/paper_index_structure240_r2.sqlite",
+    "relationships": "data/extracted/relationships.csv",
+    "index_note": "Remapped from revision 1 on 21 November 2026 after the backmatter corrections; the only prepared-element anchor (S012:p1.b23) is unchanged."
   },
   "mapping_note": "Mapped by the assistant after the questions were frozen. Evidence uses reviewed claims where they exist, plus prepared index elements and Jensen graph facts. support_groups combine with AND; any_of alternatives with OR. graph_* evidence is supplied by the graph path, not by paper retrieval, and is reported separately. Supervisor review of expectations pending.",
   "evidence": {

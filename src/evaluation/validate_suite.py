@@ -5,8 +5,10 @@ Two manifests are supported:
 * v1   — the original frozen manifest. Its pinned project inputs are checked against the
          byte-for-byte snapshot in evaluation/v1/pinned_inputs/, so v1 stays verifiable after
          the corrected register was written. Hashes are over raw bytes (the original CRLF files).
-* v1.1 — the successor manifest. Same questions, evidence and rubric; re-pins corrected
+* v1.1, v1.2 — successor manifests. Same questions, evidence and rubric; each re-pins corrected
          inputs. Hashes are over content with CRLF normalized to LF, so they hold on any checkout.
+         When a later revision changes an input, the older successor keeps a byte snapshot of it in
+         its own pinned_inputs/ folder and validates from there.
 
 `--hashes-only` checks the manifests without the local PDF corpus (e.g. on a fresh clone).
 """
@@ -24,7 +26,9 @@ from benchmark_chunks import QUESTIONS
 from benchmark_structured_papers import LAYOUT_QUESTIONS
 from suite import SUITE, file_hash
 
-MANIFESTS = {"v1": SUITE / "manifest.json", "v1.1": ROOT / "evaluation/v1_1/manifest.json"}
+MANIFESTS = {"v1": SUITE / "manifest.json", "v1.1": ROOT / "evaluation/v1_1/manifest.json",
+             "v1.2": ROOT / "evaluation/v1_2/manifest.json"}
+LATEST = "v1.2"
 PINNED_SNAPSHOT = SUITE / "pinned_inputs"
 REGISTER_IDENTITY = "ressources/sources.json#identity"
 IDENTITY_FIELDS = ("source_id", "status", "file", "sha256", "doi", "title")
@@ -110,24 +114,32 @@ def check_v1_hashes():
         PINNED_SNAPSHOT / "data/reviewed/paper_claims.jsonl", []
 
 
-def check_v11_hashes(require_local=True):
-    manifest = json.loads(MANIFESTS["v1.1"].read_text(encoding="utf-8"))
+def pinned_path(version, filename):
+    """A successor's own snapshot of an input wins over the live file."""
+    snapshot = MANIFESTS[version].parent / "pinned_inputs" / filename
+    return snapshot if snapshot.is_file() else ROOT / filename
+
+
+def check_successor_hashes(version, require_local=True):
+    manifest = json.loads(MANIFESTS[version].read_text(encoding="utf-8"))
     v1 = json.loads(MANIFESTS["v1"].read_text(encoding="utf-8"))
     for filename, expected in manifest["files"].items():
         if lf_hash(ROOT / filename) != expected:
             raise ValueError("Frozen file changed: " + filename)
     # Questions, evidence and rubric must stay identical to v1 (same bytes on the original checkout).
     for filename in v1["files"]:
-        if (ROOT / "evaluation/v1" / filename).as_posix() not in {(ROOT / f).as_posix() for f in manifest["files"]}:
+        if "evaluation/v1/" + filename not in manifest["files"]:
             raise ValueError("Successor omits a v1 file: " + filename)
+    if file_hash(ROOT / manifest["successor_of"]["manifest"]) != manifest["successor_of"]["manifest_sha256"]:
+        raise ValueError("The manifest this revision succeeds has changed")
     for filename, expected in manifest["project_inputs"]["tracked"].items():
-        actual = register_identity_hash(ROOT / "ressources/sources.json") if filename == REGISTER_IDENTITY \
-            else lf_hash(ROOT / filename)
+        actual = register_identity_hash(pinned_path(version, "ressources/sources.json")) if filename == REGISTER_IDENTITY \
+            else lf_hash(pinned_path(version, filename))
         if actual != expected:
             raise ValueError("Pinned project input changed: " + filename)
     missing = []
     for filename, expected in manifest["project_inputs"]["local_generated"].items():
-        path = ROOT / filename
+        path = pinned_path(version, filename)
         if not path.is_file():
             missing.append(filename)
         elif lf_hash(path) != expected:
@@ -138,13 +150,13 @@ def check_v11_hashes(require_local=True):
         ROOT / "data/reviewed/paper_claims.jsonl", missing
 
 
-def validate(version="v1.1", hashes_only=False):
+def validate(version=LATEST, hashes_only=False):
     if version not in MANIFESTS:
         raise ValueError("Unknown evaluation version")
     if version == "v1":
         files, claims_path, missing = check_v1_hashes()
     else:
-        files, claims_path, missing = check_v11_hashes(require_local=not hashes_only)
+        files, claims_path, missing = check_successor_hashes(version, require_local=not hashes_only)
     payloads = {split: json.loads(path.read_text(encoding="utf-8")) for split, path in files.items()}
     validate_shapes(payloads)
     result = dict(version=version, queries_executed=0)
@@ -198,7 +210,7 @@ def validate(version="v1.1", hashes_only=False):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--version", choices=sorted(MANIFESTS), default="v1.1")
+    parser.add_argument("--version", choices=sorted(MANIFESTS), default=LATEST)
     parser.add_argument("--hashes-only", action="store_true")
     args = parser.parse_args()
     print(json.dumps(validate(args.version, args.hashes_only), indent=2))

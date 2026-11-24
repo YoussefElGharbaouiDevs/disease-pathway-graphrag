@@ -25,7 +25,8 @@
         },
         "structured_index": [
           "data/extracted/paper_index.sqlite",
-          "data/extracted/paper_index_structure240.sqlite"
+          "data/extracted/paper_index_structure240.sqlite",
+          "data/extracted/paper_index_structure240_r2.sqlite"
         ],
         "neo4j_import": {
           "state": "pages_imported",
@@ -62,7 +63,8 @@
         },
         "structured_index": [
           "data/extracted/paper_index.sqlite",
-          "data/extracted/paper_index_structure240.sqlite"
+          "data/extracted/paper_index_structure240.sqlite",
+          "data/extracted/paper_index_structure240_r2.sqlite"
         ],
         "neo4j_import": {
           "state": "pages_imported",
@@ -99,7 +101,8 @@
         },
         "structured_index": [
           "data/extracted/paper_index.sqlite",
-          "data/extracted/paper_index_structure240.sqlite"
+          "data/extracted/paper_index_structure240.sqlite",
+          "data/extracted/paper_index_structure240_r2.sqlite"
         ],
         "neo4j_import": {
           "state": "pages_imported",
@@ -136,7 +139,8 @@
         },
         "structured_index": [
           "data/extracted/paper_index.sqlite",
-          "data/extracted/paper_index_structure240.sqlite"
+          "data/extracted/paper_index_structure240.sqlite",
+          "data/extracted/paper_index_structure240_r2.sqlite"
         ],
         "neo4j_import": {
           "state": "pages_imported",
@@ -173,7 +177,8 @@
         },
         "structured_index": [
           "data/extracted/paper_index.sqlite",
-          "data/extracted/paper_index_structure240.sqlite"
+          "data/extracted/paper_index_structure240.sqlite",
+          "data/extracted/paper_index_structure240_r2.sqlite"
         ],
         "neo4j_import": {
           "state": "pages_imported",
@@ -215,7 +220,8 @@
         },
         "structured_index": [
           "data/extracted/paper_index.sqlite",
-          "data/extracted/paper_index_structure240.sqlite"
+          "data/extracted/paper_index_structure240.sqlite",
+          "data/extracted/paper_index_structure240_r2.sqlite"
         ],
         "neo4j_import": {
           "state": "pages_imported",
@@ -257,7 +263,8 @@
         },
         "structured_index": [
           "data/extracted/paper_index.sqlite",
-          "data/extracted/paper_index_structure240.sqlite"
+          "data/extracted/paper_index_structure240.sqlite",
+          "data/extracted/paper_index_structure240_r2.sqlite"
         ],
         "neo4j_import": {
           "state": "pages_imported",
@@ -299,7 +306,8 @@
         },
         "structured_index": [
           "data/extracted/paper_index.sqlite",
-          "data/extracted/paper_index_structure240.sqlite"
+          "data/extracted/paper_index_structure240.sqlite",
+          "data/extracted/paper_index_structure240_r2.sqlite"
         ],
         "neo4j_import": {
           "state": "pages_imported",
@@ -341,7 +349,8 @@
         },
         "structured_index": [
           "data/extracted/paper_index.sqlite",
-          "data/extracted/paper_index_structure240.sqlite"
+          "data/extracted/paper_index_structure240.sqlite",
+          "data/extracted/paper_index_structure240_r2.sqlite"
         ],
         "neo4j_import": {
           "state": "pages_imported",
@@ -413,7 +422,8 @@
         },
         "structured_index": [
           "data/extracted/paper_index.sqlite",
-          "data/extracted/paper_index_structure240.sqlite"
+          "data/extracted/paper_index_structure240.sqlite",
+          "data/extracted/paper_index_structure240_r2.sqlite"
         ],
         "neo4j_import": {
           "state": "pages_imported",
@@ -455,7 +465,8 @@
         },
         "structured_index": [
           "data/extracted/paper_index.sqlite",
-          "data/extracted/paper_index_structure240.sqlite"
+          "data/extracted/paper_index_structure240.sqlite",
+          "data/extracted/paper_index_structure240_r2.sqlite"
         ],
         "neo4j_import": {
           "state": "pages_imported",
@@ -497,7 +508,8 @@
         },
         "structured_index": [
           "data/extracted/paper_index.sqlite",
-          "data/extracted/paper_index_structure240.sqlite"
+          "data/extracted/paper_index_structure240.sqlite",
+          "data/extracted/paper_index_structure240_r2.sqlite"
         ],
         "neo4j_import": {
           "state": "pages_imported",
@@ -569,7 +581,8 @@
         },
         "structured_index": [
           "data/extracted/paper_index.sqlite",
-          "data/extracted/paper_index_structure240.sqlite"
+          "data/extracted/paper_index_structure240.sqlite",
+          "data/extracted/paper_index_structure240_r2.sqlite"
         ],
         "neo4j_import": {
           "state": "pages_imported",
@@ -608,7 +621,8 @@
         },
         "structured_index": [
           "data/extracted/paper_index.sqlite",
-          "data/extracted/paper_index_structure240.sqlite"
+          "data/extracted/paper_index_structure240.sqlite",
+          "data/extracted/paper_index_structure240_r2.sqlite"
         ],
         "neo4j_import": {
           "state": "not_imported"
@@ -649,7 +663,8 @@
         },
         "structured_index": [
           "data/extracted/paper_index.sqlite",
-          "data/extracted/paper_index_structure240.sqlite"
+          "data/extracted/paper_index_structure240.sqlite",
+          "data/extracted/paper_index_structure240_r2.sqlite"
         ],
         "neo4j_import": {
           "state": "pages_imported",
@@ -683,7 +698,8 @@
         },
         "structured_index": [
           "data/extracted/paper_index.sqlite",
-          "data/extracted/paper_index_structure240.sqlite"
+          "data/extracted/paper_index_structure240.sqlite",
+          "data/extracted/paper_index_structure240_r2.sqlite"
         ],
         "neo4j_import": {
           "state": "not_imported"

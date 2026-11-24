@@ -90,7 +90,47 @@
         "context_ids": [],
         "kind": "table"
       }
-    ]
+    ],
+    "p1.b11": {
+      "original_sha256": "b198f9bb77ce435ef8617cfe42b73ff42f5de46264e1d0aca628b6e694ebd640",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Publication backmatter (contributions, declarations, affiliations, licence or editorial dates) under the 'OPEN ACCESS' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "backmatter"
+    },
+    "p1.b12": {
+      "original_sha256": "6e7021e57ce9c6a675302b200a9ebe20efedb7af8043b135d17c7f0826b2ff0c",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Publication backmatter (contributions, declarations, affiliations, licence or editorial dates) under the 'OPEN ACCESS' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "backmatter"
+    },
+    "p1.b13": {
+      "original_sha256": "ced7e4c542c495cc44160dd0944c1c3124bc63506634d4b3c98322b019421414",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Publication backmatter (contributions, declarations, affiliations, licence or editorial dates) under the 'OPEN ACCESS' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "backmatter"
+    },
+    "p1.b15": {
+      "original_sha256": "d82de9e4ca55dd09be65aea614648a111bb7a40493e4ca99dd56aef43d60eb6a",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Publication backmatter (contributions, declarations, affiliations, licence or editorial dates) under the 'OPEN ACCESS' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "backmatter"
+    },
+    "p1.b16": {
+      "original_sha256": "35d6146a597cb1b94e5eb8bdcd1e9f5d2c3b7c90546e63703b48fb356ff66983",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Publication backmatter (contributions, declarations, affiliations, licence or editorial dates) under the 'OPEN ACCESS' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "backmatter"
+    },
+    "p1.b17": {
+      "original_sha256": "77446f3257aa8c6770f24e801bffd741649abcde42d9f79752e911a7f69e6a1c",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Publication backmatter (contributions, declarations, affiliations, licence or editorial dates) under the 'OPEN ACCESS' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "backmatter"
+    },
+    "p1.b18": {
+      "original_sha256": "4ce08622e27eba50d8fcfbbf5f80a60a540592d5eafceee28971d0ebd273bbb9",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Publication backmatter (contributions, declarations, affiliations, licence or editorial dates) under the 'OPEN ACCESS' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "backmatter"
+    },
+    "p1.b19": {
+      "original_sha256": "f7ea065c97a529ca5a04746be0415e54ac5dc26663707b14670a388006295ab7",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Publication backmatter (contributions, declarations, affiliations, licence or editorial dates) under the 'OPEN ACCESS' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "backmatter"
+    }
   },
   "S008": {
     "$source_sha256": "c4e35d69fab69f94088e69160f1e7cb1aee5725f03a52c7d34c19b94e6eb99a0",
@@ -98,6 +138,31 @@
       "original_sha256": "fd061ccdb71340509525103bbfc16b66b05ec7cc5586d2e086fad9dbefd86360",
       "note": "Mathematical set expression. Original page rectangle retained for visual reading.",
       "role": "formula"
+    },
+    "p11.b2": {
+      "original_sha256": "8b1001ad6cf9b5743f9573044582446c73859302ddfffa72267148ffe006c0ce",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Publication backmatter (contributions, declarations, affiliations, licence or editorial dates) under the 'Code availability' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "backmatter"
+    },
+    "p11.b3": {
+      "original_sha256": "94fd6dcb698ed3bc5ceabfee3bbedf04aabd23f0acf7d91d5b3d481268a60093",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Numbered reference-list entry misplaced under the 'Code availability' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "reference"
+    },
+    "p11.b4": {
+      "original_sha256": "a4191d9d0c1d6bf21c49db8de3a2fdd157185429b81e70a0642a8106cfa3a493",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Publication backmatter (contributions, declarations, affiliations, licence or editorial dates) under the 'Code availability' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "backmatter"
+    },
+    "p11.b5": {
+      "original_sha256": "7b9115949ae3173515483e0c0f62eba50b5f3fd1d80ba31b2b6caf613b609853",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Publication backmatter (contributions, declarations, affiliations, licence or editorial dates) under the 'Code availability' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "backmatter"
+    },
+    "p11.b6": {
+      "original_sha256": "c7dc5c1d5d436f7fcbf64157613127c556349556fa01940bd43c24c0f0fa883b",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Numbered reference-list entry misplaced under the 'Code availability' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "reference"
     }
   },
   "S016": {
@@ -193,7 +258,22 @@
         "context_ids": [],
         "kind": "table"
       }
-    ]
+    ],
+    "p20.b6": {
+      "original_sha256": "6001958cdc834733974091f623d7eb22fb0a4035850c81994804ff55a1dc1ead",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Publication backmatter (contributions, declarations, affiliations, licence or editorial dates) under the 'DISCLOSURE STATEMENT' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "backmatter"
+    },
+    "p20.b7": {
+      "original_sha256": "f3a0bdfb3c822e6153daeb17b22ad7c1f8e72167ea587330561cb6702d76f83c",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Publication backmatter (contributions, declarations, affiliations, licence or editorial dates) under the 'DISCLOSURE STATEMENT' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "backmatter"
+    },
+    "p1.b10": {
+      "original_sha256": "f008b99804ea414eb60decfa5952e0473f263fb5be9e8effa747ca687533163e",
+      "role": "backmatter",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): first-page copyright and Creative Commons licence notice inside the abstract section. Excluded from searchable chunks; the abstract text itself is unchanged."
+    }
   },
   "S004": {
     "$source_sha256": "6e429cb08a6b728923cf052a7a0922d93603fb5bf77e30768439bf2e2f9d64da",
@@ -208,7 +288,42 @@
         "context_ids": [],
         "kind": "table"
       }
-    ]
+    ],
+    "p12.b4": {
+      "original_sha256": "81f703fce54fa552462848a7115c5bef77ac6664387363bc9cabe0559458666c",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Publication backmatter (contributions, declarations, affiliations, licence or editorial dates) under the 'Authors’ contributions' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "backmatter"
+    },
+    "p12.b5": {
+      "original_sha256": "e570c2c9524983a126e75773430c1326cfd9f79ac3c5c799cf9ea3c644e90f13",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Publication backmatter (contributions, declarations, affiliations, licence or editorial dates) under the 'Authors’ contributions' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "backmatter"
+    },
+    "p12.b10": {
+      "original_sha256": "7fc8643dd48ee24f950ebf98f034446528a4da145a8b88399df7e93094bc21dd",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Publication backmatter (contributions, declarations, affiliations, licence or editorial dates) under the 'Declarations' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "backmatter"
+    },
+    "p12.b17": {
+      "original_sha256": "b5f611cbcb55ef8f551d530bee2714b1157af740cae7c4ecd83ecd2d5ca89da7",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Publication backmatter (contributions, declarations, affiliations, licence or editorial dates) under the 'Author details' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "backmatter"
+    },
+    "p12.b18": {
+      "original_sha256": "8157ea15d8fef732b169e2239a76039ba23e28c58f52caf56d1baa9ec3a9ee3c",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Publication backmatter (contributions, declarations, affiliations, licence or editorial dates) under the 'Author details' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "backmatter"
+    },
+    "p12.b19": {
+      "original_sha256": "2cc70e0504dae9acb48aa6aad19fea3a9042ba357bf3df25d8d63d2a9e9ea052",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Publication backmatter (contributions, declarations, affiliations, licence or editorial dates) under the 'Author details' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "backmatter"
+    },
+    "p1.b16": {
+      "original_sha256": "05427c2494b50a05caff8a2a01d95b69797db116efafffd83236327b8dc32453",
+      "role": "backmatter",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): first-page copyright and Creative Commons licence notice inside the abstract section. Excluded from searchable chunks; the abstract text itself is unchanged."
+    }
   },
   "S017": {
     "$source_sha256": "99f54b88abbe990c61f87309d6878fe79188450de78b31c186419dcdb93f8ea4",
@@ -225,7 +340,42 @@
         ],
         "kind": "figure"
       }
-    ]
+    ],
+    "p4.b9": {
+      "original_sha256": "1770d492b9cdbd8c65ed4d65d16af5aa2bc3c8b264794f1695ccd155de64e784",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Publication backmatter (contributions, declarations, affiliations, licence or editorial dates) under the 'Role of the funding source' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "backmatter"
+    },
+    "p4.b10": {
+      "original_sha256": "31eda248f7fd2abf2d9807d5223b83cd4f0f27e763de68344c439a7577c18cb6",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Publication backmatter (contributions, declarations, affiliations, licence or editorial dates) under the 'Role of the funding source' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "backmatter"
+    },
+    "p10.b7": {
+      "original_sha256": "f253d6f14ca9872c8bd92b1772a81701e0cce2ef8ead376b67f2f2b3e52f7ff4",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Publication backmatter (contributions, declarations, affiliations, licence or editorial dates) under the 'Declaration of interests' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "backmatter"
+    },
+    "p10.b8": {
+      "original_sha256": "6df9f3c55e7fc5ef8b0077df3db9fc01e903ffc360ad2c0ff4d3a2b8799e4acb",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Publication backmatter (contributions, declarations, affiliations, licence or editorial dates) under the 'Declaration of interests' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "backmatter"
+    },
+    "p10.b9": {
+      "original_sha256": "83e258c6fe70468c22e893e8db3399749884b311c7ce1646f3d358a29d14ad27",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Publication backmatter (contributions, declarations, affiliations, licence or editorial dates) under the 'Data sharing' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "backmatter"
+    },
+    "p10.b10": {
+      "original_sha256": "e0a26ad40a0b3f97a6eb766afd1a7d23c2463a85dab54f23997ac7c5f30bc88e",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Publication backmatter (contributions, declarations, affiliations, licence or editorial dates) under the 'Data sharing' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "backmatter"
+    },
+    "p11.b1": {
+      "original_sha256": "f02d417514c8b0f55dde9e6571c55495b1294b29159cc9bed60a54b72ebf8414",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Publication backmatter (contributions, declarations, affiliations, licence or editorial dates) under the 'Data sharing' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "backmatter"
+    }
   },
   "S003": {
     "$source_sha256": "a97cc9e5dc64fb7ca4fc168c5a99aede4e88db7c292f8aa213784c186705b16a",
@@ -239,6 +389,322 @@
         "context_ids": [],
         "kind": "abstract"
       }
-    ]
+    ],
+    "p7.b23": {
+      "original_sha256": "64664050e2761ae5689c910f2d14d615d6939cd4329d0bca8b19102eec5bb567",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Publication backmatter (contributions, declarations, affiliations, licence or editorial dates) under the 'Credit authorship contribution statement' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "backmatter"
+    },
+    "p7.b24": {
+      "original_sha256": "0e452a2af9c623498faa1f9cb4241a33bbc37cdb961637ad105f56a528d65125",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Publication backmatter (contributions, declarations, affiliations, licence or editorial dates) under the 'Credit authorship contribution statement' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "backmatter"
+    },
+    "p8.b1": {
+      "original_sha256": "7c121df86f174434143c42756d9e9601c6c60ec23bef15ff177209b9d3b398f2",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Publication backmatter (contributions, declarations, affiliations, licence or editorial dates) under the 'Credit authorship contribution statement' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "backmatter"
+    },
+    "p8.b2": {
+      "original_sha256": "0c0434c27e5771296cb8da8fac7c76f2b873fae25f647d7a31635fcd21f1b387",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Publication backmatter (contributions, declarations, affiliations, licence or editorial dates) under the 'Credit authorship contribution statement' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "backmatter"
+    },
+    "p8.b3": {
+      "original_sha256": "7f123514f861b9fc3e96f3f9c6d105f7b3d7687e3403c79f41d7e5e3c352be24",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Publication backmatter (contributions, declarations, affiliations, licence or editorial dates) under the 'Declaration of competing interest' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "backmatter"
+    },
+    "p8.b4": {
+      "original_sha256": "7c01408011bc89f908a3ec18505dcdda8e1ce7a1c2476ad72a4b8f9a0cffb422",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Publication backmatter (contributions, declarations, affiliations, licence or editorial dates) under the 'Declaration of competing interest' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "backmatter"
+    }
+  },
+  "S002": {
+    "$source_sha256": "917dc9d501a52ce07ea9f14053c36283d3330f229dd21d99f907d7a4e9067121",
+    "p9.b15": {
+      "original_sha256": "a708a47d28236051d7392da96b3535b869b12fd011e8dbf1461756ceb5797084",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Publication backmatter (contributions, declarations, affiliations, licence or editorial dates) under the 'Author’s contributions' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "backmatter"
+    },
+    "p9.b16": {
+      "original_sha256": "76c5aeca4654dda8c1c532226a01fa1657d54416c3ace342911586ccd2780448",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Publication backmatter (contributions, declarations, affiliations, licence or editorial dates) under the 'Author’s contributions' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "backmatter"
+    },
+    "p10.b4": {
+      "original_sha256": "7fc8643dd48ee24f950ebf98f034446528a4da145a8b88399df7e93094bc21dd",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Publication backmatter (contributions, declarations, affiliations, licence or editorial dates) under the 'Declarations' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "backmatter"
+    },
+    "p10.b11": {
+      "original_sha256": "b5f611cbcb55ef8f551d530bee2714b1157af740cae7c4ecd83ecd2d5ca89da7",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Publication backmatter (contributions, declarations, affiliations, licence or editorial dates) under the 'Author details' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "backmatter"
+    },
+    "p10.b12": {
+      "original_sha256": "aba5d0ea9ee291064a9f79c1fbaf374507917cd77385ce195c5ce3e0fef9e06e",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Publication backmatter (contributions, declarations, affiliations, licence or editorial dates) under the 'Author details' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "backmatter"
+    },
+    "p10.b13": {
+      "original_sha256": "6efac2d71c14d9bd61823ae5f2c536696b20f3869b0a41ae7eab2b1d82271c44",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Publication backmatter (contributions, declarations, affiliations, licence or editorial dates) under the 'Author details' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "backmatter"
+    },
+    "p10.b15": {
+      "original_sha256": "88f4193f66b371b37b26e02c76ad5b1833d6b21946fb11b4d446e221c7f79dd9",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Numbered reference-list entry misplaced under the 'Author details' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "reference"
+    },
+    "p10.b16": {
+      "original_sha256": "630f1d64b6ba9e332debdcc0d4532d32be7b566dc85fa98027dd9a8822abb6df",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Numbered reference-list entry misplaced under the 'Author details' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "reference"
+    },
+    "p10.b17": {
+      "original_sha256": "0eb0f4f86cfcb444536afe4123521753402686d91103957620f3327232c12b7c",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Numbered reference-list entry misplaced under the 'Author details' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "reference"
+    },
+    "p10.b18": {
+      "original_sha256": "48e8a912a4d107733c4d39e6bca164642edfafdc955d70c53bff3c37db9f1337",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Numbered reference-list entry misplaced under the 'Author details' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "reference"
+    },
+    "p10.b19": {
+      "original_sha256": "13b51a080d5f87300ff15985531629136cbd3af06d966034b77d510f5e23a73f",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Numbered reference-list entry misplaced under the 'Author details' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "reference"
+    },
+    "p10.b20": {
+      "original_sha256": "2a724b62c4d7fb36bb5dbc73ee13ff6f76c7f8ef6e27b88e404d28da2aaca7c5",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Numbered reference-list entry misplaced under the 'Author details' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "reference"
+    },
+    "p10.b21": {
+      "original_sha256": "57c0aa15ef7c37674d08c0a4671f6f8b2826367db54b4bc050830aa070aab49a",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Numbered reference-list entry misplaced under the 'Author details' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "reference"
+    },
+    "p10.b22": {
+      "original_sha256": "0cde9952252577c264f1e06ca2646a79f11e5dd69f11fe4f842e493aeab252c7",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Numbered reference-list entry misplaced under the 'Author details' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "reference"
+    },
+    "p10.b23": {
+      "original_sha256": "7ae982ba31f6ad7ea31865a737fbed1f2df7b98a4189232fd079a00b74bc6908",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Numbered reference-list entry misplaced under the 'Author details' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "reference"
+    },
+    "p10.b24": {
+      "original_sha256": "6eb3365655b10cb948e3eb45b56d43c58c85b5ad3ea8eb0f4f3c23aca1c56bbb",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Numbered reference-list entry misplaced under the 'Author details' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "reference"
+    },
+    "p10.b25": {
+      "original_sha256": "d6c1af2847c1715a6c92d83db9571076b279af0a9eafa90d08d618cdd800471f",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Numbered reference-list entry misplaced under the 'Author details' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "reference"
+    },
+    "p10.b26": {
+      "original_sha256": "6e15dd3b7051307175099ae6233946597ecae37c2fc83898cc8f233119609329",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Numbered reference-list entry misplaced under the 'Author details' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "reference"
+    },
+    "p1.b15": {
+      "original_sha256": "50dfed5cf87fadd94217d5e77e74fe224d1ad66bce71205244ebbebea70f2d6c",
+      "role": "backmatter",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): first-page copyright and Creative Commons licence notice inside the abstract section. Excluded from searchable chunks; the abstract text itself is unchanged."
+    }
+  },
+  "S005": {
+    "$source_sha256": "60a77e28c533a903676ff7f7523f3aff321c086890f7661f7fbbb7ae0a2bb4c0",
+    "p1.b2": {
+      "original_sha256": "61b46518cd5b9867de73c6dcceab940ebec00782f885a042b9445cde3b3aefbd",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Publication backmatter (contributions, declarations, affiliations, licence or editorial dates) under the 'OPEN ACCESS' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "backmatter"
+    },
+    "p1.b3": {
+      "original_sha256": "ec99d1c95565f9893d27a826a3c9445e4d2311572264d24e637361fbc5e6de6f",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Publication backmatter (contributions, declarations, affiliations, licence or editorial dates) under the 'OPEN ACCESS' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "backmatter"
+    },
+    "p1.b4": {
+      "original_sha256": "f633dc7283d62f4da7012c21728e1ad28bfe4b14d94643d63c44a08a3a3c6130",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Publication backmatter (contributions, declarations, affiliations, licence or editorial dates) under the 'OPEN ACCESS' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "backmatter"
+    },
+    "p1.b5": {
+      "original_sha256": "ae9e6ef411402459d5fbe559ad4790d81baee894b47251105c11586ba375eed8",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Publication backmatter (contributions, declarations, affiliations, licence or editorial dates) under the 'OPEN ACCESS' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "backmatter"
+    },
+    "p1.b6": {
+      "original_sha256": "866a3d7206c10a632cc8fc8af061038a92ba390ee9a64b6e28027e737134ab3a",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Publication backmatter (contributions, declarations, affiliations, licence or editorial dates) under the 'OPEN ACCESS' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "backmatter"
+    },
+    "p1.b7": {
+      "original_sha256": "86cacd1a2c04d2ee0526812075094d2ed886b0e4602778af20af96298e5df429",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Publication backmatter (contributions, declarations, affiliations, licence or editorial dates) under the 'OPEN ACCESS' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "backmatter"
+    },
+    "p1.b8": {
+      "original_sha256": "e550e44ce0863b3b5aea7907196bfe696cef30ea276c5aa38541f35d7fafd9eb",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Publication backmatter (contributions, declarations, affiliations, licence or editorial dates) under the 'OPEN ACCESS' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "backmatter"
+    },
+    "p1.b9": {
+      "original_sha256": "9075f82bdd73f1b5ee9e9617f475ac3a87e105346e6a3a6c2d099d94c2a494df",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Publication backmatter (contributions, declarations, affiliations, licence or editorial dates) under the 'OPEN ACCESS' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "backmatter"
+    },
+    "p1.b12": {
+      "original_sha256": "fec112556bede2412400fcfe01741333f283d4612e51206453058d8a1bcf79f4",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Publication backmatter (contributions, declarations, affiliations, licence or editorial dates) under the 'COPYRIGHT' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "backmatter"
+    },
+    "p1.b13": {
+      "original_sha256": "2a2de7665c653bac1182f3f081dd21b638bf39a59d1c98bd96354ef048eb64f6",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Publication backmatter (contributions, declarations, affiliations, licence or editorial dates) under the 'COPYRIGHT' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "backmatter"
+    }
+  },
+  "S007": {
+    "$source_sha256": "d6cca89c5a1a092388b9588096fb2075fb45a3ee4e6d15689412cbbe912cee7d",
+    "p9.b9": {
+      "original_sha256": "d7f1e22cabe119a7ce4e53dd597e6a99a9f30a73e1223a8a583653a6fa7569cd",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Publication backmatter (contributions, declarations, affiliations, licence or editorial dates) under the 'Code availability' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "backmatter"
+    },
+    "p9.b10": {
+      "original_sha256": "f082f579a8595a3de218e3065bf0425275b0a6ba1661fd6ecc428080f537f1d9",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Publication backmatter (contributions, declarations, affiliations, licence or editorial dates) under the 'Code availability' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "backmatter"
+    },
+    "p9.b11": {
+      "original_sha256": "df2dc209d2ab033e993b2f9fda39b8a4e2c21bcad0d2ad025af8d648b3fb5a33",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Publication backmatter (contributions, declarations, affiliations, licence or editorial dates) under the 'Code availability' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "backmatter"
+    }
+  },
+  "S009": {
+    "$source_sha256": "ae2b791cbeef7d72c288ff4397b5b1b7e00ac046bc91af2722ba13982a44d981",
+    "p10.b8": {
+      "original_sha256": "eaa81750b1fe0dfc55684d188e23ebcf63a6bc9c8a0e678bc2d7ecb4711c6f59",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Publication backmatter (contributions, declarations, affiliations, licence or editorial dates) under the 'Authors’ contributions' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "backmatter"
+    },
+    "p10.b9": {
+      "original_sha256": "18f97d6ddb1192283093b94c6748925ec77902fea396387115690cbac8bb4555",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Publication backmatter (contributions, declarations, affiliations, licence or editorial dates) under the 'Authors’ contributions' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "backmatter"
+    },
+    "p10.b20": {
+      "original_sha256": "1432724b194b0511114fc2c6175e3160883d93f01f4340c2e06f2f434e6de026",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Publication backmatter (contributions, declarations, affiliations, licence or editorial dates) under the 'Author details' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "backmatter"
+    },
+    "p1.b17": {
+      "original_sha256": "f055df5da5446c60bd5d021ab4ba5908c5655936274550f721c7cf96d559b4d8",
+      "role": "backmatter",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): first-page copyright and Creative Commons licence notice inside the abstract section. Excluded from searchable chunks; the abstract text itself is unchanged."
+    }
+  },
+  "S011": {
+    "$source_sha256": "759bcea093791f6693d45e3a58720fcb6f60124f4411ff19a69bf25e26e8583d",
+    "p8.b9": {
+      "original_sha256": "7fc8643dd48ee24f950ebf98f034446528a4da145a8b88399df7e93094bc21dd",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Publication backmatter (contributions, declarations, affiliations, licence or editorial dates) under the 'Declarations' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "backmatter"
+    },
+    "p8.b10": {
+      "original_sha256": "fed8b91b98c8dac18864c8d42a3686bec17863f34dbcaf640f2d7b3515918c9b",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Publication backmatter (contributions, declarations, affiliations, licence or editorial dates) under the 'Declarations' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "backmatter"
+    },
+    "p8.b11": {
+      "original_sha256": "c248d3b35b30e7778f0fd5d4d260f7b0d8f822490c3de176a7385b19173b84d8",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Publication backmatter (contributions, declarations, affiliations, licence or editorial dates) under the 'Declarations' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "backmatter"
+    },
+    "p8.b12": {
+      "original_sha256": "11894c4b2167b1a6747504caa5de8389875e95edf2955421bdcc2827d19dc236",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Publication backmatter (contributions, declarations, affiliations, licence or editorial dates) under the 'Declarations' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "backmatter"
+    },
+    "p8.b13": {
+      "original_sha256": "d9b1a8130ad5114dae64cdb66f0aa661d6cc0b1233c1d510cf94709549ced76c",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Publication backmatter (contributions, declarations, affiliations, licence or editorial dates) under the 'Declarations' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "backmatter"
+    },
+    "p8.b14": {
+      "original_sha256": "453a554fee6caf78461abb266b18a04680ab3ac79ab65b682d358733e489c029",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Publication backmatter (contributions, declarations, affiliations, licence or editorial dates) under the 'Declarations' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "backmatter"
+    },
+    "p8.b15": {
+      "original_sha256": "9d697bb584eb56978f40c182856e3906e9cddf53e8ef63caf04fe11f2c1a8a6a",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Publication backmatter (contributions, declarations, affiliations, licence or editorial dates) under the 'Declarations' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "backmatter"
+    }
+  },
+  "S013": {
+    "$source_sha256": "87316c8cd247b589bfd7bfc4655f18cb197b134e64283abfd1067c515456f8c6",
+    "p12.b2": {
+      "original_sha256": "b5f611cbcb55ef8f551d530bee2714b1157af740cae7c4ecd83ecd2d5ca89da7",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Publication backmatter (contributions, declarations, affiliations, licence or editorial dates) under the 'Author details' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "backmatter"
+    },
+    "p12.b3": {
+      "original_sha256": "91607021cd4626a56b930f01701c2b5009af7b4eb491a20aa1dd3f54fbd48ef5",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Publication backmatter (contributions, declarations, affiliations, licence or editorial dates) under the 'Author details' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "backmatter"
+    },
+    "p12.b6": {
+      "original_sha256": "81f703fce54fa552462848a7115c5bef77ac6664387363bc9cabe0559458666c",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Publication backmatter (contributions, declarations, affiliations, licence or editorial dates) under the 'Authors’ contributions' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "backmatter"
+    },
+    "p12.b7": {
+      "original_sha256": "b6d9477c45575fc6d6a448b31d912941cb7896d4cf430a2d443a58e50ca57325",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Publication backmatter (contributions, declarations, affiliations, licence or editorial dates) under the 'Authors’ contributions' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "backmatter"
+    },
+    "p12.b12": {
+      "original_sha256": "7fc8643dd48ee24f950ebf98f034446528a4da145a8b88399df7e93094bc21dd",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Publication backmatter (contributions, declarations, affiliations, licence or editorial dates) under the 'Declarations' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "backmatter"
+    },
+    "p1.b13": {
+      "original_sha256": "38bcd5b38cd4eeb4813d753d77f8f9e4a4bc86a687b8e406b6e7eca88445dd12",
+      "role": "backmatter",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): first-page copyright and Creative Commons licence notice inside the abstract section. Excluded from searchable chunks; the abstract text itself is unchanged."
+    }
+  },
+  "S015": {
+    "$source_sha256": "99e0230d93aecc48b636f6936f4abac7f2eeb527aeea0acb9a5c83e7d4c567ae",
+    "p4.b11": {
+      "original_sha256": "1770d492b9cdbd8c65ed4d65d16af5aa2bc3c8b264794f1695ccd155de64e784",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Publication backmatter (contributions, declarations, affiliations, licence or editorial dates) under the 'Role of the funding source' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "backmatter"
+    },
+    "p4.b12": {
+      "original_sha256": "0a130979d29fb8cb979ac70780524dcd4736665f579c7b77e273e68ef83cfd5f",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Publication backmatter (contributions, declarations, affiliations, licence or editorial dates) under the 'Role of the funding source' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "backmatter"
+    },
+    "p8.b4": {
+      "original_sha256": "f253d6f14ca9872c8bd92b1772a81701e0cce2ef8ead376b67f2f2b3e52f7ff4",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Publication backmatter (contributions, declarations, affiliations, licence or editorial dates) under the 'Declaration of interests' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "backmatter"
+    },
+    "p8.b5": {
+      "original_sha256": "236bce1ba15b9cd715a426169613c4fa48537c2cf2fa143e43fa17b1e6245009",
+      "note": "Reviewed 21 November 2026 (step 3 prelude): Publication backmatter (contributions, declarations, affiliations, licence or editorial dates) under the 'Declaration of interests' heading. Excluded from searchable chunks; neighbouring abstract, results table and figure caption were deliberately left unchanged.",
+      "role": "backmatter"
+    }
   }
 }

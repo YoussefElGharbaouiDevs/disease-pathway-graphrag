@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "created": "2026-11-21",
+  "from": "evaluation/v1_1/manifest.json",
+  "to": "evaluation/v1_2/manifest.json",
+  "questions_evidence_rubric_changed": false,
+  "fresh_holdout": false,
+  "v1_1_preservation": "The v1.1 value of every changed input was restored byte-for-byte from Git into evaluation/v1_1/pinned_inputs/ and verified against the v1.1 pin; v1.1 validates from that snapshot.",
+  "changed_inputs": [
+    {
+      "file": "ressources/evidence/structure_corrections.json",
+      "v1_1_lf_sha256": "905883da84b9e817a8c3d68ae54dcdd44b1aec89b39d6a495c02dd0124613129",
+      "v1_2_lf_sha256": "48a915b22dcfdf73f76d9b7cb207fd7d75899b42bc613b465661a51b00e7870f",
+      "reason": "Added 89 reviewed element-level role corrections, each pinned to the element's original text hash: 84 publication-backmatter elements under headings the builder's pattern missed (curly-apostrophe author contributions, CRediT statements, declarations, disclosures, author details, code availability, funding roles, data sharing, editorial and licence blocks), of which 14 misplaced reference-list entries were marked 'reference'; and 5 first-page licence notices inside abstract sections. Two neighbouring items found under those headings were deliberately left unchanged: S012's abstract text and S015's results table with its caption. No existing correction changed. All 28 v1 prepared-element anchors and the product evidence anchor remain valid."
+    }
+  ],
+  "index_effect": "Structure-240 revision 2 has 746 searchable chunks instead of 780; claim-to-element mapping is unchanged (24 exact, 2 normalized, 1 multi-element)."
+}

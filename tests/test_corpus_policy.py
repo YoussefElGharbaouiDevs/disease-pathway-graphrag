@@ -84,13 +84,17 @@ class EvaluationVersionTests(unittest.TestCase):
         for name, digest in manifest["project_inputs"].items():
             self.assertEqual(validate_suite.file_hash(validate_suite.PINNED_SNAPSHOT / name), digest)
 
-    def test_v1_1_hashes_hold_for_lf_and_crlf_checkouts(self):
-        manifest = json.loads(validate_suite.MANIFESTS["v1.1"].read_text(encoding="utf-8"))
+    def test_successor_hashes_hold_for_lf_and_crlf_checkouts(self):
+        for version in ("v1.1", "v1.2"):
+            self.check_line_endings(version)
+
+    def check_line_endings(self, version):
+        manifest = json.loads(validate_suite.MANIFESTS[version].read_text(encoding="utf-8"))
         pinned = dict(manifest["files"])
         pinned.update({k: v for k, v in manifest["project_inputs"]["tracked"].items() if "#" not in k})
         with tempfile.TemporaryDirectory() as temp:
             for name, digest in pinned.items():
-                data = (ROOT / name).read_bytes()
+                data = validate_suite.pinned_path(version, name).read_bytes()
                 lf = data.replace(b"\r\n", b"\n")
                 for variant, content in (("lf", lf), ("crlf", lf.replace(b"\n", b"\r\n"))):
                     path = Path(temp) / f"{variant}-{Path(name).name}"
@@ -106,7 +110,7 @@ class EvaluationVersionTests(unittest.TestCase):
         self.assertEqual(successor["retrieval_runs"], 0)
 
     def test_hash_only_validation_runs_without_the_pdf_corpus(self):
-        result = validate_suite.validate("v1.1", hashes_only=True)
+        result = validate_suite.validate("v1.2", hashes_only=True)
         self.assertEqual(result["queries_executed"], 0)
         self.assertEqual(result["validation"], "hashes_and_shapes_passed")
 

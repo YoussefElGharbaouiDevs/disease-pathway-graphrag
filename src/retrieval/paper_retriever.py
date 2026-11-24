@@ -26,8 +26,12 @@ for folder in ("src/retrieval", "src/extraction"):
 from build_paper_index import plain
 from eligibility import check_profile, is_eligible
 
-DEFAULT_INDEX = ROOT / "data/extracted/paper_index_structure240.sqlite"
+DEFAULT_INDEX = ROOT / "data/extracted/paper_index_structure240_r2.sqlite"
 MODES = ("hybrid", "bm25_diagnostic")
+# Step 3 comparison factors. Defaults reproduce the integrated step 1 baseline.
+QUERY_POLICIES = ("baseline", "keep_causal_terms")
+KEPT_TERMS = frozenset({"cause", "causes", "disease", "diseases", "diagnosis", "diagnoses", "chronic"})
+EXPANSIONS = (None, "neighbors")
 # Same values as the saved comparison (compare_chunking_methods.py) and evaluation/v1/rubric.json.
 FUSION = {"method": "reciprocal_rank_fusion", "k": 60, "candidates_per_ranker": 50, "weights": "equal"}
 MAX_PASSAGES = 5
@@ -94,10 +98,21 @@ def load_dense_encoder():
     return encoder
 
 
-def lexical_query(question, diagnosis_name=None):
-    """Baseline stop-list query, plus the complete diagnosis name kept as one phrase."""
-    from answer import lucene_query  # same query builder as the comparison
-    query = lucene_query(question, "")
+def lexical_query(question, diagnosis_name=None, policy="baseline"):
+    """Stop-list query, plus the complete diagnosis name kept as one phrase.
+
+    baseline: the comparison's stop list. keep_causal_terms: the same list without causal and
+    disease words (cause, disease, diagnosis, chronic...), which the failure audit showed matter.
+    """
+    from answer import STOP, lucene_query, words  # same query builder as the comparison
+    if policy == "baseline":
+        query = lucene_query(question, "")
+    elif policy == "keep_causal_terms":
+        stop = STOP - KEPT_TERMS
+        tokens = list(dict.fromkeys(t for t in words(question) if len(t) > 2 and t not in stop))[:24]
+        query = " OR ".join('"' + token + '"' for token in tokens) or '"trajectory"'
+    else:
+        raise ValueError(f"Unknown query policy {policy!r}; choose one of {QUERY_POLICIES}")
     if diagnosis_name:
         words = re.findall(r"[a-z0-9]+", diagnosis_name.lower())
         if words:
@@ -109,9 +124,15 @@ class PaperRetriever:
     """Load once (model, vectors, lexical index); then call search() per question."""
 
     def __init__(self, index=DEFAULT_INDEX, *, profile, mode="hybrid", encoder=None, tokenizer=None,
-                 register=ROOT / "ressources/sources.json"):
+                 register=ROOT / "ressources/sources.json", query_policy="baseline", expansion=None):
         if mode not in MODES:
             raise ValueError(f"Unknown retrieval mode {mode!r}; choose one of {MODES}")
+        if query_policy not in QUERY_POLICIES:
+            raise ValueError(f"Unknown query policy {query_policy!r}; choose one of {QUERY_POLICIES}")
+        if expansion not in EXPANSIONS:
+            raise ValueError(f"Unknown expansion {expansion!r}; choose one of {EXPANSIONS}")
+        self.query_policy = query_policy
+        self.expansion = expansion
         self.profile = check_profile(profile)
         self.mode = mode
         self.index = Path(index)
@@ -130,6 +151,10 @@ class PaperRetriever:
         self.texts = [plain(c["text"]) for c in self.chunks]
         self.tokenizer = tokenizer or ReferenceTokenizer()
         self.tokens = [self.tokenizer.count(text) for text in self.texts]
+        # Neighbours: adjacent passages of the same source and section, in index order.
+        same = lambda i, j: (0 <= j < len(self.chunks) and self.chunks[i]["source_id"] == self.chunks[j]["source_id"]
+                             and self.chunks[i].get("section") == self.chunks[j].get("section"))
+        self.neighbors = [[j for j in (i - 1, i + 1) if same(i, j)] for i in range(len(self.chunks))]
         self.lexical = sqlite3.connect(":memory:", check_same_thread=False)
         self.lexical.execute("CREATE VIRTUAL TABLE passages USING fts5(text)")
         self.lexical.executemany("INSERT INTO passages(rowid,text) VALUES (?,?)",
@@ -141,7 +166,8 @@ class PaperRetriever:
         self.index_sha256 = sha(self.index)
 
     def describe(self):
-        return {"mode": self.mode, "profile": self.profile,
+        return {"mode": self.mode, "profile": self.profile, "query_policy": self.query_policy,
+                "expansion": self.expansion,
                 "index": self.index.resolve().relative_to(ROOT).as_posix() if self.index.resolve().is_relative_to(ROOT)
                          else str(self.index),
                 "index_id": self.manifest.get("index_id"), "index_status": self.manifest.get("status"),
@@ -174,15 +200,23 @@ class PaperRetriever:
             return self._search(question, diagnosis_name)
 
     def _search(self, question, diagnosis_name):
-        query = lexical_query(question, diagnosis_name)
+        query = lexical_query(question, diagnosis_name, self.query_policy)
         lexical = self.bm25_ranking(query)
         dense = self.dense_ranking(question) if self.mode == "hybrid" else None
         ranking = self.fuse(lexical, dense) if self.mode == "hybrid" else lexical
         positions = {"bm25": {i: r for r, i in enumerate(lexical, 1)},
                      "dense": {i: r for r, i in enumerate(dense, 1)} if dense else {}}
-        passages, skipped, used, skipped_count = [], [], 0, 0
+        passages, skipped, used, skipped_count, covered = [], [], 0, 0, set()
         for rank, index in enumerate(ranking, 1):
-            cost = self.tokens[index]
+            if index in covered:
+                continue  # already delivered inside an expanded passage
+            unit = [index]
+            if self.expansion == "neighbors":
+                unit = sorted([index] + [j for j in self.neighbors[index] if j not in covered])
+            text = " ".join(self.texts[i] for i in unit)
+            cost = self.tokenizer.count(text) if len(unit) > 1 else self.tokens[index]
+            if used + cost > MAX_TOKENS and len(unit) > 1:
+                unit, text, cost = [index], self.texts[index], self.tokens[index]  # expansion is optional, the hit is not
             if used + cost > MAX_TOKENS:
                 # Whole passages only: never clip evidence to fit.
                 skipped_count += 1
@@ -191,12 +225,16 @@ class PaperRetriever:
                 continue
             chunk = self.chunks[index]
             passages.append({
-                "chunk_id": chunk["chunk_id"], "position": index, "source_id": chunk["source_id"], "title": chunk["title"],
-                "doi": chunk.get("doi", ""), "url": self.urls.get(chunk["source_id"]), "pages": chunk["pages"], "section": chunk.get("section", ""),
-                "kind": chunk.get("kind"), "element_ids": [s["element_id"] for s in chunk["spans"]],
-                "text": self.texts[index], "tokens": cost, "rank": rank,
+                "chunk_id": chunk["chunk_id"], "position": unit[0], "positions": unit, "source_id": chunk["source_id"],
+                "title": chunk["title"], "doi": chunk.get("doi", ""), "url": self.urls.get(chunk["source_id"]),
+                "pages": sorted({p for i in unit for p in self.chunks[i]["pages"]}), "section": chunk.get("section", ""),
+                "kind": chunk.get("kind"),
+                "element_ids": list(dict.fromkeys(s["element_id"] for i in unit for s in self.chunks[i]["spans"])),
+                "expanded_with": [self.chunks[i]["chunk_id"] for i in unit if i != index],
+                "text": text, "tokens": cost, "rank": rank,
                 "bm25_rank": positions["bm25"].get(index), "dense_rank": positions["dense"].get(index),
                 "review_status": "unreviewed_candidate_evidence"})
+            covered.update(unit)
             used += cost
             if len(passages) == MAX_PASSAGES:
                 break

@@ -31,7 +31,7 @@ import run_development
 import claim_mapping
 from build_paper_index import plain
 
-INDEX = ROOT / "data/extracted/paper_index_structure240.sqlite"
+INDEX = paper_retriever.DEFAULT_INDEX
 
 
 class StubEncoder:
@@ -203,6 +203,41 @@ class SharedRetrieverTests(unittest.TestCase):
         self.assertFalse({"S016", "S018"} & set(public.sources))
         packet = public.search("canakinumab placebo group trial participants")
         self.assertFalse({"S016", "S018"} & {p["source_id"] for p in packet["passages"]})
+
+
+class ComparisonOptionTests(unittest.TestCase):
+    def test_keep_causal_terms_policy_retains_causal_words_only_when_asked(self):
+        question = "Why does an earlier registry diagnosis not establish a cause of chronic disease?"
+        baseline = paper_retriever.lexical_query(question)
+        kept = paper_retriever.lexical_query(question, policy="keep_causal_terms")
+        self.assertNotIn('"cause"', baseline)
+        for word in ("cause", "chronic", "disease", "diagnosis"):
+            self.assertIn(f'"{word}"', kept)
+        with self.assertRaises(ValueError):
+            paper_retriever.lexical_query(question, policy="anything")
+
+    def test_neighbour_expansion_stays_in_section_and_budget(self):
+        retriever = PaperRetriever(INDEX, profile="local", mode="bm25_diagnostic", tokenizer=StubTokenizer(),
+                                   expansion="neighbors")
+        packet = retriever.search("obesity insulin resistance diabetes pathways")
+        self.assertEqual(packet["expansion"], "neighbors")
+        self.assertLessEqual(len(packet["passages"]), paper_retriever.MAX_PASSAGES)
+        self.assertLessEqual(packet["tokens_used"], paper_retriever.MAX_TOKENS)
+        seen = set()
+        for passage in packet["passages"]:
+            units = passage["positions"]
+            self.assertEqual(units, list(range(units[0], units[-1] + 1)))  # contiguous
+            self.assertFalse(seen & set(units))                              # never delivered twice
+            seen.update(units)
+            chunks = [retriever.chunks[i] for i in units]
+            self.assertEqual(len({(c["source_id"], c.get("section")) for c in chunks}), 1)
+            self.assertEqual(passage["tokens"], StubTokenizer().count(passage["text"]))
+
+    def test_defaults_reproduce_the_integrated_baseline(self):
+        retriever = PaperRetriever(INDEX, profile="local", mode="bm25_diagnostic", tokenizer=StubTokenizer())
+        packet = retriever.search("smoking and COPD")
+        self.assertEqual((packet["query_policy"], packet["expansion"]), ("baseline", None))
+        self.assertTrue(all(p["positions"] == [p["position"]] and not p["expanded_with"] for p in packet["passages"]))
 
 
 class RunnerTests(unittest.TestCase):

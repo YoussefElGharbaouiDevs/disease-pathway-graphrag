@@ -28,7 +28,7 @@ from suite import SUITE, load_questions
 from build_paper_index import normalized
 import paper_retriever as shared
 
-SUCCESSOR_MANIFEST = ROOT / "evaluation/v1_1/manifest.json"
+SUCCESSOR_MANIFEST = ROOT / "evaluation/v1_2/manifest.json"
 RUNS = ROOT / ".local/evaluation_runs"
 TRACKED_CODE = ("src/retrieval/paper_retriever.py", "src/retrieval/answer.py", "src/retrieval/claim_mapping.py",
                 "src/evaluation/run_development.py", "src/evaluation/suite.py")
@@ -65,19 +65,20 @@ def intact(evidence, passage, designated):
 def collectively_covered(evidence, passages, designated):
     """Merge only passages that are adjacent in the index (same source, consecutive positions)."""
     same = sorted((p for p in passages if p["source_id"] == evidence["source_id"]), key=lambda p: p["position"])
+    span = lambda p: p.get("positions", [p["position"]])
     if designated and evidence["kind"] == "prepared_element":
         if not any(evidence["element_id"] in p["element_ids"] for p in same):
             return False
     runs, current, last = [], "", None
     for passage in same:
         text = normalized(passage["text"])
-        if last is not None and passage["position"] == last + 1:
+        if last is not None and min(span(passage)) == last + 1:
             current = merge_overlapping(current, text)
         else:
             if current:
                 runs.append(current)
             current = text
-        last = passage["position"]
+        last = max(span(passage))
     if current:
         runs.append(current)
     target = normalized(evidence["quote"])
@@ -164,7 +165,7 @@ def run(retriever, use_graph=True, output_root=RUNS):
         "boundary_cases_not_scored": len(per_case) - len(scored),
     }
     result = {
-        "split": "development", "suite_manifest": "evaluation/v1_1/manifest.json",
+        "split": "development", "suite_manifest": "evaluation/v1_2/manifest.json",
         "suite_manifest_sha256": sha(SUCCESSOR_MANIFEST),
         "status": "provisional_baseline_not_a_selected_configuration",
         "started_utc": started.isoformat(), "finished_utc": datetime.now(timezone.utc).isoformat(),
