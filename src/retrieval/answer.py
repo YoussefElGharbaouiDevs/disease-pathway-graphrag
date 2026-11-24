@@ -142,6 +142,18 @@ def load_claim_map(paper_retriever):
     return load(index=paper_retriever.index)
 
 
+def locked_status(search):
+    """Report the step 3 lock at display time; the pinned retriever code is left untouched."""
+    try:
+        final = json.loads((ROOT / "evaluation/v1_2/final_configuration.json").read_text(encoding="utf-8"))
+        rc = final["retrieval_configuration"]
+        if final.get("locked") and search.get("index_sha256") == rc["index_sha256"]:
+            return "locked configuration"
+    except (OSError, ValueError, KeyError):
+        pass
+    return search.get("index_status")
+
+
 def retrieve(question, code=None, direction=None, depth=1, limit=3, client=None, paper_retriever=None, claim_map=None):
     if direction not in (None, "backward"):
         raise ValueError("The final-disease search only accepts backward paths.")
@@ -175,6 +187,7 @@ def retrieve(question, code=None, direction=None, depth=1, limit=3, client=None,
     search = paper_retriever.search(question, diagnosis["name"])
     claim_map = claim_map or load_claim_map(paper_retriever)
     shown = {c["claim_id"] for c in selected + limitations}
+    search = dict(search, index_status=locked_status(search))
     candidates = dict({key: value for key, value in search.items() if key != "passages"},
                       passages=label_candidates(search["passages"], claim_map, claims, shown),
                       review_status="unreviewed_candidate_evidence",
@@ -276,8 +289,10 @@ def render_answer(packet):
         lines += ["", "## Separately observed complete trajectories", ""]
         for row in packet["observed_trajectories"]:
             lines.append(f"- {row['sequence'].replace('_', ' → ')}. [Jensen, Supplementary Data 2, Excel row {row['source_row']}](https://doi.org/10.1038/ncomms5022).")
-    lines += ["", "Answer assembled locally from stored paths and assistant-checked paraphrases. "
-              "No LLM was called; clinical review remains pending. Unreviewed candidate passages are search leads, not accepted explanations.", ""]
+    note = ("A language model rewrote the evidence above in the Explanation section; this section shows the evidence itself. "
+            if packet.get("explanation", {}).get("status") == "generated" else "No language model text is used in this section. ")
+    lines += ["", "Evidence assembled locally from stored paths and assistant-checked paraphrases. " + note +
+              "Clinical review remains pending. Unreviewed candidate passages are search leads, not accepted explanations.", ""]
     return "\n".join(lines)
 
 
@@ -291,6 +306,7 @@ if __name__ == "__main__":
     parser.add_argument("--json", action="store_true")
     parser.add_argument("--profile", required=True, choices=("local", "public"))
     parser.add_argument("--mode", choices=("hybrid", "bm25_diagnostic"), default="hybrid")
+    parser.add_argument("--explain", action="store_true", help="Add a generated, cited explanation (needs an LLM key in .env).")
     args = parser.parse_args()
     try:
         from paper_retriever import PaperRetriever
@@ -298,5 +314,13 @@ if __name__ == "__main__":
         packet = retrieve(args.question, args.code, args.direction, args.depth, args.limit, paper_retriever=retriever)
     except (ValueError, RuntimeError, OSError) as exc:
         parser.exit(2, f"Could not answer: {exc}\n")
+    if args.explain:
+        sys.path.insert(0, str(ROOT / "src/generation"))
+        from explain import explain, render_markdown
+        from llm_client import LLMClient
+        packet["explanation"] = explain(packet, LLMClient())
     sys.stdout.reconfigure(encoding="utf-8")
-    print(json.dumps(packet, indent=2, ensure_ascii=False) if args.json else render_answer(packet))
+    if args.json:
+        print(json.dumps(packet, indent=2, ensure_ascii=False))
+    else:
+        print((render_markdown(packet["explanation"]) + "\n" if args.explain else "") + render_answer(packet))

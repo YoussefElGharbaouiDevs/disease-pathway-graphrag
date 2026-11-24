@@ -58,6 +58,8 @@ Two Jensen supplementary workbooks provide 4,014 published directional diagnosis
 - [Evaluation v1.1 — metadata revision of the frozen suite](evaluation/v1_1/README.md)
 - [Product decisions — user input, symptoms and safety](docs/product_decisions.md)
 - [Step 3 — Controlled retrieval comparison](docs/step3_retrieval_comparison.md)
+- [Step 4a — Schema and review workflow for factors and mechanisms (design proposal)](docs/schema_design_step4.md)
+- [Step 5a — Constrained, cited explanations](docs/step5_explanations.md)
 - [Scoped diseases — the 681 selectable diagnoses](scoped_diseases.md)
 - [Completed project work](PROJECT_LOG.md)
 

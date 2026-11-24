@@ -31,3 +31,10 @@ summary {cursor:pointer; font-weight:600;color:#235644}blockquote {margin:12px 0
 
 .candidates .candidate{border-left:3px solid #c98a2b;padding-left:.75rem;margin:.75rem 0}
 .badge{display:inline-block;background:#fff4e0;color:#7a4b00;border:1px solid #e3b968;border-radius:4px;padding:0 .4rem;font-weight:600}
+
+.explanation h3{margin:.9rem 0 .3rem;font-size:1rem}
+.explanation ul{margin:0;padding-left:1.2rem}
+.explanation li{margin:.35rem 0}
+.cite{display:inline-block;font-size:.75rem;padding:0 .35rem;margin-left:.2rem;border:1px solid #9bb8a8;border-radius:4px;text-decoration:none}
+.disclaimer{margin-top:1rem;padding:.6rem .8rem;background:#fff4e0;border-left:3px solid #c98a2b}
+.button{display:inline-block;padding:.5rem .9rem;background:#1f4d3d;color:#fff;border-radius:6px;text-decoration:none}

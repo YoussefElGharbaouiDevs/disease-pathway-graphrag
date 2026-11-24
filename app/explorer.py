@@ -9,6 +9,8 @@ from urllib.parse import parse_qs, urlencode, urlsplit
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "src/retrieval"))
+sys.path.insert(0, str(HERE.parent / "src/generation"))
+from explain import explain, render_html as explanation_html, render_markdown as explanation_markdown
 from answer import ALIASES, Client, list_diagnoses, load_claim_map, render_answer, resolve_code, retrieve
 from paper_retriever import MODES, PaperRetriever
 
@@ -83,7 +85,7 @@ def candidate_view(candidates):
             'Finding nothing here would describe this corpus, not science in general.</p>' + body + '</section>')
 
 
-def screen(packet, diagnoses, depth):
+def screen(packet, diagnoses, depth, llm_available=False):
     code, name = packet["diagnosis"]["code"], packet["diagnosis"]["name"]
     options = ''.join(f'<option value="{h(d["code"])}">{h(d["name"])}</option>' for d in diagnoses)
     options += ''.join(f'<option value="{h(alias)}">{h(c)}</option>' for alias, c in ALIASES.items())
@@ -92,6 +94,15 @@ def screen(packet, diagnoses, depth):
             f'<datalist id="diseases">{options}</datalist></label><label>Search depth<select name="depth">{depths}</select></label>'
             '<button>Explore paths</button></form>')
     args = urlencode({"disease": code, "depth": depth})
+    if "explanation" in packet:
+        explanation = explanation_html(packet["explanation"])
+    elif llm_available:
+        explanation = (f'<section class="card explanation"><a class="button" href="/?{args}&explain=1">'
+                       'Generate a cited explanation</a><p class="muted">A language model rewrites only the evidence on this '
+                       'page; every sentence must cite it and pass automatic checks.</p></section>')
+    else:
+        explanation = ''
+
     context = ''.join(paper(c) for c in packet["claims"] if c["relevance"] != "direct_path_annotation")
     limits = ''.join(paper(c) for c in packet["limitations"])
     trajectories = ''.join(f'<li>{h(t["sequence"].replace("_", " → "))} · '
@@ -101,7 +112,7 @@ def screen(packet, diagnoses, depth):
                        + trajectories + '</ul></details>') if trajectories else ''
     return (f'<header><strong>Disease Pathway Explorer</strong><span>Research workspace</span></header><main>'
             f'{form}<div class="heading"><div><small>Final diagnosis · {h(code)}</small><h1>{h(name)}</h1></div>'
-            f'<a href="/export?{args}">Export cited answer ↓</a></div>{path_view(packet)}'
+            f'<a href="/export?{args}">Export cited answer ↓</a></div>{explanation}{path_view(packet)}'
             '<section class="card"><h2>Research on this diagnosis</h2>'
             + (context or '<p>No additional checked explanation for this diagnosis.</p>') + '</section>'
             + candidate_view(packet["candidate_evidence"])
@@ -144,14 +155,17 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(400, f'<p>{h(message)}</p><a href="/">Return to explorer</a>'.encode())
         except (RuntimeError, OSError):
             return self.send(503, b'<p>The local Neo4j database is unavailable. Start it and refresh.</p><a href="/">Retry</a>')
+        if params.get("explain", ["0"])[0] == "1":
+            packet["explanation"] = explain(packet, getattr(self.server, "llm", None))
         if url.path == "/evidence.json":
             return self.send(200, json.dumps(packet, ensure_ascii=False).encode(), "application/json; charset=utf-8")
         if url.path == "/export":
-            return self.send(200, render_answer(packet).encode(), "text/markdown; charset=utf-8", f"{code}-evidence.md")
+            body = (explanation_markdown(packet["explanation"]) + "\n" if "explanation" in packet else "") + render_answer(packet)
+            return self.send(200, body.encode(), "text/markdown; charset=utf-8", f"{code}-evidence.md")
         html = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" '
                 'content="width=device-width,initial-scale=1"><title>Disease Pathway Explorer</title>'
                 '<link rel="stylesheet" href="/style.css"><script defer src="/explorer.js"></script></head><body>'
-                + screen(packet, diagnoses, depth) + '</body></html>')
+                + screen(packet, diagnoses, depth, getattr(self.server, "llm", None) is not None) + '</body></html>')
         self.send(200, html.encode())
 
 
@@ -162,11 +176,21 @@ if __name__ == "__main__":
                         help="Source eligibility profile. Use public for anything published or shared.")
     parser.add_argument("--mode", choices=MODES, default="hybrid",
                         help="hybrid (default) fails if the dense model is unavailable; bm25_diagnostic is lexical only.")
+    parser.add_argument("--no-llm", action="store_true", help="Do not offer generated explanations.")
     args = parser.parse_args()
+    llm = None
+    if not args.no_llm:
+        from llm_client import LLMClient, LLMUnavailable
+        try:
+            llm = LLMClient()
+            print(f"Explanations: {llm.describe()['model']} via {llm.describe()['provider']}", flush=True)
+        except LLMUnavailable as error:
+            print(f"Explanations disabled: {error}", flush=True)
     # Loaded once; a hybrid start without the pinned dense model stops here instead of degrading silently.
     retriever = PaperRetriever(profile=args.profile, mode=args.mode)
     with ThreadingHTTPServer(("127.0.0.1", args.port), Handler) as server:
         server.paper_retriever = retriever
+        server.llm = llm
         server.claim_map = load_claim_map(retriever)
         print(f"Paper retriever ready: {args.mode}, profile {args.profile}, {len(retriever.sources)} papers, "
               f"{len(retriever.chunks)} passages", flush=True)
