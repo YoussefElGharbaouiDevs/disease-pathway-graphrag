@@ -233,10 +233,16 @@ class ComparisonOptionTests(unittest.TestCase):
             self.assertEqual(len({(c["source_id"], c.get("section")) for c in chunks}), 1)
             self.assertEqual(passage["tokens"], StubTokenizer().count(passage["text"]))
 
-    def test_defaults_reproduce_the_integrated_baseline(self):
-        retriever = PaperRetriever(INDEX, profile="local", mode="bm25_diagnostic", tokenizer=StubTokenizer())
+    def test_defaults_are_the_locked_configuration(self):
+        retriever = PaperRetriever(profile="local", mode="bm25_diagnostic", tokenizer=StubTokenizer())
         packet = retriever.search("smoking and COPD")
-        self.assertEqual((packet["query_policy"], packet["expansion"]), ("baseline", None))
+        self.assertEqual((packet["query_policy"], packet["expansion"]), ("baseline", "neighbors"))
+        self.assertEqual(retriever.index.resolve(), paper_retriever.SELECTED_INDEX.resolve())
+
+    def test_expansion_can_be_switched_off_for_comparisons(self):
+        retriever = PaperRetriever(paper_retriever.BASELINE_INDEX, profile="local", mode="bm25_diagnostic",
+                                   tokenizer=StubTokenizer(), expansion=None)
+        packet = retriever.search("smoking and COPD")
         self.assertTrue(all(p["positions"] == [p["position"]] and not p["expanded_with"] for p in packet["passages"]))
 
 

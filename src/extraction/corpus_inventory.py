@@ -56,7 +56,8 @@ def structured_indexes(root):
             continue
         manifest = json.loads(row[0])
         found[relative] = {
-            "usable": True, "size_words": manifest["size_words"], "overlap_words": manifest.get("overlap_words"),
+            "usable": True, "method": manifest.get("method", "structure windows"),
+            "size_words": manifest.get("size_words"), "overlap_words": manifest.get("overlap_words"),
             "eligibility_profile": manifest.get("eligibility_profile", "unrecorded (built before profiles)"),
             "corrections_sha256": manifest.get("corrections_sha256"),
             "builder_sha256": manifest.get("builder_sha256"),
@@ -66,7 +67,11 @@ def structured_indexes(root):
         }
         if manifest.get("supersedes"):
             found[relative]["supersedes"] = manifest["supersedes"]
+    final = read_json(root / "evaluation/v1_2/final_configuration.json")
+    selected = final["retrieval_configuration"]["index"] if final and final.get("locked") else None
     for name, info in found.items():
+        if name == selected:
+            info["status"] = "selected_locked_configuration"
         later = [other for other, o in found.items() if o.get("supersedes", "").split(" ")[0] == name]
         if later:
             info["status"] = "superseded"

@@ -3,12 +3,15 @@
 One factor changes at a time under the same retriever, model, corpus and budget
 (5 passages / 4,096 reference tokens):
   chunking:     A structure-240 (baseline) · B semantic p90 · C semantic p90 + neighbour expansion
+                · D structure-240 + neighbour expansion (control: separates expansion from semantic cuts)
   query policy: baseline stop list · keep causal and disease terms
 Scored on evaluation v1 development (16 supported cases) and on the paper-evidence groups of
 the product development questions. Never loads reserved_final. Does not select a winner.
 
-    python src/evaluation/compare_configurations.py
+    python src/evaluation/compare_configurations.py              # all configurations
+    python src/evaluation/compare_configurations.py --only D     # one chunking, both query policies
 """
+import argparse
 import csv
 from datetime import datetime, timezone
 import hashlib
@@ -31,9 +34,10 @@ PRODUCT = ROOT / "evaluation/product_v1"
 RUNS = ROOT / ".local/evaluation_runs"
 PAPER_KINDS = ("reviewed_claim", "prepared_element")
 CHUNKINGS = {
-    "A": ("structure-240 (baseline)", shared.DEFAULT_INDEX, None),
+    "A": ("structure-240 (baseline)", shared.BASELINE_INDEX, None),
     "B": ("semantic p90", None, None),
     "C": ("semantic p90 + neighbours", None, "neighbors"),
+    "D": ("structure-240 + neighbours", shared.BASELINE_INDEX, "neighbors"),
 }
 POLICIES = ("baseline", "keep_causal_terms")
 TRACKED = ("src/evaluation/compare_configurations.py", "src/evaluation/run_development.py",
@@ -85,7 +89,7 @@ def time_development(retriever):
     return seconds
 
 
-def main():
+def main(only=None):
     started = datetime.now(timezone.utc)
     out = RUNS / ("comparison_" + started.strftime("%Y%m%dT%H%M%SZ"))
     out.mkdir(parents=True)
@@ -95,15 +99,18 @@ def main():
     import build_variant_index
     semantic = build_variant_index.default_output("semantic_p90")
     build_seconds = None
-    if not semantic.exists():
+    wanted = only or list(CHUNKINGS)
+    if any(k in ("B", "C") for k in wanted) and not semantic.exists():
         print("Building semantic p90 index (sentence-boundary encoding on CPU)...", flush=True)
         t0 = time.perf_counter()
         build_variant_index.build("semantic_p90", profile="local", encoder=encoder)
         build_seconds = round(time.perf_counter() - t0, 1)
-    indexes = {"A": shared.DEFAULT_INDEX, "B": semantic, "C": semantic}
+    indexes = {"A": shared.BASELINE_INDEX, "B": semantic, "C": semantic, "D": shared.BASELINE_INDEX}
     cases, bank = product_cases()
     results = []
     for key, (label, _, expansion) in CHUNKINGS.items():
+        if key not in wanted:
+            continue
         for policy in POLICIES:
             name = f"{key}_{policy}"
             print(f"\n== {name}: {label}, query {policy}", flush=True)
@@ -154,4 +161,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--only", nargs="+", choices=sorted(CHUNKINGS), help="Run only these chunkings.")
+    main(parser.parse_args().only)

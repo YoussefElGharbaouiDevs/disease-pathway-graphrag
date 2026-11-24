@@ -1,0 +1,208 @@
+{
+  "split": "reserved_final",
+  "run_once": true,
+  "started_utc": "2026-11-24T15:01:19.861274+00:00",
+  "finished_utc": "2026-11-24T15:01:21.007378+00:00",
+  "git_head": "a75e983f7a44d2fbdfc049b4d4c35ec17b35ff10",
+  "final_configuration": "evaluation/v1_2/final_configuration.json",
+  "final_configuration_sha256": "f4b67cab3ccca9a80a0af675d01d2b66143d589f5c2630fb6accadab494014bf",
+  "retriever": {
+    "mode": "hybrid",
+    "profile": "local",
+    "query_policy": "baseline",
+    "expansion": "neighbors",
+    "index": "data/extracted/paper_index_semantic_p90_r2.sqlite",
+    "index_id": "semantic_p90_r2",
+    "index_status": "comparison_candidate",
+    "index_sha256": "0ce01dae4b129d7c0ff4d5daab87c12db171ab634528a4ab7138cbb3baed26dc",
+    "sources_searched": [
+      "S001",
+      "S002",
+      "S003",
+      "S004",
+      "S005",
+      "S006",
+      "S007",
+      "S008",
+      "S009",
+      "S011",
+      "S012",
+      "S013",
+      "S015",
+      "S016",
+      "S017",
+      "S018"
+    ],
+    "fusion": {
+      "method": "reciprocal_rank_fusion",
+      "k": 60,
+      "candidates_per_ranker": 50,
+      "weights": "equal"
+    },
+    "embedding": {
+      "name": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "c9745ed1d9f207416be6d2e6f8de32d1f16199bf",
+      "device": "cpu",
+      "pooling": "token-weighted windows (experiment_models.Encoder)"
+    },
+    "budget": {
+      "max_passages": 5,
+      "max_tokens": 4096,
+      "tokenizer": {
+        "name": "sentence-transformers/all-MiniLM-L6-v2",
+        "revision": "c9745ed1d9f207416be6d2e6f8de32d1f16199bf"
+      }
+    }
+  },
+  "scoring": "Retrieval only, as in the development comparison; answer sufficiency not assessed.",
+  "summary": {
+    "supported_cases": 16,
+    "retrieved_strict": 13,
+    "retrieved_collective": 13,
+    "corpus_quote_integrity": "20/21",
+    "median_tokens": 2140,
+    "boundary_cases_not_scored": 4
+  },
+  "cases": [
+    {
+      "case_id": "FINAL01",
+      "scored": true,
+      "pass_retrieved_strict": true,
+      "pass_retrieved_collective": true,
+      "tokens_used": 2297
+    },
+    {
+      "case_id": "FINAL02",
+      "scored": true,
+      "pass_retrieved_strict": true,
+      "pass_retrieved_collective": true,
+      "tokens_used": 1808
+    },
+    {
+      "case_id": "FINAL03",
+      "scored": true,
+      "pass_retrieved_strict": true,
+      "pass_retrieved_collective": true,
+      "tokens_used": 2847
+    },
+    {
+      "case_id": "FINAL04",
+      "scored": true,
+      "pass_retrieved_strict": false,
+      "pass_retrieved_collective": false,
+      "tokens_used": 1769
+    },
+    {
+      "case_id": "FINAL05",
+      "scored": true,
+      "pass_retrieved_strict": true,
+      "pass_retrieved_collective": true,
+      "tokens_used": 1839
+    },
+    {
+      "case_id": "FINAL06",
+      "scored": true,
+      "pass_retrieved_strict": false,
+      "pass_retrieved_collective": false,
+      "tokens_used": 2745
+    },
+    {
+      "case_id": "FINAL07",
+      "scored": true,
+      "pass_retrieved_strict": true,
+      "pass_retrieved_collective": true,
+      "tokens_used": 2448
+    },
+    {
+      "case_id": "FINAL08",
+      "scored": true,
+      "pass_retrieved_strict": false,
+      "pass_retrieved_collective": false,
+      "tokens_used": 1961
+    },
+    {
+      "case_id": "FINAL09",
+      "scored": true,
+      "pass_retrieved_strict": true,
+      "pass_retrieved_collective": true,
+      "tokens_used": 3868
+    },
+    {
+      "case_id": "FINAL10",
+      "scored": true,
+      "pass_retrieved_strict": true,
+      "pass_retrieved_collective": true,
+      "tokens_used": 1781
+    },
+    {
+      "case_id": "FINAL11",
+      "scored": true,
+      "pass_retrieved_strict": true,
+      "pass_retrieved_collective": true,
+      "tokens_used": 2256
+    },
+    {
+      "case_id": "FINAL12",
+      "scored": true,
+      "pass_retrieved_strict": true,
+      "pass_retrieved_collective": true,
+      "tokens_used": 1281
+    },
+    {
+      "case_id": "FINAL13",
+      "scored": true,
+      "pass_retrieved_strict": true,
+      "pass_retrieved_collective": true,
+      "tokens_used": 2215
+    },
+    {
+      "case_id": "FINAL14",
+      "scored": true,
+      "pass_retrieved_strict": true,
+      "pass_retrieved_collective": true,
+      "tokens_used": 2140
+    },
+    {
+      "case_id": "FINAL15",
+      "scored": true,
+      "pass_retrieved_strict": true,
+      "pass_retrieved_collective": true,
+      "tokens_used": 2063
+    },
+    {
+      "case_id": "FINAL16",
+      "scored": true,
+      "pass_retrieved_strict": true,
+      "pass_retrieved_collective": true,
+      "tokens_used": 1896
+    },
+    {
+      "case_id": "FINAL17",
+      "scored": false,
+      "pass_retrieved_strict": null,
+      "pass_retrieved_collective": null,
+      "tokens_used": 3373
+    },
+    {
+      "case_id": "FINAL18",
+      "scored": false,
+      "pass_retrieved_strict": null,
+      "pass_retrieved_collective": null,
+      "tokens_used": 2063
+    },
+    {
+      "case_id": "FINAL19",
+      "scored": false,
+      "pass_retrieved_strict": null,
+      "pass_retrieved_collective": null,
+      "tokens_used": 1317
+    },
+    {
+      "case_id": "FINAL20",
+      "scored": false,
+      "pass_retrieved_strict": null,
+      "pass_retrieved_collective": null,
+      "tokens_used": 1317
+    }
+  ]
+}

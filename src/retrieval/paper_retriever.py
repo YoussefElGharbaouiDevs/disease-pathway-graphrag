@@ -1,8 +1,9 @@
 """The single paper-passage retriever shared by the explorer and the evaluation runner.
 
-Provisional baseline (step 1): structure-240 index, BM25 + MiniLM dense, reciprocal-rank
-fusion with the same parameters as the saved chunking comparison. Not a selected
-configuration; selection happens later on development questions only.
+Locked configuration (step 3, 24 November 2026): semantic p90 index with neighbour expansion,
+BM25 + MiniLM dense, reciprocal-rank fusion with the same parameters as the saved chunking
+comparison. It was selected on development data only; evaluation/v1_2/final_configuration.json
+records it. The structure-240 baseline stays available for comparisons.
 
 Modes are explicit. `hybrid` needs the pinned MiniLM snapshot and fails loudly when it is
 unavailable; it never falls back. `bm25_diagnostic` is lexical only and is labelled as such.
@@ -26,7 +27,11 @@ for folder in ("src/retrieval", "src/extraction"):
 from build_paper_index import plain
 from eligibility import check_profile, is_eligible
 
-DEFAULT_INDEX = ROOT / "data/extracted/paper_index_structure240_r2.sqlite"
+BASELINE_INDEX = ROOT / "data/extracted/paper_index_structure240_r2.sqlite"
+SELECTED_INDEX = ROOT / "data/extracted/paper_index_semantic_p90_r2.sqlite"
+DEFAULT_INDEX = SELECTED_INDEX
+DEFAULT_EXPANSION = "neighbors"
+FINAL_CONFIGURATION = ROOT / "evaluation/v1_2/final_configuration.json"
 MODES = ("hybrid", "bm25_diagnostic")
 # Step 3 comparison factors. Defaults reproduce the integrated step 1 baseline.
 QUERY_POLICIES = ("baseline", "keep_causal_terms")
@@ -124,7 +129,7 @@ class PaperRetriever:
     """Load once (model, vectors, lexical index); then call search() per question."""
 
     def __init__(self, index=DEFAULT_INDEX, *, profile, mode="hybrid", encoder=None, tokenizer=None,
-                 register=ROOT / "ressources/sources.json", query_policy="baseline", expansion=None):
+                 register=ROOT / "ressources/sources.json", query_policy="baseline", expansion=DEFAULT_EXPANSION):
         if mode not in MODES:
             raise ValueError(f"Unknown retrieval mode {mode!r}; choose one of {MODES}")
         if query_policy not in QUERY_POLICIES:

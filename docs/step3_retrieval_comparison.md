@@ -25,6 +25,7 @@ Scored on evaluation v1.2 development (16 supported cases) and on the paper-evid
 | B semantic p90, causal terms kept | 5 | 5 | 3 | 21/24 | 1,484 | 764 |
 | C semantic p90 + neighbours, baseline query | 10 | 10 | 4 | 21/24 | 2,366.5 | 764 |
 | C semantic p90 + neighbours, causal terms kept | 10 | 10 | 4 | 21/24 | 2,366.5 | 764 |
+| D structure-240 + neighbours (control, 24 Nov), either query | 8 | 8 | 2 | 23/24 | 2,687.5 | 746 |
 
 Query latency was 2–11 ms in every configuration. Building the semantic index encoded 3,485 sentence contexts on CPU.
 
@@ -35,6 +36,23 @@ Query latency was 2–11 ms in every configuration. Building the semantic index 
 3. **The query policy is neutral here.** It changed the query for 8 development questions and the returned passages for 5, but no pass or fail in any configuration.
 4. **Small sample.** Differences of three cases out of 16 assistant-authored development questions are suggestive, not conclusive.
 
-## Open before selection
+## Control run D (24 November 2026)
 
-Structure-240 with neighbour expansion was not tested. Because the gain comes from expansion, that control is needed to decide whether semantic chunking (model-dependent build, lower quote integrity) adds anything. Selection, a written rationale and the single reserved-split run remain to be done, the last only with the author's explicit approval.
+Structure-240 with neighbour expansion (`.local/evaluation_runs/comparison_20261124T144939Z/`) separates expansion from semantic boundaries. Expansion helps on either chunking (A 7 → D 8), and semantic boundaries add to it only when combined with expansion: C beats D on DEV01, DEV06 and DEV09, loses DEV10, scores 4 vs 2 product cases, and delivers fewer tokens (median 2,366.5 vs 2,687.5) because its passages are tighter. D keeps better quote integrity (23/24 vs 21/24), which the strict scores already reflect.
+
+## Selection (24 November 2026)
+
+**Configuration C is selected and locked**: semantic p90 index (`paper_index_semantic_p90_r2.sqlite`) with neighbour expansion, hybrid BM25 + pinned MiniLM, RRF k = 60, baseline query, 5 passages / 4,096 reference tokens. It is now the retriever's default, so the explorer and the runners use it. [`evaluation/v1_2/final_configuration.json`](../evaluation/v1_2/final_configuration.json) records the index and code hashes, the selection data and the rationale.
+
+**Rationale.** C leads on both development question sets (10/16 and 4/11) and delivers fewer tokens than D. Expansion helps on either chunking; semantic boundaries add to it only in combination. Accepted trade-off: 21/24 development quotes intact in single passages versus 23/24 for structure-240. The margin over D is two of 16 assistant-authored cases, so this is the best configuration on our development data, not a general result.
+
+**Reserved run.** `src/evaluation/run_reserved.py` runs the 20 reserved questions once: it refuses unless the index, code and settings match the lock, refuses a second run, and reads the gold answers only after every question has been retrieved. Any later change informed by its results needs a new reserved set for a fresh claim.
+
+## Reserved result (24 November 2026, run once)
+
+| Split | Retrieved strict | Retrieved collective | Quote integrity | Median tokens |
+|---|---:|---:|---:|---:|
+| Development (selection data) | 10/16 | 10/16 | 21/24 | 2,366.5 |
+| **Reserved final** | **13/16** | **13/16** | 20/21 | 2,140 |
+
+Recorded in `evaluation/v1_2/reserved_result.json`; full run in `.local/evaluation_runs/`. The reserved score is higher than the development score, which suggests the selection did not overfit the development questions. It does not show the reserved questions are representative: 16 cases is a small sample, the splits use partly different papers (several reserved sources appear in no development question), and all questions were written by the assistant. This is a retrieval score only — whether the passages are turned into a correct, safe answer is assessed later. No further retrieval tuning may be claimed against this reserved set.

@@ -1,0 +1,70 @@
+{
+  "locked": true,
+  "locked_on": "2026-11-24",
+  "suite_manifest": "evaluation/v1/manifest.json",
+  "suite_manifest_sha256": "36ea2a5b0da60c897e45eab3178ac0f699e2cb10d6c9fc238fa9110024d27fbc",
+  "metadata_revision": {
+    "manifest": "evaluation/v1_2/manifest.json",
+    "sha256": "17db65ddfeaabc12ed791b4cc275a8125de9df4e4690efffce0b3827f28d83ad"
+  },
+  "retrieval_configuration": {
+    "label": "C — semantic p90 + neighbour expansion",
+    "index": "data/extracted/paper_index_semantic_p90_r2.sqlite",
+    "index_sha256": "0ce01dae4b129d7c0ff4d5daab87c12db171ab634528a4ab7138cbb3baed26dc",
+    "index_id": "semantic_p90_r2",
+    "chunking": {
+      "method": "semantic_p90 (src/retrieval/chunking_methods.py semantic_chunks)",
+      "boundary_model": "sentence-transformers/all-MiniLM-L6-v2@c9745ed1d9f207416be6d2e6f8de32d1f16199bf"
+    },
+    "corpus": {
+      "eligibility_profile": "local",
+      "sources": 16,
+      "structure_corrections_sha256_raw": "029c82a93046e2a2248bf1166e45d4e6875fc0458e11a5f94da8a8d1f1f6f5b7"
+    },
+    "retrievers": [
+      "SQLite FTS5 BM25",
+      "MiniLM dense, token-weighted window pooling"
+    ],
+    "embedding": {
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "c9745ed1d9f207416be6d2e6f8de32d1f16199bf",
+      "device": "cpu"
+    },
+    "fusion": {
+      "method": "reciprocal_rank_fusion",
+      "k": 60,
+      "candidates_per_ranker": 50,
+      "weights": "equal"
+    },
+    "query_policy": "baseline",
+    "expansion": "neighbors (adjacent passages of the same source and section, budget permitting)",
+    "budget": {
+      "max_passages": 5,
+      "max_tokens": 4096,
+      "reference_tokenizer": "sentence-transformers/all-MiniLM-L6-v2@c9745ed1d9f207416be6d2e6f8de32d1f16199bf"
+    },
+    "answer_model": null,
+    "code_sha256": {
+      "src/retrieval/paper_retriever.py": "1e571756df5837ee16b23dfb804bb41d58f71f41f1569c2199fb7ff9449093a5",
+      "src/retrieval/build_variant_index.py": "536e620949332e609f0ab87d0fe1d36a1dc76807bbf69115de7179cddfb1e3cd",
+      "src/retrieval/chunking_methods.py": "1011f8f47863fa99e3d72cad4f47b720e98e750d8796bd5771d2550de4ae4eda",
+      "src/retrieval/build_paper_index.py": "a09b645ec0e8bc701e3cc68cb495161576f79657d58e3cdb263b09b4def73d0a",
+      "src/retrieval/experiment_models.py": "860f3f24e53491187414107658419e29e160d8f5f95243a68efdac7d530b789c"
+    }
+  },
+  "selection_basis": {
+    "data": "evaluation v1.2 development (16 supported cases) and product_v1 development (11 answer-type cases); reserved split never loaded during selection",
+    "results": {
+      "A structure-240": "7/16 dev, 2/11 product",
+      "B semantic p90": "5/16, 3/11",
+      "C semantic p90 + neighbours": "10/16, 4/11 (median 2,366.5 tokens)",
+      "D structure-240 + neighbours": "8/16, 2/11 (median 2,687.5 tokens)"
+    },
+    "rationale": "C leads on both development question sets and delivers fewer tokens than D. Expansion helps on either chunking; semantic boundaries add to it only in combination. Trade-off accepted: 21/24 development quotes intact in single passages versus 23/24 for structure-240. Margin over D is two of 16 assistant-authored cases.",
+    "runs": [
+      ".local/evaluation_runs/comparison_20261121T004339Z",
+      ".local/evaluation_runs/comparison_20261124T144939Z"
+    ]
+  },
+  "reserved_run_policy": "Run the reserved split once with exactly this configuration. Any change informed by its results requires a new reserved set for a fresh claim."
+}

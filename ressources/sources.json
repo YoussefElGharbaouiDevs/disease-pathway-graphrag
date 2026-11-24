@@ -25,6 +25,7 @@
         },
         "structured_index": [
           "data/extracted/paper_index.sqlite",
+          "data/extracted/paper_index_semantic_p90_r2.sqlite",
           "data/extracted/paper_index_structure240.sqlite",
           "data/extracted/paper_index_structure240_r2.sqlite"
         ],
@@ -63,6 +64,7 @@
         },
         "structured_index": [
           "data/extracted/paper_index.sqlite",
+          "data/extracted/paper_index_semantic_p90_r2.sqlite",
           "data/extracted/paper_index_structure240.sqlite",
           "data/extracted/paper_index_structure240_r2.sqlite"
         ],
@@ -101,6 +103,7 @@
         },
         "structured_index": [
           "data/extracted/paper_index.sqlite",
+          "data/extracted/paper_index_semantic_p90_r2.sqlite",
           "data/extracted/paper_index_structure240.sqlite",
           "data/extracted/paper_index_structure240_r2.sqlite"
         ],
@@ -139,6 +142,7 @@
         },
         "structured_index": [
           "data/extracted/paper_index.sqlite",
+          "data/extracted/paper_index_semantic_p90_r2.sqlite",
           "data/extracted/paper_index_structure240.sqlite",
           "data/extracted/paper_index_structure240_r2.sqlite"
         ],
@@ -177,6 +181,7 @@
         },
         "structured_index": [
           "data/extracted/paper_index.sqlite",
+          "data/extracted/paper_index_semantic_p90_r2.sqlite",
           "data/extracted/paper_index_structure240.sqlite",
           "data/extracted/paper_index_structure240_r2.sqlite"
         ],
@@ -220,6 +225,7 @@
         },
         "structured_index": [
           "data/extracted/paper_index.sqlite",
+          "data/extracted/paper_index_semantic_p90_r2.sqlite",
           "data/extracted/paper_index_structure240.sqlite",
           "data/extracted/paper_index_structure240_r2.sqlite"
         ],
@@ -263,6 +269,7 @@
         },
         "structured_index": [
           "data/extracted/paper_index.sqlite",
+          "data/extracted/paper_index_semantic_p90_r2.sqlite",
           "data/extracted/paper_index_structure240.sqlite",
           "data/extracted/paper_index_structure240_r2.sqlite"
         ],
@@ -306,6 +313,7 @@
         },
         "structured_index": [
           "data/extracted/paper_index.sqlite",
+          "data/extracted/paper_index_semantic_p90_r2.sqlite",
           "data/extracted/paper_index_structure240.sqlite",
           "data/extracted/paper_index_structure240_r2.sqlite"
         ],
@@ -349,6 +357,7 @@
         },
         "structured_index": [
           "data/extracted/paper_index.sqlite",
+          "data/extracted/paper_index_semantic_p90_r2.sqlite",
           "data/extracted/paper_index_structure240.sqlite",
           "data/extracted/paper_index_structure240_r2.sqlite"
         ],
@@ -422,6 +431,7 @@
         },
         "structured_index": [
           "data/extracted/paper_index.sqlite",
+          "data/extracted/paper_index_semantic_p90_r2.sqlite",
           "data/extracted/paper_index_structure240.sqlite",
           "data/extracted/paper_index_structure240_r2.sqlite"
         ],
@@ -465,6 +475,7 @@
         },
         "structured_index": [
           "data/extracted/paper_index.sqlite",
+          "data/extracted/paper_index_semantic_p90_r2.sqlite",
           "data/extracted/paper_index_structure240.sqlite",
           "data/extracted/paper_index_structure240_r2.sqlite"
         ],
@@ -508,6 +519,7 @@
         },
         "structured_index": [
           "data/extracted/paper_index.sqlite",
+          "data/extracted/paper_index_semantic_p90_r2.sqlite",
           "data/extracted/paper_index_structure240.sqlite",
           "data/extracted/paper_index_structure240_r2.sqlite"
         ],
@@ -581,6 +593,7 @@
         },
         "structured_index": [
           "data/extracted/paper_index.sqlite",
+          "data/extracted/paper_index_semantic_p90_r2.sqlite",
           "data/extracted/paper_index_structure240.sqlite",
           "data/extracted/paper_index_structure240_r2.sqlite"
         ],
@@ -621,6 +634,7 @@
         },
         "structured_index": [
           "data/extracted/paper_index.sqlite",
+          "data/extracted/paper_index_semantic_p90_r2.sqlite",
           "data/extracted/paper_index_structure240.sqlite",
           "data/extracted/paper_index_structure240_r2.sqlite"
         ],
@@ -663,6 +677,7 @@
         },
         "structured_index": [
           "data/extracted/paper_index.sqlite",
+          "data/extracted/paper_index_semantic_p90_r2.sqlite",
           "data/extracted/paper_index_structure240.sqlite",
           "data/extracted/paper_index_structure240_r2.sqlite"
         ],
@@ -698,6 +713,7 @@
         },
         "structured_index": [
           "data/extracted/paper_index.sqlite",
+          "data/extracted/paper_index_semantic_p90_r2.sqlite",
           "data/extracted/paper_index_structure240.sqlite",
           "data/extracted/paper_index_structure240_r2.sqlite"
         ],

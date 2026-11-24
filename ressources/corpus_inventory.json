@@ -1,7 +1,7 @@
 {
   "inventory_version": 1,
   "register": "ressources/sources.json",
-  "register_sha256": "e8813dc392f0c709d71a5617c1222fb877f07efbc8a85c4bd1c2314f0cb93182",
+  "register_sha256": "0b8b6ced87f0a09e7c86f65c06317a31e041ae69e58e3da0af842767e4efdc40",
   "basis": "Derived from on-disk manifests and indexes. Neo4j contents come from the saved verified import report, not a live database query.",
   "register_statuses": {
     "S001": "available",
@@ -88,6 +88,7 @@
   "structured_indexes": {
     "data/extracted/paper_index.sqlite": {
       "usable": true,
+      "method": "structure windows",
       "size_words": 320,
       "overlap_words": 64,
       "eligibility_profile": "unrecorded (built before profiles)",
@@ -119,8 +120,40 @@
       ],
       "page_total": 200
     },
+    "data/extracted/paper_index_semantic_p90_r2.sqlite": {
+      "usable": true,
+      "method": "semantic_p90",
+      "size_words": null,
+      "overlap_words": null,
+      "eligibility_profile": "local",
+      "corrections_sha256": "029c82a93046e2a2248bf1166e45d4e6875fc0458e11a5f94da8a8d1f1f6f5b7",
+      "builder_sha256": "536e620949332e609f0ab87d0fe1d36a1dc76807bbf69115de7179cddfb1e3cd",
+      "chunks": 764,
+      "file_sha256": "0ce01dae4b129d7c0ff4d5daab87c12db171ab634528a4ab7138cbb3baed26dc",
+      "status": "selected_locked_configuration",
+      "sources": {
+        "S001": 26,
+        "S002": 11,
+        "S003": 8,
+        "S004": 13,
+        "S005": 5,
+        "S006": 10,
+        "S007": 10,
+        "S008": 12,
+        "S009": 12,
+        "S011": 10,
+        "S012": 14,
+        "S013": 13,
+        "S015": 9,
+        "S016": 13,
+        "S017": 12,
+        "S018": 22
+      },
+      "page_total": 200
+    },
     "data/extracted/paper_index_structure240.sqlite": {
       "usable": true,
+      "method": "structure windows",
       "size_words": 240,
       "overlap_words": 48,
       "eligibility_profile": "local",
@@ -155,6 +188,7 @@
     },
     "data/extracted/paper_index_structure240_r2.sqlite": {
       "usable": true,
+      "method": "structure windows",
       "size_words": 240,
       "overlap_words": 48,
       "eligibility_profile": "local",
