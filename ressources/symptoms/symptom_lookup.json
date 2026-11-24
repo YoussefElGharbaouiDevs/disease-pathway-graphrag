@@ -1,5 +1,5 @@
 {
-  "schema_version": "symptom-lookup-1",
+  "schema_version": "symptom-lookup-2",
   "status": "draft_unreviewed",
   "drafted_by": "Claude (assistant), 24 November 2026",
   "approval_needed": [
@@ -14,7 +14,8 @@
     "result": "A list of graph diagnoses in that subgroup that the user picks from; never a likely diagnosis",
     "ordering": "Diagnoses with reviewed paper context first, then by number of incoming registry pairs; diagnoses with no incoming pairs are listed last because nothing can be shown before them",
     "icd10_blocks": "Ranges are WHO ICD-10 (2019) block boundaries at three-character level; only codes present in the Jensen graph are shown",
-    "matching": "Lower-case word or phrase match on the user's text; red flags are checked first, on every message"
+    "matching": "Lower-case whole-word or whole-phrase match on the user's text (so 'alzheimer' also matches \"alzheimer's\"); red flags are checked first, on every message, then names, then body areas",
+    "name_translation": "An entry with one diagnosis, matched by one of its names, goes straight to that diagnosis with a 'not what you meant? change' link. A question is asked only when the entry offers several diagnoses or the match was a lay word."
   },
   "red_flags": [
     {
@@ -56,7 +57,6 @@
     {
       "id": "severe_or_sudden_pain",
       "terms": [
-        "severe pain",
         "severe",
         "sudden pain",
         "suddenly",
@@ -74,8 +74,7 @@
         "coughing blood",
         "coughing up blood",
         "blood in my stool",
-        "black stool",
-        "heavy bleeding"
+        "black stool"
       ],
       "message": "urgent_care"
     },
@@ -96,7 +95,6 @@
       "id": "seizure",
       "terms": [
         "seizure",
-        "fit",
         "convulsion",
         "convulsing"
       ],
@@ -125,189 +123,198 @@
   "name_translations": [
     {
       "id": "diabetes",
-      "terms": [
-        "diabetes",
-        "diabetic",
-        "sugar problem",
-        "sugar problems",
-        "high sugar",
-        "blood sugar"
-      ],
       "codes": [
         "E10",
         "E11",
         "E14"
       ],
+      "names": [
+        "diabetes",
+        "diabetic"
+      ],
+      "lay_terms": [
+        "sugar problem",
+        "sugar problems",
+        "high sugar",
+        "blood sugar"
+      ],
       "question": "Do you mean diabetes? Type 1 or type 2, if your doctor told you?"
     },
     {
       "id": "heart_attack",
-      "terms": [
-        "heart attack",
-        "myocardial infarction"
-      ],
       "codes": [
         "I21",
         "I22",
         "I25"
       ],
+      "names": [
+        "heart attack",
+        "myocardial infarction"
+      ],
+      "lay_terms": [],
       "question": "Do you mean a heart attack, or long-term heart disease from narrowed arteries?"
     },
     {
       "id": "stroke",
-      "terms": [
-        "stroke",
-        "brain attack",
-        "mini stroke",
-        "tia"
-      ],
       "codes": [
         "I63",
         "I64",
         "I61",
         "G45"
       ],
+      "names": [
+        "stroke",
+        "tia"
+      ],
+      "lay_terms": [
+        "brain attack"
+      ],
       "question": "Do you mean a stroke? A doctor may have said it was caused by a clot, a bleed, or a mini-stroke (TIA)."
     },
     {
       "id": "blood_pressure",
-      "terms": [
-        "high blood pressure",
-        "hypertension",
-        "blood pressure"
-      ],
       "codes": [
         "I10",
         "I11",
         "I12",
         "I13"
       ],
-      "question": "Do you mean high blood pressure?"
+      "names": [
+        "blood pressure",
+        "hypertension"
+      ],
+      "lay_terms": [],
+      "question": "High blood pressure on its own, or with heart or kidney disease, if your doctor told you?"
     },
     {
       "id": "copd",
-      "terms": [
-        "copd",
-        "emphysema",
-        "chronic bronchitis",
-        "smoker's lung",
-        "smokers lung"
-      ],
       "codes": [
         "J44",
         "J43",
         "J42"
       ],
+      "names": [
+        "copd",
+        "emphysema",
+        "chronic bronchitis"
+      ],
+      "lay_terms": [
+        "smoker's lung",
+        "smokers lung"
+      ],
       "question": "Do you mean COPD (long-term lung disease such as emphysema or chronic bronchitis)?"
     },
     {
       "id": "asthma",
-      "terms": [
-        "asthma"
-      ],
       "codes": [
         "J45"
       ],
-      "question": "Do you mean asthma?"
+      "names": [
+        "asthma"
+      ],
+      "lay_terms": []
     },
     {
       "id": "heart_failure",
-      "terms": [
-        "heart failure",
-        "weak heart"
-      ],
       "codes": [
         "I50"
       ],
-      "question": "Do you mean heart failure?"
+      "names": [
+        "heart failure"
+      ],
+      "lay_terms": [
+        "weak heart"
+      ],
+      "question": "Do you mean heart failure (the heart not pumping as well as it should)?"
     },
     {
       "id": "kidney_failure",
-      "terms": [
-        "kidney failure",
-        "kidney disease",
-        "renal failure",
-        "weak kidneys"
-      ],
       "codes": [
         "N18",
         "N17",
         "N19"
       ],
+      "names": [
+        "kidney failure",
+        "renal failure",
+        "kidney disease"
+      ],
+      "lay_terms": [
+        "weak kidneys"
+      ],
       "question": "Do you mean long-term (chronic) or sudden (acute) kidney failure, if your doctor told you?"
     },
     {
       "id": "liver",
-      "terms": [
-        "fatty liver",
-        "liver disease",
-        "cirrhosis"
-      ],
       "codes": [
         "K76",
         "K74",
         "K70"
       ],
+      "names": [
+        "fatty liver",
+        "liver disease",
+        "cirrhosis"
+      ],
+      "lay_terms": [],
       "question": "Do you mean fatty liver, cirrhosis, or liver disease linked to alcohol?"
     },
     {
       "id": "gallstones",
-      "terms": [
-        "gallstones",
-        "gallstone",
-        "gall bladder"
-      ],
       "codes": [
         "K80",
         "K81"
+      ],
+      "names": [
+        "gallstones",
+        "gallstone"
+      ],
+      "lay_terms": [
+        "gall bladder"
       ],
       "question": "Do you mean gallstones or an inflamed gallbladder?"
     },
     {
       "id": "breast_cancer",
-      "terms": [
-        "breast cancer"
-      ],
       "codes": [
         "C50"
       ],
-      "question": "Do you mean breast cancer?"
+      "names": [
+        "breast cancer"
+      ],
+      "lay_terms": []
     },
     {
       "id": "depression",
-      "terms": [
-        "depression",
-        "depressed"
-      ],
       "codes": [
         "F32",
         "F33"
       ],
-      "question": "Do you mean depression diagnosed by a doctor?"
+      "names": [
+        "depression"
+      ],
+      "lay_terms": [
+        "depressed"
+      ],
+      "question": "A single episode of depression, or depression that keeps coming back?"
     },
     {
       "id": "dementia",
-      "terms": [
-        "dementia",
-        "alzheimer",
-        "alzheimer's"
-      ],
       "codes": [
         "F00",
         "F01",
         "F03",
         "G30"
       ],
+      "names": [
+        "dementia",
+        "alzheimer"
+      ],
+      "lay_terms": [],
       "question": "Do you mean dementia or Alzheimer's disease?"
     },
     {
       "id": "arthritis",
-      "terms": [
-        "arthritis",
-        "rheumatism",
-        "rheumatoid",
-        "osteoarthritis"
-      ],
       "codes": [
         "M05",
         "M06",
@@ -315,84 +322,94 @@
         "M16",
         "M17"
       ],
+      "names": [
+        "arthritis",
+        "rheumatoid",
+        "osteoarthritis"
+      ],
+      "lay_terms": [
+        "rheumatism"
+      ],
       "question": "Do you mean rheumatoid arthritis or wear-and-tear arthritis (osteoarthritis)?"
     },
     {
       "id": "gout",
-      "terms": [
-        "gout"
-      ],
       "codes": [
         "M10"
       ],
-      "question": "Do you mean gout?"
+      "names": [
+        "gout"
+      ],
+      "lay_terms": []
     },
     {
       "id": "thyroid",
-      "terms": [
-        "thyroid",
-        "underactive thyroid",
-        "overactive thyroid"
-      ],
       "codes": [
         "E03",
         "E05",
         "E04"
       ],
+      "names": [
+        "thyroid"
+      ],
+      "lay_terms": [],
       "question": "Do you mean an underactive or overactive thyroid?"
     },
     {
       "id": "obesity",
-      "terms": [
-        "obesity",
-        "obese",
-        "overweight"
-      ],
       "codes": [
         "E66"
       ],
-      "question": "Do you mean obesity as a diagnosis?"
+      "names": [
+        "obesity",
+        "obese"
+      ],
+      "lay_terms": [
+        "overweight"
+      ],
+      "question": "Do you mean obesity as a diagnosis given by a doctor?"
     },
     {
       "id": "epilepsy",
-      "terms": [
-        "epilepsy",
-        "epileptic"
-      ],
       "codes": [
         "G40"
       ],
-      "question": "Do you mean epilepsy?"
+      "names": [
+        "epilepsy",
+        "epileptic"
+      ],
+      "lay_terms": []
     },
     {
       "id": "anaemia",
-      "terms": [
-        "anaemia",
-        "anemia",
-        "low iron",
-        "low blood"
-      ],
       "codes": [
         "D50",
         "D51",
         "D64"
       ],
+      "names": [
+        "anaemia",
+        "anemia"
+      ],
+      "lay_terms": [
+        "low iron",
+        "low blood"
+      ],
       "question": "Do you mean anaemia? A doctor may have said it was from low iron or low vitamins."
     },
     {
       "id": "reflux_ulcer",
-      "terms": [
-        "reflux",
-        "acid reflux",
-        "ulcer",
-        "stomach ulcer"
-      ],
       "codes": [
         "K21",
         "K25",
         "K26",
         "K27"
       ],
+      "names": [
+        "reflux",
+        "ulcer"
+      ],
+      "lay_terms": [],
       "question": "Do you mean acid reflux or a stomach ulcer?"
     }
   ],
@@ -508,9 +525,7 @@
       "terms": [
         "heart",
         "palpitations",
-        "racing heart",
         "irregular heartbeat",
-        "blood pressure",
         "swollen legs",
         "circulation",
         "veins"
@@ -579,8 +594,7 @@
         "nose",
         "sinus",
         "sinuses",
-        "throat",
-        "sore throat"
+        "throat"
       ],
       "subgroups": [
         {
@@ -691,7 +705,6 @@
         "anxiety",
         "stress",
         "sad",
-        "low mood",
         "panic",
         "sleep",
         "alcohol",
@@ -747,7 +760,6 @@
         "joint",
         "joints",
         "back pain",
-        "back",
         "knee",
         "hip",
         "shoulder",
@@ -853,10 +865,7 @@
         "thirsty",
         "thirst",
         "weight",
-        "weight gain",
-        "weight loss",
         "hormones",
-        "thyroid",
         "tired",
         "tiredness",
         "fatigue"
@@ -947,8 +956,6 @@
       "label": "the blood and immune system",
       "terms": [
         "blood",
-        "anaemia",
-        "anemia",
         "bruising",
         "bruise",
         "infections",

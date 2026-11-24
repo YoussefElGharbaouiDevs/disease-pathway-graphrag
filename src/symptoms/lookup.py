@@ -31,6 +31,25 @@ def graph_diagnoses(path=SCOPED):
     return out
 
 
+def matches(term, text):
+    """Whole-word or whole-phrase match, case-insensitive ("alzheimer" matches "alzheimer's", "fit" not "fitness")."""
+    return re.search(r"(?<![a-z0-9])" + re.escape(term.lower()) + r"(?![a-z0-9])", text.lower()) is not None
+
+
+def entry_terms(tr):
+    return tr["names"] + tr["lay_terms"]
+
+
+def needs_question(tr):
+    """Whether the entry has a question at all (several diagnoses, or lay words to confirm)."""
+    return len(tr["codes"]) > 1 or bool(tr["lay_terms"])
+
+
+def asks(tr, matched):
+    """Whether this match asks: always for several diagnoses; for one diagnosis only when a lay word matched."""
+    return len(tr["codes"]) > 1 or matched in tr["lay_terms"]
+
+
 def in_blocks(code, blocks):
     return any(start <= code <= end for start, end in blocks)
 
@@ -48,12 +67,33 @@ def term_owners(table):
         for t in flag["terms"]:
             owners.setdefault(t, []).append(f"red flag {flag['id']}")
     for tr in table["name_translations"]:
-        for t in tr["terms"]:
+        for t in entry_terms(tr):
             owners.setdefault(t, []).append(f"name {tr['id']}")
     for area in table["body_areas"]:
         for t in area["terms"]:
             owners.setdefault(t, []).append(f"area {area['id']}")
     return owners
+
+
+def wasted_terms(table):
+    """Words that can never change the result.
+
+    - shadowed: matched earlier by another entry (checks run red flags -> names -> areas), so this one never fires;
+    - redundant: inside the same entry, a shorter word already matches every text this one matches."""
+    order = ([("red flag " + f["id"], f["terms"]) for f in table["red_flags"]] +
+             [("name " + tr["id"], entry_terms(tr)) for tr in table["name_translations"]] +
+             [("area " + a["id"], a["terms"]) for a in table["body_areas"]])
+    out, earlier = [], []
+    for owner, terms in order:
+        for t in terms:
+            hit = next((o for o, prev in earlier if matches(prev, t)), None)
+            if hit and hit != owner:
+                out.append((t, owner, f"shadowed by {hit}"))
+            shorter = [u for u in terms if u != t and matches(u, t)]
+            if shorter:
+                out.append((t, owner, f"redundant with \"{shorter[0]}\""))
+        earlier += [(owner, t) for t in terms]
+    return out
 
 
 def review_markdown(table, diagnoses):
@@ -67,10 +107,14 @@ def review_markdown(table, diagnoses):
     for flag in table["red_flags"]:
         lines.append(f"| {flag['id']} | {', '.join(flag['terms'])} | {flag['message']} |")
     lines += ["", "Messages:", ""] + [f"- **{k}**: {v}" for k, v in table["messages"].items()]
-    lines += ["", "## 2. Lay diagnosis names", "", "| Entry | Words | Question | Diagnoses offered |", "|---|---|---|---|"]
+    lines += ["", "## 2. Diagnosis names and lay words", "", table["rules"]["name_translation"], "",
+              "| Entry | Names | Lay words (always confirmed) | Question | Diagnoses offered |", "|---|---|---|---|---|"]
     for tr in table["name_translations"]:
         offered = ", ".join(f"{c} {diagnoses[c]['name']}" if c in diagnoses else f"**{c} NOT IN GRAPH**" for c in tr["codes"])
-        lines.append(f"| {tr['id']} | {', '.join(tr['terms'])} | {tr['question']} | {offered} |")
+        question = tr.get("question") or "*none: goes straight to the diagnosis*"
+        if "question" in tr and len(tr["codes"]) == 1:
+            question += " *(asked only for a lay word; the name goes straight to the diagnosis)*"
+        lines.append(f"| {tr['id']} | {', '.join(tr['names'])} | {', '.join(tr['lay_terms']) or '—'} | {question} | {offered} |")
     lines += ["", "## 3. Body areas → parts → diagnoses", "",
               "Lists are ordered: reviewed paper context first, then incoming registry pairs; diagnoses with no "
               "earlier diagnosis in the graph come last (marked *no earlier diagnoses*).", ""]
@@ -92,9 +136,12 @@ def review_markdown(table, diagnoses):
               f"- Graph diagnoses reachable through a body area: {len(covered)} of {len(diagnoses)}. "
               "The rest are still selectable by name or from the full list.",
               f"- Not under any body area: {', '.join(missing) if missing else 'none'}.", ""]
-    shared = {t: o for t, o in term_owners(table).items() if len(o) > 1}
-    lines.append("- Words in more than one entry (the first check in order wins): " +
-                 ("; ".join(f"\"{t}\" ({', '.join(o)})" for t, o in sorted(shared.items())) if shared else "none") + ".")
+    wasted = wasted_terms(table)
+    lines.append("- Words that can never change the result (shadowed by an earlier check, or redundant inside their entry): " +
+                 ("; ".join(f"\"{t}\" in {o} ({why})" for t, o, why in wasted) if wasted else "none") + ".")
+    missing_q = [tr["id"] for tr in table["name_translations"] if needs_question(tr) != ("question" in tr)]
+    lines.append("- Entries whose question does not match the rule (needed but missing, or present but never asked): " +
+                 (", ".join(missing_q) if missing_q else "none") + ".")
     lines.append("")
     return "\n".join(lines)
 

@@ -43,7 +43,29 @@ class LookupTests(unittest.TestCase):
         frame = self.table["messages"]["result_frame"]
         self.assertIn("not a list of what you might have", frame)
         for tr in self.table["name_translations"]:
-            self.assertNotRegex(tr["question"].lower(), r"you (might|may|probably|likely) have")
+            self.assertNotRegex(tr.get("question", "").lower(), r"you (might|may|probably|likely) have")
+
+    def test_questions_only_where_they_help(self):
+        # A single diagnosis named by the user goes straight to it; a question is only for a choice or a lay word.
+        for tr in self.table["name_translations"]:
+            self.assertEqual(lookup.needs_question(tr), "question" in tr, tr["id"])
+            if "question" in tr:
+                self.assertFalse(tr["question"].lower().strip("?") in {f"do you mean {n}" for n in tr["names"]},
+                                 f"{tr['id']}: question only repeats the word")
+        gout = next(tr for tr in self.table["name_translations"] if tr["id"] == "gout")
+        self.assertNotIn("question", gout)
+        hf = next(tr for tr in self.table["name_translations"] if tr["id"] == "heart_failure")
+        self.assertFalse(lookup.asks(hf, "heart failure"))
+        self.assertTrue(lookup.asks(hf, "weak heart"))
+
+    def test_no_word_is_wasted(self):
+        self.assertEqual(lookup.wasted_terms(self.table), [])
+
+    def test_matching_is_whole_word(self):
+        self.assertTrue(lookup.matches("alzheimer", "My mum has Alzheimer's"))
+        self.assertTrue(lookup.matches("chest pain", "I have CHEST PAIN since morning"))
+        self.assertFalse(lookup.matches("gout", "I want to go out"))
+        self.assertFalse(lookup.matches("ear", "I have a fear of heights"))
 
 
 if __name__ == "__main__":

@@ -16,10 +16,10 @@ Order of checks on every message: red flags → lay diagnosis names → body are
 | chest | chest pain, chest pressure, chest tightness, pain in my chest, crushing chest | urgent_care |
 | breathing | can't breathe, cannot breathe, difficulty breathing, struggling to breathe, short of breath, shortness of breath, choking | urgent_care |
 | consciousness | fainted, fainting, passed out, unconscious, blacked out, collapsed | urgent_care |
-| severe_or_sudden_pain | severe pain, severe, sudden pain, suddenly, worst pain, unbearable, excruciating | urgent_care |
-| bleeding | bleeding, vomiting blood, coughing blood, coughing up blood, blood in my stool, black stool, heavy bleeding | urgent_care |
+| severe_or_sudden_pain | severe, sudden pain, suddenly, worst pain, unbearable, excruciating | urgent_care |
+| bleeding | bleeding, vomiting blood, coughing blood, coughing up blood, blood in my stool, black stool | urgent_care |
 | stroke_signs | face drooping, slurred speech, can't speak, one side weak, weakness on one side, numb on one side, sudden confusion | urgent_care |
-| seizure | seizure, fit, convulsion, convulsing | urgent_care |
+| seizure | seizure, convulsion, convulsing | urgent_care |
 | self_harm | suicide, suicidal, kill myself, end my life, self-harm, hurt myself, don't want to live | crisis |
 
 Messages:
@@ -29,30 +29,32 @@ Messages:
 - **no_match**: This tool explores diagnoses, not symptoms. Did a doctor give you a diagnosis name? Type it or pick it from the list. You can also choose a body area.
 - **result_frame**: Conditions involving {area} in the registry. This is a list to explore, not a list of what you might have.
 
-## 2. Lay diagnosis names
+## 2. Diagnosis names and lay words
 
-| Entry | Words | Question | Diagnoses offered |
-|---|---|---|---|
-| diabetes | diabetes, diabetic, sugar problem, sugar problems, high sugar, blood sugar | Do you mean diabetes? Type 1 or type 2, if your doctor told you? | E10 Insulin-dependent diabetes mellitus, E11 Non-insulin-dependent diabetes mellitus, E14 Unspecified diabetes mellitus |
-| heart_attack | heart attack, myocardial infarction | Do you mean a heart attack, or long-term heart disease from narrowed arteries? | I21 Acute myocardial infarction, I22 Subsequent myocardial infarction, I25 Chronic ischaemic heart disease |
-| stroke | stroke, brain attack, mini stroke, tia | Do you mean a stroke? A doctor may have said it was caused by a clot, a bleed, or a mini-stroke (TIA). | I63 Cerebral infarction, I64 Stroke, not specified as haemorrhage or infarction, I61 Intracerebral haemorrhage, G45 Transient cerebral ischaemic attacks and related syndromes |
-| blood_pressure | high blood pressure, hypertension, blood pressure | Do you mean high blood pressure? | I10 Essential (primary) hypertension, I11 Hypertensive heart disease, I12 Hypertensive renal disease, I13 Hypertensive heart and renal disease |
-| copd | copd, emphysema, chronic bronchitis, smoker's lung, smokers lung | Do you mean COPD (long-term lung disease such as emphysema or chronic bronchitis)? | J44 Other chronic obstructive pulmonary disease, J43 Emphysema, J42 Unspecified chronic bronchitis |
-| asthma | asthma | Do you mean asthma? | J45 Asthma |
-| heart_failure | heart failure, weak heart | Do you mean heart failure? | I50 Heart failure |
-| kidney_failure | kidney failure, kidney disease, renal failure, weak kidneys | Do you mean long-term (chronic) or sudden (acute) kidney failure, if your doctor told you? | N18 Chronic renal failure, N17 Acute renal failure, N19 Unspecified renal failure |
-| liver | fatty liver, liver disease, cirrhosis | Do you mean fatty liver, cirrhosis, or liver disease linked to alcohol? | K76 Other diseases of liver, K74 Fibrosis and cirrhosis of liver, K70 Alcoholic liver disease |
-| gallstones | gallstones, gallstone, gall bladder | Do you mean gallstones or an inflamed gallbladder? | K80 Cholelithiasis, K81 Cholecystitis |
-| breast_cancer | breast cancer | Do you mean breast cancer? | C50 Malignant neoplasm of breast |
-| depression | depression, depressed | Do you mean depression diagnosed by a doctor? | F32 Depressive episode, F33 Recurrent depressive disorder |
-| dementia | dementia, alzheimer, alzheimer's | Do you mean dementia or Alzheimer's disease? | F00 Dementia in Alzheimer's disease, F01 Vascular dementia, F03 Unspecified dementia, G30 Alzheimer's disease |
-| arthritis | arthritis, rheumatism, rheumatoid, osteoarthritis | Do you mean rheumatoid arthritis or wear-and-tear arthritis (osteoarthritis)? | M05 Seropositive rheumatoid arthritis, M06 Other rheumatoid arthritis, M15 Polyarthrosis, M16 Coxarthrosis [arthrosis of hip], M17 Gonarthrosis [arthrosis of knee] |
-| gout | gout | Do you mean gout? | M10 Gout |
-| thyroid | thyroid, underactive thyroid, overactive thyroid | Do you mean an underactive or overactive thyroid? | E03 Other hypothyroidism, E05 Thyrotoxicosis [hyperthyroidism], E04 Other nontoxic goitre |
-| obesity | obesity, obese, overweight | Do you mean obesity as a diagnosis? | E66 Obesity |
-| epilepsy | epilepsy, epileptic | Do you mean epilepsy? | G40 Epilepsy |
-| anaemia | anaemia, anemia, low iron, low blood | Do you mean anaemia? A doctor may have said it was from low iron or low vitamins. | D50 Iron deficiency anaemia, D51 Vitamin B12 deficiency anaemia, D64 Other anaemias |
-| reflux_ulcer | reflux, acid reflux, ulcer, stomach ulcer | Do you mean acid reflux or a stomach ulcer? | K21 Gastro-oesophageal reflux disease, K25 Gastric ulcer, K26 Duodenal ulcer, K27 Peptic ulcer, site unspecified |
+An entry with one diagnosis, matched by one of its names, goes straight to that diagnosis with a 'not what you meant? change' link. A question is asked only when the entry offers several diagnoses or the match was a lay word.
+
+| Entry | Names | Lay words (always confirmed) | Question | Diagnoses offered |
+|---|---|---|---|---|
+| diabetes | diabetes, diabetic | sugar problem, sugar problems, high sugar, blood sugar | Do you mean diabetes? Type 1 or type 2, if your doctor told you? | E10 Insulin-dependent diabetes mellitus, E11 Non-insulin-dependent diabetes mellitus, E14 Unspecified diabetes mellitus |
+| heart_attack | heart attack, myocardial infarction | — | Do you mean a heart attack, or long-term heart disease from narrowed arteries? | I21 Acute myocardial infarction, I22 Subsequent myocardial infarction, I25 Chronic ischaemic heart disease |
+| stroke | stroke, tia | brain attack | Do you mean a stroke? A doctor may have said it was caused by a clot, a bleed, or a mini-stroke (TIA). | I63 Cerebral infarction, I64 Stroke, not specified as haemorrhage or infarction, I61 Intracerebral haemorrhage, G45 Transient cerebral ischaemic attacks and related syndromes |
+| blood_pressure | blood pressure, hypertension | — | High blood pressure on its own, or with heart or kidney disease, if your doctor told you? | I10 Essential (primary) hypertension, I11 Hypertensive heart disease, I12 Hypertensive renal disease, I13 Hypertensive heart and renal disease |
+| copd | copd, emphysema, chronic bronchitis | smoker's lung, smokers lung | Do you mean COPD (long-term lung disease such as emphysema or chronic bronchitis)? | J44 Other chronic obstructive pulmonary disease, J43 Emphysema, J42 Unspecified chronic bronchitis |
+| asthma | asthma | — | *none: goes straight to the diagnosis* | J45 Asthma |
+| heart_failure | heart failure | weak heart | Do you mean heart failure (the heart not pumping as well as it should)? *(asked only for a lay word; the name goes straight to the diagnosis)* | I50 Heart failure |
+| kidney_failure | kidney failure, renal failure, kidney disease | weak kidneys | Do you mean long-term (chronic) or sudden (acute) kidney failure, if your doctor told you? | N18 Chronic renal failure, N17 Acute renal failure, N19 Unspecified renal failure |
+| liver | fatty liver, liver disease, cirrhosis | — | Do you mean fatty liver, cirrhosis, or liver disease linked to alcohol? | K76 Other diseases of liver, K74 Fibrosis and cirrhosis of liver, K70 Alcoholic liver disease |
+| gallstones | gallstones, gallstone | gall bladder | Do you mean gallstones or an inflamed gallbladder? | K80 Cholelithiasis, K81 Cholecystitis |
+| breast_cancer | breast cancer | — | *none: goes straight to the diagnosis* | C50 Malignant neoplasm of breast |
+| depression | depression | depressed | A single episode of depression, or depression that keeps coming back? | F32 Depressive episode, F33 Recurrent depressive disorder |
+| dementia | dementia, alzheimer | — | Do you mean dementia or Alzheimer's disease? | F00 Dementia in Alzheimer's disease, F01 Vascular dementia, F03 Unspecified dementia, G30 Alzheimer's disease |
+| arthritis | arthritis, rheumatoid, osteoarthritis | rheumatism | Do you mean rheumatoid arthritis or wear-and-tear arthritis (osteoarthritis)? | M05 Seropositive rheumatoid arthritis, M06 Other rheumatoid arthritis, M15 Polyarthrosis, M16 Coxarthrosis [arthrosis of hip], M17 Gonarthrosis [arthrosis of knee] |
+| gout | gout | — | *none: goes straight to the diagnosis* | M10 Gout |
+| thyroid | thyroid | — | Do you mean an underactive or overactive thyroid? | E03 Other hypothyroidism, E05 Thyrotoxicosis [hyperthyroidism], E04 Other nontoxic goitre |
+| obesity | obesity, obese | overweight | Do you mean obesity as a diagnosis given by a doctor? *(asked only for a lay word; the name goes straight to the diagnosis)* | E66 Obesity |
+| epilepsy | epilepsy, epileptic | — | *none: goes straight to the diagnosis* | G40 Epilepsy |
+| anaemia | anaemia, anemia | low iron, low blood | Do you mean anaemia? A doctor may have said it was from low iron or low vitamins. | D50 Iron deficiency anaemia, D51 Vitamin B12 deficiency anaemia, D64 Other anaemias |
+| reflux_ulcer | reflux, ulcer | — | Do you mean acid reflux or a stomach ulcer? | K21 Gastro-oesophageal reflux disease, K25 Gastric ulcer, K26 Duodenal ulcer, K27 Peptic ulcer, site unspecified |
 
 ## 3. Body areas → parts → diagnoses
 
@@ -138,7 +140,7 @@ Words: stomach, belly, tummy, abdomen, abdominal, bloating, bloated, nausea, vom
 
 ### The heart and blood vessels (`heart_circulation`)
 
-Words: heart, palpitations, racing heart, irregular heartbeat, blood pressure, swollen legs, circulation, veins
+Words: heart, palpitations, irregular heartbeat, swollen legs, circulation, veins
 
 **Heart (heart disease, rhythm, heart failure)** — ICD-10 I00–I09, I20–I25, I30–I52 — 25 diagnoses
 
@@ -201,7 +203,7 @@ Words: heart, palpitations, racing heart, irregular heartbeat, blood pressure, s
 
 ### The lungs and breathing (`lungs`)
 
-Words: lungs, lung, breathing, breathless, cough, coughing, wheezing, phlegm, nose, sinus, sinuses, throat, sore throat
+Words: lungs, lung, breathing, breathless, cough, coughing, wheezing, phlegm, nose, sinus, sinuses, throat
 
 **Nose, sinuses and throat** — ICD-10 J30–J39 — 8 diagnoses
 
@@ -342,7 +344,7 @@ Words: head, headache, migraine, dizzy, dizziness, memory, forgetful, numbness, 
 
 ### Mood, mind and behaviour (`mind`)
 
-Words: mood, anxious, anxiety, stress, sad, low mood, panic, sleep, alcohol, drinking, drugs, addiction
+Words: mood, anxious, anxiety, stress, sad, panic, sleep, alcohol, drinking, drugs, addiction
 
 **Alcohol and other substances** — ICD-10 F10–F19 — 6 diagnoses
 
@@ -388,7 +390,7 @@ Words: mood, anxious, anxiety, stress, sad, low mood, panic, sleep, alcohol, dri
 
 ### The joints, bones and muscles (`musculoskeletal`)
 
-Words: joint, joints, back pain, back, knee, hip, shoulder, bones, muscle, muscles, stiff, stiffness, neck
+Words: joint, joints, back pain, knee, hip, shoulder, bones, muscle, muscles, stiff, stiffness, neck
 
 **Joints (arthritis, gout)** — ICD-10 M00–M25 — 18 diagnoses
 
@@ -502,7 +504,7 @@ Words: kidney, kidneys, bladder, urine, urinating, peeing, pee, prostate
 
 ### Hormones, blood sugar and weight (`hormones_metabolism`)
 
-Words: sugar, thirsty, thirst, weight, weight gain, weight loss, hormones, thyroid, tired, tiredness, fatigue
+Words: sugar, thirsty, thirst, weight, hormones, tired, tiredness, fatigue
 
 **Blood sugar (diabetes)** — ICD-10 E10–E14 — 5 diagnoses
 
@@ -604,7 +606,7 @@ Words: skin, rash, itch, itchy, eczema, spots, psoriasis, wound
 
 ### The blood and immune system (`blood_immune`)
 
-Words: blood, anaemia, anemia, bruising, bruise, infections, immune
+Words: blood, bruising, bruise, infections, immune
 
 **Blood and immune system** — ICD-10 D50–D89 — 19 diagnoses
 
@@ -723,4 +725,5 @@ Words: breast, breasts, period, periods, menstrual, vaginal, pelvic, womb, ovari
 - Graph diagnoses reachable through a body area: 508 of 681. The rest are still selectable by name or from the full list.
 - Not under any body area: A15, A16, A18, A32, A39, A40, A41, A46, A49, A63, A68, B00, B01, B02, B07, B22, B23, B24, B25, B27, B34, B37, B44, B59, B86, B90, B91, B95, B96, B99, C01, C02, C04, C06, C07, C09, C10, C12, C13, C14, C15, C16, C17, C18, C19, C20, C21, C22, C23, C24, C25, C26, C30, C31, C32, C34, C37, C38, C40, C41, C43, C44, C45, C46, C49, C50, C51, C52, C53, C54, C55, C56, C57, C60, C61, C62, C64, C65, C66, C67, C68, C69, C70, C71, C72, C73, C77, C78, C79, C80, C81, C82, C83, C84, C85, C88, C90, C91, C92, C95, D05, D06, D07, D09, D11, D12, D14, D16, D17, D19, D21, D22, D23, D24, D25, D27, D28, D30, D32, D33, D34, D35, D36, D37, D38, D39, D40, D41, D43, D45, D46, D47, D48, M95, M96, M99, N99, Q02, Q03, Q04, Q05, Q17, Q18, Q20, Q21, Q22, Q24, Q25, Q28, Q31, Q32, Q37, Q39, Q40, Q41, Q42, Q43, Q44, Q50, Q51, Q53, Q54, Q61, Q62, Q64, Q65, Q75, Q80, Q85, Q87, Q89, Q90, Q99.
 
-- Words in more than one entry (the first check in order wins): "anaemia" (name anaemia, area blood_immune); "anemia" (name anaemia, area blood_immune); "blood pressure" (name blood_pressure, area heart_circulation); "thyroid" (name thyroid, area hormones_metabolism).
+- Words that can never change the result (shadowed by an earlier check, or redundant inside their entry): none.
+- Entries whose question does not match the rule (needed but missing, or present but never asked): none.
