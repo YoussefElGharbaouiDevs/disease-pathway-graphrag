@@ -13,6 +13,8 @@ sys.path.insert(0, str(HERE.parent / "src/generation"))
 from explain import explain, render_html as explanation_html, render_markdown as explanation_markdown
 from answer import ALIASES, Client, list_diagnoses, load_claim_map, render_answer, resolve_code, retrieve
 from paper_retriever import MODES, PaperRetriever
+sys.path.insert(0, str(HERE.parent / "src/symptoms"))
+from chat import Chat
 
 JENSEN = "https://doi.org/10.1038/ncomms5022"
 
@@ -62,30 +64,91 @@ def path_view(packet):
             '<aside class="card"><h2>Link evidence</h2>' + ''.join(panels.values()) + '</aside></div>')
 
 
-def candidate_view(candidates):
-    """Disease-level search results. Deliberately separate from the arrow panels."""
+LINK_LABELS = {"ASSOCIATED_WITH": "Associated with", "PROPOSED_MECHANISM": "Proposed mechanism (hypothesis)",
+               "SHARED_CAUSE": "Possible shared cause", "INTERVENTION_EFFECT": "Trial result"}
+RELATION = {"ASSOCIATED_WITH": "is associated with", "PROPOSED_MECHANISM": "is proposed as a possible pathway to",
+            "SHARED_CAUSE": "is a possible shared cause of", "INTERVENTION_EFFECT": "was tested in trials for"}
+
+
+def link_sentence(l):
+    targets = ", ".join(l["targets"])
+    if l["type"] == "SHARED_CAUSE" and l.get("pair_earlier"):
+        targets = f'{l["pair_earlier"][0]} and {targets}'
+    return (f'<b>{h(" + ".join(l["sources"]))}</b> <span class="relation">{h(RELATION.get(l["type"], "is linked to"))}</span> '
+            f'{h(targets)}')
+
+
+def links_view(links):
+    """Step 4b: accepted paper links ending at this diagnosis. Reviewed by the author, not clinically."""
+    if not links:
+        return ''
     items = []
+    for l in links:
+        via = (f'<p class="muted">Through: {h(", ".join(l["mechanisms"]))}</p>' if l.get("mechanisms") else '')
+        who = (f'<p class="muted">Population: {h(l["population"])}</p>' if l.get("population") else '')
+        scope = (f'<p class="muted">{h(l["scope_note"])}</p>' if l.get("scope_note") else '')
+        conflicts = ''.join(f'<p class="conflict"><b>Conflicting evidence:</b> {h(c)}</p>' for c in l.get("conflicts", []))
+        note = (f'<p class="muted">Open review note: {h(l["open_review_note"])}</p>' if l.get("open_review_note") else '')
+        items.append(f'<article><small>{h(LINK_LABELS.get(l["type"], l["type"]))} · {h(l["link_id"])}</small>'
+                     f'<p>{link_sentence(l)}</p>'
+                     f'<p>{h(l["wording"])}</p>{via}{who}{scope}{conflicts}{note}'
+                     f'<p class="muted">{h(l["source_id"])} · PDF p. {h(l["pdf_page"])} · claim {h(l["claim_id"])} · '
+                     f'<a href="https://doi.org/{h(l["source_doi"])}">source ↗</a></p></article>')
+    return ('<section class="card links"><h2>Links from the papers</h2>'
+            '<p class="muted">Factors and mechanisms that the papers connect to this diagnosis. Reviewed by the project '
+            'author, <b>not clinically reviewed</b>. These are associations and hypotheses, not causes.</p>'
+            + ''.join(items) + '</section>')
+
+
+def candidate_view(candidates):
+    """Raw search results, folded away: for reviewers and the demo, not an explanation for users.
+
+    Passages from the same paper are merged under one entry, and the warning is given once."""
+    papers, shown_above = {}, set()
     for c in candidates["passages"]:
-        pages = ", ".join(map(str, c["pages"]))
-        cite = (f'<a href="{h(c["url"])}">{h(c["title"])} ↗</a>' if c["url"] else h(c["title"]))
         if c["overlapping_claims_shown_above"]:
-            items.append(f'<article class="candidate"><small>Contains reviewed statement '
-                         f'{h(", ".join(c["overlapping_claims_shown_above"]))} shown above</small>'
-                         f'<p class="muted">{h(c["source_id"])} · PDF p. {h(pages)} — not repeated here.</p></article>')
+            shown_above.update(c["overlapping_claims_shown_above"])
             continue
-        items.append(f'<article class="candidate"><small class="badge">Unreviewed candidate · not an explanation</small>'
-                     f'<p><b>{h(c["source_id"])}</b> · PDF p. {h(pages)} · {cite}</p>'
-                     f'<details><summary>Read retrieved passage</summary><blockquote>{h(c["text"])}</blockquote>'
-                     f'<p class="muted">Elements: {h(", ".join(c["element_ids"]))}</p></details></article>')
-    body = ''.join(items) or '<p>No passage was retrieved within the context budget.</p>'
-    return (f'<section class="card candidates"><h2>Unreviewed candidate passages</h2>'
-            f'<p class="muted">Search results from {len(candidates["sources_searched"])} indexed papers '
-            f'(mode: <b>{h(candidates["mode"])}</b>, profile: {h(candidates["profile"])}). '
-            'Not reviewed, not attached to any arrow, and not evidence that a connection is explained. '
-            'Finding nothing here would describe this corpus, not science in general.</p>' + body + '</section>')
+        entry = papers.setdefault(c["source_id"], {"title": c["title"], "url": c["url"], "pages": [], "passages": []})
+        entry["pages"] += [p for p in c["pages"] if p not in entry["pages"]]
+        entry["passages"].append(c)
+    items = []
+    for source_id, e in papers.items():
+        cite = f'<a href="{h(e["url"])}">{h(e["title"])} ↗</a>' if e["url"] else h(e["title"])
+        texts = ''.join(f'<details><summary>Passage · PDF p. {h(", ".join(map(str, c["pages"])))}</summary>'
+                        f'<blockquote>{h(c["text"])}</blockquote>'
+                        f'<p class="muted">Elements: {h(", ".join(c["element_ids"]))}</p></details>' for c in e["passages"])
+        items.append(f'<article class="candidate"><p><b>{h(source_id)}</b> · PDF p. {h(", ".join(map(str, sorted(e["pages"]))))} · '
+                     f'{cite}</p>{texts}</article>')
+    note = (f'<p class="muted">Also retrieved: passages containing reviewed statement(s) {h(", ".join(sorted(shown_above)))}, '
+            'shown above.</p>') if shown_above else ''
+    body = ''.join(items) or '<p>No other passage was retrieved within the context budget.</p>'
+    count = sum(len(e["passages"]) for e in papers.values())
+    return (f'<details class="card candidates"><summary>Raw search results for reviewers ({count} passage'
+            f'{"s" if count != 1 else ""} from {len(papers)} paper{"s" if len(papers) != 1 else ""})</summary>'
+            f'<p class="badge">Unreviewed · not explanations</p>'
+            f'<p class="muted">What the paper search found in {len(candidates["sources_searched"])} indexed papers '
+            f'(mode: <b>{h(candidates["mode"])}</b>, profile: {h(candidates["profile"])}). Nothing here has been checked, '
+            'none of it is attached to an arrow, and the explanation never uses it. These passages are the queue for new '
+            'reviewed statements. Finding nothing here describes this corpus, not science in general.</p>'
+            + note + body + '</details>')
 
 
-def screen(packet, diagnoses, depth, llm_available=False):
+def chat_view(code, depth, suggestions=()):
+    """Step 5b chat panel; replies come from POST /chat (src/symptoms/chat.py), never from a model."""
+    return (f'<section class="card chat" id="chat" data-code="{h(code)}" data-depth="{h(depth)}"><h2>Ask</h2>'
+            '<div class="suggestions"><span class="muted">Best covered:</span>'
+            + ''.join(f'<button type="button" data-value="{h(s["value"])}"{" aria-current=\"true\"" if s["code"] == code else ""}>'
+                      f'{h(s["label"])} <small>{h(s["code"])}</small></button>' for s in suggestions) + '</div>'
+            '<div class="log" aria-live="polite"></div><div class="choices"></div>'
+            '<form><input name="q" autocomplete="off" aria-label="Message" '
+            'placeholder="A diagnosis, where in the body, or a factor such as smoking"><button>Send</button>'
+            '<button type="button" class="clear secondary">Clear</button></form>'
+            '<p class="muted">Answers come only from this project\'s reviewed data. Not medical advice; '
+            'it cannot tell you what you have.</p></section>')
+
+
+def screen(packet, diagnoses, depth, llm_available=False, suggestions=()):
     code, name = packet["diagnosis"]["code"], packet["diagnosis"]["name"]
     options = ''.join(f'<option value="{h(d["code"])}">{h(d["name"])}</option>' for d in diagnoses)
     options += ''.join(f'<option value="{h(alias)}">{h(c)}</option>' for alias, c in ALIASES.items())
@@ -111,8 +174,9 @@ def screen(packet, diagnoses, depth, llm_available=False):
     trajectory_view = ('<details class="card"><summary>Complete trajectories ending here</summary><ul>'
                        + trajectories + '</ul></details>') if trajectories else ''
     return (f'<header><strong>Disease Pathway Explorer</strong><span>Research workspace</span></header><main>'
-            f'{form}<div class="heading"><div><small>Final diagnosis · {h(code)}</small><h1>{h(name)}</h1></div>'
+            f'{form}{chat_view(code, depth, suggestions)}<div class="heading"><div><small>Final diagnosis · {h(code)}</small><h1>{h(name)}</h1></div>'
             f'<a href="/export?{args}">Export cited answer ↓</a></div>{explanation}{path_view(packet)}'
+            + links_view(packet.get("reviewed_links", [])) +
             '<section class="card"><h2>Research on this diagnosis</h2>'
             + (context or '<p>No additional checked explanation for this diagnosis.</p>') + '</section>'
             + candidate_view(packet["candidate_evidence"])
@@ -121,6 +185,22 @@ def screen(packet, diagnoses, depth, llm_available=False):
 
 
 class Handler(BaseHTTPRequestHandler):
+    def do_POST(self):
+        if urlsplit(self.path).path != "/chat":
+            return self.send_error(404)
+        try:
+            size = int(self.headers.get("Content-Length", "0"))
+            if not 0 < size <= 20000:
+                raise ValueError("Message too long")
+            body = json.loads(self.rfile.read(size))
+            text = body.get("text")
+            if text is not None and (not isinstance(text, str) or len(text) > 500):
+                raise ValueError("Message too long")
+            reply = self.server.chat.respond(body.get("state"), text=text, choice=body.get("choice"))
+        except (ValueError, KeyError, StopIteration, TypeError):
+            return self.send(400, json.dumps({"error": "Could not read that message."}).encode(), "application/json")
+        self.send(200, json.dumps(reply, ensure_ascii=False).encode(), "application/json; charset=utf-8")
+
     def send(self, status, body, mime="text/html; charset=utf-8", download=None):
         self.send_response(status)
         self.send_header("Content-Type", mime)
@@ -165,7 +245,8 @@ class Handler(BaseHTTPRequestHandler):
         html = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" '
                 'content="width=device-width,initial-scale=1"><title>Disease Pathway Explorer</title>'
                 '<link rel="stylesheet" href="/style.css"><script defer src="/explorer.js"></script></head><body>'
-                + screen(packet, diagnoses, depth, getattr(self.server, "llm", None) is not None) + '</body></html>')
+                + screen(packet, diagnoses, depth, getattr(self.server, "llm", None) is not None,
+                         self.server.chat.suggestions() if getattr(self.server, "chat", None) else ()) + '</body></html>')
         self.send(200, html.encode())
 
 
@@ -192,6 +273,7 @@ if __name__ == "__main__":
         server.paper_retriever = retriever
         server.llm = llm
         server.claim_map = load_claim_map(retriever)
+        server.chat = Chat()
         print(f"Paper retriever ready: {args.mode}, profile {args.profile}, {len(retriever.sources)} papers, "
               f"{len(retriever.chunks)} passages", flush=True)
         print(f"Disease explorer: http://127.0.0.1:{args.port}", flush=True)

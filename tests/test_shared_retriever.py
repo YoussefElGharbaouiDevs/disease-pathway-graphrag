@@ -87,7 +87,34 @@ class FakeClient:
             return []
         if "MATCH (t:Trajectory" in statement:
             return []
+        if "MATCH (l:Link" in statement:
+            return fake_links(parameters["id"].split(":")[-1])
         raise AssertionError("Unexpected query: " + statement[:60])
+
+
+def fake_links(code):
+    """What LINK_QUERY returns, computed from the reviewed links file with the same backward-only rule."""
+    sys.path.insert(0, str(ROOT / "src/graph"))
+    import import_links
+    data, claims = import_links.load(), import_links.load_claims()
+    nodes = {n["id"]: n["name"] for n in data["nodes"]}
+    names = import_links.load_diagnosis_codes()
+    out = []
+    for link in data["links"]:
+        if link["link_id"] not in import_links.links_for(data, code):
+            continue
+        claim = claims[link["claim_id"]]
+        contra = link.get("contradicted_by")
+        out.append({"link_id": link["link_id"], "type": link["type"], "wording": link["wording"],
+                    "population": link.get("population"), "scope_note": link.get("scope_note"),
+                    "open_review_note": link.get("open_review_note"), "review_status": "author_reviewed",
+                    "reviewer": "Project author", "review_date": "2026-11-25", "claim_id": link["claim_id"],
+                    "source_id": claim["source_id"], "pdf_page": claim["pdf_page"], "source_doi": claim["source_doi"],
+                    "pair_earlier": [names[link["pair_earlier"]]] if link.get("pair_earlier") else [],
+                    "sources": sorted(nodes[f] for f in link["from"]), "mechanisms": sorted(nodes[m] for m in link.get("via", [])),
+                    "targets": sorted(nodes.get(t) or names[t] for t in link["to"]),
+                    "conflicts": [contra["wording"]] if contra else []})
+    return out
 
 
 def make_retriever(profile="local", mode="hybrid"):
@@ -141,7 +168,9 @@ class SharedRetrieverTests(unittest.TestCase):
         self.assertNotIn("Unreviewed candidate", arrows)
         for passage in outside:
             self.assertNotIn(html.escape(passage["text"][:80], quote=True), arrows)
-        self.assertIn("Unreviewed candidate passages", page)
+        self.assertIn('<details class="card candidates"><summary>Raw search results for reviewers', page)  # folded away
+        self.assertIn("Unreviewed · not explanations", page)
+        self.assertEqual(page.count("Unreviewed · not explanations"), 1)                               # warned once
         self.assertIn("mode: <b>hybrid</b>", page)
         markdown = answer.render_answer(packet)
         self.assertIn("## Unreviewed candidate passages (search results, not explanations)", markdown)
