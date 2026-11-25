@@ -14,6 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src/graph"))
 from neo4j_client import Client, PROJECT_ID
+from import_links import query_links
 
 ALIASES = {
     "copd": "J44", "chronic obstructive pulmonary disease": "J44",
@@ -91,28 +92,45 @@ def list_diagnoses(client):
                         {"project": PROJECT_ID})
 
 
+PATH_RETURN = ("WITH p, [r IN relationships(p) | r.relationship_id] AS relationship_ids "
+               "WITH p, relationship_ids, size([id IN relationship_ids WHERE id IN $annotated]) AS annotated, "
+               "[r IN relationships(p)|r.n_patients] AS counts ")
+
+
 def graph_paths(client, code, depth, limit, annotated_ids):
+    """One row per distinct diagnosis recorded directly before FINAL, each extended back as far as `depth` allows.
+
+    Rows used to be chosen per length by the last pair's patient count, so the longer rows reused the strongest
+    last pair (for gout: I25 -> M10 three times) and hid the other predecessors. Now the `limit` strongest
+    direct predecessors are chosen first (annotated pairs first, then patient count), and each is extended with
+    its best earlier pairs. Longer rows are still composed from separate pairs."""
     if depth not in (1, 2, 3) or not 1 <= limit <= 10:
         raise ValueError("Use depth 1-3 and limit 1-10")
-    # Reserve a place for each requested length, so dense one-step results cannot hide longer paths.
-    groups = []
-    for hops in range(1, depth + 1):
-        query = (f"MATCH p=(earlier:Diagnosis)-[:TEMPORALLY_ASSOCIATED_WITH*{hops}]->(d:Diagnosis {{diagnosis_id:$id}}) "
-                 "WHERE all(r IN relationships(p) WHERE r.project_id=$project) "
-                 "AND all(n IN nodes(p) WHERE single(m IN nodes(p) WHERE m=n)) "
-                 "WITH p, [r IN relationships(p) | r.relationship_id] AS relationship_ids "
-                 "RETURN [n IN nodes(p)|n.code] AS codes,[n IN nodes(p)|n.name] AS names, relationship_ids, "
-                 "[r IN relationships(p)|r.relative_risk_reported] AS relative_risks_reported, "
-                 "[r IN relationships(p)|r.n_patients] AS patient_counts, "
-                 "[r IN relationships(p)|r.source_row] AS source_rows,length(p) AS hops "
-                 "ORDER BY size([id IN relationship_ids WHERE id IN $annotated]) DESC, "
-                 "patient_counts[-1] DESC, codes, relationship_ids LIMIT $limit")
-        candidates = client.query(query, {"id": "S006:ICD10:" + code, "project": PROJECT_ID,
-                                          "limit": limit, "annotated": sorted(annotated_ids)})
-        for path in candidates:
-            path.update(direction="backward", composed_from_pairs=hops > 1)
-        groups.append(candidates)
-    return [group[i] for i in range(limit) for group in groups if i < len(group)][:limit]
+    params = {"id": "S006:ICD10:" + code, "project": PROJECT_ID, "annotated": sorted(annotated_ids)}
+    fields = ("RETURN [n IN nodes(p)|n.code] AS codes,[n IN nodes(p)|n.name] AS names, relationship_ids, "
+              "[r IN relationships(p)|r.relative_risk_reported] AS relative_risks_reported, "
+              "counts AS patient_counts, [r IN relationships(p)|r.source_row] AS source_rows, length(p) AS hops")
+    valid = ("WHERE all(r IN relationships(p) WHERE r.project_id=$project) "
+             "AND all(n IN nodes(p) WHERE single(m IN nodes(p) WHERE m=n)) ")
+    direct = client.query("MATCH p=(earlier:Diagnosis)-[:TEMPORALLY_ASSOCIATED_WITH*1]->(d:Diagnosis {diagnosis_id:$id}) "
+                          + valid + PATH_RETURN + fields +
+                          " ORDER BY annotated DESC, patient_counts[-1] DESC, codes LIMIT $limit", dict(params, limit=limit))
+    best = {path["codes"][0]: path for path in direct}
+    for hops in range(2, depth + 1):
+        longer = client.query(
+            f"MATCH p=(earlier:Diagnosis)-[:TEMPORALLY_ASSOCIATED_WITH*{hops}]->(d:Diagnosis {{diagnosis_id:$id}}) "
+            + valid + "AND nodes(p)[-2].code IN $predecessors " + PATH_RETURN
+            + "ORDER BY annotated DESC, counts[0] DESC, [n IN nodes(p)|n.code] "
+            "WITH nodes(p)[-2].code AS predecessor, collect(p)[0] AS p "
+            "WITH p, [r IN relationships(p) | r.relationship_id] AS relationship_ids, "
+            "[r IN relationships(p)|r.n_patients] AS counts " + fields,
+            dict(params, predecessors=list(best)))
+        for path in longer:
+            best[path["codes"][-2]] = path
+    rows = [best[path["codes"][0]] for path in direct]
+    for path in rows:
+        path.update(direction="backward", composed_from_pairs=path["hops"] > 1)
+    return rows
 
 
 def squeeze(text):
@@ -208,10 +226,12 @@ def retrieve(question, code=None, direction=None, depth=1, limit=3, client=None,
         "answer_mode": "local_extractively_grounded_no_llm", "clinical_review_status": "not_reviewed",
         "paths": paths, "claims": selected, "related_context": [], "limitations": limitations,
         "observed_trajectories": trajectories, "candidate_evidence": candidates,
+        # Step 4b: accepted, author-reviewed paper links ending at FINAL (backward-only), not clinically reviewed.
+        "reviewed_links": query_links(client, code),
         "coverage": {"directly_annotated_relationship_ids": sorted(path_ids & qualified),
                      "unannotated_relationship_ids": sorted(path_ids - qualified),
                      "has_target_mechanism_or_factor_context": bool(mechanisms)},
-        "path_selection": "Lengths interleaved; within each length prefer annotated paths, then final pair patient count.",
+        "path_selection": "One row per distinct diagnosis recorded directly before FINAL (annotated pairs first, then patient count), each extended back with its best earlier pairs up to the chosen depth.",
         "search_method": (f"Shared paper retriever ({search['mode']}, profile {search['profile']}) over "
                           f"{len(search['sources_searched'])} indexed papers; ranks are relevance, not evidence certainty."),
     }

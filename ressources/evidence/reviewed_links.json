@@ -1,0 +1,469 @@
+{
+  "schema_version": "reviewed-links-1",
+  "design": "docs/schema_design_step4.md",
+  "review": {
+    "status": "author_reviewed",
+    "reviewer": "Project author",
+    "date": "2026-11-25",
+    "basis": "Supervisor review sheet 'Supervisor review: pilot links and symptom safety' (decisions L01-L15). The assistant proposed each decision with reasons; the project author confirmed every one. Not clinically reviewed.",
+    "clinical_review_status": "not_reviewed"
+  },
+  "schema_additions": [
+    "Condition: a condition narrower than a Jensen three-character diagnosis (decision L05: hepatitis C is narrower than B18, which also covers hepatitis B). Joined with NARROWER_THAN; never merged.",
+    "CompositeOutcome: an outcome made of several diagnoses that a study measured together (decision L08: cardiometabolic multimorbidity). Joined to its members with HAS_MEMBER.",
+    "A link may have several FROM and several TO nodes (decisions L07, L09, L12, L15), and VIA edges to Mechanism nodes."
+  ],
+  "nodes": [
+    {
+      "id": "EXP:tobacco_smoke",
+      "label": "Exposure",
+      "name": "Tobacco smoke",
+      "aliases": [
+        "smoking",
+        "smoke",
+        "cigarettes",
+        "tobacco"
+      ]
+    },
+    {
+      "id": "EXP:air_pollution",
+      "label": "Exposure",
+      "name": "Indoor and outdoor air pollution",
+      "aliases": [
+        "air pollution"
+      ]
+    },
+    {
+      "id": "EXP:occupational_dust_fumes",
+      "label": "Exposure",
+      "name": "Occupational dust and fumes",
+      "aliases": [
+        "dust",
+        "fumes",
+        "work dust"
+      ]
+    },
+    {
+      "id": "EXP:biomass_fumes",
+      "label": "Exposure",
+      "name": "Biomass fumes",
+      "aliases": [
+        "biomass smoke"
+      ]
+    },
+    {
+      "id": "BEH:injection_drug_use",
+      "label": "Behaviour",
+      "name": "Injection-drug use",
+      "aliases": []
+    },
+    {
+      "id": "COND:hepatitis_c",
+      "label": "Condition",
+      "name": "Hepatitis C infection",
+      "aliases": [
+        "HCV",
+        "hepatitis C",
+        "hep C"
+      ],
+      "narrower_than": "B18",
+      "note": "Narrower than B18 (chronic viral hepatitis), which also includes hepatitis B."
+    },
+    {
+      "id": "BODY:high_bmi",
+      "label": "BodyMeasure",
+      "name": "Higher BMI / obesity",
+      "aliases": [
+        "obesity",
+        "overweight",
+        "BMI"
+      ],
+      "same_concept_as": "E66"
+    },
+    {
+      "id": "BODY:waist_circumference",
+      "label": "BodyMeasure",
+      "name": "Larger waist circumference",
+      "aliases": [
+        "waist circumference",
+        "waist",
+        "belly fat"
+      ]
+    },
+    {
+      "id": "BIO:estradiol",
+      "label": "Biomarker",
+      "name": "Circulating estradiol",
+      "aliases": [
+        "estradiol",
+        "estrogen",
+        "oestrogen"
+      ]
+    },
+    {
+      "id": "BIO:igf1",
+      "label": "Biomarker",
+      "name": "IGF-1",
+      "aliases": [
+        "insulin-like growth factor 1"
+      ]
+    },
+    {
+      "id": "MECH:systemic_inflammation",
+      "label": "Mechanism",
+      "name": "Systemic inflammation",
+      "aliases": [
+        "TNF",
+        "IL-6",
+        "IL-8",
+        "inflammation"
+      ]
+    },
+    {
+      "id": "MECH:shared_inflammatory_predisposition",
+      "label": "Mechanism",
+      "name": "Shared inflammatory predisposition (endothelial dysfunction, bronchial inflammation)",
+      "aliases": []
+    },
+    {
+      "id": "MECH:dyslipidaemia",
+      "label": "Mechanism",
+      "name": "Dyslipidaemia",
+      "aliases": []
+    },
+    {
+      "id": "MECH:insulin_resistance",
+      "label": "Mechanism",
+      "name": "Insulin resistance",
+      "aliases": []
+    },
+    {
+      "id": "MECH:glucotoxicity",
+      "label": "Mechanism",
+      "name": "Glucotoxicity",
+      "aliases": []
+    },
+    {
+      "id": "MECH:reduced_glucose_uptake",
+      "label": "Mechanism",
+      "name": "Reduced peripheral glucose uptake",
+      "aliases": []
+    },
+    {
+      "id": "MECH:raised_blood_pressure",
+      "label": "Mechanism",
+      "name": "Raised blood pressure (vascular resistance, renal salt retention)",
+      "aliases": [],
+      "note": "A physiological mechanism, not the diagnosis I10 (decision L11)."
+    },
+    {
+      "id": "MECH:thrombogenic_factors",
+      "label": "Mechanism",
+      "name": "Thrombogenic factors",
+      "aliases": []
+    },
+    {
+      "id": "MECH:aromatization_adipose",
+      "label": "Mechanism",
+      "name": "Aromatization of testosterone to estrogens in fat tissue",
+      "aliases": []
+    },
+    {
+      "id": "MECH:mitogenic_antiapoptotic",
+      "label": "Mechanism",
+      "name": "Mitogenic and anti-apoptotic effects",
+      "aliases": []
+    },
+    {
+      "id": "MECH:median_nerve_compression",
+      "label": "Mechanism",
+      "name": "Median nerve compression in the carpal tunnel",
+      "aliases": []
+    },
+    {
+      "id": "OUT:cardiometabolic_multimorbidity",
+      "label": "CompositeOutcome",
+      "name": "Cardiometabolic multimorbidity (two or more of type 2 diabetes, coronary heart disease, stroke)",
+      "aliases": [],
+      "members": [
+        "E11",
+        "I25",
+        "I63"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "link_id": "L01",
+      "type": "SHARED_CAUSE",
+      "status": "accepted",
+      "from": [
+        "EXP:tobacco_smoke"
+      ],
+      "to": [
+        "J44"
+      ],
+      "shared_cause_of_pair": "S006:SD1:2134",
+      "claim_id": "C002",
+      "decision": "Accept",
+      "wording": "The authors interpret the atherosclerosis–COPD association as consistent with a shared smoking exposure; this was not tested.",
+      "pair_earlier": "I70",
+      "note": "Shown only for the pair's later diagnosis (J44): showing it for I70 would describe the diagnosis that follows (backward-only)."
+    },
+    {
+      "link_id": "L02",
+      "type": "ASSOCIATED_WITH",
+      "status": "accepted",
+      "from": [
+        "EXP:tobacco_smoke"
+      ],
+      "to": [
+        "J44"
+      ],
+      "claim_id": "C005",
+      "decision": "Accept",
+      "wording": "Named as the main COPD risk factor in the literature this paper cites."
+    },
+    {
+      "link_id": "L03a",
+      "type": "ASSOCIATED_WITH",
+      "status": "accepted",
+      "from": [
+        "EXP:air_pollution"
+      ],
+      "to": [
+        "J44"
+      ],
+      "claim_id": "C005",
+      "decision": "Accept with change: split into three links",
+      "wording": "Named as a COPD risk factor in the literature this paper cites."
+    },
+    {
+      "link_id": "L03b",
+      "type": "ASSOCIATED_WITH",
+      "status": "accepted",
+      "from": [
+        "EXP:occupational_dust_fumes"
+      ],
+      "to": [
+        "J44"
+      ],
+      "claim_id": "C005",
+      "decision": "Accept with change: split into three links",
+      "wording": "Named as a COPD risk factor in the literature this paper cites."
+    },
+    {
+      "link_id": "L03c",
+      "type": "ASSOCIATED_WITH",
+      "status": "accepted",
+      "from": [
+        "EXP:biomass_fumes"
+      ],
+      "to": [
+        "J44"
+      ],
+      "claim_id": "C005",
+      "decision": "Accept with change: split into three links",
+      "wording": "Named as a COPD risk factor in the literature this paper cites, especially in rural areas of developing countries."
+    },
+    {
+      "link_id": "L04",
+      "type": "ASSOCIATED_WITH",
+      "status": "rejected",
+      "from": [],
+      "to": [
+        "J44"
+      ],
+      "claim_id": "C005",
+      "decision": "Reject",
+      "candidate": "Genetic susceptibility; early-life events → COPD",
+      "reason": "Too broad to be nodes: no gene or event is named. Kept as text in the explanation only."
+    },
+    {
+      "link_id": "L05",
+      "type": "PROPOSED_MECHANISM",
+      "status": "accepted",
+      "from": [
+        "COND:hepatitis_c"
+      ],
+      "to": [
+        "J44"
+      ],
+      "via": [
+        "MECH:systemic_inflammation"
+      ],
+      "claim_id": "C006",
+      "decision": "Accept with change: separate hepatitis C node, not B18; always shown with its conflicting evidence",
+      "wording": "The authors propose systemic inflammation as a possible link between hepatitis C and COPD; a hypothesis, and contested.",
+      "contradicted_by": {
+        "record_id": "R-L06",
+        "claim_id": "C007",
+        "confounders": [
+          "EXP:tobacco_smoke",
+          "BEH:injection_drug_use"
+        ],
+        "wording": "Another study found hepatitis C was not an independent factor once smoking and injection-drug use were considered."
+      }
+    },
+    {
+      "link_id": "L07",
+      "type": "PROPOSED_MECHANISM",
+      "status": "accepted",
+      "from": [
+        "MECH:shared_inflammatory_predisposition"
+      ],
+      "to": [
+        "I50",
+        "J44"
+      ],
+      "population": "women",
+      "claim_id": "C008",
+      "decision": "Accept with change: one shared mechanism to I50 and J44, women only",
+      "wording": "The authors propose a possible shared inflammatory predisposition to heart failure and COPD in women; a hypothesis."
+    },
+    {
+      "link_id": "L08",
+      "type": "ASSOCIATED_WITH",
+      "status": "accepted",
+      "from": [
+        "BODY:high_bmi"
+      ],
+      "to": [
+        "OUT:cardiometabolic_multimorbidity"
+      ],
+      "claim_id": "C014",
+      "decision": "Accept with change: target is cardiometabolic multimorbidity (E11, I25, I63)",
+      "wording": "In pooled cohorts, overweight and obesity were associated with cardiometabolic multimorbidity, also after accounting for lifestyle."
+    },
+    {
+      "link_id": "L09",
+      "type": "PROPOSED_MECHANISM",
+      "status": "accepted",
+      "from": [
+        "BODY:high_bmi"
+      ],
+      "to": [
+        "E11",
+        "I25",
+        "I63"
+      ],
+      "via": [
+        "MECH:dyslipidaemia",
+        "MECH:systemic_inflammation"
+      ],
+      "claim_id": "C010",
+      "decision": "Accept",
+      "wording": "The authors propose dyslipidaemia and systemic inflammation as possible common pathways from obesity to diabetes and vascular disease."
+    },
+    {
+      "link_id": "L10",
+      "type": "PROPOSED_MECHANISM",
+      "status": "accepted",
+      "from": [
+        "BODY:high_bmi"
+      ],
+      "to": [
+        "E11"
+      ],
+      "via": [
+        "MECH:insulin_resistance",
+        "MECH:glucotoxicity",
+        "MECH:reduced_glucose_uptake"
+      ],
+      "claim_id": "C011",
+      "decision": "Accept",
+      "wording": "Insulin resistance, glucotoxicity and reduced glucose uptake are discussed as possible pathways from adiposity to type 2 diabetes."
+    },
+    {
+      "link_id": "L11",
+      "type": "PROPOSED_MECHANISM",
+      "status": "accepted",
+      "from": [
+        "BODY:high_bmi"
+      ],
+      "to": [
+        "I25",
+        "I63"
+      ],
+      "via": [
+        "MECH:raised_blood_pressure",
+        "MECH:thrombogenic_factors"
+      ],
+      "claim_id": "C012",
+      "decision": "Accept with change: 'raised blood pressure' mechanism node, not I10",
+      "wording": "The authors describe a possible pathway from obesity to vascular disease through thrombogenic factors and raised blood pressure."
+    },
+    {
+      "link_id": "L12",
+      "type": "PROPOSED_MECHANISM",
+      "status": "accepted",
+      "from": [
+        "BODY:high_bmi",
+        "BODY:waist_circumference"
+      ],
+      "to": [
+        "C50"
+      ],
+      "via": [
+        "MECH:aromatization_adipose"
+      ],
+      "population": "women",
+      "claim_id": "C015",
+      "decision": "Accept with change: menopausal status not specified by the source",
+      "wording": "The authors propose aromatization in fat tissue as an explanation for the BMI and waist associations with breast cancer; menopausal status not specified by the source.",
+      "open_review_note": "The BMI–breast cancer association may differ by menopausal status; a corpus source that addresses this is listed in 'batch adds'."
+    },
+    {
+      "link_id": "L13",
+      "type": "ASSOCIATED_WITH",
+      "status": "accepted",
+      "from": [
+        "BIO:estradiol"
+      ],
+      "to": [
+        "C50"
+      ],
+      "population": "women",
+      "claim_id": "C018",
+      "decision": "Accept",
+      "wording": "Higher circulating estradiol was associated with higher breast cancer risk in the study's women."
+    },
+    {
+      "link_id": "L14",
+      "type": "PROPOSED_MECHANISM",
+      "status": "accepted",
+      "from": [
+        "BIO:igf1"
+      ],
+      "to": [
+        "C50"
+      ],
+      "via": [
+        "MECH:mitogenic_antiapoptotic"
+      ],
+      "claim_id": "C016",
+      "decision": "Accept",
+      "wording": "Drawing on earlier literature, the authors link IGF-1 to breast cancer through possible mitogenic and anti-apoptotic effects."
+    },
+    {
+      "link_id": "L15",
+      "type": "PROPOSED_MECHANISM",
+      "status": "accepted",
+      "from": [
+        "BODY:high_bmi",
+        "BODY:waist_circumference"
+      ],
+      "to": [
+        "G56"
+      ],
+      "via": [
+        "MECH:median_nerve_compression"
+      ],
+      "population": "women",
+      "scope_note": "Carpal tunnel syndrome (G56.0) only, narrower than G56.",
+      "claim_id": "C017",
+      "decision": "Accept with change: G56 with a carpal-tunnel-only note, women",
+      "wording": "Extra fat tissue compressing the median nerve is proposed to explain part of the BMI association with carpal tunnel syndrome."
+    }
+  ]
+}

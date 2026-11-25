@@ -127,3 +127,13 @@ accepted ──► superseded (when a corrected record replaces it)
 4. Should external vocabularies (MeSH, UMLS) be required for new nodes, or can they wait?
 5. Which pilot area is most useful for the defense?
 6. Is a language model allowed to propose candidates from the papers, given that every candidate goes through review?
+
+## 11. Step 4b pilot (25 November 2026)
+
+The supervisor was not available, so the pilot was reviewed by the project author (option recorded in the supervisor review sheet): the assistant proposed a decision and reason for each of the 15 candidates, and the author confirmed every one. Links carry `review_status: author_reviewed` and `clinical_review_status: not_reviewed`.
+
+- Decisions: `ressources/evidence/reviewed_links.json`. Import: `src/graph/import_links.py` (`--check` validates without a database). Report: `data/reviewed/reviewed_links_import_report.json`.
+- Result: 15 accepted links (L03 split into three), 1 rejected and kept with its reason (L04), 1 conflicting record attached to L05 (from C007, with smoking and injection-drug use as named confounders), 22 new nodes.
+- Schema additions forced by the review: `Condition` (hepatitis C, narrower than B18, which also covers hepatitis B), `CompositeOutcome` (cardiometabolic multimorbidity with members E11, I25, I63), links with several sources or targets, and `VIA` edges to mechanisms.
+- Backward-only, enforced twice: claim selection never uses a claim that starts from the selected diagnosis (this removed K76's explanatory claims), and a shared cause of a registry pair points only at the pair's later diagnosis (L01 is shown for J44, not I70). The import refuses a file that breaks either rule, and checks the Neo4j query against the same rule in Python for every target.
+- `CAUSAL_FINDING` stays reserved and empty.
