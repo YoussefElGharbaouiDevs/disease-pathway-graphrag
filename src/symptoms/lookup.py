@@ -103,6 +103,12 @@ def review_markdown(table, diagnoses):
              "Approval needed:", ""] + [f"- {a}" for a in table["approval_needed"]] + [
              "", "Order of checks on every message: red flags → lay diagnosis names → body areas → no match. "
              f"At most {table['rules']['max_clarifying_rounds']} clarifying rounds; the user always picks from a list.", "",
+             f"Cancers: {table['rules']['cancers']}", "",
+             f"Severe: {table['rules']['severe']}", "",
+             "Emergency numbers (" + table["emergency_numbers"]["country"] + ", status: **"
+             + table["emergency_numbers"]["status"] + "**, checked " + table["emergency_numbers"]["checked"] + "): "
+             + ", ".join(f"{n['number']} {n['service']}" for n in table["emergency_numbers"]["numbers"]) + ". Sources: "
+             + "; ".join(table["emergency_numbers"]["sources"]) + ". " + table["emergency_numbers"]["note"], "",
              "## 1. Red flags (shown before anything else)", "", "| Group | Terms | Message |", "|---|---|---|"]
     for flag in table["red_flags"]:
         lines.append(f"| {flag['id']} | {', '.join(flag['terms'])} | {flag['message']} |")

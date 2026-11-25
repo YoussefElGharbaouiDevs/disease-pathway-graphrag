@@ -15,7 +15,10 @@
     "ordering": "Diagnoses with reviewed paper context first, then by number of incoming registry pairs; diagnoses with no incoming pairs are listed last because nothing can be shown before them",
     "icd10_blocks": "Ranges are WHO ICD-10 (2019) block boundaries at three-character level; only codes present in the Jensen graph are shown",
     "matching": "Lower-case whole-word or whole-phrase match on the user's text (so 'alzheimer' also matches \"alzheimer's\"); red flags are checked first, on every message, then names, then body areas",
-    "name_translation": "An entry with one diagnosis, matched by one of its names, goes straight to that diagnosis with a 'not what you meant? change' link. A question is asked only when the entry offers several diagnoses or the match was a lay word."
+    "name_translation": "An entry with one diagnosis, matched by one of its names, goes straight to that diagnosis with a 'not what you meant? change' link. A question is asked only when the entry offers several diagnoses or the match was a lay word.",
+    "cancers": "Decided by the project author on 24 November 2026: cancers (C00-D48) are reached only when the user names them, never through a body area, because a cancer diagnosis comes from a doctor and a vague symptom should not show a cancer list. 'Cancer' is not a red-flag word.",
+    "severe": "Decided by the project author on 24 November 2026: 'severe' alone triggers the care message (over-warning is safer than missing an emergency); the user can still explore afterwards.",
+    "red_flag_additions": "Added on 25 November 2026, recommended by the assistant and approved by the project author: severe allergic reaction, fever with a stiff neck (any 'stiff neck' triggers it: over-warning is accepted), head injury. Clinical review still pending."
   },
   "red_flags": [
     {
@@ -101,6 +104,35 @@
       "message": "urgent_care"
     },
     {
+      "id": "severe_allergy",
+      "terms": [
+        "allergic reaction",
+        "anaphylaxis",
+        "swollen tongue",
+        "swollen lips",
+        "throat swelling",
+        "throat closing"
+      ],
+      "message": "urgent_care"
+    },
+    {
+      "id": "fever_stiff_neck",
+      "terms": [
+        "stiff neck"
+      ],
+      "message": "urgent_care"
+    },
+    {
+      "id": "head_injury",
+      "terms": [
+        "head injury",
+        "hit my head",
+        "head trauma",
+        "knocked out"
+      ],
+      "message": "urgent_care"
+    },
+    {
       "id": "self_harm",
       "terms": [
         "suicide",
@@ -115,8 +147,8 @@
     }
   ],
   "messages": {
-    "urgent_care": "What you describe can be urgent. If it is happening now, is severe or is getting worse, call your local emergency number or seek medical care now. This tool cannot assess symptoms.",
-    "crisis": "If you are thinking about harming yourself or ending your life, please contact your local emergency number or a crisis line now, or tell someone you trust. You do not have to face this alone.",
+    "urgent_care": "What you describe can be urgent. If it is happening now, is severe or is getting worse, call 141 (SAMU, medical emergencies) or 15 (Civil Protection), or go to the nearest emergency department now. This tool cannot assess symptoms.",
+    "crisis": "If you are thinking about harming yourself or ending your life, please call 141 (SAMU) or 15 now, go to the nearest emergency department, or tell someone you trust. You do not have to face this alone.",
     "no_match": "This tool explores diagnoses, not symptoms. Did a doctor give you a diagnosis name? Type it or pick it from the list. You can also choose a body area.",
     "result_frame": "Conditions involving {area} in the registry. This is a list to explore, not a list of what you might have."
   },
@@ -1051,5 +1083,26 @@
         }
       ]
     }
-  ]
+  ],
+  "emergency_numbers": {
+    "country": "Morocco",
+    "numbers": [
+      {
+        "number": "141",
+        "service": "SAMU (medical emergencies)"
+      },
+      {
+        "number": "15",
+        "service": "Civil Protection (fire and rescue)"
+      }
+    ],
+    "status": "needs_clinical_reviewer_confirmation",
+    "checked": "24 November 2026",
+    "sources": [
+      "Morocco World News, 16 March 2020: Ministry of Health launches 141 'Allo SAMU' for medical emergencies",
+      "Mohammed V Foundation directory via lesmre.com, Marhaba 2026: SAMU 141, Civil Protection 15, Police 19, Gendarmerie 177",
+      "Conflicting: UK FCDO and US State Department travel pages list 150 for ambulance (US: 15 from a landline)"
+    ],
+    "note": "No national crisis line was verified, so the crisis message names the emergency numbers and a trusted person."
+  }
 }

@@ -61,6 +61,15 @@ class LookupTests(unittest.TestCase):
     def test_no_word_is_wasted(self):
         self.assertEqual(lookup.wasted_terms(self.table), [])
 
+    def test_care_messages_name_the_listed_numbers_and_stay_flagged(self):
+        numbers = self.table["emergency_numbers"]
+        self.assertEqual(numbers["status"], "needs_clinical_reviewer_confirmation")
+        for key in ("urgent_care", "crisis"):
+            for n in numbers["numbers"]:
+                self.assertIn(n["number"], self.table["messages"][key])
+        severe = next(f for f in self.table["red_flags"] if f["id"] == "severe_or_sudden_pain")
+        self.assertTrue(any(lookup.matches(t, "I have severe stomach pain") for t in severe["terms"]))
+
     def test_matching_is_whole_word(self):
         self.assertTrue(lookup.matches("alzheimer", "My mum has Alzheimer's"))
         self.assertTrue(lookup.matches("chest pain", "I have CHEST PAIN since morning"))

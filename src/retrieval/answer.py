@@ -65,7 +65,11 @@ def select_claims(claims, code, path_ids):
     target = []
     for claim in claims:
         direct = bool(set(claim["relationship_ids"]) & set(path_ids))
-        relevant = code in claim["explanation_target_codes"]
+        # Backward-only: a claim that starts from FINAL describes what follows it, never what came before.
+        # (Step 6 batch, 25 November 2026: C021 and C022 list K76 as source and target, and K76 runs
+        # explained what fatty liver leads to.)
+        relevant = (code in claim["explanation_target_codes"]
+                    and code not in (claim.get("explanation_source_codes") or []))
         if claim["claim_type"] != "study_limitation" and (direct or relevant):
             target.append(dict(claim, relevance="direct_path_annotation" if direct else "directional_disease_context"))
     by_id = {claim["claim_id"]: claim for claim in claims}

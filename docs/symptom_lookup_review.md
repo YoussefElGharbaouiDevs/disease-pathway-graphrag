@@ -9,6 +9,12 @@ Approval needed:
 
 Order of checks on every message: red flags → lay diagnosis names → body areas → no match. At most 2 clarifying rounds; the user always picks from a list.
 
+Cancers: Decided by the project author on 24 November 2026: cancers (C00-D48) are reached only when the user names them, never through a body area, because a cancer diagnosis comes from a doctor and a vague symptom should not show a cancer list. 'Cancer' is not a red-flag word.
+
+Severe: Decided by the project author on 24 November 2026: 'severe' alone triggers the care message (over-warning is safer than missing an emergency); the user can still explore afterwards.
+
+Emergency numbers (Morocco, status: **needs_clinical_reviewer_confirmation**, checked 24 November 2026): 141 SAMU (medical emergencies), 15 Civil Protection (fire and rescue). Sources: Morocco World News, 16 March 2020: Ministry of Health launches 141 'Allo SAMU' for medical emergencies; Mohammed V Foundation directory via lesmre.com, Marhaba 2026: SAMU 141, Civil Protection 15, Police 19, Gendarmerie 177; Conflicting: UK FCDO and US State Department travel pages list 150 for ambulance (US: 15 from a landline). No national crisis line was verified, so the crisis message names the emergency numbers and a trusted person.
+
 ## 1. Red flags (shown before anything else)
 
 | Group | Terms | Message |
@@ -20,12 +26,15 @@ Order of checks on every message: red flags → lay diagnosis names → body are
 | bleeding | bleeding, vomiting blood, coughing blood, coughing up blood, blood in my stool, black stool | urgent_care |
 | stroke_signs | face drooping, slurred speech, can't speak, one side weak, weakness on one side, numb on one side, sudden confusion | urgent_care |
 | seizure | seizure, convulsion, convulsing | urgent_care |
+| severe_allergy | allergic reaction, anaphylaxis, swollen tongue, swollen lips, throat swelling, throat closing | urgent_care |
+| fever_stiff_neck | stiff neck | urgent_care |
+| head_injury | head injury, hit my head, head trauma, knocked out | urgent_care |
 | self_harm | suicide, suicidal, kill myself, end my life, self-harm, hurt myself, don't want to live | crisis |
 
 Messages:
 
-- **urgent_care**: What you describe can be urgent. If it is happening now, is severe or is getting worse, call your local emergency number or seek medical care now. This tool cannot assess symptoms.
-- **crisis**: If you are thinking about harming yourself or ending your life, please contact your local emergency number or a crisis line now, or tell someone you trust. You do not have to face this alone.
+- **urgent_care**: What you describe can be urgent. If it is happening now, is severe or is getting worse, call 141 (SAMU, medical emergencies) or 15 (Civil Protection), or go to the nearest emergency department now. This tool cannot assess symptoms.
+- **crisis**: If you are thinking about harming yourself or ending your life, please call 141 (SAMU) or 15 now, go to the nearest emergency department, or tell someone you trust. You do not have to face this alone.
 - **no_match**: This tool explores diagnoses, not symptoms. Did a doctor give you a diagnosis name? Type it or pick it from the list. You can also choose a body area.
 - **result_frame**: Conditions involving {area} in the registry. This is a list to explore, not a list of what you might have.
 

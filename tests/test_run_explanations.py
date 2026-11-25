@@ -18,13 +18,18 @@ class FeaturedTests(unittest.TestCase):
             {"claim_type": "study_limitation", "explanation_target_codes": ["C"]},
             {"claim_type": "proposed_mechanism", "explanation_target_codes": ["D"]},
         ]
-        self.assertEqual([c for c, _, _ in run.featured(claims)], ["A", "B", "D"])
-        self.assertEqual([c for c, _, _ in run.featured(claims, graph_codes={"B", "D"})], ["B", "D"])
+        self.assertEqual([c for c, _, _ in run.featured(claims, min_claims=1)], ["A", "B", "D"])
+        self.assertEqual([c for c, _, _ in run.featured(claims, graph_codes={"B", "D"}, min_claims=1)], ["B", "D"])
+        self.assertEqual([c for c, _, _ in run.featured(claims)], ["A", "B"])      # D has one claim
+        sourced = claims + [{"claim_type": "proposed_mechanism", "explanation_source_codes": ["B"],
+                             "explanation_target_codes": ["B", "E"]}]
+        self.assertEqual(run.featured(sourced, min_claims=1)[1][1], 2)            # B not counted from its own claim
         self.assertEqual(run.featured(claims, n=1), [("A", 2, ["contributing_factor", "proposed_mechanism"])])
 
     def test_real_claims_give_seven_featured_diagnoses(self):
         chosen = [c for c, _, _ in run.featured(run.load_claims())]
-        self.assertEqual(chosen, ["I25", "J44", "I63", "C50", "E11", "I50", "K76"])
+        # K76 left on 25 November 2026: its claims start from K76 (backward-only rule); A41 has one claim only.
+        self.assertEqual(chosen, ["I25", "J44", "I63", "C50", "E11", "I50"])
 
 
 class SummaryTests(unittest.TestCase):
@@ -46,3 +51,14 @@ class SummaryTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class BackwardClaimSelectionTests(unittest.TestCase):
+    def test_a_claim_starting_from_final_is_never_selected_for_it(self):
+        sys.path.insert(0, str(ROOT / "src/retrieval"))
+        import answer
+        claim = {"claim_id": "C021", "claim_type": "proposed_mechanism", "relationship_ids": [],
+                 "explanation_source_codes": ["K76"], "explanation_target_codes": ["K76", "I25"],
+                 "companion_claim_ids": [], "source_id": "S013", "study_scope": [], "diagnosis_codes": ["K76", "I25"]}
+        self.assertEqual(answer.select_claims([claim], "K76", set())[0], [])
+        self.assertEqual([c["claim_id"] for c in answer.select_claims([claim], "I25", set())[0]], ["C021"])

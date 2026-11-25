@@ -84,3 +84,13 @@ The first v8 run showed G1 correctly in the code-written gaps section, but the m
 The step 6 runner (`src/evaluation/run_explanations.py`) ran v9 on the seven featured diagnoses (chosen in code by reviewed explanatory claims: I25, J44, I63, C50, E11, I50, K76) at depths 1-3. Of 17 completed runs, 11 were generated (4 on the first attempt) and 6 fell back; 4 hit Groq's free daily token limit and did not complete. The failed checks: 28 "evidence id in the text", 9 "too many path sentences", 6 "cites a composed path", 2 ungrounded words. The first was a bug in the check: the pattern for evidence ids also matched ICD codes, so "Malignant neoplasm of breast (C50)" was refused and every C50 run fell back. The next two came from the model writing the overview.
 
 v10: the id check flags only ids that exist in the run's evidence; the overview is written by code from the last pair of each displayed path (a composed path contributes only its real final pair); registry paths are no longer sent to the model, which now writes only the paper-claim sections; each attempt's raw reply is saved for audit. The v9 batch results are kept but not reviewed, because v10 changes which sentences the model writes. The runner refuses to resume across prompt versions.
+
+## Step 6 batch, prompt v10 (25 November 2026)
+
+Run `20261125T121412Z`: 21 of 21 runs generated, all on the first attempt, no provider errors (v9: 11 of 17). The checks passing shows nothing forbidden got through, not that every sentence is faithful, so all 120 model-written sentences (75 distinct) were pre-checked against their cited evidence (`review_prechecked.csv`, not committed):
+
+- 111 faithful.
+- 3 with drift that no check catches: "rather than a causal relationship" where the evidence only says causation was not demonstrated (C002); an added inference "indicating a link to vascular disease risk" (C014); "co-occurrence" (C008, meaning kept).
+- 6 not acceptable, all in K76 runs: claims C021 and C022 list K76 as both source and target, so the K76 explanation described what fatty liver leads to (cardiovascular disease, infection), which breaks the backward-only rule. The sentences were faithful; the claim metadata was wrong.
+
+Fix: claim selection (`answer.select_claims`) and the featured ranking never use a claim that starts from the selected diagnosis. K76 therefore has no explanatory claims and leaves the featured row; a minimum of two reviewed explanatory claims is now required to be featured, so the row shows six diagnoses (I25, J44, I63, C50, E11, I50). The human review of the remaining sentences is the author's step 6 task.

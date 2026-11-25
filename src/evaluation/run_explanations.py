@@ -41,16 +41,20 @@ def load_claims(path=CLAIMS):
     return data["claims"] if isinstance(data, dict) else data
 
 
-def featured(claims, graph_codes=None, n=7):
+MIN_CLAIMS = 2   # a diagnosis needs at least two reviewed explanatory claims to be featured
+
+
+def featured(claims, graph_codes=None, n=7, min_claims=MIN_CLAIMS):
     """Return [(code, claim_count, claim_types)] ranked by reviewed explanatory coverage."""
     counts, types = Counter(), {}
     for claim in claims:
         if claim["claim_type"] == "study_limitation":
             continue
-        for code in set(claim.get("explanation_target_codes") or []):
+        sources = set(claim.get("explanation_source_codes") or [])
+        for code in set(claim.get("explanation_target_codes") or []) - sources:   # same backward-only rule as answer.py
             counts[code] += 1
             types.setdefault(code, set()).add(claim["claim_type"])
-    ranked = sorted(counts, key=lambda c: (-counts[c], -len(types[c]), c))
+    ranked = sorted((c for c in counts if counts[c] >= min_claims), key=lambda c: (-counts[c], -len(types[c]), c))
     if graph_codes is not None:
         ranked = [c for c in ranked if c in graph_codes]
     return [(c, counts[c], sorted(types[c])) for c in ranked[:n]]
