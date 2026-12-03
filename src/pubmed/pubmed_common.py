@@ -27,6 +27,7 @@ DESIGNS = ("cohort", "case_control", "cross_sectional", "meta_analysis", "random
 
 _QUOTES = {"‘": "'", "’": "'", "‚": "'", "‛": "'", "′": "'", "`": "'",
            "“": '"', "”": '"', "„": '"', "″": '"'}
+_QUOTES.update({"\u2a7d": "\u2264", "\u2a7e": "\u2265"})   # slanted <= and >= used by some journals
 _DASHES = dict.fromkeys(map(ord, "‐‑‒–—―−﹘﹣－"), "-")
 
 
@@ -82,15 +83,15 @@ def write_jsonl(path, rows):
 
 def load_diseases(path=RES / "diseases.json"):
     data = load_json(path)
-    return {d["code"]: d for d in data["diseases"]}, data.get("search_suffix", "")
+    return {d["code"]: d for d in data["diseases"]}, data.get("search_template", "")
 
 
 def disease(code, path=RES / "diseases.json"):
-    diseases, suffix = load_diseases(path)
+    diseases, template = load_diseases(path)
     if code not in diseases:
         raise SystemExit(f"Unknown disease {code!r}; known: {', '.join(sorted(diseases))}")
     entry = dict(diseases[code])
-    entry["search"] = entry.get("search") or f"{entry['mesh']} {suffix}".strip()
+    entry["search"] = entry.get("search") or template.replace("{heading}", entry["mesh_heading"])
     return entry
 
 

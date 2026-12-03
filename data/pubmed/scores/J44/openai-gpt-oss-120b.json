@@ -1,0 +1,109 @@
+{
+  "abstracts": 35,
+  "missing_predictions": [],
+  "strict": {
+    "precision": 0.533,
+    "recall": 1.0,
+    "f1": 0.696,
+    "tp": 24,
+    "predicted": 45,
+    "gold": 24
+  },
+  "loose_ignoring_relation_type": {
+    "precision": 0.667,
+    "recall": 1.0,
+    "f1": 0.8,
+    "tp": 24,
+    "predicted": 36,
+    "gold": 24
+  },
+  "per_relation": {
+    "increases_risk": {
+      "precision": 0.583,
+      "recall": 1.0,
+      "f1": 0.737,
+      "tp": 14,
+      "predicted": 24,
+      "gold": 14
+    },
+    "associated_with": {
+      "precision": 0.412,
+      "recall": 1.0,
+      "f1": 0.583,
+      "tp": 7,
+      "predicted": 17,
+      "gold": 7
+    },
+    "protective": {
+      "precision": 0.75,
+      "recall": 1.0,
+      "f1": 0.857,
+      "tp": 3,
+      "predicted": 4,
+      "gold": 3
+    },
+    "proposed_mechanism": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "tp": 0,
+      "predicted": 0,
+      "gold": 0
+    }
+  },
+  "after_checks": {
+    "abstracts": 35,
+    "strict": {
+      "precision": 0.727,
+      "recall": 1.0,
+      "f1": 0.842,
+      "tp": 24,
+      "predicted": 33,
+      "gold": 24
+    },
+    "loose_ignoring_relation_type": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 24,
+      "predicted": 24,
+      "gold": 24
+    },
+    "per_relation": {
+      "increases_risk": {
+        "precision": 0.778,
+        "recall": 1.0,
+        "f1": 0.875,
+        "tp": 14,
+        "predicted": 18,
+        "gold": 14
+      },
+      "associated_with": {
+        "precision": 0.636,
+        "recall": 1.0,
+        "f1": 0.778,
+        "tp": 7,
+        "predicted": 11,
+        "gold": 7
+      },
+      "protective": {
+        "precision": 0.75,
+        "recall": 1.0,
+        "f1": 0.857,
+        "tp": 3,
+        "predicted": 4,
+        "gold": 3
+      },
+      "proposed_mechanism": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "predicted": 0,
+        "gold": 0
+      }
+    }
+  },
+  "disease": "J44",
+  "model": "openai/gpt-oss-120b"
+}

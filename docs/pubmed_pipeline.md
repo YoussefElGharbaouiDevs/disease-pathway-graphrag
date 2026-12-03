@@ -28,7 +28,7 @@ NCBI_EMAIL=you@example.com
 ## Run it for one disease (laptop, Groq)
 
 ```powershell
-python src/pubmed/pubmed_fetch.py --disease J44 --limit 300
+python src/pubmed/pubmed_fetch.py --disease J44 --limit 300 --replace   # --replace only after a search change
 python src/pubmed/pubmed_read.py  --disease J44 --limit 5            # smoke test: look at data/pubmed/read/J44/
 python src/pubmed/pubmed_read.py  --disease J44                      # the rest; resumes where it stopped
 python src/pubmed/pubmed_check.py --disease J44 --model openai/gpt-oss-120b
@@ -58,14 +58,16 @@ python src/pubmed/pubmed_read.py     --disease J44 --pmids-from ressources/pubme
 python src/pubmed/pubmed_testset.py score --disease J44 --model openai/gpt-oss-120b
 ```
 
-Scoring matches on mapped cause + relation type + on-target outcome (strict), and also reports a loose score that ignores the relation type. Because the labels were prefilled by Groq, Groq's score is slightly favoured; the hand corrections are what make the set fair.
+The COPD test set has 35 abstracts: 20 drawn at random (stratified by study type; 16 contain no relation and measure false positives) and 15 chosen by title as risk-factor studies (they measure recall). Labels were written by Claude (Opus) independently of the reader's answers, following the reader's own rules, and are to be spot-checked by the author; each empty line carries a note saying why it has no relation.
+
+Scoring matches on mapped cause + relation type + on-target outcome (strict), and also reports a loose score that ignores the relation type. The score is reported twice: on the raw reader output, and after the code checks (what actually reaches the graph).
 
 ## On a GPU machine (local model)
 
 The machine needs only the repo and an OpenAI-compatible model server on localhost. It fetches its own abstracts (fetching needs no key):
 
 ```bash
-python src/pubmed/pubmed_fetch.py --disease J44 --limit 300
+python src/pubmed/pubmed_fetch.py --disease J44 --limit 300 --replace   # --replace only after a search change
 python src/pubmed/pubmed_fetch.py --disease J44 --pmids-from ressources/pubmed/testset/J44_labels.jsonl
 python src/pubmed/pubmed_read.py --disease J44 --provider local --base-url http://127.0.0.1:8000/v1 \
        --model <name the server reports> --concurrency 8
@@ -82,6 +84,7 @@ Use `--no-json-mode` if the server rejects `response_format`. The results to sen
 | bad_relation | type is not increases_risk, associated_with, protective or proposed_mechanism |
 | sentence_not_found | the quoted sentence is not in the title or abstract (after normalising case, quotes, dashes and spaces), or is under 15 characters |
 | off_target | the outcome is not the target disease (`outcome_terms` in diseases.json) |
+| sentence_off_target | the outcome field names the disease but the quoted sentence does not (e.g. it is about "chronic respiratory diseases") |
 | self_loop | the cause is the target disease itself |
 | unmapped_cause | no node matches; logged for the synonym list, never guessed |
 

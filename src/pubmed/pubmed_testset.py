@@ -24,7 +24,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import pubmed_common as pc
-from pubmed_check import Mapper, on_target
+from pubmed_check import Mapper, decide, expand, on_target
 
 TESTSET = pc.RES / "testset"
 
@@ -100,8 +100,9 @@ def cmd_sheet(code):
     return out
 
 
-def key(relation, entry, mapper):
-    cause = mapper.map(relation.get("cause", "")) or "TXT:" + pc.normalise(relation.get("cause", ""))
+def key(relation, entry, mapper, abstract=None):
+    text = relation.get("cause", "")
+    cause = mapper.map(text) or mapper.map(expand(text, abstract)) or "TXT:" + pc.normalise(text)
     outcome = entry["code"] if on_target(relation.get("outcome", ""), entry) else "TXT:" + pc.normalise(relation.get("outcome", ""))
     return cause, relation.get("relation"), outcome
 
@@ -113,7 +114,7 @@ def prf(tp, n_pred, n_gold):
             "tp": tp, "predicted": n_pred, "gold": n_gold}
 
 
-def score(labels, predictions, entry, mapper):
+def score(labels, predictions, entry, mapper, abstracts=None):
     """labels and predictions: {pmid: [relations]}. Strict = cause+relation+outcome; loose ignores relation type."""
     totals = Counter()
     per_relation = {r: Counter() for r in pc.RELATIONS}
@@ -121,8 +122,9 @@ def score(labels, predictions, entry, mapper):
     for pmid, gold_relations in labels.items():
         if pmid not in predictions:
             missing.append(pmid)
-        gold = {key(r, entry, mapper) for r in gold_relations}
-        pred = {key(r, entry, mapper) for r in predictions.get(pmid, [])}
+        abstract = (abstracts or {}).get(pmid)
+        gold = {key(r, entry, mapper, abstract) for r in gold_relations}
+        pred = {key(r, entry, mapper, abstract) for r in predictions.get(pmid, [])}
         totals["tp"] += len(gold & pred)
         totals["pred"] += len(pred)
         totals["gold"] += len(gold)
@@ -145,7 +147,13 @@ def cmd_score(code, model):
         raise SystemExit("No labels with status 'done' yet.")
     labels = {r["pmid"]: r["relations"] for r in rows}
     predictions = {r["pmid"]: r.get("relations", []) for r in pc.read_jsonl(pc.read_path(code, model)) if not r.get("error")}
-    result = score(labels, predictions, pc.disease(code), Mapper.load())
+    entry, mapper = pc.disease(code), Mapper.load()
+    abstracts = {a["pmid"]: a for a in pc.read_jsonl(pc.abstracts_path(code))}
+    result = score(labels, predictions, entry, mapper, abstracts)
+    # The pipeline only keeps what passes the code checks, so score that too: it is what reaches the graph.
+    checked = {pmid: [r for r in rels if pmid in abstracts and decide(r, abstracts[pmid], entry, mapper)[0] == "kept"]
+               for pmid, rels in predictions.items()}
+    result["after_checks"] = {k: v for k, v in score(labels, checked, entry, mapper, abstracts).items() if k != "missing_predictions"}
     result.update(disease=code, model=model)
     out = pc.DATA / "scores" / code / f"{pc.slug(model)}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -175,8 +183,12 @@ def main(argv=None):
     else:
         result, out = cmd_score(args.disease, args.model)
         s = result["strict"]
-        print(f"{args.model} on {result['abstracts']} labelled abstracts: precision {s['precision']}, "
-              f"recall {s['recall']}, F1 {s['f1']} (loose F1 {result['loose_ignoring_relation_type']['f1']})")
+        a = result["after_checks"]["strict"]
+        print(f"{args.model} on {result['abstracts']} labelled abstracts")
+        print(f"  reader output : precision {s['precision']}, recall {s['recall']}, F1 {s['f1']} "
+              f"(loose F1 {result['loose_ignoring_relation_type']['f1']})")
+        print(f"  after checks  : precision {a['precision']}, recall {a['recall']}, F1 {a['f1']} "
+              f"(loose F1 {result['after_checks']['loose_ignoring_relation_type']['f1']})")
         if result["missing_predictions"]:
             print(f"warning: no prediction for {len(result['missing_predictions'])} labelled PMIDs (read them first)")
         print(f"Written: {out.relative_to(pc.ROOT)}")

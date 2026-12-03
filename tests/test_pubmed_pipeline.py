@@ -62,6 +62,14 @@ class FetchTests(unittest.TestCase):
         self.assertEqual((r["year"], r["journal"]), (2019, "Thorax"))
         self.assertIn("Observational Study", r["publication_types"])
 
+    def test_search_targets_causes_not_patients_who_have_the_disease(self):
+        for code in ("J44", "E11", "I25", "I63", "C50", "I50"):
+            search = pc.disease(code)["search"]
+            heading = pc.disease(code)["mesh_heading"]
+            self.assertIn(f'"{heading}/etiology"[MeSH]', search)
+            self.assertIn("NOT (exacerbation*[ti]", search)
+            self.assertNotIn("{heading}", search)
+
     def test_merge_keeps_one_record_per_pmid(self):
         merged = ft.merge([{"pmid": "1", "v": 1}, {"pmid": "2", "v": 1}], [{"pmid": "2", "v": 2}, {"pmid": "3", "v": 1}])
         self.assertEqual([(r["pmid"], r["v"]) for r in merged], [("1", 1), ("2", 2), ("3", 1)])
@@ -185,12 +193,18 @@ class CheckTests(unittest.TestCase):
         self.assertEqual(self.decide(rel("smoking", outcome="lung cancer"))[0], "off_target")
         self.assertEqual(self.decide(rel("vaping"))[0], "unmapped_cause")
         self.assertEqual(self.decide(rel("COPD", outcome="COPD"))[0], "self_loop")
+        broad = dict(ABSTRACT, abstract=ABSTRACT["abstract"] + " Smoking raised the risk of chronic respiratory diseases.")
+        self.assertEqual(self.decide(rel("smoking", sentence="Smoking raised the risk of chronic respiratory diseases"), broad)[0],
+                         "sentence_off_target")       # the model wrote COPD as outcome, the evidence does not
 
     def test_sentence_check_tolerates_quotes_dashes_spaces_and_final_period(self):
         abstract = dict(ABSTRACT, abstract="Exposure to “biomass” smoke – mainly wood – was associated with COPD.")
         sentence = 'Exposure to "biomass" smoke - mainly wood -  was associated with COPD.'
+        self.assertEqual(self.mapper.map("PhenoAgeAccel"), "BIO:biological_ageing")
         self.assertEqual(self.decide(rel("biomass smoke", "associated_with", sentence=sentence), abstract)[0], "kept")
         self.assertEqual(self.decide(rel("smoking", sentence="COPD"))[0], "sentence_not_found")   # too short to prove anything
+        slanted = dict(ABSTRACT, abstract="Particles \u2a7d2.5 \u00b5m were associated with COPD risk in older adults.")
+        self.assertEqual(self.decide(rel("PM2.5", "associated_with", sentence="Particles \u22642.5 \u03bcm were associated with COPD risk in older adults"), slanted)[0], "kept")
 
     def test_mapper_prefers_longest_alias_and_curated_names(self):
         self.assertEqual(self.mapper.map("household biomass smoke"), "EXP:biomass_fumes")
@@ -198,6 +212,9 @@ class CheckTests(unittest.TestCase):
         self.assertEqual(self.mapper.map("type 1 diabetes"), "DX:E10")
         self.assertEqual(self.mapper.map("obesity"), "BODY:high_bmi")
         self.assertIsNone(self.mapper.map("vaping"))
+        self.assertEqual(self.mapper.map("GSTM1 null"), "GEN:candidate_gene_variant")      # pattern, no alias
+        self.assertEqual(self.mapper.map("c allele in sod2 val 9 ala"), "GEN:candidate_gene_variant")
+        self.assertEqual(self.mapper.map("exposure to SHS"), "EXP:secondhand_smoke")
         tie = ck.Mapper([("A", "dust"), ("B", "dust")])
         self.assertIsNone(tie.map("dust"))                   # a real tie is never guessed
 
@@ -221,6 +238,14 @@ class CheckTests(unittest.TestCase):
         self.assertEqual(result["unmapped"], [("vaping", 1)])
         self.assertEqual([len(t["relations"]) for t in training], [2, 1, 1])
         self.assertNotIn("abstract", training[0])                          # no publisher text in tracked files
+
+    def test_abbreviations_defined_in_the_abstract_are_expanded(self):
+        abstract = dict(ABSTRACT, abstract="Periodontal disease (PD) and prior pulmonary tuberculosis (PTB) were studied. "
+                                           "PD is a significant and independent risk factor of COPD.")
+        self.assertEqual(ck.abbreviations(abstract["abstract"]), {"PD": "Periodontal disease", "PTB": "prior pulmonary tuberculosis"})
+        self.assertEqual(self.decide(rel("PD", sentence="PD is a significant and independent risk factor of COPD"), abstract),
+                         ("kept", "BEH:oral_health"))
+        self.assertEqual(self.mapper.map(ck.expand("prior PTB history", abstract)), "DX:A15")
 
     def test_confidence_rules(self):
         self.assertEqual(ck.confidence(5, {"cohort": 5}), "high")

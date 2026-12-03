@@ -7,6 +7,7 @@ Uses NCBI E-utilities (esearch, then efetch as XML). Free; 3 requests per second
     python src/pubmed/pubmed_fetch.py --disease J44 --limit 300
     python src/pubmed/pubmed_fetch.py --disease J44 --pmids-from ressources/pubmed/testset/J44_labels.jsonl
     python src/pubmed/pubmed_fetch.py --disease J44 --show-search
+    python src/pubmed/pubmed_fetch.py --disease J44 --limit 300 --replace   # after changing the search
 """
 import argparse
 import json
@@ -127,7 +128,7 @@ def pmids_from(path):
     return [line.strip() for line in path.read_text(encoding="utf-8").splitlines() if line.strip().isdigit()]
 
 
-def run(code, limit=300, pmid_list=None, client=None, out=None):
+def run(code, limit=300, pmid_list=None, client=None, out=None, replace=False):
     entry = pc.disease(code)
     if client is None:
         env = pc.read_env(("NCBI_API_KEY", "NCBI_EMAIL"))
@@ -137,7 +138,7 @@ def run(code, limit=300, pmid_list=None, client=None, out=None):
     else:
         pmids, total = client.search(entry["search"], limit)
     out = Path(out) if out else pc.abstracts_path(code)
-    existing = pc.read_jsonl(out)
+    existing = [] if replace else pc.read_jsonl(out)
     have = {r["pmid"] for r in existing}
     missing = [p for p in pmids if p not in have]
     records = client.fetch(missing) if missing else []
@@ -156,12 +157,13 @@ def main(argv=None):
     parser.add_argument("--limit", type=int, default=300, help="Abstracts to request (default 300).")
     parser.add_argument("--pmids-from", help="Fetch these PMIDs instead of searching (.jsonl with a pmid field, or one PMID per line).")
     parser.add_argument("--show-search", action="store_true", help="Print the PubMed search and stop.")
+    parser.add_argument("--replace", action="store_true", help="Start a fresh abstracts file instead of adding to it (after a search change).")
     args = parser.parse_args(argv)
     if args.show_search:
         print(pc.disease(args.disease)["search"])
         return
     try:
-        summary = run(args.disease, args.limit, pmids_from(args.pmids_from) if args.pmids_from else None)
+        summary = run(args.disease, args.limit, pmids_from(args.pmids_from) if args.pmids_from else None, replace=args.replace)
     except FetchError as error:
         raise SystemExit(f"Fetch failed: {error}")
     print(json.dumps(summary, indent=2))

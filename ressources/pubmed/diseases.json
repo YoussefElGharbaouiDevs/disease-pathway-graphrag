@@ -1,49 +1,96 @@
 {
   "schema_version": "pubmed-diseases-1",
-  "note": "Diseases prepared through the PubMed pipeline. Search strings and outcome terms live here, not in code. Outcome terms are matched as whole words after normalisation (lower case, unified quotes and dashes).",
-  "search_suffix": "AND (\"risk factors\"[MeSH Terms] OR etiology[sh] OR \"risk factor\"[tiab]) AND (cohort[tiab] OR \"meta-analysis\"[pt] OR \"case-control\"[tiab] OR \"Cohort Studies\"[MeSH Terms] OR \"Case-Control Studies\"[MeSH Terms]) AND hasabstract AND english[la]",
+  "note": "Diseases prepared through the PubMed pipeline. Search strings and outcome terms live here, not in code. The search asks for papers on what leads TO the disease: the MeSH heading's etiology subheading, or the heading with risk-factor terms, in observational or pooled designs, and leaves out titles about people who already have the disease (exacerbations, mortality, readmission, treatment, transplant). A disease may set its own \"search\" to override the template. Outcome terms are matched as whole words after normalisation.",
   "diseases": [
     {
       "code": "J44",
       "name": "COPD",
       "full_name": "Other chronic obstructive pulmonary disease",
-      "mesh": "\"Pulmonary Disease, Chronic Obstructive\"[MeSH Terms]",
-      "outcome_terms": ["copd", "chronic obstructive pulmonary disease", "chronic obstructive lung disease", "chronic obstructive airway disease", "chronic airflow obstruction", "chronic airflow limitation"]
+      "outcome_terms": [
+        "copd",
+        "chronic obstructive pulmonary disease",
+        "chronic obstructive lung disease",
+        "chronic obstructive airway disease",
+        "chronic airflow obstruction",
+        "chronic airflow limitation"
+      ],
+      "mesh_heading": "Pulmonary Disease, Chronic Obstructive"
     },
     {
       "code": "E11",
       "name": "Type 2 diabetes",
       "full_name": "Non-insulin-dependent diabetes mellitus",
-      "mesh": "\"Diabetes Mellitus, Type 2\"[MeSH Terms]",
-      "outcome_terms": ["type 2 diabetes", "type 2 diabetes mellitus", "t2d", "t2dm", "diabetes mellitus type 2", "non-insulin-dependent diabetes", "incident diabetes"]
+      "outcome_terms": [
+        "type 2 diabetes",
+        "type 2 diabetes mellitus",
+        "t2d",
+        "t2dm",
+        "diabetes mellitus type 2",
+        "non-insulin-dependent diabetes",
+        "incident diabetes"
+      ],
+      "mesh_heading": "Diabetes Mellitus, Type 2"
     },
     {
       "code": "I25",
       "name": "Chronic ischaemic heart disease",
       "full_name": "Chronic ischaemic heart disease",
-      "mesh": "\"Myocardial Ischemia\"[MeSH Terms]",
-      "outcome_terms": ["coronary heart disease", "coronary artery disease", "ischemic heart disease", "ischaemic heart disease", "chd", "cad", "ihd", "chronic ischemic heart disease", "chronic ischaemic heart disease"]
+      "outcome_terms": [
+        "coronary heart disease",
+        "coronary artery disease",
+        "ischemic heart disease",
+        "ischaemic heart disease",
+        "chd",
+        "cad",
+        "ihd",
+        "chronic ischemic heart disease",
+        "chronic ischaemic heart disease"
+      ],
+      "mesh_heading": "Myocardial Ischemia"
     },
     {
       "code": "I63",
       "name": "Stroke",
       "full_name": "Cerebral infarction",
-      "mesh": "\"Ischemic Stroke\"[MeSH Terms]",
-      "outcome_terms": ["stroke", "ischemic stroke", "ischaemic stroke", "cerebral infarction", "brain infarction"]
+      "outcome_terms": [
+        "stroke",
+        "ischemic stroke",
+        "ischaemic stroke",
+        "cerebral infarction",
+        "brain infarction"
+      ],
+      "mesh_heading": "Ischemic Stroke"
     },
     {
       "code": "C50",
       "name": "Breast cancer",
       "full_name": "Malignant neoplasm of breast",
-      "mesh": "\"Breast Neoplasms\"[MeSH Terms]",
-      "outcome_terms": ["breast cancer", "breast carcinoma", "breast neoplasm", "breast neoplasms", "breast tumour", "breast tumor", "invasive breast cancer"]
+      "outcome_terms": [
+        "breast cancer",
+        "breast carcinoma",
+        "breast neoplasm",
+        "breast neoplasms",
+        "breast tumour",
+        "breast tumor",
+        "invasive breast cancer"
+      ],
+      "mesh_heading": "Breast Neoplasms"
     },
     {
       "code": "I50",
       "name": "Heart failure",
       "full_name": "Heart failure",
-      "mesh": "\"Heart Failure\"[MeSH Terms]",
-      "outcome_terms": ["heart failure", "hf", "congestive heart failure", "cardiac failure", "hfpef", "hfref", "incident heart failure"]
+      "outcome_terms": [
+        "heart failure",
+        "hf",
+        "congestive heart failure",
+        "cardiac failure",
+        "hfpef",
+        "hfref",
+        "incident heart failure"
+      ],
+      "mesh_heading": "Heart Failure"
     }
-  ]
+  ],
+  "search_template": "(\"{heading}/etiology\"[MeSH] OR (\"{heading}\"[MeSH] AND (\"Risk Factors\"[MeSH] OR \"risk factor\"[tiab] OR \"risk factors\"[tiab]))) AND (incidence[tiab] OR incident[tiab] OR \"risk of\"[tiab] OR \"developing\"[tiab] OR \"associated with\"[tiab]) AND (cohort[tiab] OR \"case-control\"[tiab] OR \"meta-analysis\"[pt] OR \"Cohort Studies\"[MeSH] OR \"Case-Control Studies\"[MeSH] OR \"Mendelian randomization\"[tiab]) AND hasabstract AND english[la] NOT (exacerbation*[ti] OR mortality[ti] OR survival[ti] OR readmission*[ti] OR prognos*[ti] OR rehabilitation[ti] OR transplant*[ti] OR treatment[ti] OR therapy[ti] OR \"patients with\"[ti] OR complication*[ti] OR arthroplasty[ti] OR surgery[ti])"
 }

@@ -4,6 +4,8 @@ Checks (in this order; the first failure is the recorded reason):
     bad_relation        relation type is not one of the four allowed
     sentence_not_found  the quoted sentence is not in the title or abstract (after normalisation)
     off_target          the outcome is not the target disease
+    sentence_off_target the quoted sentence does not name the target disease (the model put COPD in the
+                        outcome field, but the evidence is about something else, e.g. "respiratory diseases")
     self_loop           the cause is the target disease itself
     unmapped_cause      the cause matches no known node (logged for the synonym list, never guessed)
 Kept relations are merged into one link per (cause node, relation, disease) that counts distinct PMIDs.
@@ -27,7 +29,9 @@ PUBTYPE_DESIGNS = {"meta-analysis": "meta_analysis", "systematic review": "meta_
 
 
 def _words(text):
-    return f" {re.sub(r'[^a-z0-9.+/-]+', ' ', pc.normalise(text))} "
+    """Space-padded word string for whole-word matching. A dot survives only inside a number (pm2.5)."""
+    text = re.sub(r"(?<!\d)\.|\.(?!\d)", " ", pc.normalise(text))
+    return f" {re.sub(r'[^a-z0-9.+/-]+', ' ', text)} "
 
 
 class Mapper:
@@ -36,7 +40,8 @@ class Mapper:
     On a tie, a curated alias (priority 1: reviewed nodes and synonyms.json) beats a plain
     Jensen diagnosis name (priority 0); a tie that is still open stays unmapped."""
 
-    def __init__(self, aliases):
+    def __init__(self, aliases, patterns=()):
+        self.patterns = [(p["id"], re.compile(p["regex"])) for p in patterns]
         self.aliases = {}
         for item in aliases:
             node_id, name, priority = item if len(item) == 3 else (*item, 1)
@@ -66,7 +71,7 @@ class Mapper:
         for code, extra in synonyms.get("diagnosis_aliases", {}).items():
             if code in diagnoses:
                 pairs.extend((f"DX:{code}", name) for name in extra)
-        mapper = cls(pairs)
+        mapper = cls(pairs, synonyms.get("patterns", []))
         mapper.names = names
         return mapper
 
@@ -81,10 +86,36 @@ class Mapper:
                     for node_id, priority in ids.items():
                         best[node_id] = max(priority, best.get(node_id, 0))
         if not best:
-            return None
+            # Fallback rules (e.g. gene variants), only when no alias matched at all.
+            return next((node_id for node_id, rx in self.patterns if rx.search(words)), None)
         top = max(best.values())
         winners = [node_id for node_id, priority in best.items() if priority == top]
         return winners[0] if len(winners) == 1 else None
+
+
+_ABBR = re.compile(r"\(([A-Z][A-Za-z0-9-]{1,9})\)")
+
+
+def abbreviations(text):
+    """Abbreviations defined in the abstract as 'long form (ABBR)'. The long form is taken as the
+    words just before the bracket, as many as the abbreviation has letters (e.g. 'periodontal
+    disease (PD)', 'prior pulmonary tuberculosis (PTB)')."""
+    found = {}
+    for match in _ABBR.finditer(text or ""):
+        abbr = match.group(1)
+        letters = sum(ch.isupper() for ch in abbr) or len(abbr)
+        words = re.findall(r"[A-Za-z0-9'-]+", text[:match.start()])[-letters:]
+        if words:
+            found.setdefault(abbr, " ".join(words))
+    return found
+
+
+def expand(cause, abstract):
+    """Replace abbreviations in a cause with the long form the abstract defines for them."""
+    table = abbreviations(pc.full_text(abstract)) if abstract else {}
+    for abbr, long_form in table.items():
+        cause = re.sub(rf"\b{re.escape(abbr)}\b", long_form, cause)
+    return cause
 
 
 def on_target(outcome, entry):
@@ -111,8 +142,11 @@ def decide(relation, abstract, entry, mapper):
         return "sentence_not_found", None
     if not on_target(relation.get("outcome", ""), entry):
         return "off_target", None
-    cause_id = mapper.map(relation.get("cause", ""))
-    if cause_id == f"DX:{entry['code']}" or on_target(relation.get("cause", ""), entry):
+    if not on_target(relation.get("sentence", ""), entry):
+        return "sentence_off_target", None
+    cause_id = mapper.map(relation.get("cause", "")) or mapper.map(expand(relation.get("cause", ""), abstract))
+    # "Parental COPD" maps to family history and is kept; a cause that IS the disease is not.
+    if cause_id == f"DX:{entry['code']}" or (cause_id is None and on_target(relation.get("cause", ""), entry)):
         return "self_loop", cause_id
     if cause_id is None:
         return "unmapped_cause", None
