@@ -4,6 +4,8 @@ You are a Claude Code session running on **LUCID_PC**, a contributor's machine w
 
 Read this whole file before doing anything. Then do Step 0 and report before going further.
 
+The pipeline's commands, file locations and check rules are in `docs/pubmed_pipeline.md` (section "On a GPU machine"). Read it after this file.
+
 ---
 
 ## 1. Project context

@@ -4,6 +4,7 @@ Configuration comes from the project .env (or the environment):
     LLM_PROVIDER=groq            # or gemini
     GROQ_API_KEY=...             # never committed; .env is git-ignored
     LLM_MODEL=...                # optional; defaults per provider
+    LLM_BASE_URL=...             # provider "local" only: an OpenAI-compatible server (vLLM, Ollama...)
 
 The key is never logged, returned or written to results.
 
@@ -22,8 +23,10 @@ PROVIDERS = {
     "groq": {"base_url": "https://api.groq.com/openai/v1", "key": "GROQ_API_KEY", "default_model": "openai/gpt-oss-120b"},
     "gemini": {"base_url": "https://generativelanguage.googleapis.com/v1beta/openai", "key": "GEMINI_API_KEY",
                "default_model": None},
+    # A server on the same machine (vLLM, SGLang, Ollama, llama.cpp). No key needed unless the server asks.
+    "local": {"base_url": None, "key": "LOCAL_LLM_API_KEY", "default_model": None, "key_optional": True},
 }
-SETTING_KEYS = ("LLM_PROVIDER", "LLM_MODEL") + tuple(p["key"] for p in PROVIDERS.values())
+SETTING_KEYS = ("LLM_PROVIDER", "LLM_MODEL", "LLM_BASE_URL") + tuple(p["key"] for p in PROVIDERS.values())
 
 
 class LLMUnavailable(RuntimeError):
@@ -57,19 +60,22 @@ def read_settings(root=ROOT):
 class LLMClient:
     RETRY_STATUSES = (429, 500, 502, 503, 504)
 
-    def __init__(self, provider=None, model=None, settings=None, timeout=90, retries=3, backoff=2.0, sleep=time.sleep):
+    def __init__(self, provider=None, model=None, settings=None, timeout=90, retries=3, backoff=2.0, sleep=time.sleep,
+                 base_url=None):
         settings = read_settings() if settings is None else settings
         self.provider = provider or settings.get("LLM_PROVIDER") or "groq"
         if self.provider not in PROVIDERS:
             raise LLMUnavailable(f"Unknown LLM provider {self.provider!r}; choose one of {sorted(PROVIDERS)}")
         spec = PROVIDERS[self.provider]
-        self._key = settings.get(spec["key"])
+        self._key = settings.get(spec["key"]) or ("none" if spec.get("key_optional") else None)
         if not self._key:
             raise LLMUnavailable(f"{spec['key']} is not set in .env")
         self.model = model or settings.get("LLM_MODEL") or spec["default_model"]
         if not self.model:
             raise LLMUnavailable(f"Set LLM_MODEL in .env for provider {self.provider}")
-        self.base_url = spec["base_url"]
+        self.base_url = (base_url or spec["base_url"] or settings.get("LLM_BASE_URL") or "").rstrip("/")
+        if not self.base_url:
+            raise LLMUnavailable("Set LLM_BASE_URL in .env (or pass --base-url) for provider local")
         self.timeout = timeout
         self.retries, self.backoff, self._sleep = retries, backoff, sleep
 
@@ -85,7 +91,9 @@ class LLMClient:
             with urlopen(request, timeout=self.timeout) as response:
                 return json.loads(response.read().decode("utf-8"))
         except HTTPError as error:
-            detail = error.read().decode("utf-8", "replace")[:300].replace(self._key, "***")
+            detail = error.read().decode("utf-8", "replace")[:300]
+            if self._key != "none":                      # "none" is the placeholder for keyless local servers
+                detail = detail.replace(self._key, "***")
             raise LLMError(f"{self.provider} returned HTTP {error.code}: {detail}", status=error.code,
                            retry_after=error.headers.get("retry-after")) from None
         except (URLError, TimeoutError) as error:

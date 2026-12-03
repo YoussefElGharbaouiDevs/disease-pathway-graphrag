@@ -41,6 +41,7 @@ Two Jensen supplementary workbooks provide 4,014 published directional diagnosis
 
 ## Documentation
 
+- [PubMed pipeline](docs/pubmed_pipeline.md): fetch abstracts, read them with a model, check and merge into links; test set and scoring.
 - [Current scope](docs/project_scope.md)
 - [Project Requirements Specification v0.4](docs/Project_Specification_v0_4_EN.docx)
 - [PubMed reading shortlist](docs/PubMed_Expansion_Shortlist.md)
