@@ -1,0 +1,109 @@
+{
+  "abstracts": 35,
+  "missing_predictions": [],
+  "strict": {
+    "precision": 0.515,
+    "recall": 0.708,
+    "f1": 0.596,
+    "tp": 17,
+    "predicted": 33,
+    "gold": 24
+  },
+  "loose_ignoring_relation_type": {
+    "precision": 0.75,
+    "recall": 1.0,
+    "f1": 0.857,
+    "tp": 24,
+    "predicted": 32,
+    "gold": 24
+  },
+  "per_relation": {
+    "increases_risk": {
+      "precision": 0.56,
+      "recall": 1.0,
+      "f1": 0.718,
+      "tp": 14,
+      "predicted": 25,
+      "gold": 14
+    },
+    "associated_with": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "tp": 0,
+      "predicted": 3,
+      "gold": 7
+    },
+    "protective": {
+      "precision": 0.6,
+      "recall": 1.0,
+      "f1": 0.75,
+      "tp": 3,
+      "predicted": 5,
+      "gold": 3
+    },
+    "proposed_mechanism": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "tp": 0,
+      "predicted": 0,
+      "gold": 0
+    }
+  },
+  "after_checks": {
+    "abstracts": 35,
+    "strict": {
+      "precision": 0.762,
+      "recall": 0.667,
+      "f1": 0.711,
+      "tp": 16,
+      "predicted": 21,
+      "gold": 24
+    },
+    "loose_ignoring_relation_type": {
+      "precision": 1.0,
+      "recall": 0.875,
+      "f1": 0.933,
+      "tp": 21,
+      "predicted": 21,
+      "gold": 24
+    },
+    "per_relation": {
+      "increases_risk": {
+        "precision": 0.722,
+        "recall": 0.929,
+        "f1": 0.813,
+        "tp": 13,
+        "predicted": 18,
+        "gold": 14
+      },
+      "associated_with": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "predicted": 0,
+        "gold": 7
+      },
+      "protective": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 3,
+        "predicted": 3,
+        "gold": 3
+      },
+      "proposed_mechanism": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "predicted": 0,
+        "gold": 0
+      }
+    }
+  },
+  "disease": "J44",
+  "model": "qwen3-8b-q4km-think"
+}

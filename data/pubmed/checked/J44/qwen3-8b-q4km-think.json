@@ -1,0 +1,4291 @@
+{
+  "summary": {
+    "disease": "J44",
+    "abstracts_read": 300,
+    "read_error": 0,
+    "no_abstract": 0,
+    "relations": 328,
+    "decisions": {
+      "sentence_off_target": 44,
+      "kept": 187,
+      "sentence_not_found": 20,
+      "unmapped_cause": 63,
+      "off_target": 10,
+      "self_loop": 4
+    },
+    "links": 48,
+    "model": "qwen3-8b-q4km-think",
+    "prompt_versions": [
+      "reader-v3"
+    ]
+  },
+  "links": [
+    {
+      "cause_id": "GEN:candidate_gene_variant",
+      "cause_name": "Candidate-gene variants",
+      "relation": "increases_risk",
+      "disease": "J44",
+      "papers": 27,
+      "pmids": [
+        "22176972",
+        "22796760",
+        "25158257",
+        "25241909",
+        "25488093",
+        "27323020",
+        "27382273",
+        "27789940",
+        "28138235",
+        "28464990",
+        "28753063",
+        "28865600",
+        "31270965",
+        "31564855",
+        "31564857",
+        "32383462",
+        "32593204",
+        "33545665",
+        "37817181",
+        "38757624",
+        "38771844",
+        "39583968",
+        "39723714",
+        "39733814",
+        "39847405",
+        "40074049",
+        "42889849"
+      ],
+      "designs": {
+        "case_control": 15,
+        "meta_analysis": 7,
+        "cohort": 5
+      },
+      "confidence": "high",
+      "cause_texts": [
+        "EPHX T113C C allele",
+        "GSTM1 null",
+        "GSTT1 null",
+        "GSTP1 C341T T allele",
+        "CYP1A1 MspI C allele"
+      ],
+      "examples": [
+        {
+          "pmid": "37817181",
+          "sentence": "In our study, EPHX T113C C allele, GSTM1 null, GSTT1 null, GSTP1 A313G G and C341T T allele, CYP1A1 MspI C allele, SOD3 A213G G allele and L type in Ho-1 showed increased COPD risk, especially in Asians."
+        },
+        {
+          "pmid": "27382273",
+          "sentence": "The overall result showed that TNF-α -308 G/A polymorphisms were significantly associated with increased COPD risk in both the codominant genetic and allelic models."
+        },
+        {
+          "pmid": "25241909",
+          "sentence": "we identified a new genome-wide significant locus on chromosome 11p15.5 (rs34391416, OR = 1.93, P = 4.99 × 10-8) as well as significant associations of known COPD SNPs within FAM13A."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "EXP:tobacco_smoke",
+      "cause_name": "Tobacco smoke",
+      "relation": "increases_risk",
+      "disease": "J44",
+      "papers": 17,
+      "pmids": [
+        "17439672",
+        "20420725",
+        "24219412",
+        "27056058",
+        "28138235",
+        "28753063",
+        "33690706",
+        "35122562",
+        "36078612",
+        "38145085",
+        "38771844",
+        "39225766",
+        "40297844",
+        "40589917",
+        "40953920",
+        "41257811",
+        "42328419"
+      ],
+      "designs": {
+        "cohort": 9,
+        "case_control": 7,
+        "mendelian_randomization": 1
+      },
+      "confidence": "high",
+      "cause_texts": [
+        "smoking",
+        "in utero tobacco exposure",
+        "early-onset smoking",
+        "amount of tobacco smoked daily",
+        "number of years of smoking"
+      ],
+      "examples": [
+        {
+          "pmid": "41257811",
+          "sentence": "Hazard ratios (HRs; 95% confidence intervals [CIs]) of COPD risk among early-onset smokers with in utero tobacco exposure, participants with in utero tobacco exposure and high EPS, early-onset smokers with high EPS, and early-onset smokers with high EPS and in utero tobacco exposure were 3.92 (3.54, 4.31), 1.25 (1.15, 1.35), 3.49 (3.11, 3.91), and 3.81 (3.26, 4.46), compared with non-smokers without in utero tobacco exposure, participants without in utero tobacco exposure and low EPS, non-smokers with low EPS, and non-smokers with low EPS and without in utero tobacco exposure, respectively."
+        },
+        {
+          "pmid": "35122562",
+          "sentence": "Smoking increased COPD risk 10.59 (95% CI 6.64-16.88), and high CRF levels decreased COPD risk 0.43 (95% CI 0.25-0.73)."
+        },
+        {
+          "pmid": "36078612",
+          "sentence": "The risk of COPD was significantly elevated with an increase in the amount of tobacco smoked daily (p < 0.05), the number of years of smoking (ptrend < 0.05), and the number of packs of cigarettes smoked per year (ptrend < 0.01)."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "GEN:candidate_gene_variant",
+      "cause_name": "Candidate-gene variants",
+      "relation": "protective",
+      "disease": "J44",
+      "papers": 11,
+      "pmids": [
+        "19996190",
+        "22796760",
+        "25488093",
+        "28360516",
+        "31564857",
+        "32593204",
+        "37817181",
+        "39650745",
+        "39780163",
+        "39847405",
+        "40072291"
+      ],
+      "designs": {
+        "case_control": 8,
+        "meta_analysis": 2,
+        "cohort": 1
+      },
+      "confidence": "high",
+      "cause_texts": [
+        "T allele in CAT C262T",
+        "C allele in SOD2 Val 9 Ala",
+        "GC-2 allele",
+        "rs1828591 and rs13118928",
+        "homozygosity for the minor G allele"
+      ],
+      "examples": [
+        {
+          "pmid": "37817181",
+          "sentence": "T allele in CAT C262T and C allele in SOD2 Val 9 Ala were associated with decreased COPD risk."
+        },
+        {
+          "pmid": "25488093",
+          "sentence": "the GC-1F allele and GC-2 allele were associated with COPD risk with pooled odds ratios of 1.44 (95% CI 1.14-1.83, P = 0.002) and 0.83 (95% CI 0.69-0.996, P = 0.045), respectively."
+        },
+        {
+          "pmid": "19996190",
+          "sentence": "A genome-wide association study has demonstrated that two single nucleotide polymorphisms (SNPs) near the Hedgehog-interacting protein (Hip) gene, SNP identifiers rs1828591 and rs13118928, are associated with risk of chronic obstructive pulmonary disease (COPD)."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "EXP:air_pollution",
+      "cause_name": "Indoor and outdoor air pollution",
+      "relation": "increases_risk",
+      "disease": "J44",
+      "papers": 6,
+      "pmids": [
+        "38057083",
+        "39847697",
+        "40263431",
+        "41257811",
+        "41731422",
+        "41973987"
+      ],
+      "designs": {
+        "cohort": 5,
+        "case_control": 1
+      },
+      "confidence": "high",
+      "cause_texts": [
+        "PM2.5",
+        "air pollution score",
+        "Environmental Pollution Score (EPS) high",
+        "NO2",
+        "nitrogen oxide"
+      ],
+      "examples": [
+        {
+          "pmid": "41257811",
+          "sentence": "Hazard ratios (HRs; 95% confidence intervals [CIs]) of COPD risk among early-onset smokers with in utero tobacco exposure, participants with in utero tobacco exposure and high EPS, early-onset smokers with high EPS, and early-onset smokers with high EPS and in utero tobacco exposure were 3.92 (3.54, 4.31), 1.25 (1.15, 1.35), 3.49 (3.11, 3.91), and 3.81 (3.26, 4.46), compared with non-smokers without in utero tobacco exposure, participants without in utero tobacco exposure and low EPS, non-smokers with low EPS, and non-smokers with low EPS and without in utero tobacco exposure, respectively."
+        },
+        {
+          "pmid": "41731422",
+          "sentence": "We observed that each 1 µg/m³ increase in PM2.5 daily average over the 7-day and 1-month periods were associated with a 1.051-fold and 1.059-fold increase in the odds ratio (OR) of COPD, respectively."
+        },
+        {
+          "pmid": "38057083",
+          "sentence": "A dose-response manner can also be observed between higher tertile APS with increased COPD risk and the highest risk was found in the third tertile of the APS (adjusted HR: 1.37, 95% CI: 1.19-1.58, P for trend < 0.001)."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "DX:A15",
+      "cause_name": "Respiratory tuberculosis, bacteriologically and histologically confirmed",
+      "relation": "increases_risk",
+      "disease": "J44",
+      "papers": 5,
+      "pmids": [
+        "38022824",
+        "38529640",
+        "39993264",
+        "40589917",
+        "42328419"
+      ],
+      "designs": {
+        "cohort": 4,
+        "case_control": 1
+      },
+      "confidence": "high",
+      "cause_texts": [
+        "prior history of PTB",
+        "tuberculosis",
+        "tuberculosis diagnosis at an older age",
+        "multilobar involvement of tuberculosis",
+        "cavitary PTB"
+      ],
+      "examples": [
+        {
+          "pmid": "38529640",
+          "sentence": "Individuals with a prior history of PTB at baseline had an 87% higher risk of developing incident COPD compared to those without such history [adjusted hazard ratio (aHR) = 1.87; 95% confidence interval (CI): 1.26-2.77; p = 0.002]."
+        },
+        {
+          "pmid": "38022824",
+          "sentence": "Patients with a history of asthma and tuberculosis are also probably more likely to develop COPD than those without similar disease conditions"
+        },
+        {
+          "pmid": "40589917",
+          "sentence": "tuberculosis diagnosis at an older age (adjusted odds ratio [aOR] 1.04; 95% confidence interval [CI]: 1.01-1.07), lower baseline FEV1 <80% (aOR 3.98; 95% CI: 1.92-8.24), smoking (aOR 3.23; 95% CI: 1.14-9.17), and multilobar involvement of tuberculosis (aOR 2.04; 95% CI: 1.08-3.85) were risk factors for tuberculosis-associated COPD."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "DX:J45",
+      "cause_name": "Asthma",
+      "relation": "increases_risk",
+      "disease": "J44",
+      "papers": 3,
+      "pmids": [
+        "24646659",
+        "26351837",
+        "38022824"
+      ],
+      "designs": {
+        "cohort": 2,
+        "case_control": 1
+      },
+      "confidence": "medium",
+      "cause_texts": [
+        "history of asthma",
+        "severe asthma",
+        "childhood asthma"
+      ],
+      "examples": [
+        {
+          "pmid": "38022824",
+          "sentence": "Patients with a history of asthma and tuberculosis are also probably more likely to develop COPD than those without similar disease conditions"
+        },
+        {
+          "pmid": "24646659",
+          "sentence": "children with severe asthma had an adjusted 32 times higher risk for developing COPD (95% CI 3.4 to 269)."
+        },
+        {
+          "pmid": "26351837",
+          "sentence": "childhood asthma was associated with an increased risk of COPD (odds ratio, 6.37; 95% confidence interval, 3.73-10.94)"
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "EXP:biomass_fumes",
+      "cause_name": "Biomass fumes",
+      "relation": "increases_risk",
+      "disease": "J44",
+      "papers": 3,
+      "pmids": [
+        "16507854",
+        "27486318",
+        "31095433"
+      ],
+      "designs": {
+        "case_control": 2,
+        "cohort": 1
+      },
+      "confidence": "medium",
+      "cause_texts": [
+        "wood or charcoal smoke",
+        "wood or charcoal",
+        "using coal and wood for cooking",
+        "solid fuel for cooking and heating",
+        "biomass smoke"
+      ],
+      "examples": [
+        {
+          "pmid": "16507854",
+          "sentence": "Exposure to wood or charcoal smoke was strongly associated with COPD after adjusting for age and smoking."
+        },
+        {
+          "pmid": "31095433",
+          "sentence": "using coal and wood for cooking was positively associated with COPD, with fully adjusted HRs of 1.06 (95% CI: 0.98, 1.15) and 1.14 (95% CI: 1.06, 1.23), respectively."
+        },
+        {
+          "pmid": "27486318",
+          "sentence": "Biomass smoke is the leading cause of COPD in developing countries such as Turkey."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "GEN:genetic_susceptibility",
+      "cause_name": "Genetic susceptibility",
+      "relation": "increases_risk",
+      "disease": "J44",
+      "papers": 3,
+      "pmids": [
+        "31910693",
+        "32649918",
+        "38886662"
+      ],
+      "designs": {
+        "case_control": 2,
+        "cohort": 1
+      },
+      "confidence": "medium",
+      "cause_texts": [
+        "polygenic risk score",
+        "genetic susceptibility to impaired lung function",
+        "PRS of COPD"
+      ],
+      "examples": [
+        {
+          "pmid": "31910693",
+          "sentence": "A genetic susceptibility to impaired lung function carries an increased risk of developing COPD characterized by increased eosinophil counts and severe airflow obstruction."
+        },
+        {
+          "pmid": "32649918",
+          "sentence": "The polygenic risk score was associated with COPD in European (odds ratio [OR] per SD 1·81 [95% CI 1·74-1·88] and non-European (1·42 [1·34-1·51]) populations."
+        },
+        {
+          "pmid": "38886662",
+          "sentence": "The PRS was determined in the target groups using the summary statistics from our base group, yielding an effective association with COPD (odds ratio [OR] 1.09, 95% confidence interval [CI] 1.02-1.17, p = 0.011)."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "BODY:high_bmi",
+      "cause_name": "Higher BMI / obesity",
+      "relation": "increases_risk",
+      "disease": "J44",
+      "papers": 3,
+      "pmids": [
+        "17439672",
+        "40790505",
+        "40953920"
+      ],
+      "designs": {
+        "cohort": 1,
+        "mendelian_randomization": 1,
+        "case_control": 1
+      },
+      "confidence": "medium",
+      "cause_texts": [
+        "stable obesity",
+        "weight gain in adulthood",
+        "substantial weight gain of more than 20 kg",
+        "high BMI",
+        "low body mass index"
+      ],
+      "examples": [
+        {
+          "pmid": "40790505",
+          "sentence": "Compared with participants who maintained normal weight, stable obesity participants had increased risk of COPD from age 25 years to 10 years before the survey (OR = 1.45, 95% CI = 1.15 to 1.83), in the 10 years period before the survey (OR = 1.75, 95% CI = 1.47 to 2.08), and from age 25 years to survey (OR = 1.84, 95% CI = 1.46 to 2.31)."
+        },
+        {
+          "pmid": "40953920",
+          "sentence": "Separately, both high BMI and tobacco smoking increased the risk for COPD (Ps<0.001)."
+        },
+        {
+          "pmid": "17439672",
+          "sentence": "Smoking was found to be the most important determinant for COPD, followed by poor education and low body mass index adjusted for confounders."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "DEM:age",
+      "cause_name": "Older age",
+      "relation": "increases_risk",
+      "disease": "J44",
+      "papers": 3,
+      "pmids": [
+        "20420725",
+        "27056058",
+        "42328419"
+      ],
+      "designs": {
+        "cohort": 2,
+        "case_control": 1
+      },
+      "confidence": "medium",
+      "cause_texts": [
+        "older age (≥65 years)",
+        "aging",
+        "age"
+      ],
+      "examples": [
+        {
+          "pmid": "42328419",
+          "sentence": "Older age (≥65 years), active smoking, cavitary PTB, invasive fungal disease, dyspnea, an elevated systemic immune-inflammation index (SII), and a reduced CD4⁺/CD8⁺ T-cell ratio were independently associated with COPD development."
+        },
+        {
+          "pmid": "27056058",
+          "sentence": "Chronic obstructive pulmonary disease (COPD) and periodontitis are chronic inflammatory systemic diseases with common risk factors (smoking and aging)."
+        },
+        {
+          "pmid": "20420725",
+          "sentence": "there was an increasing risk of COPD with age."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "EXP:tobacco_smoke",
+      "cause_name": "Tobacco smoke",
+      "relation": "associated_with",
+      "disease": "J44",
+      "papers": 3,
+      "pmids": [
+        "28753063",
+        "38022824",
+        "42153541"
+      ],
+      "designs": {
+        "case_control": 2,
+        "cohort": 1
+      },
+      "confidence": "medium",
+      "cause_texts": [
+        "history of having ever smoked",
+        "smoking index",
+        "smoking history"
+      ],
+      "examples": [
+        {
+          "pmid": "38022824",
+          "sentence": "the variables associated with the presence of COPD among participants attending MRRH were a history of having ever smoked and a prior history of atopy"
+        },
+        {
+          "pmid": "42153541",
+          "sentence": "Positive bronchodilator test, age, smoking index, chronic bronchitis/emphysema, airway wall thickening, and elevated eosinophil counts were significantly associated with COPD."
+        },
+        {
+          "pmid": "28753063",
+          "sentence": "rs1042711 of ADRB2 and smoking history were associated with COPD risk (both p < 0.05)."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "BIO:biological_ageing",
+      "cause_name": "Accelerated biological ageing",
+      "relation": "increases_risk",
+      "disease": "J44",
+      "papers": 2,
+      "pmids": [
+        "32747609",
+        "39488025"
+      ],
+      "designs": {
+        "cohort": 2
+      },
+      "confidence": "medium",
+      "cause_texts": [
+        "accelerated epigenetic aging",
+        "change in age acceleration (follow-up - baseline)",
+        "PhenoAgeAccel"
+      ],
+      "examples": [
+        {
+          "pmid": "32747609",
+          "sentence": "Baseline accelerated epigenetic aging was significantly associated with incident COPD."
+        },
+        {
+          "pmid": "39488025",
+          "sentence": "For each 1-year increase in PhenoAgeAccel, the risk of asthma, COPD, and ILD increased by 2.8 %, 4.3 %, and 5.7 %, respectively."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "GEN:candidate_gene_variant",
+      "cause_name": "Candidate-gene variants",
+      "relation": "associated_with",
+      "disease": "J44",
+      "papers": 2,
+      "pmids": [
+        "28753063",
+        "31564857"
+      ],
+      "designs": {
+        "case_control": 2
+      },
+      "confidence": "medium",
+      "cause_texts": [
+        "rs4803420 G",
+        "rs1038376 A",
+        "rs1042711 of ADRB2"
+      ],
+      "examples": [
+        {
+          "pmid": "31564857",
+          "sentence": "In allele model, we observed that rs4803420 G and rs1038376 A were related to COPD risk."
+        },
+        {
+          "pmid": "28753063",
+          "sentence": "rs1042711 of ADRB2 and smoking history were associated with COPD risk (both p < 0.05)."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "EXP:occupational_dust_fumes",
+      "cause_name": "Occupational dust and fumes",
+      "relation": "increases_risk",
+      "disease": "J44",
+      "papers": 2,
+      "pmids": [
+        "26123003",
+        "29574416"
+      ],
+      "designs": {
+        "cohort": 1,
+        "case_control": 1
+      },
+      "confidence": "medium",
+      "cause_texts": [
+        "biological dust",
+        "occupational exposures to vapors, gases, dusts, and fumes (VGDF)",
+        "a measure of all VGDF exposures combined"
+      ],
+      "examples": [
+        {
+          "pmid": "29574416",
+          "sentence": "Participants exposed to biological dust had a higher incidence of COPD compared with those unexposed (relative risk (RR) 1.6, 95% CI 1.1 to 2.3)"
+        },
+        {
+          "pmid": "26123003",
+          "sentence": "occupational exposures to vapors, gases, dusts, and fumes (VGDF) increase COPD risk."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "EXP:secondhand_smoke",
+      "cause_name": "Secondhand smoke",
+      "relation": "increases_risk",
+      "disease": "J44",
+      "papers": 2,
+      "pmids": [
+        "38553570",
+        "39225766"
+      ],
+      "designs": {
+        "cohort": 2
+      },
+      "confidence": "medium",
+      "cause_texts": [
+        "secondhand smoke",
+        "weekly SHS exposure"
+      ],
+      "examples": [
+        {
+          "pmid": "38553570",
+          "sentence": "The RR of incident COPD development was significantly higher in the exposure group than that in the no exposure group after adjusting for confounders (RR = 1.49; 95% CI 1.04 to 2.14; P value = 0.031)."
+        },
+        {
+          "pmid": "39225766",
+          "sentence": "weekly SHS exposure was associated with a slightly higher COPD risk [HR (95% CI) = 1.06 (1.01, 1.12)]."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "DEM:sex",
+      "cause_name": "Sex",
+      "relation": "increases_risk",
+      "disease": "J44",
+      "papers": 2,
+      "pmids": [
+        "20420725",
+        "33690706"
+      ],
+      "designs": {
+        "cohort": 2
+      },
+      "confidence": "medium",
+      "cause_texts": [
+        "sex",
+        "male sex"
+      ],
+      "examples": [
+        {
+          "pmid": "33690706",
+          "sentence": "Smoking duration, year-since-quit (if former smokers), sex, and interaction of sex and smoking duration are significantly associated with the incidence of diagnosed COPD."
+        },
+        {
+          "pmid": "20420725",
+          "sentence": "Males were 1.48 times more likely to have COPD than females."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "BIO:biological_ageing",
+      "cause_name": "Accelerated biological ageing",
+      "relation": "proposed_mechanism",
+      "disease": "J44",
+      "papers": 1,
+      "pmids": [
+        "39488025"
+      ],
+      "designs": {
+        "cohort": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "PhenoAgeAccel"
+      ],
+      "examples": [
+        {
+          "pmid": "39488025",
+          "sentence": "PhenoAgeAccel mediated the associations between the sleep score and asthma, COPD, and ILD, with a mediated proportion (95 % CI) of 2.81 % (2.35 % to 3.27 %), 4.94 % (4.23 % to 5.66 %), and 12.48 % (10.43 % to 14.53 %), respectively."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "COND:aatd",
+      "cause_name": "Alpha-1 antitrypsin deficiency",
+      "relation": "associated_with",
+      "disease": "J44",
+      "papers": 1,
+      "pmids": [
+        "32917839"
+      ],
+      "designs": {
+        "cohort": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "ZZ genotype of alpha-1 antitrypsin deficiency (AATD)"
+      ],
+      "examples": [
+        {
+          "pmid": "32917839",
+          "sentence": "The ZZ genotype of alpha-1 antitrypsin deficiency (AATD) is associated with COPD regardless of smoking."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "COND:aatd",
+      "cause_name": "Alpha-1 antitrypsin deficiency",
+      "relation": "increases_risk",
+      "disease": "J44",
+      "papers": 1,
+      "pmids": [
+        "32917839"
+      ],
+      "designs": {
+        "cohort": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "MZ-AATD"
+      ],
+      "examples": [
+        {
+          "pmid": "32917839",
+          "sentence": "Heterozygous MZ-AATD is recognised as a moderate deficiency state, increasing the risk of COPD only among smokers."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "COND:atopy",
+      "cause_name": "Atopy",
+      "relation": "associated_with",
+      "disease": "J44",
+      "papers": 1,
+      "pmids": [
+        "38022824"
+      ],
+      "designs": {
+        "case_control": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "prior history of atopy"
+      ],
+      "examples": [
+        {
+          "pmid": "38022824",
+          "sentence": "the variables associated with the presence of COPD among participants attending MRRH were a history of having ever smoked and a prior history of atopy"
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "BIO:crp",
+      "cause_name": "C-reactive protein",
+      "relation": "increases_risk",
+      "disease": "J44",
+      "papers": 1,
+      "pmids": [
+        "39780163"
+      ],
+      "designs": {
+        "case_control": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "CRP gene[rs1130864-A allele (OR, 1.77; 95% CI 1.11-2.81); G/A + A/A genotype (OR, 1.75; 95% CI 1.07-2.84)]"
+      ],
+      "examples": [
+        {
+          "pmid": "39780163",
+          "sentence": "CRP gene[rs1130864-A allele (OR, 1.77; 95% CI 1.11-2.81); G/A + A/A genotype (OR, 1.75; 95% CI 1.07-2.84)], FCAR gene[rs4806606-G (OR, 0.72; 95% CI 0.53-0.98); rs8112766-G (OR, 0.79; 95% CI 0.64-0.98)] and FCGR2A gene[rs4656308-C (OR, 0.74; 95% CI 0.55-1.00); rs4656309-T (OR, 0.81; 95% CI 0.66-0.99)] are independent influential factors for COPD."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "BEH:cardiorespiratory_fitness",
+      "cause_name": "Cardiorespiratory fitness",
+      "relation": "protective",
+      "disease": "J44",
+      "papers": 1,
+      "pmids": [
+        "35122562"
+      ],
+      "designs": {
+        "cohort": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "high CRF levels"
+      ],
+      "examples": [
+        {
+          "pmid": "35122562",
+          "sentence": "Smoking increased COPD risk 10.59 (95% CI 6.64-16.88), and high CRF levels decreased COPD risk 0.43 (95% CI 0.25-0.73)."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "BEH:healthy_diet",
+      "cause_name": "Diet quality",
+      "relation": "protective",
+      "disease": "J44",
+      "papers": 1,
+      "pmids": [
+        "40573139"
+      ],
+      "designs": {
+        "cohort": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "healthy dietary patterns"
+      ],
+      "examples": [
+        {
+          "pmid": "40573139",
+          "sentence": "Greater adherence to healthy dietary patterns was associated with a 14% to 34% reduced risk of COPD (highest vs. lowest quintile)."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "BEH:healthy_diet",
+      "cause_name": "Diet quality",
+      "relation": "associated_with",
+      "disease": "J44",
+      "papers": 1,
+      "pmids": [
+        "37794640"
+      ],
+      "designs": {
+        "case_control": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "dietary habits"
+      ],
+      "examples": [
+        {
+          "pmid": "37794640",
+          "sentence": "Common risk factors such as educational status, physical activity, dentist visit frequency, oral hygiene regimens and dietary habits were less favourable in patients with COPD."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "GEN:family_history",
+      "cause_name": "Family history of the disease",
+      "relation": "increases_risk",
+      "disease": "J44",
+      "papers": 1,
+      "pmids": [
+        "35706707"
+      ],
+      "designs": {
+        "case_control": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "parental COPD"
+      ],
+      "examples": [
+        {
+          "pmid": "35706707",
+          "sentence": "Apart from one, all the studies found an increased odds ratio for COPD in individuals with parental COPD."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "BODY:waist_circumference",
+      "cause_name": "Larger waist circumference",
+      "relation": "increases_risk",
+      "disease": "J44",
+      "papers": 1,
+      "pmids": [
+        "40221581"
+      ],
+      "designs": {
+        "cohort": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "high triacylglycerols (HTG), low high-density lipoprotein cholesterol (LHDL-C) and abdominal obesity (AO)"
+      ],
+      "examples": [
+        {
+          "pmid": "40221581",
+          "sentence": "MetS is consistently linked to SAD and may facilitate progression from SAD to COPD; its components, HTG, LHDL-C and AO, were associated with a significantly increased risk of COPD."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "BIO:low_alt",
+      "cause_name": "Low alanine aminotransferase",
+      "relation": "increases_risk",
+      "disease": "J44",
+      "papers": 1,
+      "pmids": [
+        "34290312"
+      ],
+      "designs": {
+        "cohort": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "lower ALT level"
+      ],
+      "examples": [
+        {
+          "pmid": "34290312",
+          "sentence": "The Cox regression analysis in males revealed that a lower ALT level, as a continuous variable, was a significant risk factor for COPD development [univariable, hazard ratio (HR): 0.992, 95% confidence interval (CI): 0.991-0.994; multivariable, HR: 0.998, 95% CI: 0.996-0.999]."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "SOC:socioeconomic_status",
+      "cause_name": "Low socioeconomic status",
+      "relation": "increases_risk",
+      "disease": "J44",
+      "papers": 1,
+      "pmids": [
+        "17439672"
+      ],
+      "designs": {
+        "case_control": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "poor education"
+      ],
+      "examples": [
+        {
+          "pmid": "17439672",
+          "sentence": "Smoking was found to be the most important determinant for COPD, followed by poor education and low body mass index adjusted for confounders."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "SOC:socioeconomic_status",
+      "cause_name": "Low socioeconomic status",
+      "relation": "associated_with",
+      "disease": "J44",
+      "papers": 1,
+      "pmids": [
+        "37794640"
+      ],
+      "designs": {
+        "case_control": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "educational status"
+      ],
+      "examples": [
+        {
+          "pmid": "37794640",
+          "sentence": "Common risk factors such as educational status, physical activity, dentist visit frequency, oral hygiene regimens and dietary habits were less favourable in patients with COPD."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "EXP:metal_exposure",
+      "cause_name": "Metal exposure",
+      "relation": "increases_risk",
+      "disease": "J44",
+      "papers": 1,
+      "pmids": [
+        "36078612"
+      ],
+      "designs": {
+        "case_control": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "metal exposure"
+      ],
+      "examples": [
+        {
+          "pmid": "36078612",
+          "sentence": "Compared with the low metal exposure group, the adjusted OR was 1.22 (95% CI: 0.85-1.76) in the medium exposure group (mining/production workers) and 1.50 (95% CI: 1.03-2.18) in the high exposure group; smoking and metal exposure had a combined effect on the incidence of COPD (pinteraction < 0.01), with an OR of 4.60 for those with >40 pack-years of smoking who also had the highest metal exposures."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "EXP:metformin",
+      "cause_name": "Metformin use",
+      "relation": "protective",
+      "disease": "J44",
+      "papers": 1,
+      "pmids": [
+        "29804817"
+      ],
+      "designs": {
+        "cohort": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "metformin"
+      ],
+      "examples": [
+        {
+          "pmid": "29804817",
+          "sentence": "In the unmatched cohort, 2573 never-users and 13,840 ever-users developed COPD with respective incidences of 5994.64 and 3393.19 per 100,000 person-years. The overall HR was 0.560 (95% confidence interval [CI]: 0.537-0.584)."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "GEN:mloy",
+      "cause_name": "Mosaic loss of chromosome Y",
+      "relation": "increases_risk",
+      "disease": "J44",
+      "papers": 1,
+      "pmids": [
+        "39401857"
+      ],
+      "designs": {
+        "cohort": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "expanded mLOY"
+      ],
+      "examples": [
+        {
+          "pmid": "39401857",
+          "sentence": "Results from the two cohorts showed that expanded mLOY was associated with increased risks of all lung diseases (HR 1.19 (95% CI 1.04-1.36)), COPD (HR 1.20 (95% CI 1.13-1.28)), lung cancer (HR 1.34 (95% CI 1.21-1.48)) and IPF (HR 1.34 (95% CI 1.16-1.56) in the UKB."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "DEM:age",
+      "cause_name": "Older age",
+      "relation": "associated_with",
+      "disease": "J44",
+      "papers": 1,
+      "pmids": [
+        "42153541"
+      ],
+      "designs": {
+        "cohort": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "age"
+      ],
+      "examples": [
+        {
+          "pmid": "42153541",
+          "sentence": "Positive bronchodilator test, age, smoking index, chronic bronchitis/emphysema, airway wall thickening, and elevated eosinophil counts were significantly associated with COPD."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "BEH:oral_health",
+      "cause_name": "Oral health and dental care",
+      "relation": "increases_risk",
+      "disease": "J44",
+      "papers": 1,
+      "pmids": [
+        "23094025"
+      ],
+      "designs": {
+        "meta_analysis": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "periodontal disease"
+      ],
+      "examples": [
+        {
+          "pmid": "23094025",
+          "sentence": "Based on random-effects meta-analysis, a significant association between PD and COPD was identified (odds ratio = 2.08, 95% confidence interval = 1.48-2.91; P<0.001), with sensitivity analysis showing that the result was robust."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "BEH:oral_health",
+      "cause_name": "Oral health and dental care",
+      "relation": "associated_with",
+      "disease": "J44",
+      "papers": 1,
+      "pmids": [
+        "37794640"
+      ],
+      "designs": {
+        "case_control": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "dentist visit frequency",
+        "oral hygiene regimens"
+      ],
+      "examples": [
+        {
+          "pmid": "37794640",
+          "sentence": "Common risk factors such as educational status, physical activity, dentist visit frequency, oral hygiene regimens and dietary habits were less favourable in patients with COPD."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "BEH:physical_activity",
+      "cause_name": "Physical activity level",
+      "relation": "increases_risk",
+      "disease": "J44",
+      "papers": 1,
+      "pmids": [
+        "40258726"
+      ],
+      "designs": {
+        "mendelian_randomization": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "television watching"
+      ],
+      "examples": [
+        {
+          "pmid": "40258726",
+          "sentence": "A 2-sample Mendelian randomization (MR) analysis estimated a causal relationship between a 1.5-hour increase in television watching and a rise in COPD risk (OR = 2.725, 95% CI = 1.989-3.777, P = 7.113 × 10-10)."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "BEH:physical_activity",
+      "cause_name": "Physical activity level",
+      "relation": "protective",
+      "disease": "J44",
+      "papers": 1,
+      "pmids": [
+        "41196101"
+      ],
+      "designs": {
+        "cohort": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "physical activity"
+      ],
+      "examples": [
+        {
+          "pmid": "41196101",
+          "sentence": "Moderate or high levels of physical activity were associated with a lower risk of developing chronic obstructive pulmonary disease across all genetic risk groups, highlighting the need to tailor activity interventions for genetically susceptible individuals."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "BEH:physical_activity",
+      "cause_name": "Physical activity level",
+      "relation": "associated_with",
+      "disease": "J44",
+      "papers": 1,
+      "pmids": [
+        "37794640"
+      ],
+      "designs": {
+        "case_control": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "physical activity"
+      ],
+      "examples": [
+        {
+          "pmid": "37794640",
+          "sentence": "Common risk factors such as educational status, physical activity, dentist visit frequency, oral hygiene regimens and dietary habits were less favourable in patients with COPD."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "BEH:red_processed_meat",
+      "cause_name": "Red and processed meat intake",
+      "relation": "increases_risk",
+      "disease": "J44",
+      "papers": 1,
+      "pmids": [
+        "18400725"
+      ],
+      "designs": {
+        "cohort": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "cured meat consumption"
+      ],
+      "examples": [
+        {
+          "pmid": "18400725",
+          "sentence": "Cured meat consumption was positively associated with COPD risk after adjustment for age, smoking, and multiple other potential confounders."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "BIO:lung_function",
+      "cause_name": "Reduced lung function",
+      "relation": "increases_risk",
+      "disease": "J44",
+      "papers": 1,
+      "pmids": [
+        "40589917"
+      ],
+      "designs": {
+        "cohort": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "lower baseline FEV1 <80%"
+      ],
+      "examples": [
+        {
+          "pmid": "40589917",
+          "sentence": "tuberculosis diagnosis at an older age (adjusted odds ratio [aOR] 1.04; 95% confidence interval [CI]: 1.01-1.07), lower baseline FEV1 <80% (aOR 3.98; 95% CI: 1.92-8.24), smoking (aOR 3.23; 95% CI: 1.14-9.17), and multilobar involvement of tuberculosis (aOR 2.04; 95% CI: 1.08-3.85) were risk factors for tuberculosis-associated COPD."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "BIO:lung_function",
+      "cause_name": "Reduced lung function",
+      "relation": "protective",
+      "disease": "J44",
+      "papers": 1,
+      "pmids": [
+        "38886662"
+      ],
+      "designs": {
+        "case_control": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "PRS of Forced Expiratory Volume in one second (FEV1)/Forced Vital Capacity (FCV)"
+      ],
+      "examples": [
+        {
+          "pmid": "38886662",
+          "sentence": "Furthermore, replication a previous lung function trait PRS model in our target group, showed a significant association of COPD susceptibility with PRS of Forced Expiratory Volume in one second (FEV1)/Forced Vital Capacity (FCV) (OR 0.89, 95% CI 0.83-0.95, p = 0.001)."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "DX:M05",
+      "cause_name": "Seropositive rheumatoid arthritis",
+      "relation": "increases_risk",
+      "disease": "J44",
+      "papers": 1,
+      "pmids": [
+        "38365176"
+      ],
+      "designs": {
+        "cohort": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "seropositive RA"
+      ],
+      "examples": [
+        {
+          "pmid": "38365176",
+          "sentence": "patients with seropositive RA had a higher risk for the development of COPD (aHR, 1.26; 95% CI, 1.09-1.46) than patients with seronegative RA"
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "DEM:sex",
+      "cause_name": "Sex",
+      "relation": "associated_with",
+      "disease": "J44",
+      "papers": 1,
+      "pmids": [
+        "22129972"
+      ],
+      "designs": {
+        "case_control": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "male sex"
+      ],
+      "examples": [
+        {
+          "pmid": "22129972",
+          "sentence": "The men were somewhat more likely to have COPD diagnosed by either CT or spirometry than were the women (P = .06)."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "BIO:sp_d",
+      "cause_name": "Surfactant protein D level",
+      "relation": "protective",
+      "disease": "J44",
+      "papers": 1,
+      "pmids": [
+        "29191953"
+      ],
+      "designs": {
+        "mendelian_randomization": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "serum SP-D levels"
+      ],
+      "examples": [
+        {
+          "pmid": "29191953",
+          "sentence": "variants associated with increased serum SP-D levels decreased the risk of COPD (estimate -0.19, p=6.46×10-03)"
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "EXP:tobacco_smoke",
+      "cause_name": "Tobacco smoke",
+      "relation": "protective",
+      "disease": "J44",
+      "papers": 1,
+      "pmids": [
+        "39225766"
+      ],
+      "designs": {
+        "cohort": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "quitting smoking for over ten years"
+      ],
+      "examples": [
+        {
+          "pmid": "39225766",
+          "sentence": "COPD risk declined with longer smoking cessation (Ptrend < 0.001) and those quitting smoking for over ten years presented no difference in COPD risk and hs-CRP level from non-smokers [HR (95% CI) = 1.05 (0.89, 1.25), β (95% CI) = 0.17 (- 0.09, 0.43)]."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "EXP:tobacco_smoke",
+      "cause_name": "Tobacco smoke",
+      "relation": "proposed_mechanism",
+      "disease": "J44",
+      "papers": 1,
+      "pmids": [
+        "39225766"
+      ],
+      "designs": {
+        "cohort": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "incremental exposure to tobacco smoke"
+      ],
+      "examples": [
+        {
+          "pmid": "39225766",
+          "sentence": "Incremental exposure to tobacco smoke was related to elevated SCI level before COPD onset, then an increase in COPD susceptibility."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "DX:K51",
+      "cause_name": "Ulcerative colitis",
+      "relation": "increases_risk",
+      "disease": "J44",
+      "papers": 1,
+      "pmids": [
+        "39370033"
+      ],
+      "designs": {
+        "cohort": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "ulcerative colitis"
+      ],
+      "examples": [
+        {
+          "pmid": "39370033",
+          "sentence": "Participants with Crohn's disease and ulcerative colitis were also found to have a higher risk of chronic obstructive pulmonary disease (Crohn's disease: HR 1.71; 95% CI, 1.36-2.15; ulcerative colitis: HR 1.45; 95% CI, 1.20-1.75) and asthma"
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "DX:J42",
+      "cause_name": "Unspecified chronic bronchitis",
+      "relation": "increases_risk",
+      "disease": "J44",
+      "papers": 1,
+      "pmids": [
+        "38145085"
+      ],
+      "designs": {
+        "case_control": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "prior history of chronic bronchitis"
+      ],
+      "examples": [
+        {
+          "pmid": "38145085",
+          "sentence": "It was discovered that prior history of chronic bronchitis, long-term wheezing symptoms, and environmental exposure-including smoking and biofuel combustion-were risk factors for COPD."
+        }
+      ],
+      "status": "automatic"
+    }
+  ],
+  "unmapped": [
+    [
+      "kdm-baac",
+      2
+    ],
+    [
+      "inflammatory bowel disease",
+      2
+    ],
+    [
+      "exposure to biomass fuels",
+      2
+    ],
+    [
+      "cmh",
+      1
+    ],
+    [
+      "gstp1 a313g g",
+      1
+    ],
+    [
+      "l type in ho-1",
+      1
+    ],
+    [
+      "tnf-α level",
+      1
+    ],
+    [
+      "tnf-α",
+      1
+    ],
+    [
+      "t113c heterozygotes",
+      1
+    ],
+    [
+      "t113c homozygotes",
+      1
+    ],
+    [
+      "a139g heterozygotes",
+      1
+    ],
+    [
+      "a139g homozygotes",
+      1
+    ],
+    [
+      "biological older",
+      1
+    ],
+    [
+      "haplotype gta and taa",
+      1
+    ],
+    [
+      "blood eosinophilia",
+      1
+    ],
+    [
+      "temperature",
+      1
+    ],
+    [
+      "invasive fungal disease",
+      1
+    ],
+    [
+      "dyspnea",
+      1
+    ],
+    [
+      "an elevated systemic immune-inflammation index (sii)",
+      1
+    ],
+    [
+      "a reduced cd4+/cd8+ t-cell ratio",
+      1
+    ],
+    [
+      "gatg haplotypes",
+      1
+    ],
+    [
+      "reproductive risk score",
+      1
+    ],
+    [
+      "hri",
+      1
+    ],
+    [
+      "xfs",
+      1
+    ],
+    [
+      "coffee, fat and sweet",
+      1
+    ],
+    [
+      "ra",
+      1
+    ],
+    [
+      "hif-1α ta haplotype",
+      1
+    ],
+    [
+      "type 459-461 gca",
+      1
+    ],
+    [
+      "chrna4",
+      1
+    ],
+    [
+      "afap1",
+      1
+    ],
+    [
+      "dtwd1",
+      1
+    ],
+    [
+      "habitual fish oil supplementation",
+      1
+    ],
+    [
+      "gastrointestinal diseases",
+      1
+    ],
+    [
+      "gstp1 rs4147581g",
+      1
+    ],
+    [
+      "cumulative exposure to respirable quartz",
+      1
+    ],
+    [
+      "exposure to respirable quartz",
+      1
+    ],
+    [
+      "periodontal diseases",
+      1
+    ],
+    [
+      "diet pattern score",
+      1
+    ],
+    [
+      "green space",
+      1
+    ],
+    [
+      "natural environment",
+      1
+    ],
+    [
+      "long-term wheezing symptoms",
+      1
+    ],
+    [
+      "15q25 locus",
+      1
+    ],
+    [
+      "apom",
+      1
+    ],
+    [
+      "ttaag haplotype",
+      1
+    ],
+    [
+      "haplotypes ctcgc in block 2",
+      1
+    ],
+    [
+      "at in block 3",
+      1
+    ],
+    [
+      "scad deficiency",
+      1
+    ],
+    [
+      "high level cumulative coe exposure",
+      1
+    ],
+    [
+      "bc",
+      1
+    ],
+    [
+      "genetic or early life factors",
+      1
+    ],
+    [
+      "ever-smokers",
+      1
+    ],
+    [
+      "deeper inhalation",
+      1
+    ],
+    [
+      "plasma mcp-1 levels",
+      1
+    ],
+    [
+      "crohn's disease",
+      1
+    ],
+    [
+      "hscrp levels",
+      1
+    ],
+    [
+      "chronic bronchitis/emphysema",
+      1
+    ],
+    [
+      "airway wall thickening",
+      1
+    ],
+    [
+      "elevated eosinophil counts",
+      1
+    ],
+    [
+      "metabolic syndrome (mets)",
+      1
+    ],
+    [
+      "mets and sad",
+      1
+    ]
+  ],
+  "decisions": [
+    {
+      "pmid": "29942125",
+      "cause": "smoking",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "29942125",
+      "cause": "sex",
+      "relation": "associated_with",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "29942125",
+      "cause": "age",
+      "relation": "associated_with",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "32756173",
+      "cause": "MMP-9-C1562T T allele",
+      "relation": "protective",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "32756173",
+      "cause": "C allele",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "29804817",
+      "cause": "metformin",
+      "relation": "protective",
+      "outcome": "COPD",
+      "cause_id": "EXP:metformin",
+      "decision": "kept"
+    },
+    {
+      "pmid": "35972942",
+      "cause": "1772 C/T polymorphism",
+      "relation": "protective",
+      "outcome": "chronic obstructive pulmonary disease (COPD)",
+      "cause_id": null,
+      "decision": "sentence_not_found"
+    },
+    {
+      "pmid": "41257811",
+      "cause": "in utero tobacco exposure",
+      "relation": "increases_risk",
+      "outcome": "chronic obstructive pulmonary disease",
+      "cause_id": "EXP:tobacco_smoke",
+      "decision": "kept"
+    },
+    {
+      "pmid": "41257811",
+      "cause": "early-onset smoking",
+      "relation": "increases_risk",
+      "outcome": "chronic obstructive pulmonary disease",
+      "cause_id": "EXP:tobacco_smoke",
+      "decision": "kept"
+    },
+    {
+      "pmid": "41257811",
+      "cause": "Environmental Pollution Score (EPS) high",
+      "relation": "increases_risk",
+      "outcome": "chronic obstructive pulmonary disease",
+      "cause_id": "EXP:air_pollution",
+      "decision": "kept"
+    },
+    {
+      "pmid": "23094025",
+      "cause": "periodontal disease",
+      "relation": "increases_risk",
+      "outcome": "chronic obstructive pulmonary disease",
+      "cause_id": "BEH:oral_health",
+      "decision": "kept"
+    },
+    {
+      "pmid": "40258726",
+      "cause": "television watching",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "BEH:physical_activity",
+      "decision": "kept"
+    },
+    {
+      "pmid": "25234806",
+      "cause": "CMH",
+      "relation": "associated_with",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "38529640",
+      "cause": "prior history of PTB",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "DX:A15",
+      "decision": "kept"
+    },
+    {
+      "pmid": "35706707",
+      "cause": "parental COPD",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "GEN:family_history",
+      "decision": "kept"
+    },
+    {
+      "pmid": "34290312",
+      "cause": "lower ALT level",
+      "relation": "increases_risk",
+      "outcome": "chronic obstructive pulmonary disease",
+      "cause_id": "BIO:low_alt",
+      "decision": "kept"
+    },
+    {
+      "pmid": "34290312",
+      "cause": "lower ALT level",
+      "relation": "increases_risk",
+      "outcome": "chronic obstructive pulmonary disease",
+      "cause_id": "BIO:low_alt",
+      "decision": "kept"
+    },
+    {
+      "pmid": "35122562",
+      "cause": "smoking",
+      "relation": "increases_risk",
+      "outcome": "chronic obstructive pulmonary disease",
+      "cause_id": "EXP:tobacco_smoke",
+      "decision": "kept"
+    },
+    {
+      "pmid": "35122562",
+      "cause": "high CRF levels",
+      "relation": "protective",
+      "outcome": "chronic obstructive pulmonary disease",
+      "cause_id": "BEH:cardiorespiratory_fitness",
+      "decision": "kept"
+    },
+    {
+      "pmid": "32615023",
+      "cause": "higher body mass index (BMI)",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "32615023",
+      "cause": "lower forced expiratory volume in one second/forced vital capacity (FEV1 /FVC) ratio",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "32615023",
+      "cause": "A allele at rs6967330",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "32747609",
+      "cause": "accelerated epigenetic aging",
+      "relation": "increases_risk",
+      "outcome": "chronic obstructive pulmonary disease",
+      "cause_id": "BIO:biological_ageing",
+      "decision": "kept"
+    },
+    {
+      "pmid": "32747609",
+      "cause": "change in age acceleration (follow-up - baseline)",
+      "relation": "increases_risk",
+      "outcome": "chronic obstructive pulmonary disease",
+      "cause_id": "BIO:biological_ageing",
+      "decision": "kept"
+    },
+    {
+      "pmid": "32197047",
+      "cause": "ever smoking",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "40790505",
+      "cause": "stable obesity",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "BODY:high_bmi",
+      "decision": "kept"
+    },
+    {
+      "pmid": "40790505",
+      "cause": "weight gain in adulthood",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "BODY:high_bmi",
+      "decision": "kept"
+    },
+    {
+      "pmid": "40790505",
+      "cause": "substantial weight gain of more than 20 kg",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "BODY:high_bmi",
+      "decision": "kept"
+    },
+    {
+      "pmid": "16507854",
+      "cause": "wood or charcoal smoke",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "EXP:biomass_fumes",
+      "decision": "kept"
+    },
+    {
+      "pmid": "16507854",
+      "cause": "wood or charcoal",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "EXP:biomass_fumes",
+      "decision": "kept"
+    },
+    {
+      "pmid": "31095433",
+      "cause": "using coal and wood for cooking",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "EXP:biomass_fumes",
+      "decision": "kept"
+    },
+    {
+      "pmid": "31095433",
+      "cause": "heating with coal and wood",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "31095433",
+      "cause": "solid fuel for cooking and heating",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "EXP:biomass_fumes",
+      "decision": "kept"
+    },
+    {
+      "pmid": "29574416",
+      "cause": "biological dust",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "EXP:occupational_dust_fumes",
+      "decision": "kept"
+    },
+    {
+      "pmid": "29574416",
+      "cause": "gases and fumes",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "sentence_not_found"
+    },
+    {
+      "pmid": "29574416",
+      "cause": "pesticides",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "sentence_not_found"
+    },
+    {
+      "pmid": "36078612",
+      "cause": "amount of tobacco smoked daily",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "EXP:tobacco_smoke",
+      "decision": "kept"
+    },
+    {
+      "pmid": "36078612",
+      "cause": "number of years of smoking",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "EXP:tobacco_smoke",
+      "decision": "kept"
+    },
+    {
+      "pmid": "36078612",
+      "cause": "number of packs of cigarettes smoked per year",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "EXP:tobacco_smoke",
+      "decision": "kept"
+    },
+    {
+      "pmid": "36078612",
+      "cause": "metal exposure",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "EXP:metal_exposure",
+      "decision": "kept"
+    },
+    {
+      "pmid": "29191953",
+      "cause": "serum SP-D levels",
+      "relation": "protective",
+      "outcome": "COPD",
+      "cause_id": "BIO:sp_d",
+      "decision": "kept"
+    },
+    {
+      "pmid": "33690706",
+      "cause": "Smoking duration",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "EXP:tobacco_smoke",
+      "decision": "kept"
+    },
+    {
+      "pmid": "33690706",
+      "cause": "year-since-quit (if former smokers)",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "EXP:tobacco_smoke",
+      "decision": "kept"
+    },
+    {
+      "pmid": "33690706",
+      "cause": "sex",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "DEM:sex",
+      "decision": "kept"
+    },
+    {
+      "pmid": "33690706",
+      "cause": "interaction of sex and smoking duration",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "EXP:tobacco_smoke",
+      "decision": "kept"
+    },
+    {
+      "pmid": "18400725",
+      "cause": "cured meat consumption",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "BEH:red_processed_meat",
+      "decision": "kept"
+    },
+    {
+      "pmid": "39401857",
+      "cause": "expanded mLOY",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "GEN:mloy",
+      "decision": "kept"
+    },
+    {
+      "pmid": "38022824",
+      "cause": "history of having ever smoked",
+      "relation": "associated_with",
+      "outcome": "COPD",
+      "cause_id": "EXP:tobacco_smoke",
+      "decision": "kept"
+    },
+    {
+      "pmid": "38022824",
+      "cause": "prior history of atopy",
+      "relation": "associated_with",
+      "outcome": "COPD",
+      "cause_id": "COND:atopy",
+      "decision": "kept"
+    },
+    {
+      "pmid": "38022824",
+      "cause": "history of asthma",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "DX:J45",
+      "decision": "kept"
+    },
+    {
+      "pmid": "38022824",
+      "cause": "tuberculosis",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "DX:A15",
+      "decision": "kept"
+    },
+    {
+      "pmid": "38061785",
+      "cause": "PhenoAgeAccel",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "sentence_not_found"
+    },
+    {
+      "pmid": "40573139",
+      "cause": "healthy dietary patterns",
+      "relation": "protective",
+      "outcome": "COPD",
+      "cause_id": "BEH:healthy_diet",
+      "decision": "kept"
+    },
+    {
+      "pmid": "40573139",
+      "cause": "Unhealthful plant-based diet index (PDI)",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "40573139",
+      "cause": "AHA, EAT-Lancet, and MIND dietary patterns",
+      "relation": "protective",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "41196101",
+      "cause": "physical activity",
+      "relation": "protective",
+      "outcome": "chronic obstructive pulmonary disease",
+      "cause_id": "BEH:physical_activity",
+      "decision": "kept"
+    },
+    {
+      "pmid": "38553570",
+      "cause": "secondhand smoke",
+      "relation": "increases_risk",
+      "outcome": "chronic obstructive pulmonary disease",
+      "cause_id": "EXP:secondhand_smoke",
+      "decision": "kept"
+    },
+    {
+      "pmid": "38553570",
+      "cause": "secondhand smoke",
+      "relation": "increases_risk",
+      "outcome": "chronic obstructive pulmonary disease",
+      "cause_id": "EXP:secondhand_smoke",
+      "decision": "kept"
+    },
+    {
+      "pmid": "40706879",
+      "cause": "FEV1/FVC PRS",
+      "relation": "increases_risk",
+      "outcome": "obstructive lung function",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "37817181",
+      "cause": "EPHX T113C C allele",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "37817181",
+      "cause": "GSTM1 null",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "37817181",
+      "cause": "GSTT1 null",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "37817181",
+      "cause": "GSTP1 A313G G",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "37817181",
+      "cause": "GSTP1 C341T T allele",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "37817181",
+      "cause": "CYP1A1 MspI C allele",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "37817181",
+      "cause": "SOD3 A213G G allele",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "37817181",
+      "cause": "L type in Ho-1",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "37817181",
+      "cause": "T allele in CAT C262T",
+      "relation": "protective",
+      "outcome": "COPD",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "37817181",
+      "cause": "C allele in SOD2 Val 9 Ala",
+      "relation": "protective",
+      "outcome": "COPD",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "27382273",
+      "cause": "TNF-α -308 G/A polymorphisms",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "27382273",
+      "cause": "GA or AA genotype",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "27382273",
+      "cause": "AA genotype",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "27382273",
+      "cause": "AA genotype of TNF-α -308",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "25241909",
+      "cause": "rs34391416",
+      "relation": "increases_risk",
+      "outcome": "CB COPD",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "25488093",
+      "cause": "GC-1F allele",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "25488093",
+      "cause": "GC-2 allele",
+      "relation": "protective",
+      "outcome": "COPD",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "25488093",
+      "cause": "1F-1F genotype",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "40589917",
+      "cause": "tuberculosis diagnosis at an older age",
+      "relation": "increases_risk",
+      "outcome": "tuberculosis-associated COPD",
+      "cause_id": "DX:A15",
+      "decision": "kept"
+    },
+    {
+      "pmid": "40589917",
+      "cause": "lower baseline FEV1 <80%",
+      "relation": "increases_risk",
+      "outcome": "tuberculosis-associated COPD",
+      "cause_id": "BIO:lung_function",
+      "decision": "kept"
+    },
+    {
+      "pmid": "40589917",
+      "cause": "smoking",
+      "relation": "increases_risk",
+      "outcome": "tuberculosis-associated COPD",
+      "cause_id": "EXP:tobacco_smoke",
+      "decision": "kept"
+    },
+    {
+      "pmid": "40589917",
+      "cause": "multilobar involvement of tuberculosis",
+      "relation": "increases_risk",
+      "outcome": "tuberculosis-associated COPD",
+      "cause_id": "DX:A15",
+      "decision": "kept"
+    },
+    {
+      "pmid": "19996190",
+      "cause": "rs1828591 and rs13118928",
+      "relation": "protective",
+      "outcome": "chronic obstructive pulmonary disease (COPD)",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "19996190",
+      "cause": "homozygosity for the minor G allele",
+      "relation": "protective",
+      "outcome": "chronic obstructive pulmonary disease (COPD)",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "31390957",
+      "cause": "TNF-α level",
+      "relation": "associated_with",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "31390957",
+      "cause": "TNF-α",
+      "relation": "proposed_mechanism",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "26775557",
+      "cause": "IREB2 gene rs2568494 polymorphism",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "27486318",
+      "cause": "biomass smoke",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "EXP:biomass_fumes",
+      "decision": "kept"
+    },
+    {
+      "pmid": "38771844",
+      "cause": "high nicotine dependence and heavy smokers",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "EXP:tobacco_smoke",
+      "decision": "kept"
+    },
+    {
+      "pmid": "38771844",
+      "cause": "G/G genotype of MMP2 rs243864",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "38771844",
+      "cause": "T/T genotype of MMP12 rs652438",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "38771844",
+      "cause": "combination of rs243864 G/G genotype of MMP2 and rs652438 T/T genotype of MMP12",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "38771844",
+      "cause": "combination of T/T genotype of MMP12 rs652438 and smoking-related factors",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "27789940",
+      "cause": "rs9789398 polymorphism",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "27789940",
+      "cause": "rs9789675 polymorphism",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "20516053",
+      "cause": "T113C heterozygotes",
+      "relation": "increases_risk",
+      "outcome": "chronic obstructive pulmonary disease",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "20516053",
+      "cause": "T113C homozygotes",
+      "relation": "increases_risk",
+      "outcome": "chronic obstructive pulmonary disease",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "20516053",
+      "cause": "A139G heterozygotes",
+      "relation": "protective",
+      "outcome": "chronic obstructive pulmonary disease",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "20516053",
+      "cause": "A139G homozygotes",
+      "relation": "protective",
+      "outcome": "chronic obstructive pulmonary disease",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "41519740",
+      "cause": "biological older",
+      "relation": "increases_risk",
+      "outcome": "chronic obstructive pulmonary disease",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "41519740",
+      "cause": "KDM-BAAc",
+      "relation": "increases_risk",
+      "outcome": "chronic obstructive pulmonary disease",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "41519740",
+      "cause": "KDM-BAAc",
+      "relation": "proposed_mechanism",
+      "outcome": "chronic obstructive pulmonary disease",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "22176972",
+      "cause": "rs1051730",
+      "relation": "increases_risk",
+      "outcome": "chronic obstructive pulmonary disease",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "22176972",
+      "cause": "GA genotype",
+      "relation": "increases_risk",
+      "outcome": "chronic obstructive pulmonary disease",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "22176972",
+      "cause": "AA genotype",
+      "relation": "increases_risk",
+      "outcome": "chronic obstructive pulmonary disease",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "31564857",
+      "cause": "rs4803420 G",
+      "relation": "associated_with",
+      "outcome": "COPD",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "31564857",
+      "cause": "rs1038376 A",
+      "relation": "associated_with",
+      "outcome": "COPD",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "31564857",
+      "cause": "rs4803420 G/T and G/T-T/T",
+      "relation": "protective",
+      "outcome": "COPD",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "31564857",
+      "cause": "rs1038376 A/T and A/T-T/T",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "31564857",
+      "cause": "rs12979270 C",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "31564857",
+      "cause": "haplotype GTA and TAA",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "38183388",
+      "cause": "inflammatory bowel disease",
+      "relation": "increases_risk",
+      "outcome": "chronic obstructive pulmonary disease",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "40058579",
+      "cause": "PRISm",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "40058579",
+      "cause": "current smoking",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "40058579",
+      "cause": "former smoking",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "28360516",
+      "cause": "rs4809324 polymorphism",
+      "relation": "protective",
+      "outcome": "chronic obstructive pulmonary disease",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "41731422",
+      "cause": "PM2.5",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "EXP:air_pollution",
+      "decision": "kept"
+    },
+    {
+      "pmid": "41731422",
+      "cause": "blood eosinophilia",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "41731422",
+      "cause": "temperature",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "30016129",
+      "cause": "low education",
+      "relation": "associated_with",
+      "outcome": "ACOS",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "30016129",
+      "cause": "high body mass index",
+      "relation": "associated_with",
+      "outcome": "ACOS",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "30016129",
+      "cause": "rurality",
+      "relation": "associated_with",
+      "outcome": "ACOS",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "30016129",
+      "cause": "high levels of cigarette smoking",
+      "relation": "associated_with",
+      "outcome": "ACOS",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "31564855",
+      "cause": "GSTP1-exon5 SNP",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "31564855",
+      "cause": "HO-1 (GT)n SNP",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "40953920",
+      "cause": "high BMI",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "BODY:high_bmi",
+      "decision": "kept"
+    },
+    {
+      "pmid": "40953920",
+      "cause": "tobacco smoking",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "EXP:tobacco_smoke",
+      "decision": "kept"
+    },
+    {
+      "pmid": "40953920",
+      "cause": "combination of high allele scores for both high BMI and tobacco smoking",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "32383462",
+      "cause": "AA genotype of locus -463 in the myeloperoxidase-encoding gene",
+      "relation": "increases_risk",
+      "outcome": "chronic obstructive pulmonary disease",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "42328419",
+      "cause": "older age (≥65 years)",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "DEM:age",
+      "decision": "kept"
+    },
+    {
+      "pmid": "42328419",
+      "cause": "active smoking",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "EXP:tobacco_smoke",
+      "decision": "kept"
+    },
+    {
+      "pmid": "42328419",
+      "cause": "cavitary PTB",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "DX:A15",
+      "decision": "kept"
+    },
+    {
+      "pmid": "42328419",
+      "cause": "invasive fungal disease",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "42328419",
+      "cause": "dyspnea",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "42328419",
+      "cause": "an elevated systemic immune-inflammation index (SII)",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "42328419",
+      "cause": "a reduced CD4⁺/CD8⁺ T-cell ratio",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "39583968",
+      "cause": "AA genotype and the A allele of the CYP27B1 rs4646536 polymorphism",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "39583968",
+      "cause": "AA genotype and the A allele of the CYP2R1 rs10741657 polymorphism",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "39583968",
+      "cause": "GATG haplotypes",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "38057083",
+      "cause": "reproductive risk score",
+      "relation": "increases_risk",
+      "outcome": "chronic obstructive pulmonary disease",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "38057083",
+      "cause": "air pollution score",
+      "relation": "increases_risk",
+      "outcome": "chronic obstructive pulmonary disease",
+      "cause_id": "EXP:air_pollution",
+      "decision": "kept"
+    },
+    {
+      "pmid": "27056058",
+      "cause": "smoking",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "EXP:tobacco_smoke",
+      "decision": "kept"
+    },
+    {
+      "pmid": "27056058",
+      "cause": "aging",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "DEM:age",
+      "decision": "kept"
+    },
+    {
+      "pmid": "28464990",
+      "cause": "EPHX1 Y113H polymorphism",
+      "relation": "increases_risk",
+      "outcome": "chronic obstructive pulmonary disease",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "37841748",
+      "cause": "exposure to biomass fuels",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "37841748",
+      "cause": "exposure to biomass fuels",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "39733814",
+      "cause": "IL13 rs20541",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "39733814",
+      "cause": "IL13 rs1295685",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "39733814",
+      "cause": "IL13 rs848",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "39733814",
+      "cause": "IL13 rs847",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "32917839",
+      "cause": "ZZ genotype of alpha-1 antitrypsin deficiency (AATD)",
+      "relation": "associated_with",
+      "outcome": "COPD",
+      "cause_id": "COND:aatd",
+      "decision": "kept"
+    },
+    {
+      "pmid": "32917839",
+      "cause": "MZ-AATD",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "COND:aatd",
+      "decision": "kept"
+    },
+    {
+      "pmid": "31910693",
+      "cause": "genetic susceptibility to impaired lung function",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "GEN:genetic_susceptibility",
+      "decision": "kept"
+    },
+    {
+      "pmid": "31910693",
+      "cause": "increased TSLP responses to external stimuli",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "38324588",
+      "cause": "cancer",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "sentence_not_found"
+    },
+    {
+      "pmid": "42174499",
+      "cause": "HRI",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "32672555",
+      "cause": "XFS",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "35777004",
+      "cause": "chronic obstructive pulmonary disease",
+      "relation": "increases_risk",
+      "outcome": "chronic obstructive pulmonary disease",
+      "cause_id": null,
+      "decision": "self_loop"
+    },
+    {
+      "pmid": "34959900",
+      "cause": "coffee, fat and sweet",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "38365176",
+      "cause": "RA",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "38365176",
+      "cause": "seropositive RA",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "DX:M05",
+      "decision": "kept"
+    },
+    {
+      "pmid": "39663610",
+      "cause": "welders",
+      "relation": "increases_risk",
+      "outcome": "COPD/bronchitis",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "39663610",
+      "cause": "cumulative exposure to total dust",
+      "relation": "increases_risk",
+      "outcome": "COPD/bronchitis",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "39663610",
+      "cause": "cumulative exposure to chromium",
+      "relation": "increases_risk",
+      "outcome": "COPD/bronchitis",
+      "cause_id": null,
+      "decision": "sentence_not_found"
+    },
+    {
+      "pmid": "39663610",
+      "cause": "time using local exhaust ventilation",
+      "relation": "protective",
+      "outcome": "COPD/bronchitis",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "32649918",
+      "cause": "polygenic risk score",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "GEN:genetic_susceptibility",
+      "decision": "kept"
+    },
+    {
+      "pmid": "32649918",
+      "cause": "polygenic risk score",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "GEN:genetic_susceptibility",
+      "decision": "kept"
+    },
+    {
+      "pmid": "25158257",
+      "cause": "ADAM33 T1 polymorphism",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "28865600",
+      "cause": "HIF-1α rs11549465 CT + TT genotype and T allele",
+      "relation": "increases_risk",
+      "outcome": "chronic obstructive pulmonary disease",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "28865600",
+      "cause": "HIF-1α rs11549467 GA + AA genotype and A allele",
+      "relation": "increases_risk",
+      "outcome": "chronic obstructive pulmonary disease",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "28865600",
+      "cause": "rs11549465 CT + TT",
+      "relation": "increases_risk",
+      "outcome": "chronic obstructive pulmonary disease",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "28865600",
+      "cause": "rs11549467 GA + AA",
+      "relation": "increases_risk",
+      "outcome": "chronic obstructive pulmonary disease",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "28865600",
+      "cause": "HIF-1α TA haplotype",
+      "relation": "increases_risk",
+      "outcome": "chronic obstructive pulmonary disease",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "38757624",
+      "cause": "rs1664774076 del/del genotype",
+      "relation": "increases_risk",
+      "outcome": "chronic obstructive pulmonary disease",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "38757624",
+      "cause": "Type 459-461 GCA",
+      "relation": "increases_risk",
+      "outcome": "chronic obstructive pulmonary disease",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "38757624",
+      "cause": "NLRP3 3'UTR polymorphism",
+      "relation": "proposed_mechanism",
+      "outcome": "chronic obstructive pulmonary disease",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "38886662",
+      "cause": "PRS of COPD",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "GEN:genetic_susceptibility",
+      "decision": "kept"
+    },
+    {
+      "pmid": "38886662",
+      "cause": "PRS of Forced Expiratory Volume in one second (FEV1)/Forced Vital Capacity (FCV)",
+      "relation": "protective",
+      "outcome": "COPD",
+      "cause_id": "BIO:lung_function",
+      "decision": "kept"
+    },
+    {
+      "pmid": "38886662",
+      "cause": "CHRNA4",
+      "relation": "associated_with",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "38886662",
+      "cause": "AFAP1",
+      "relation": "associated_with",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "38886662",
+      "cause": "DTWD1",
+      "relation": "associated_with",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "33545665",
+      "cause": "rs2745557 in PTGS2",
+      "relation": "increases_risk",
+      "outcome": "chronic obstructive pulmonary disease",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "33545665",
+      "cause": "rs2075797 in PTGER2",
+      "relation": "increases_risk",
+      "outcome": "chronic obstructive pulmonary disease",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "31270965",
+      "cause": "rs10069690 in TERT",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "sentence_not_found"
+    },
+    {
+      "pmid": "31270965",
+      "cause": "rs2853677 in TERT",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "31270965",
+      "cause": "rs2853676 in TERT",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "40297844",
+      "cause": "smoking",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "EXP:tobacco_smoke",
+      "decision": "kept"
+    },
+    {
+      "pmid": "36308984",
+      "cause": "habitual fish oil supplementation",
+      "relation": "protective",
+      "outcome": "chronic obstructive pulmonary disease",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "26123003",
+      "cause": "occupational exposures to vapors, gases, dusts, and fumes (VGDF)",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "EXP:occupational_dust_fumes",
+      "decision": "kept"
+    },
+    {
+      "pmid": "26123003",
+      "cause": "a measure of all VGDF exposures combined",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "EXP:occupational_dust_fumes",
+      "decision": "kept"
+    },
+    {
+      "pmid": "17439672",
+      "cause": "smoking",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "EXP:tobacco_smoke",
+      "decision": "kept"
+    },
+    {
+      "pmid": "17439672",
+      "cause": "poor education",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "SOC:socioeconomic_status",
+      "decision": "kept"
+    },
+    {
+      "pmid": "17439672",
+      "cause": "low body mass index",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "BODY:high_bmi",
+      "decision": "kept"
+    },
+    {
+      "pmid": "17439672",
+      "cause": "pack-years smoked",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "EXP:tobacco_smoke",
+      "decision": "kept"
+    },
+    {
+      "pmid": "41397642",
+      "cause": "gastrointestinal diseases",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "39993264",
+      "cause": "pulmonary tuberculosis",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "DX:A15",
+      "decision": "kept"
+    },
+    {
+      "pmid": "39993264",
+      "cause": "all tuberculosis",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "DX:A15",
+      "decision": "kept"
+    },
+    {
+      "pmid": "39488025",
+      "cause": "sleep score",
+      "relation": "protective",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "sentence_not_found"
+    },
+    {
+      "pmid": "39488025",
+      "cause": "PhenoAgeAccel",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "BIO:biological_ageing",
+      "decision": "kept"
+    },
+    {
+      "pmid": "39488025",
+      "cause": "PhenoAgeAccel",
+      "relation": "proposed_mechanism",
+      "outcome": "COPD",
+      "cause_id": "BIO:biological_ageing",
+      "decision": "kept"
+    },
+    {
+      "pmid": "29497291",
+      "cause": "rs1800629",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "29497291",
+      "cause": "rs361525",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "38410140",
+      "cause": "GSTP1 rs4147581G",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "38410140",
+      "cause": "NLRP3 rs3806265T",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "sentence_not_found"
+    },
+    {
+      "pmid": "40354996",
+      "cause": "ES-PRISm",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "40354996",
+      "cause": "NS-PRISm",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "23000825",
+      "cause": "cumulative exposure to respirable quartz",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "23000825",
+      "cause": "exposure to respirable quartz",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "37850252",
+      "cause": "periodontal diseases",
+      "relation": "increases_risk",
+      "outcome": "chronic obstructive pulmonary disease",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "24646659",
+      "cause": "severe asthma",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "DX:J45",
+      "decision": "kept"
+    },
+    {
+      "pmid": "40263431",
+      "cause": "diet pattern score",
+      "relation": "increases_risk",
+      "outcome": "chronic obstructive pulmonary disease",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "40263431",
+      "cause": "air pollution score",
+      "relation": "increases_risk",
+      "outcome": "chronic obstructive pulmonary disease",
+      "cause_id": "EXP:air_pollution",
+      "decision": "kept"
+    },
+    {
+      "pmid": "42751338",
+      "cause": "green space",
+      "relation": "protective",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "42751338",
+      "cause": "natural environment",
+      "relation": "protective",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "7713204",
+      "cause": "PiMZ phenotype",
+      "relation": "increases_risk",
+      "outcome": "pulmonary emphysema",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "38145085",
+      "cause": "prior history of chronic bronchitis",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "DX:J42",
+      "decision": "kept"
+    },
+    {
+      "pmid": "38145085",
+      "cause": "long-term wheezing symptoms",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "38145085",
+      "cause": "environmental exposure-including smoking and biofuel combustion",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "EXP:tobacco_smoke",
+      "decision": "kept"
+    },
+    {
+      "pmid": "39650745",
+      "cause": "rs11155242",
+      "relation": "protective",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "sentence_not_found"
+    },
+    {
+      "pmid": "39650745",
+      "cause": "rs11155242",
+      "relation": "protective",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "sentence_not_found"
+    },
+    {
+      "pmid": "39650745",
+      "cause": "ADGRG6-rs11155242",
+      "relation": "protective",
+      "outcome": "COPD",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "26351837",
+      "cause": "childhood asthma",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "DX:J45",
+      "decision": "kept"
+    },
+    {
+      "pmid": "26351837",
+      "cause": "childhood wheezy bronchitis",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "19910382",
+      "cause": "15q25 locus",
+      "relation": "associated_with",
+      "outcome": "chronic obstructive pulmonary disease",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "27001252",
+      "cause": "apoM",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "40072291",
+      "cause": "rs615470",
+      "relation": "protective",
+      "outcome": "COPD",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "40072291",
+      "cause": "rs660652",
+      "relation": "protective",
+      "outcome": "COPD",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "40072291",
+      "cause": "rs472054",
+      "relation": "protective",
+      "outcome": "COPD",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "40072291",
+      "cause": "rs8040868",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "40072291",
+      "cause": "TTAAG haplotype",
+      "relation": "protective",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "32593204",
+      "cause": "Minor alleles A of rs2239686 and T of rs487915",
+      "relation": "increases_risk",
+      "outcome": "chronic obstructive pulmonary disease",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "32593204",
+      "cause": "risk allele A of rs2239686",
+      "relation": "increases_risk",
+      "outcome": "chronic obstructive pulmonary disease",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "32593204",
+      "cause": "haplotypes CTCCT in block 2 (rs3794216-rs3794215-rs34491494-rs558314-rs7312316)",
+      "relation": "protective",
+      "outcome": "chronic obstructive pulmonary disease",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "32593204",
+      "cause": "GC in block 3 (rs2239686-rs487915)",
+      "relation": "protective",
+      "outcome": "chronic obstructive pulmonary disease",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "32593204",
+      "cause": "haplotypes CTCGC in block 2",
+      "relation": "increases_risk",
+      "outcome": "chronic obstructive pulmonary disease",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "32593204",
+      "cause": "AT in block 3",
+      "relation": "increases_risk",
+      "outcome": "chronic obstructive pulmonary disease",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "32593204",
+      "cause": "SCAD deficiency",
+      "relation": "proposed_mechanism",
+      "outcome": "chronic obstructive pulmonary disease",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "39723714",
+      "cause": "rs6799734",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "39723714",
+      "cause": "rs1286641",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "39723714",
+      "cause": "rs1881706",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "39723714",
+      "cause": "age ≤ 71 years",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "39723714",
+      "cause": "males",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "39723714",
+      "cause": "BMI ≥ 24",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "39723714",
+      "cause": "smokers",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "39780163",
+      "cause": "CRP gene[rs1130864-A allele (OR, 1.77; 95% CI 1.11-2.81); G/A + A/A genotype (OR, 1.75; 95% CI 1.07-2.84)]",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "BIO:crp",
+      "decision": "kept"
+    },
+    {
+      "pmid": "39780163",
+      "cause": "FCAR gene[rs4806606-G (OR, 0.72; 95% CI 0.53-0.98); rs8112766-G (OR, 0.79; 95% CI 0.64-0.98)]",
+      "relation": "protective",
+      "outcome": "COPD",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "39780163",
+      "cause": "FCGR2A gene[rs4656308-C (OR, 0.74; 95% CI 0.55-1.00); rs4656309-T (OR, 0.81; 95% CI 0.66-0.99)]",
+      "relation": "protective",
+      "outcome": "COPD",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "39847405",
+      "cause": "rs9807989",
+      "relation": "protective",
+      "outcome": "COPD",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "39847405",
+      "cause": "rs3771166",
+      "relation": "protective",
+      "outcome": "COPD",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "39847405",
+      "cause": "rs6543124",
+      "relation": "protective",
+      "outcome": "COPD",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "39847405",
+      "cause": "rs2287037",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "39847405",
+      "cause": "rs2058622",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "16467069",
+      "cause": "high level cumulative COE exposure",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "41973987",
+      "cause": "PM2.5",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "EXP:air_pollution",
+      "decision": "kept"
+    },
+    {
+      "pmid": "41973987",
+      "cause": "NO2",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "EXP:air_pollution",
+      "decision": "kept"
+    },
+    {
+      "pmid": "41973987",
+      "cause": "bc",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "25869691",
+      "cause": "COPD in at least one biological parent",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "self_loop"
+    },
+    {
+      "pmid": "25869691",
+      "cause": "biological parent and an adoptive parent with COPD",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "self_loop"
+    },
+    {
+      "pmid": "25869691",
+      "cause": "genetic or early life factors",
+      "relation": "proposed_mechanism",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "39225766",
+      "cause": "ever-smokers",
+      "relation": "increases_risk",
+      "outcome": "chronic obstructive pulmonary disease",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "39225766",
+      "cause": "younger age to start smoking",
+      "relation": "increases_risk",
+      "outcome": "chronic obstructive pulmonary disease",
+      "cause_id": "EXP:tobacco_smoke",
+      "decision": "kept"
+    },
+    {
+      "pmid": "39225766",
+      "cause": "greater amount of daily tobacco consumption",
+      "relation": "increases_risk",
+      "outcome": "chronic obstructive pulmonary disease",
+      "cause_id": "EXP:tobacco_smoke",
+      "decision": "kept"
+    },
+    {
+      "pmid": "39225766",
+      "cause": "deeper inhalation",
+      "relation": "increases_risk",
+      "outcome": "chronic obstructive pulmonary disease",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "39225766",
+      "cause": "quitting smoking for over ten years",
+      "relation": "protective",
+      "outcome": "chronic obstructive pulmonary disease",
+      "cause_id": "EXP:tobacco_smoke",
+      "decision": "kept"
+    },
+    {
+      "pmid": "39225766",
+      "cause": "weekly SHS exposure",
+      "relation": "increases_risk",
+      "outcome": "chronic obstructive pulmonary disease",
+      "cause_id": "EXP:secondhand_smoke",
+      "decision": "kept"
+    },
+    {
+      "pmid": "39225766",
+      "cause": "incremental exposure to tobacco smoke",
+      "relation": "proposed_mechanism",
+      "outcome": "chronic obstructive pulmonary disease",
+      "cause_id": "EXP:tobacco_smoke",
+      "decision": "kept"
+    },
+    {
+      "pmid": "20497022",
+      "cause": "plasma MCP-1 levels",
+      "relation": "associated_with",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "30700596",
+      "cause": "metals",
+      "relation": "increases_risk",
+      "outcome": "chronic bronchitis",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "20420725",
+      "cause": "smoking",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "EXP:tobacco_smoke",
+      "decision": "kept"
+    },
+    {
+      "pmid": "20420725",
+      "cause": "male sex",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "DEM:sex",
+      "decision": "kept"
+    },
+    {
+      "pmid": "20420725",
+      "cause": "age",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "DEM:age",
+      "decision": "kept"
+    },
+    {
+      "pmid": "26535635",
+      "cause": "PAR1 IVS-14 A/T rs168753 AA genotype",
+      "relation": "increases_risk",
+      "outcome": "chronic obstructive pulmonary disease",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "39370033",
+      "cause": "inflammatory bowel disease",
+      "relation": "increases_risk",
+      "outcome": "chronic obstructive pulmonary disease",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "39370033",
+      "cause": "Crohn's disease",
+      "relation": "increases_risk",
+      "outcome": "chronic obstructive pulmonary disease",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "39370033",
+      "cause": "ulcerative colitis",
+      "relation": "increases_risk",
+      "outcome": "chronic obstructive pulmonary disease",
+      "cause_id": "DX:K51",
+      "decision": "kept"
+    },
+    {
+      "pmid": "16439715",
+      "cause": "GOLD stage 3 or 4 disease at baseline",
+      "relation": "increases_risk",
+      "outcome": "COPD hospitalizations",
+      "cause_id": null,
+      "decision": "sentence_not_found"
+    },
+    {
+      "pmid": "16439715",
+      "cause": "current smoking",
+      "relation": "increases_risk",
+      "outcome": "COPD hospitalizations",
+      "cause_id": null,
+      "decision": "sentence_not_found"
+    },
+    {
+      "pmid": "16439715",
+      "cause": "current smoking",
+      "relation": "increases_risk",
+      "outcome": "death",
+      "cause_id": null,
+      "decision": "sentence_not_found"
+    },
+    {
+      "pmid": "16439715",
+      "cause": "GOLD stage 3 or 4 disease at baseline",
+      "relation": "increases_risk",
+      "outcome": "death",
+      "cause_id": null,
+      "decision": "sentence_not_found"
+    },
+    {
+      "pmid": "19096002",
+      "cause": "hsCRP levels",
+      "relation": "increases_risk",
+      "outcome": "chronic obstructive pulmonary disease",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "19096002",
+      "cause": "former smokers",
+      "relation": "increases_risk",
+      "outcome": "chronic obstructive pulmonary disease",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "22796760",
+      "cause": "rs10519225",
+      "relation": "increases_risk",
+      "outcome": "chronic obstructive pulmonary disease",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "22796760",
+      "cause": "haplotype constructed by allele G at rs10519225 and allele A at rs7170426",
+      "relation": "protective",
+      "outcome": "chronic obstructive pulmonary disease",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "42889849",
+      "cause": "CFTR I556V Variant",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "22129972",
+      "cause": "male sex",
+      "relation": "associated_with",
+      "outcome": "COPD",
+      "cause_id": "DEM:sex",
+      "decision": "kept"
+    },
+    {
+      "pmid": "22129972",
+      "cause": "previous diagnosis of COPD",
+      "relation": "associated_with",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "self_loop"
+    },
+    {
+      "pmid": "37794640",
+      "cause": "educational status",
+      "relation": "associated_with",
+      "outcome": "COPD",
+      "cause_id": "SOC:socioeconomic_status",
+      "decision": "kept"
+    },
+    {
+      "pmid": "37794640",
+      "cause": "physical activity",
+      "relation": "associated_with",
+      "outcome": "COPD",
+      "cause_id": "BEH:physical_activity",
+      "decision": "kept"
+    },
+    {
+      "pmid": "37794640",
+      "cause": "dentist visit frequency",
+      "relation": "associated_with",
+      "outcome": "COPD",
+      "cause_id": "BEH:oral_health",
+      "decision": "kept"
+    },
+    {
+      "pmid": "37794640",
+      "cause": "oral hygiene regimens",
+      "relation": "associated_with",
+      "outcome": "COPD",
+      "cause_id": "BEH:oral_health",
+      "decision": "kept"
+    },
+    {
+      "pmid": "37794640",
+      "cause": "dietary habits",
+      "relation": "associated_with",
+      "outcome": "COPD",
+      "cause_id": "BEH:healthy_diet",
+      "decision": "kept"
+    },
+    {
+      "pmid": "39847697",
+      "cause": "nitrogen oxide",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "EXP:air_pollution",
+      "decision": "kept"
+    },
+    {
+      "pmid": "39847697",
+      "cause": "nitrogen dioxide",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "EXP:air_pollution",
+      "decision": "kept"
+    },
+    {
+      "pmid": "39847697",
+      "cause": "particulate matter with an aerodynamic diameter ⩽2.5 μm (10 μg/m3) or ⩽10 μm (10 μg/m3)",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "EXP:air_pollution",
+      "decision": "kept"
+    },
+    {
+      "pmid": "39847697",
+      "cause": "carbon monoxide (1,000 ppb)",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "EXP:air_pollution",
+      "decision": "kept"
+    },
+    {
+      "pmid": "39847697",
+      "cause": "UFPs (interquartile range = 5,241.7 particles/cm3)",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "EXP:air_pollution",
+      "decision": "kept"
+    },
+    {
+      "pmid": "42153541",
+      "cause": "positive bronchodilator test",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "sentence_not_found"
+    },
+    {
+      "pmid": "42153541",
+      "cause": "age",
+      "relation": "associated_with",
+      "outcome": "COPD",
+      "cause_id": "DEM:age",
+      "decision": "kept"
+    },
+    {
+      "pmid": "42153541",
+      "cause": "smoking index",
+      "relation": "associated_with",
+      "outcome": "COPD",
+      "cause_id": "EXP:tobacco_smoke",
+      "decision": "kept"
+    },
+    {
+      "pmid": "42153541",
+      "cause": "chronic bronchitis/emphysema",
+      "relation": "associated_with",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "42153541",
+      "cause": "airway wall thickening",
+      "relation": "associated_with",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "42153541",
+      "cause": "elevated eosinophil counts",
+      "relation": "associated_with",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "28753063",
+      "cause": "non-CC genotypes of rs1042711",
+      "relation": "increases_risk",
+      "outcome": "chronic obstructive pulmonary disease",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "28753063",
+      "cause": "rs1042711 of ADRB2",
+      "relation": "associated_with",
+      "outcome": "chronic obstructive pulmonary disease",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "28753063",
+      "cause": "smoking history",
+      "relation": "associated_with",
+      "outcome": "chronic obstructive pulmonary disease",
+      "cause_id": "EXP:tobacco_smoke",
+      "decision": "kept"
+    },
+    {
+      "pmid": "28753063",
+      "cause": "TT genotype of rs1042711",
+      "relation": "increases_risk",
+      "outcome": "chronic obstructive pulmonary disease",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "28753063",
+      "cause": "smoking pack years",
+      "relation": "increases_risk",
+      "outcome": "chronic obstructive pulmonary disease",
+      "cause_id": "EXP:tobacco_smoke",
+      "decision": "kept"
+    },
+    {
+      "pmid": "28138235",
+      "cause": "SNP rs8004738 genotype",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "28138235",
+      "cause": "smoking habit",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "EXP:tobacco_smoke",
+      "decision": "kept"
+    },
+    {
+      "pmid": "28138235",
+      "cause": "female gender",
+      "relation": "protective",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "28138235",
+      "cause": "higher educational status",
+      "relation": "protective",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "40074049",
+      "cause": "MIR25 SNP rs1527423",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "40074049",
+      "cause": "MIR608 SNP rs4919510",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "40074049",
+      "cause": "rs1527423",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "40074049",
+      "cause": "rs1527423",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "40074049",
+      "cause": "rs1527423",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "40074049",
+      "cause": "rs4919510",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "40074049",
+      "cause": "MIR605 SNP rs2043556",
+      "relation": "protective",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "24219412",
+      "cause": "smoking",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "EXP:tobacco_smoke",
+      "decision": "kept"
+    },
+    {
+      "pmid": "24219412",
+      "cause": "physical inactivity",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "25051068",
+      "cause": "rs1051730",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "sentence_not_found"
+    },
+    {
+      "pmid": "25051068",
+      "cause": "rs8034191",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "sentence_not_found"
+    },
+    {
+      "pmid": "25051068",
+      "cause": "rs6495309",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "sentence_not_found"
+    },
+    {
+      "pmid": "25051068",
+      "cause": "rs16969968",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "sentence_not_found"
+    },
+    {
+      "pmid": "40221581",
+      "cause": "metabolic syndrome (MetS)",
+      "relation": "increases_risk",
+      "outcome": "chronic obstructive pulmonary disease (COPD)",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "40221581",
+      "cause": "high triacylglycerols (HTG), low high-density lipoprotein cholesterol (LHDL-C) and abdominal obesity (AO)",
+      "relation": "increases_risk",
+      "outcome": "chronic obstructive pulmonary disease (COPD)",
+      "cause_id": "BODY:waist_circumference",
+      "decision": "kept"
+    },
+    {
+      "pmid": "40221581",
+      "cause": "MetS and SAD",
+      "relation": "increases_risk",
+      "outcome": "chronic obstructive pulmonary disease (COPD)",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "40221581",
+      "cause": "inflammation",
+      "relation": "proposed_mechanism",
+      "outcome": "chronic obstructive pulmonary disease (COPD)",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "27323020",
+      "cause": "ADAM33 rs612709",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    }
+  ]
+}

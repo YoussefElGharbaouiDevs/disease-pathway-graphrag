@@ -1,0 +1,89 @@
+{
+  "job": "A - read abstracts",
+  "machine": "LUCID_PC",
+  "model": {
+    "name": "qwen3-8b-q4km-think",
+    "weights": "Qwen3-8B-Q4_K_M.gguf",
+    "quantization": "Q4_K_M",
+    "thinking": "on",
+    "prompt_version": "reader-v3",
+    "temperature": 0,
+    "max_tokens": 4000
+  },
+  "server": {
+    "software": "llama.cpp llama-server 1.1.0-dev (build 12957, commit c1d374661), CUDA 13",
+    "bind": "127.0.0.1:8000",
+    "options": "-ngl 99 -c 8192 -np 1",
+    "concurrency": 1
+  },
+  "gpu": {
+    "name": "NVIDIA GeForce RTX 4060 Ti",
+    "memory_mib": 8188,
+    "driver": "621.14",
+    "generation_speed": "about 40 tokens/s"
+  },
+  "times_utc": {
+    "full_run_start": "2026-12-03T16:23:31Z",
+    "paused": "2026-12-03T18:58:23Z",
+    "resumed": "2026-12-03T20:15:57Z",
+    "full_run_end": "2026-12-04T00:11:06Z",
+    "retries": "2026-12-04T00:11Z to 02:42Z, and 2026-12-04T15:05Z to 15:45Z",
+    "results_written": "2026-12-04T15:51:23Z"
+  },
+  "diseases": {
+    "J44": {
+      "abstracts": 300,
+      "read": 300,
+      "errors": 0,
+      "checked_links": 48,
+      "kept_relations": 187,
+      "note": "The 300 include the 35 test-set PMIDs (read first for scoring). data/pubmed/training/J44 therefore contains all 35 test-set PMIDs: exclude them before any fine-tuning."
+    },
+    "C50": {
+      "abstracts": 300,
+      "read": 299,
+      "errors": 1,
+      "error_reasons": {"28178283": "stopped at the 4000-token limit (answer cut off)"},
+      "checked_links": 48,
+      "kept_relations": 154
+    },
+    "I25": {
+      "abstracts": 300,
+      "read": 294,
+      "errors": 6,
+      "error_reasons": {
+        "39836422": "stopped at the 4000-token limit (answer cut off)",
+        "39424597": "stopped at the 4000-token limit (answer cut off)",
+        "17006673": "stopped at the 4000-token limit (answer cut off)",
+        "16675740": "stopped at the 4000-token limit (answer cut off)",
+        "15693010": "stopped at the 4000-token limit (answer cut off)",
+        "42381877": "stopped at the 4000-token limit (answer cut off)"
+      },
+      "checked_links": 20,
+      "kept_relations": 42,
+      "note": "Errors persisted after --retry-errors: thinking runs past the reader's fixed max_tokens. Raising it needs a code change; not done."
+    },
+    "E11": {"read": 0, "status": "held: search check below half relevant"},
+    "I63": {"read": 0, "status": "held: search check borderline"},
+    "I50": {"read": 0, "status": "held: search check below half relevant"}
+  },
+  "candidate_comparison_J44_testset": {
+    "abstracts": 35,
+    "gold_relations": 24,
+    "after_checks_strict": [
+      {"model": "groq openai/gpt-oss-120b (reference)", "precision": 0.727, "recall": 1.0, "f1": 0.842, "f1_ignoring_type": 1.0},
+      {"model": "qwen3-8b-q4km-think (chosen)", "precision": 0.762, "recall": 0.667, "f1": 0.711, "f1_ignoring_type": 0.933},
+      {"model": "qwen3-8b-q4km-nothink", "precision": 0.7, "recall": 0.583, "f1": 0.636, "f1_ignoring_type": 0.884}
+    ],
+    "note": "qwen3-8b think misses all 7 associated_with gold relations; recall loss is mainly relation type."
+  },
+  "search_check": {
+    "method": "300 fetched, 15 random titles each, random.seed(20261203)",
+    "E11": {"matches_in_pubmed": 17807, "relevant_of_15": "5-6", "verdict": "below half - hold; many T2D -> complications / drug safety"},
+    "I25": {"matches_in_pubmed": 25788, "relevant_of_15": "9", "verdict": "OK; mostly acute MI / CHD rather than chronic I25"},
+    "I63": {"matches_in_pubmed": 2751, "relevant_of_15": "6-7", "verdict": "borderline; recurrence, post-stroke complications, prognosis"},
+    "C50": {"matches_in_pubmed": 15724, "relevant_of_15": "10", "verdict": "OK"},
+    "I50": {"matches_in_pubmed": 6411, "relevant_of_15": "4-5", "verdict": "below half - hold; mostly outcomes in people with HF"}
+  },
+  "code_changes": "none"
+}
