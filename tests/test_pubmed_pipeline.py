@@ -69,6 +69,8 @@ class FetchTests(unittest.TestCase):
             self.assertIn(f'"{heading}/etiology"[MeSH]', search)
             self.assertIn("NOT (exacerbation*[ti]", search)
             self.assertNotIn("{heading}", search)
+        self.assertIn("NOT (diabetic[ti]", pc.disease("E11")["search"])          # disease-specific additions
+        self.assertNotIn("search_extra", json.dumps(pc.disease("J44")))         # COPD search unchanged since it was read
 
     def test_merge_keeps_one_record_per_pmid(self):
         merged = ft.merge([{"pmid": "1", "v": 1}, {"pmid": "2", "v": 1}], [{"pmid": "2", "v": 2}, {"pmid": "3", "v": 1}])
@@ -192,6 +194,7 @@ class CheckTests(unittest.TestCase):
         self.assertEqual(self.decide(rel("smoking", sentence="Smokers always develop COPD"))[0], "sentence_not_found")
         self.assertEqual(self.decide(rel("smoking", outcome="lung cancer"))[0], "off_target")
         self.assertEqual(self.decide(rel("vaping"))[0], "unmapped_cause")
+        self.assertEqual(self.decide(rel("occupational dust"))[0], "cause_not_in_sentence")   # real sentence, wrong cause
         self.assertEqual(self.decide(rel("COPD", outcome="COPD"))[0], "self_loop")
         broad = dict(ABSTRACT, abstract=ABSTRACT["abstract"] + " Smoking raised the risk of chronic respiratory diseases.")
         self.assertEqual(self.decide(rel("smoking", sentence="Smoking raised the risk of chronic respiratory diseases"), broad)[0],
@@ -203,8 +206,8 @@ class CheckTests(unittest.TestCase):
         self.assertEqual(self.mapper.map("PhenoAgeAccel"), "BIO:biological_ageing")
         self.assertEqual(self.decide(rel("biomass smoke", "associated_with", sentence=sentence), abstract)[0], "kept")
         self.assertEqual(self.decide(rel("smoking", sentence="COPD"))[0], "sentence_not_found")   # too short to prove anything
-        slanted = dict(ABSTRACT, abstract="Particles \u2a7d2.5 \u00b5m were associated with COPD risk in older adults.")
-        self.assertEqual(self.decide(rel("PM2.5", "associated_with", sentence="Particles \u22642.5 \u03bcm were associated with COPD risk in older adults"), slanted)[0], "kept")
+        slanted = dict(ABSTRACT, abstract="PM2.5 particles \u2a7d2.5 \u00b5m were associated with COPD risk in older adults.")
+        self.assertEqual(self.decide(rel("PM2.5", "associated_with", sentence="PM2.5 particles \u22642.5 \u03bcm were associated with COPD risk in older adults"), slanted)[0], "kept")
 
     def test_mapper_prefers_longest_alias_and_curated_names(self):
         self.assertEqual(self.mapper.map("household biomass smoke"), "EXP:biomass_fumes")

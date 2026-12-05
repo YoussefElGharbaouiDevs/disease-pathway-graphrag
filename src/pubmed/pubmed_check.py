@@ -8,6 +8,8 @@ Checks (in this order; the first failure is the recorded reason):
                         outcome field, but the evidence is about something else, e.g. "respiratory diseases")
     self_loop           the cause is the target disease itself
     unmapped_cause      the cause matches no known node (logged for the synonym list, never guessed)
+    cause_not_in_sentence  the quoted sentence never names the cause (none of its node's names, after
+                        expanding abbreviations): the model attached the cause to the wrong evidence
 Kept relations are merged into one link per (cause node, relation, disease) that counts distinct PMIDs.
 
     python src/pubmed/pubmed_check.py --disease J44 --model openai/gpt-oss-120b
@@ -74,6 +76,13 @@ class Mapper:
         mapper = cls(pairs, synonyms.get("patterns", []))
         mapper.names = names
         return mapper
+
+    def names_in(self, node_id, text):
+        """Does the text name this node (any alias, or its fallback pattern)?"""
+        words = _words(text)
+        if any(f" {alias} " in words for alias, ids in self.aliases.items() if node_id in ids):
+            return True
+        return any(rx.search(words) for pid, rx in self.patterns if pid == node_id)
 
     def map(self, text):
         words = _words(text)
@@ -150,6 +159,8 @@ def decide(relation, abstract, entry, mapper):
         return "self_loop", cause_id
     if cause_id is None:
         return "unmapped_cause", None
+    if not mapper.names_in(cause_id, expand(relation.get("sentence", ""), abstract)):
+        return "cause_not_in_sentence", cause_id
     return "kept", cause_id
 
 

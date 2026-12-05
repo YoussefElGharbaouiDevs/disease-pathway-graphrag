@@ -98,7 +98,7 @@ def select(abstracts, done, pmids=None, limit=None):
 
 
 def run(code, client, limit=None, pmids=None, concurrency=1, retry_errors=False, json_mode=True,
-        out=None, abstracts=None, log=print):
+        out=None, abstracts=None, log=print, max_tokens=4000):
     entry = pc.disease(code)
     version, system = load_prompt()
     model = client.describe()["model"]
@@ -121,7 +121,7 @@ def run(code, client, limit=None, pmids=None, concurrency=1, retry_errors=False,
     out.parent.mkdir(parents=True, exist_ok=True)
 
     def work(abstract):
-        row = read_one(client, system, entry, abstract, json_mode=json_mode)
+        row = read_one(client, system, entry, abstract, json_mode=json_mode, max_tokens=max_tokens)
         row.update(code=code, model=model, prompt_version=version)
         with lock:
             with out.open("a", encoding="utf-8", newline="\n") as handle:
@@ -156,6 +156,8 @@ def main(argv=None):
     parser.add_argument("--concurrency", type=int, default=1, help="Parallel requests: 1 for Groq's free tier, more for a batching local server.")
     parser.add_argument("--retry-errors", action="store_true", help="Re-read abstracts whose earlier answer failed.")
     parser.add_argument("--no-json-mode", action="store_true", help="For servers that reject response_format.")
+    parser.add_argument("--max-tokens", type=int, default=4000,
+                        help="Answer budget per abstract (default 4000). Thinking models may need more; the server's context must fit prompt + budget.")
     args = parser.parse_args(argv)
     from pubmed_fetch import pmids_from
     try:
@@ -164,7 +166,8 @@ def main(argv=None):
         raise SystemExit(f"Model not configured: {error}")
     summary = run(args.disease, client, limit=args.limit,
                   pmids=pmids_from(args.pmids_from) if args.pmids_from else None,
-                  concurrency=args.concurrency, retry_errors=args.retry_errors, json_mode=not args.no_json_mode)
+                  concurrency=args.concurrency, retry_errors=args.retry_errors, json_mode=not args.no_json_mode,
+                  max_tokens=args.max_tokens)
     print(json.dumps(summary, indent=2))
 
 

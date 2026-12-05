@@ -92,6 +92,8 @@ def disease(code, path=RES / "diseases.json"):
         raise SystemExit(f"Unknown disease {code!r}; known: {', '.join(sorted(diseases))}")
     entry = dict(diseases[code])
     entry["search"] = entry.get("search") or template.replace("{heading}", entry["mesh_heading"])
+    if entry.get("search_extra"):
+        entry["search"] = f"{entry['search']} {entry['search_extra']}"
     return entry
 
 

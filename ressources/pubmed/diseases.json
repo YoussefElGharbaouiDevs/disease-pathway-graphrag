@@ -1,6 +1,6 @@
 {
   "schema_version": "pubmed-diseases-1",
-  "note": "Diseases prepared through the PubMed pipeline. Search strings and outcome terms live here, not in code. The search asks for papers on what leads TO the disease: the MeSH heading's etiology subheading, or the heading with risk-factor terms, in observational or pooled designs, and leaves out titles about people who already have the disease (exacerbations, mortality, readmission, treatment, transplant). A disease may set its own \"search\" to override the template. Outcome terms are matched as whole words after normalisation.",
+  "note": "Diseases prepared through the PubMed pipeline. Search strings and outcome terms live here, not in code. The search asks for papers on what leads TO the disease: the MeSH heading's etiology subheading, or the heading with risk-factor terms, in observational or pooled designs, and leaves out titles about people who already have the disease (exacerbations, mortality, readmission, treatment, transplant). A disease may set its own \"search\" to override the template. Outcome terms are matched as whole words after normalisation. A disease may add \"search_extra\" (appended to the search): E11, I63 and I50 have one because their first search check (LUCID_PC, December 2026) found fewer than half relevant titles; it requires a risk word in the title and leaves out titles about people who already have the disease.",
   "diseases": [
     {
       "code": "J44",
@@ -29,7 +29,8 @@
         "non-insulin-dependent diabetes",
         "incident diabetes"
       ],
-      "mesh_heading": "Diabetes Mellitus, Type 2"
+      "mesh_heading": "Diabetes Mellitus, Type 2",
+      "search_extra": "AND (risk[ti] OR incidence[ti] OR incident[ti] OR associat*[ti] OR predict*[ti] OR exposure*[ti] OR \"risk factor\"[ti] OR \"risk factors\"[ti] OR determinant*[ti]) NOT (diabetic[ti] OR glycemic[ti] OR glycaemic[ti] OR \"glucose-lowering\"[ti] OR antidiabetic[ti] OR \"in type 2 diabetes\"[ti] OR \"with type 2 diabetes\"[ti] OR retinopathy[ti] OR nephropathy[ti] OR neuropathy[ti] OR foot[ti])"
     },
     {
       "code": "I25",
@@ -59,7 +60,8 @@
         "cerebral infarction",
         "brain infarction"
       ],
-      "mesh_heading": "Ischemic Stroke"
+      "mesh_heading": "Ischemic Stroke",
+      "search_extra": "AND (risk[ti] OR incidence[ti] OR incident[ti] OR associat*[ti] OR predict*[ti] OR exposure*[ti] OR \"risk factor\"[ti] OR \"risk factors\"[ti] OR determinant*[ti]) NOT (recurren*[ti] OR \"post-stroke\"[ti] OR poststroke[ti] OR \"after stroke\"[ti] OR \"after ischemic stroke\"[ti] OR thrombolysis[ti] OR thrombectomy[ti] OR outcome*[ti] OR \"stroke patients\"[ti])"
     },
     {
       "code": "C50",
@@ -89,7 +91,8 @@
         "hfref",
         "incident heart failure"
       ],
-      "mesh_heading": "Heart Failure"
+      "mesh_heading": "Heart Failure",
+      "search_extra": "AND (risk[ti] OR incidence[ti] OR incident[ti] OR associat*[ti] OR predict*[ti] OR exposure*[ti] OR \"risk factor\"[ti] OR \"risk factors\"[ti] OR determinant*[ti]) NOT (hospitali*[ti] OR \"heart failure patients\"[ti] OR \"with heart failure\"[ti] OR \"in heart failure\"[ti] OR decompensat*[ti] OR \"ejection fraction\"[ti] OR outcome*[ti] OR device*[ti])"
     }
   ],
   "search_template": "(\"{heading}/etiology\"[MeSH] OR (\"{heading}\"[MeSH] AND (\"Risk Factors\"[MeSH] OR \"risk factor\"[tiab] OR \"risk factors\"[tiab]))) AND (incidence[tiab] OR incident[tiab] OR \"risk of\"[tiab] OR \"developing\"[tiab] OR \"associated with\"[tiab]) AND (cohort[tiab] OR \"case-control\"[tiab] OR \"meta-analysis\"[pt] OR \"Cohort Studies\"[MeSH] OR \"Case-Control Studies\"[MeSH] OR \"Mendelian randomization\"[tiab]) AND hasabstract AND english[la] NOT (exacerbation*[ti] OR mortality[ti] OR survival[ti] OR readmission*[ti] OR prognos*[ti] OR rehabilitation[ti] OR transplant*[ti] OR treatment[ti] OR therapy[ti] OR \"patients with\"[ti] OR complication*[ti] OR arthroplasty[ti] OR surgery[ti])"

@@ -87,5 +87,6 @@ Use `--no-json-mode` if the server rejects `response_format`. The results to sen
 | sentence_off_target | the outcome field names the disease but the quoted sentence does not (e.g. it is about "chronic respiratory diseases") |
 | self_loop | the cause is the target disease itself |
 | unmapped_cause | no node matches; logged for the synonym list, never guessed |
+| cause_not_in_sentence | the quoted sentence never names the cause (no alias of its node, after expanding abbreviations): the cause was attached to the wrong evidence |
 
 Links count **distinct PMIDs**. Confidence: high = 5 or more papers including a cohort, meta-analysis, trial or Mendelian randomisation study; medium = 2 or more papers; low = 1. Every link is marked `"status": "automatic"`.

@@ -61,7 +61,9 @@
       "wood or charcoal smoke",
       "charcoal",
       "coal and wood",
-      "cooking with solid fuel"
+      "cooking with solid fuel",
+      "biomass fuels",
+      "exposure to biomass fuels"
     ],
     "EXP:occupational_dust_fumes": [
       "occupational exposure",
@@ -102,7 +104,14 @@
     ],
     "MECH:systemic_inflammation": [
       "systemic inflammation",
-      "chronic inflammation"
+      "chronic inflammation",
+      "tnf-α",
+      "tnf-alpha",
+      "tnf-α level",
+      "systemic immune-inflammation index",
+      "sii",
+      "il-6 level",
+      "inflammatory markers"
     ]
   },
   "diagnosis_aliases": {
@@ -179,6 +188,12 @@
     "A15": [
       "tuberculosis",
       "pulmonary tuberculosis"
+    ],
+    "K50": [
+      "inflammatory bowel disease",
+      "ibd",
+      "crohn's disease",
+      "crohn disease"
     ]
   },
   "nodes": [
@@ -565,7 +580,8 @@
         "accelerated epigenetic ageing",
         "dna methylation age",
         "age acceleration",
-        "change in age acceleration"
+        "change in age acceleration",
+        "biological older"
       ]
     },
     {
@@ -687,12 +703,23 @@
         "sp-d levels",
         "increased serum sp-d levels"
       ]
+    },
+    {
+      "id": "BIO:eosinophilia",
+      "label": "Biomarker",
+      "name": "Blood eosinophilia",
+      "aliases": [
+        "blood eosinophilia",
+        "eosinophilia",
+        "blood eosinophils",
+        "eosinophil count"
+      ]
     }
   ],
   "patterns": [
     {
       "id": "GEN:candidate_gene_variant",
-      "regex": "\\b(allele|alleles|genotype|genotypes|polymorphism|polymorphisms|snp|snps|null|variant|variants|gene|rs\\d+)\\b",
+      "regex": "\\b(allele|alleles|genotype|genotypes|polymorphism|polymorphisms|snp|snps|null|variant|variants|gene|haplotype|haplotypes|heterozygotes|homozygotes|rs\\d+)\\b",
       "note": "Single-gene polymorphism findings are grouped into one node: they are many, small and often not replicated. The exact variant stays in the link's cause_texts. Used only when no alias matches."
     }
   ]
