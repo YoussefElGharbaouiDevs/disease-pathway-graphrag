@@ -75,7 +75,9 @@
       "vgdf",
       "silica",
       "coal dust",
-      "mineral dust"
+      "mineral dust",
+      "occupational hazards",
+      "manual workers"
     ],
     "BODY:high_bmi": [
       "body mass index",
@@ -111,7 +113,11 @@
       "systemic immune-inflammation index",
       "sii",
       "il-6 level",
-      "inflammatory markers"
+      "inflammatory markers",
+      "dietary inflammatory index",
+      "dii",
+      "higher dii scores",
+      "dii score"
     ]
   },
   "diagnosis_aliases": {
@@ -194,6 +200,52 @@
       "ibd",
       "crohn's disease",
       "crohn disease"
+    ],
+    "M05": [
+      "rheumatoid arthritis"
+    ],
+    "E55": [
+      "vitamin d deficiency",
+      "low vitamin d",
+      "25(oh)d",
+      "blood 25(oh)d level",
+      "serum 25-hydroxyvitamin d",
+      "vitamin d"
+    ],
+    "C73": [
+      "thyroid cancer"
+    ],
+    "C22": [
+      "liver cancer",
+      "hepatocellular carcinoma"
+    ],
+    "C16": [
+      "gastric cancer",
+      "stomach cancer"
+    ],
+    "H25": [
+      "cataract",
+      "cataracts"
+    ],
+    "I20": [
+      "angina",
+      "angina pectoris"
+    ],
+    "E78": [
+      "hyperlipidemia",
+      "hyperlipidaemia",
+      "lipoprotein(a)",
+      "lp(a)",
+      "apolipoprotein(a)",
+      "tg/hdl-c ratio",
+      "triglycerides",
+      "hypertriglyceridemia",
+      "apob",
+      "apolipoprotein b"
+    ],
+    "B20": [
+      "hiv infection",
+      "hiv"
     ]
   },
   "nodes": [
@@ -229,7 +281,13 @@
       "aliases": [
         "oral contraceptives",
         "oral contraceptive use",
-        "hormonal contraception"
+        "hormonal contraception",
+        "lng-ius",
+        "lng-ius use",
+        "levonorgestrel intrauterine system",
+        "progestin",
+        "dienogest",
+        "androgen use"
       ]
     },
     {
@@ -238,7 +296,9 @@
       "name": "Night shift work",
       "aliases": [
         "night shift work",
-        "shift work"
+        "shift work",
+        "night work",
+        "night-shift work"
       ]
     },
     {
@@ -291,7 +351,14 @@
         "healthy dietary patterns",
         "plant-based diet",
         "plant-based diet index",
-        "dietary habits"
+        "dietary habits",
+        "olive oil",
+        "vegetable oils",
+        "fish oil",
+        "habitual fish oil supplementation",
+        "coffee",
+        "multivitamin use",
+        "multivitamins"
       ]
     },
     {
@@ -353,7 +420,10 @@
         "impaired fasting glucose",
         "impaired glucose tolerance",
         "hyperglycaemia",
-        "hyperglycemia"
+        "hyperglycemia",
+        "hba(1c)",
+        "hba(1c) level",
+        "hba1c level"
       ]
     },
     {
@@ -475,7 +545,10 @@
         "early menarche",
         "age at menarche",
         "late menopause",
-        "age at menopause"
+        "age at menopause",
+        "induced abortion",
+        "abortion",
+        "reproductive risk score"
       ]
     },
     {
@@ -713,6 +786,81 @@
         "eosinophilia",
         "blood eosinophils",
         "eosinophil count"
+      ]
+    },
+    {
+      "id": "EXP:endocrine_disruptors",
+      "label": "Exposure",
+      "name": "Endocrine-disrupting chemicals",
+      "aliases": [
+        "polychlorinated biphenyls",
+        "pcbs",
+        "pcb",
+        "pcb153",
+        "perfluorooctanoic acid",
+        "pfoa",
+        "pfas",
+        "bisphenol a",
+        "bpa",
+        "dioxins",
+        "endocrine disruptors",
+        "endocrine-disrupting chemicals"
+      ]
+    },
+    {
+      "id": "MECH:metabolic_syndrome",
+      "label": "Mechanism",
+      "name": "Metabolic syndrome",
+      "aliases": [
+        "metabolic syndrome",
+        "mets"
+      ]
+    },
+    {
+      "id": "BIO:oxysterol",
+      "label": "Biomarker",
+      "name": "27-hydroxycholesterol",
+      "aliases": [
+        "27-hydroxycholesterol",
+        "27hc",
+        "27-hc"
+      ]
+    },
+    {
+      "id": "EXP:traffic_noise",
+      "label": "Exposure",
+      "name": "Traffic noise",
+      "aliases": [
+        "traffic noise",
+        "road traffic noise",
+        "outdoor traffic noise",
+        "noise"
+      ]
+    },
+    {
+      "id": "BIO:cardiac_biomarkers",
+      "label": "Biomarker",
+      "name": "Cardiac and vascular biomarkers",
+      "aliases": [
+        "nt-probnp",
+        "n-terminal prohormone of brain natriuretic peptide",
+        "pcsk9",
+        "proprotein convertase subtilisin/kexin type 9",
+        "von willebrand factor",
+        "matrix metalloproteinase-3",
+        "scd14",
+        "soluble cd14",
+        "furin"
+      ]
+    },
+    {
+      "id": "BODY:baldness",
+      "label": "BodyMeasure",
+      "name": "Male-pattern baldness",
+      "aliases": [
+        "baldness",
+        "male pattern baldness",
+        "androgenetic alopecia"
       ]
     }
   ],

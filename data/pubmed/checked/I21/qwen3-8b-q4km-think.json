@@ -1,0 +1,3505 @@
+{
+  "summary": {
+    "disease": "I21",
+    "abstracts_read": 294,
+    "read_error": 6,
+    "no_abstract": 2,
+    "relations": 337,
+    "decisions": {
+      "unmapped_cause": 45,
+      "off_target": 197,
+      "sentence_off_target": 36,
+      "sentence_not_found": 21,
+      "kept": 35,
+      "self_loop": 1,
+      "cause_not_in_sentence": 2
+    },
+    "links": 23,
+    "model": "qwen3-8b-q4km-think",
+    "prompt_versions": [
+      "reader-v3"
+    ],
+    "read_from": "I25"
+  },
+  "links": [
+    {
+      "cause_id": "EXP:tobacco_smoke",
+      "cause_name": "Tobacco smoke",
+      "relation": "increases_risk",
+      "disease": "I21",
+      "papers": 5,
+      "pmids": [
+        "10080459",
+        "10577993",
+        "21450650",
+        "31248546",
+        "8709733"
+      ],
+      "designs": {
+        "case_control": 4,
+        "cohort": 1
+      },
+      "confidence": "high",
+      "cause_texts": [
+        "smoking",
+        "current smoking",
+        "smoking ≥25 cigarettes per day"
+      ],
+      "examples": [
+        {
+          "pmid": "31248546",
+          "sentence": "Smoking was associated with a significantly greater increase in STEMI rate for women than men (IRR: 6.62; 95% confidence interval [CI]: 5.98 to 7.31, vs. 4.40; 95% CI: 4.15 to 4.67)."
+        },
+        {
+          "pmid": "8709733",
+          "sentence": "The most important predictor of AMI was current smoking (odds ratio [OR] 3.6, p < 0.001) of cigarettes or beedis (a local form of tobacco), with individuals who currently smoked 10 or more per day having an OR of 6.7 (p < 0.001)."
+        },
+        {
+          "pmid": "21450650",
+          "sentence": "Smoking ≥25 cigarettes per day was associated with an eight-fold risk of MI."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "GEN:candidate_gene_variant",
+      "cause_name": "Candidate-gene variants",
+      "relation": "increases_risk",
+      "disease": "I21",
+      "papers": 3,
+      "pmids": [
+        "24533069",
+        "27893808",
+        "38901534"
+      ],
+      "designs": {
+        "meta_analysis": 1,
+        "case_control": 1,
+        "cross_sectional": 1
+      },
+      "confidence": "medium",
+      "cause_texts": [
+        "CETP rs708272 (C>T) polymorphism",
+        "CETP rs1800775 (C>A) polymorphism",
+        "rs2247570",
+        "rs59439148",
+        "T allele of the rs2230806 ABCA1 gene"
+      ],
+      "examples": [
+        {
+          "pmid": "24533069",
+          "sentence": "The results of our meta-analysis suggested that CETP rs708272 (C>T) polymorphism might be correlated with an increased risk of MI, especially among Caucasians."
+        },
+        {
+          "pmid": "27893808",
+          "sentence": "one SNP (rs2247570) located in LTA4-H, was associated with higher risk of MI when comparing subjects with two copies of the variant allele to homozygotes for the wild type."
+        },
+        {
+          "pmid": "38901534",
+          "sentence": "Our study showed that presence of the T allele of the rs2230806 ABCA1 gene is associated with higher risk of MI, while the A allele of the rs1800977 conferred protection against MI in Slovenian T2DM subjects."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "GEN:candidate_gene_variant",
+      "cause_name": "Candidate-gene variants",
+      "relation": "protective",
+      "disease": "I21",
+      "papers": 2,
+      "pmids": [
+        "27893808",
+        "38901534"
+      ],
+      "designs": {
+        "case_control": 1,
+        "cross_sectional": 1
+      },
+      "confidence": "medium",
+      "cause_texts": [
+        "rs9551963",
+        "rs17222842",
+        "A allele of the rs1800977 ABCA1 gene"
+      ],
+      "examples": [
+        {
+          "pmid": "27893808",
+          "sentence": "In FLAP, two SNPs were negatively associated with incident MI (rs9551963 & rs17222842)."
+        },
+        {
+          "pmid": "38901534",
+          "sentence": "Our study showed that presence of the T allele of the rs2230806 ABCA1 gene is associated with higher risk of MI, while the A allele of the rs1800977 conferred protection against MI in Slovenian T2DM subjects."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "DX:I25",
+      "cause_name": "Chronic ischaemic heart disease",
+      "relation": "increases_risk",
+      "disease": "I21",
+      "papers": 2,
+      "pmids": [
+        "24102370",
+        "37133828"
+      ],
+      "designs": {
+        "cohort": 2
+      },
+      "confidence": "medium",
+      "cause_texts": [
+        "coronary artery disease",
+        "CAD PRS"
+      ],
+      "examples": [
+        {
+          "pmid": "24102370",
+          "sentence": "Previous MI, age (≥65 years), and coronary artery disease were the most predictive risk factors of MI with adjusted hazard ratios (HRs; 95% CI) of 5.47 (5.01-5.97), 1.78 (1.66-1.91), and 1.60 (1.48-1.74), respectively."
+        },
+        {
+          "pmid": "37133828",
+          "sentence": "CAD PRS was associated with incident MI in non-Hispanic Black (hazard ratio [HR], 1.10; 95% CI, 1.02-1.19), Hispanic (HR, 1.26; 95% CI, 1.09-1.46), and non-Hispanic White (HR, 1.23; 95% CI, 1.18-1.29) participants."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "DX:M10",
+      "cause_name": "Gout",
+      "relation": "increases_risk",
+      "disease": "I21",
+      "papers": 2,
+      "pmids": [
+        "29041963",
+        "40971687"
+      ],
+      "designs": {
+        "cohort": 2
+      },
+      "confidence": "medium",
+      "cause_texts": [
+        "gout",
+        "both gout and DM"
+      ],
+      "examples": [
+        {
+          "pmid": "40971687",
+          "sentence": "Multivariable analysis showed that gout was associated with increased risks for myocardial infarction (hazard ratio [HR]: 1.39, P < 0.001), cerebral infarction (HR: 1.36, P < 0.001), cerebral haemorrhage (HR: 1.50, P < 0.001), and all-cause death (HR: 1.07, P = 0.004)."
+        },
+        {
+          "pmid": "29041963",
+          "sentence": "Compared with patients with DM only, patients with both gout and DM had higher HRs for incident MI and stroke (respectively, HR 1.35, 95% CI 1.25-1.47; HR 1.42, 95% CI 1.29-1.56)."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "BEH:alcohol",
+      "cause_name": "Alcohol consumption",
+      "relation": "protective",
+      "disease": "I21",
+      "papers": 1,
+      "pmids": [
+        "18945692"
+      ],
+      "designs": {
+        "case_control": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "PCA and PLS also each yielded a pattern characterized by moderate intake of alcohol and polyunsaturated oil and low intake of high-fat dairy products"
+      ],
+      "examples": [
+        {
+          "pmid": "18945692",
+          "sentence": "PCA and PLS also each yielded a pattern associated with a significantly decreased risk of myocardial infarction (31% and 23%, respectively); this pattern was characterized by moderate intake of alcohol and polyunsaturated oil and low intake of high-fat dairy products."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "DX:L20",
+      "cause_name": "Atopic dermatitis",
+      "relation": "increases_risk",
+      "disease": "I21",
+      "papers": 1,
+      "pmids": [
+        "27836869"
+      ],
+      "designs": {
+        "cohort": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "hospital-diagnosed atopic dermatitis"
+      ],
+      "examples": [
+        {
+          "pmid": "27836869",
+          "sentence": "Hospital-diagnosed AD was associated with increased risk of MI compared with the general population."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "BEH:breastfeeding",
+      "cause_name": "Breastfeeding",
+      "relation": "increases_risk",
+      "disease": "I21",
+      "papers": 1,
+      "pmids": [
+        "40153750"
+      ],
+      "designs": {
+        "case_control": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "longer lactation period"
+      ],
+      "examples": [
+        {
+          "pmid": "40153750",
+          "sentence": "Findings showed that increased STEMI risk was associated with longer lactation period, a higher number of parities, gravidity, and abortions."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "BIO:crp",
+      "cause_name": "C-reactive protein",
+      "relation": "increases_risk",
+      "disease": "I21",
+      "papers": 1,
+      "pmids": [
+        "34900087"
+      ],
+      "designs": {
+        "case_control": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "CRP level"
+      ],
+      "examples": [
+        {
+          "pmid": "34900087",
+          "sentence": "There was a significantly higher rate of all-cause mortality and myocardial infarction in patients with higher CRP values during follow-up."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "BEH:healthy_diet",
+      "cause_name": "Diet quality",
+      "relation": "increases_risk",
+      "disease": "I21",
+      "papers": 1,
+      "pmids": [
+        "18945692"
+      ],
+      "designs": {
+        "case_control": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "The fourth factor derived from PCA characterized by high intakes of coffee and palm oil"
+      ],
+      "examples": [
+        {
+          "pmid": "18945692",
+          "sentence": "The fourth factor derived from PCA was significantly associated with a 38% increased risk of myocardial infarction and was characterized by high intakes of coffee and palm oil."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "DX:I10",
+      "cause_name": "Essential (primary) hypertension",
+      "relation": "increases_risk",
+      "disease": "I21",
+      "papers": 1,
+      "pmids": [
+        "10080459"
+      ],
+      "designs": {
+        "case_control": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "hypertension"
+      ],
+      "examples": [
+        {
+          "pmid": "10080459",
+          "sentence": "Glucose, abdominal obesity, lipids, hypertension and smoking were independent multivariate risk factors for myocardial infarction."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "DX:M10",
+      "cause_name": "Gout",
+      "relation": "protective",
+      "disease": "I21",
+      "papers": 1,
+      "pmids": [
+        "29041963"
+      ],
+      "designs": {
+        "cohort": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "gout"
+      ],
+      "examples": [
+        {
+          "pmid": "29041963",
+          "sentence": "Compared with DM only, gout was associated with a significantly lower adjusted HR of incident MI (HR 0.81, 95% CI 0.76-0.87) but a similar risk of stroke (HR 1.02, 95% CI 0.95-1.10)."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "BODY:high_bmi",
+      "cause_name": "Higher BMI / obesity",
+      "relation": "increases_risk",
+      "disease": "I21",
+      "papers": 1,
+      "pmids": [
+        "41776422"
+      ],
+      "designs": {
+        "case_control": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "BMI"
+      ],
+      "examples": [
+        {
+          "pmid": "41776422",
+          "sentence": "In multivariable analysis, BMI (adjusted OR 1.28 per kg/m², 95% CI 1.08–1.52), LDL cholesterol (adjusted OR 1.14 per 10 mg/dL, 95% CI 1.01–1.29), and blood glucose (adjusted OR 1.16 per 10 mg/dL, 95% CI 1.05–1.29) remained independently associated with AMI risk."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "EXP:air_pollution",
+      "cause_name": "Indoor and outdoor air pollution",
+      "relation": "increases_risk",
+      "disease": "I21",
+      "papers": 1,
+      "pmids": [
+        "26717218"
+      ],
+      "designs": {
+        "cohort": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "PM(2.5)"
+      ],
+      "examples": [
+        {
+          "pmid": "26717218",
+          "sentence": "There was a trend for an incremental risk of STEMI for each 10 μg/m³ PM(2.5) increase and during influenza epidemics with IRR of 1.02 (95% CI 1.00-1.04) and 1.07 (95% CI 0.98-1.16), respectively."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "BIO:ldl_cholesterol",
+      "cause_name": "LDL cholesterol",
+      "relation": "increases_risk",
+      "disease": "I21",
+      "papers": 1,
+      "pmids": [
+        "41776422"
+      ],
+      "designs": {
+        "case_control": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "LDL cholesterol"
+      ],
+      "examples": [
+        {
+          "pmid": "41776422",
+          "sentence": "In multivariable analysis, BMI (adjusted OR 1.28 per kg/m², 95% CI 1.08–1.52), LDL cholesterol (adjusted OR 1.14 per 10 mg/dL, 95% CI 1.01–1.29), and blood glucose (adjusted OR 1.16 per 10 mg/dL, 95% CI 1.05–1.29) remained independently associated with AMI risk."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "BODY:waist_circumference",
+      "cause_name": "Larger waist circumference",
+      "relation": "increases_risk",
+      "disease": "I21",
+      "papers": 1,
+      "pmids": [
+        "10080459"
+      ],
+      "designs": {
+        "case_control": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "abdominal obesity"
+      ],
+      "examples": [
+        {
+          "pmid": "10080459",
+          "sentence": "Glucose, abdominal obesity, lipids, hypertension and smoking were independent multivariate risk factors for myocardial infarction."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "EXP:menopausal_hormone_therapy",
+      "cause_name": "Menopausal hormone therapy",
+      "relation": "protective",
+      "disease": "I21",
+      "papers": 1,
+      "pmids": [
+        "16040209"
+      ],
+      "designs": {
+        "case_control": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "current and past HRT use"
+      ],
+      "examples": [
+        {
+          "pmid": "16040209",
+          "sentence": "current and past HRT use were associated with reduced risk estimates for MI compared with no prior use."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "DX:G43",
+      "cause_name": "Migraine",
+      "relation": "increases_risk",
+      "disease": "I21",
+      "papers": 1,
+      "pmids": [
+        "19861375"
+      ],
+      "designs": {
+        "meta_analysis": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "migraine with aura"
+      ],
+      "examples": [
+        {
+          "pmid": "19861375",
+          "sentence": "Only one study investigated the association between women who had migraine with aura and myocardial infarction and death due to cardiovascular disease, showing a twofold increased risk."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "DEM:age",
+      "cause_name": "Older age",
+      "relation": "increases_risk",
+      "disease": "I21",
+      "papers": 1,
+      "pmids": [
+        "24102370"
+      ],
+      "designs": {
+        "cohort": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "age (≥65 years)"
+      ],
+      "examples": [
+        {
+          "pmid": "24102370",
+          "sentence": "Previous MI, age (≥65 years), and coronary artery disease were the most predictive risk factors of MI with adjusted hazard ratios (HRs; 95% CI) of 5.47 (5.01-5.97), 1.78 (1.66-1.91), and 1.60 (1.48-1.74), respectively."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "BEH:oral_health",
+      "cause_name": "Oral health and dental care",
+      "relation": "increases_risk",
+      "disease": "I21",
+      "papers": 1,
+      "pmids": [
+        "33660304"
+      ],
+      "designs": {
+        "cohort": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "periodontitis"
+      ],
+      "examples": [
+        {
+          "pmid": "33660304",
+          "sentence": "The periodontitis group had a greater risk of overall acute coronary syndrome (hazard ratio [95% confidence interval] =1.25 [1.15, 1.35], p < .001) and non-fatal acute coronary syndrome (1.26 [1.16, 1.37], p < .001)."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "BIO:dysglycaemia",
+      "cause_name": "Raised blood glucose",
+      "relation": "increases_risk",
+      "disease": "I21",
+      "papers": 1,
+      "pmids": [
+        "26542500"
+      ],
+      "designs": {
+        "cross_sectional": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "impaired fasting glucose"
+      ],
+      "examples": [
+        {
+          "pmid": "26542500",
+          "sentence": "After adjustment for multiple risk factors, there was a higher odds of an UMI among those with IFG compared with those with NFG [OR: 1.60 (95% CI: 1.0-2.5); P = .048]."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "EXP:secondhand_smoke",
+      "cause_name": "Secondhand smoke",
+      "relation": "associated_with",
+      "disease": "I21",
+      "papers": 1,
+      "pmids": [
+        "21450650"
+      ],
+      "designs": {
+        "case_control": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "active and passive smoking"
+      ],
+      "examples": [
+        {
+          "pmid": "21450650",
+          "sentence": "Active and passive smoking accounted for 38% and 8% of MI cases."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "DX:M34",
+      "cause_name": "Systemic sclerosis",
+      "relation": "increases_risk",
+      "disease": "I21",
+      "papers": 1,
+      "pmids": [
+        "24157289"
+      ],
+      "designs": {
+        "cohort": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "systemic sclerosis"
+      ],
+      "examples": [
+        {
+          "pmid": "24157289",
+          "sentence": "systemic sclerosis was found to be an independent risk factor for acute myocardial infarction (HR 2.45)."
+        }
+      ],
+      "status": "automatic"
+    }
+  ],
+  "unmapped": [
+    [
+      "cppd",
+      2
+    ],
+    [
+      "high plasma hdl cholesterol",
+      1
+    ],
+    [
+      "an increase of 1 sd in hdl cholesterol",
+      1
+    ],
+    [
+      "meloxicam",
+      1
+    ],
+    [
+      "physiologic risk factors",
+      1
+    ],
+    [
+      "current oral contraceptive (oc) users",
+      1
+    ],
+    [
+      "progestogen-only contraceptives",
+      1
+    ],
+    [
+      "prediabetic",
+      1
+    ],
+    [
+      "diabetic",
+      1
+    ],
+    [
+      "a higher number of parities",
+      1
+    ],
+    [
+      "gravidity",
+      1
+    ],
+    [
+      "abortions",
+      1
+    ],
+    [
+      "hidradenitis suppurativa",
+      1
+    ],
+    [
+      "recommended anticoagulation preadmission",
+      1
+    ],
+    [
+      "blood glucose",
+      1
+    ],
+    [
+      "nilotinib",
+      1
+    ],
+    [
+      "dasatinib",
+      1
+    ],
+    [
+      "rwsmax >12%",
+      1
+    ],
+    [
+      "serum cp level",
+      1
+    ],
+    [
+      "mda-modified collagen type iv igg",
+      1
+    ],
+    [
+      "plasma resistin levels",
+      1
+    ],
+    [
+      "adpkd",
+      1
+    ],
+    [
+      "albumin-to-creatinine ratio >30 mg/mmol",
+      1
+    ],
+    [
+      "egfr <30 ml/[min·1.73 m2]",
+      1
+    ],
+    [
+      "temperature",
+      1
+    ],
+    [
+      "influenza epidemics",
+      1
+    ],
+    [
+      "enterovirus infections",
+      1
+    ],
+    [
+      "living with a smoker",
+      1
+    ],
+    [
+      "giant cell arteritis",
+      1
+    ],
+    [
+      "morphine use",
+      1
+    ],
+    [
+      "increasing morphine dosage",
+      1
+    ],
+    [
+      "current use of corticosteroids",
+      1
+    ],
+    [
+      "postprandial glucose increase",
+      1
+    ],
+    [
+      "lipids",
+      1
+    ],
+    [
+      "factor 1, characterized by high intakes of lean chicken, vegetables, fruit, and polyunsaturated oil",
+      1
+    ],
+    [
+      "heavy snuff use (>or=50 g day(-1))",
+      1
+    ],
+    [
+      "saturated fat",
+      1
+    ],
+    [
+      "starchy carbohydrates",
+      1
+    ],
+    [
+      "glycaemic index",
+      1
+    ],
+    [
+      "hidradenitis suppurativa (hs)",
+      1
+    ],
+    [
+      "sports",
+      1
+    ],
+    [
+      "cycling",
+      1
+    ],
+    [
+      "gardening",
+      1
+    ],
+    [
+      "polycythaemia",
+      1
+    ]
+  ],
+  "decisions": [
+    {
+      "pmid": "22607825",
+      "cause": "High plasma HDL cholesterol",
+      "relation": "protective",
+      "outcome": "myocardial infarction",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "22607825",
+      "cause": "an increase of 1 SD in HDL cholesterol",
+      "relation": "protective",
+      "outcome": "myocardial infarction",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "37940228",
+      "cause": "N-terminal prohormone of brain natriuretic peptide",
+      "relation": "increases_risk",
+      "outcome": "ischemic heart disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "37940228",
+      "cause": "proprotein convertase subtilisin/kexin type 9",
+      "relation": "increases_risk",
+      "outcome": "ischemic heart disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "37940228",
+      "cause": "FURIN",
+      "relation": "proposed_mechanism",
+      "outcome": "ischemic heart disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "37940228",
+      "cause": "matrix metalloproteinase-3",
+      "relation": "proposed_mechanism",
+      "outcome": "ischemic heart disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "29030657",
+      "cause": "meloxicam",
+      "relation": "increases_risk",
+      "outcome": "myocardial infarction",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "36563712",
+      "cause": "physiologic risk factors",
+      "relation": "increases_risk",
+      "outcome": "myocardial infarction",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "12738947",
+      "cause": "periodontal disease",
+      "relation": "increases_risk",
+      "outcome": "coronary heart disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "28493892",
+      "cause": "HIV infection",
+      "relation": "increases_risk",
+      "outcome": "coronary heart disease (CHD)",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "28493892",
+      "cause": "HIV infection",
+      "relation": "increases_risk",
+      "outcome": "coronary heart disease (CHD)",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "28493892",
+      "cause": "antiretroviral therapy",
+      "relation": "increases_risk",
+      "outcome": "coronary heart disease (CHD)",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "29644946",
+      "cause": "coronary artery disease",
+      "relation": "increases_risk",
+      "outcome": "acute myocardial infarction",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "29644946",
+      "cause": "diabetes mellitus",
+      "relation": "increases_risk",
+      "outcome": "acute myocardial infarction",
+      "cause_id": null,
+      "decision": "sentence_not_found"
+    },
+    {
+      "pmid": "29644946",
+      "cause": "hyperlipidemia",
+      "relation": "increases_risk",
+      "outcome": "acute myocardial infarction",
+      "cause_id": null,
+      "decision": "sentence_not_found"
+    },
+    {
+      "pmid": "29644946",
+      "cause": "smoking",
+      "relation": "increases_risk",
+      "outcome": "acute myocardial infarction",
+      "cause_id": null,
+      "decision": "sentence_not_found"
+    },
+    {
+      "pmid": "29644946",
+      "cause": "drug abuse",
+      "relation": "increases_risk",
+      "outcome": "acute myocardial infarction",
+      "cause_id": null,
+      "decision": "sentence_not_found"
+    },
+    {
+      "pmid": "29644946",
+      "cause": "psychiatric illness",
+      "relation": "increases_risk",
+      "outcome": "acute myocardial infarction",
+      "cause_id": null,
+      "decision": "sentence_not_found"
+    },
+    {
+      "pmid": "29644946",
+      "cause": "medication non-adherence",
+      "relation": "increases_risk",
+      "outcome": "acute myocardial infarction",
+      "cause_id": null,
+      "decision": "sentence_not_found"
+    },
+    {
+      "pmid": "29644946",
+      "cause": "lack of employment",
+      "relation": "increases_risk",
+      "outcome": "acute myocardial infarction",
+      "cause_id": null,
+      "decision": "sentence_not_found"
+    },
+    {
+      "pmid": "12878281",
+      "cause": "current oral contraceptive (OC) users",
+      "relation": "increases_risk",
+      "outcome": "myocardial infarction",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "16611201",
+      "cause": "diclofenac",
+      "relation": "increases_risk",
+      "outcome": "myocardial infarction",
+      "cause_id": null,
+      "decision": "sentence_not_found"
+    },
+    {
+      "pmid": "16611201",
+      "cause": "rofecoxib (all doses)",
+      "relation": "increases_risk",
+      "outcome": "myocardial infarction",
+      "cause_id": null,
+      "decision": "sentence_not_found"
+    },
+    {
+      "pmid": "16611201",
+      "cause": "rofecoxib at doses >25 mg/day",
+      "relation": "increases_risk",
+      "outcome": "myocardial infarction",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "16611201",
+      "cause": "ibuprofen",
+      "relation": "increases_risk",
+      "outcome": "myocardial infarction",
+      "cause_id": null,
+      "decision": "sentence_not_found"
+    },
+    {
+      "pmid": "16611201",
+      "cause": "naproxen",
+      "relation": "protective",
+      "outcome": "myocardial infarction",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "21289250",
+      "cause": "progestogen-only contraceptives",
+      "relation": "associated_with",
+      "outcome": "acute myocardial infarction",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "12419296",
+      "cause": "von Willebrand factor",
+      "relation": "increases_risk",
+      "outcome": "coronary heart disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "12419296",
+      "cause": "von Willebrand factor",
+      "relation": "increases_risk",
+      "outcome": "coronary heart disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "41015192",
+      "cause": "soluble cluster of differentiation 14 (sCD14)",
+      "relation": "increases_risk",
+      "outcome": "CHD",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "33660304",
+      "cause": "periodontitis",
+      "relation": "increases_risk",
+      "outcome": "acute coronary syndrome",
+      "cause_id": "BEH:oral_health",
+      "decision": "kept"
+    },
+    {
+      "pmid": "33660304",
+      "cause": "periodontitis",
+      "relation": "increases_risk",
+      "outcome": "chronic coronary syndrome",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "31248546",
+      "cause": "smoking",
+      "relation": "increases_risk",
+      "outcome": "STEMI",
+      "cause_id": "EXP:tobacco_smoke",
+      "decision": "kept"
+    },
+    {
+      "pmid": "31248546",
+      "cause": "smoking",
+      "relation": "increases_risk",
+      "outcome": "STEMI",
+      "cause_id": null,
+      "decision": "sentence_not_found"
+    },
+    {
+      "pmid": "31248546",
+      "cause": "smoking",
+      "relation": "increases_risk",
+      "outcome": "STEMI",
+      "cause_id": null,
+      "decision": "sentence_not_found"
+    },
+    {
+      "pmid": "34215895",
+      "cause": "prediabetic",
+      "relation": "increases_risk",
+      "outcome": "silent myocardial infarction",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "34215895",
+      "cause": "diabetic",
+      "relation": "increases_risk",
+      "outcome": "silent myocardial infarction",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "27428198",
+      "cause": "cataracts",
+      "relation": "increases_risk",
+      "outcome": "ischemic heart disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "27428198",
+      "cause": "cataract surgery",
+      "relation": "increases_risk",
+      "outcome": "ischemic heart disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "18990318",
+      "cause": "homocysteine level",
+      "relation": "increases_risk",
+      "outcome": "coronary heart disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "29947279",
+      "cause": "NPDR",
+      "relation": "increases_risk",
+      "outcome": "ischemic heart disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "24102370",
+      "cause": "previous MI",
+      "relation": "increases_risk",
+      "outcome": "myocardial infarction",
+      "cause_id": null,
+      "decision": "self_loop"
+    },
+    {
+      "pmid": "24102370",
+      "cause": "age (≥65 years)",
+      "relation": "increases_risk",
+      "outcome": "myocardial infarction",
+      "cause_id": "DEM:age",
+      "decision": "kept"
+    },
+    {
+      "pmid": "24102370",
+      "cause": "coronary artery disease",
+      "relation": "increases_risk",
+      "outcome": "myocardial infarction",
+      "cause_id": "DX:I25",
+      "decision": "kept"
+    },
+    {
+      "pmid": "24533069",
+      "cause": "CETP rs708272 (C>T) polymorphism",
+      "relation": "increases_risk",
+      "outcome": "myocardial infarction",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "24533069",
+      "cause": "CETP rs1800775 (C>A) polymorphism",
+      "relation": "increases_risk",
+      "outcome": "myocardial infarction",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "15455730",
+      "cause": "periodontitis",
+      "relation": "increases_risk",
+      "outcome": "coronary heart disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "12387655",
+      "cause": "MTHFR 677 TT genotype",
+      "relation": "increases_risk",
+      "outcome": "CHD",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "12387655",
+      "cause": "MTHFR 677C-->T polymorphism",
+      "relation": "proposed_mechanism",
+      "outcome": "CHD",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "40153750",
+      "cause": "longer lactation period",
+      "relation": "increases_risk",
+      "outcome": "STEMI",
+      "cause_id": "BEH:breastfeeding",
+      "decision": "kept"
+    },
+    {
+      "pmid": "40153750",
+      "cause": "a higher number of parities",
+      "relation": "increases_risk",
+      "outcome": "STEMI",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "40153750",
+      "cause": "gravidity",
+      "relation": "increases_risk",
+      "outcome": "STEMI",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "40153750",
+      "cause": "abortions",
+      "relation": "increases_risk",
+      "outcome": "STEMI",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "35871185",
+      "cause": "hidradenitis suppurativa",
+      "relation": "increases_risk",
+      "outcome": "myocardial infarction",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "2243260",
+      "cause": "baldness",
+      "relation": "increases_risk",
+      "outcome": "coronary artery disease (CAD)",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "40971687",
+      "cause": "gout",
+      "relation": "increases_risk",
+      "outcome": "myocardial infarction",
+      "cause_id": "DX:M10",
+      "decision": "kept"
+    },
+    {
+      "pmid": "40971687",
+      "cause": "gout",
+      "relation": "increases_risk",
+      "outcome": "cerebral infarction",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "36691918",
+      "cause": "Triglyceride-carrying apolipoproteins (ApoC1, ApoC3, and ApoE)",
+      "relation": "increases_risk",
+      "outcome": "CHD",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "36691918",
+      "cause": "ApoB",
+      "relation": "increases_risk",
+      "outcome": "CHD",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "36691918",
+      "cause": "ApoA4",
+      "relation": "protective",
+      "outcome": "CHD",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "36691918",
+      "cause": "ApoM",
+      "relation": "protective",
+      "outcome": "CHD",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "36579650",
+      "cause": "maternal inheritance of FH gene mutation",
+      "relation": "increases_risk",
+      "outcome": "subclinical coronary atherosclerosis",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "31284706",
+      "cause": "low HDL-C",
+      "relation": "increases_risk",
+      "outcome": "subclinical CAD",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "30043317",
+      "cause": "gastrectomy",
+      "relation": "protective",
+      "outcome": "CHD",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "30043317",
+      "cause": "loss of > 5% of their body weight",
+      "relation": "protective",
+      "outcome": "CHD",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "29980385",
+      "cause": "males",
+      "relation": "increases_risk",
+      "outcome": "coronary heart disease (CHD)",
+      "cause_id": null,
+      "decision": "sentence_not_found"
+    },
+    {
+      "pmid": "29980385",
+      "cause": "family history of premature CVD",
+      "relation": "increases_risk",
+      "outcome": "coronary heart disease (CHD)",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "29980385",
+      "cause": "smoking",
+      "relation": "increases_risk",
+      "outcome": "coronary heart disease (CHD)",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "29980385",
+      "cause": "having diabetes",
+      "relation": "increases_risk",
+      "outcome": "coronary heart disease (CHD)",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "29980385",
+      "cause": "treatment with statins begins at older than 40 years",
+      "relation": "increases_risk",
+      "outcome": "coronary heart disease (CHD)",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "28895425",
+      "cause": "heart failure",
+      "relation": "increases_risk",
+      "outcome": "ischemic events or death",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "28895425",
+      "cause": "hypertension",
+      "relation": "increases_risk",
+      "outcome": "ischemic events or death",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "28895425",
+      "cause": "age (65-75 vs <65 years)",
+      "relation": "increases_risk",
+      "outcome": "ischemic events or death",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "28895425",
+      "cause": "age (75-85 vs <65 years)",
+      "relation": "increases_risk",
+      "outcome": "ischemic events or death",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "28895425",
+      "cause": "age (>85 vs <65 years)",
+      "relation": "increases_risk",
+      "outcome": "ischemic events or death",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "28895425",
+      "cause": "diabetes",
+      "relation": "increases_risk",
+      "outcome": "ischemic events or death",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "28895425",
+      "cause": "prior stroke",
+      "relation": "increases_risk",
+      "outcome": "ischemic events or death",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "28895425",
+      "cause": "chronic kidney disease",
+      "relation": "increases_risk",
+      "outcome": "ischemic events or death",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "28895425",
+      "cause": "atrial fibrillation",
+      "relation": "increases_risk",
+      "outcome": "ischemic events or death",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "28895425",
+      "cause": "underutilization of guideline-based medication",
+      "relation": "increases_risk",
+      "outcome": "ischemic events or death",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "27893808",
+      "cause": "rs9551963",
+      "relation": "protective",
+      "outcome": "myocardial infarction",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "27893808",
+      "cause": "rs17222842",
+      "relation": "protective",
+      "outcome": "myocardial infarction",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "27893808",
+      "cause": "rs2247570",
+      "relation": "increases_risk",
+      "outcome": "myocardial infarction",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "27893808",
+      "cause": "rs59439148",
+      "relation": "increases_risk",
+      "outcome": "myocardial infarction",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "39085779",
+      "cause": "heart rate 60-69 bpm",
+      "relation": "increases_risk",
+      "outcome": "the composite of hospitalization for recurrent ischemic stroke, myocardial infarction, or all-cause mortality",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "39085779",
+      "cause": "heart rate 70-79 bpm",
+      "relation": "increases_risk",
+      "outcome": "the composite of hospitalization for recurrent ischemic stroke, myocardial infarction, or all-cause mortality",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "39085779",
+      "cause": "heart rate 80-89 bpm",
+      "relation": "increases_risk",
+      "outcome": "the composite of hospitalization for recurrent ischemic stroke, myocardial infarction, or all-cause mortality",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "39085779",
+      "cause": "heart rate ≥ 90 bpm",
+      "relation": "increases_risk",
+      "outcome": "the composite of hospitalization for recurrent ischemic stroke, myocardial infarction, or all-cause mortality",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "20078615",
+      "cause": "better adherence to antihypertensive agents",
+      "relation": "protective",
+      "outcome": "coronary artery disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "20078615",
+      "cause": "male gender",
+      "relation": "increases_risk",
+      "outcome": "coronary artery disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "20078615",
+      "cause": "diabetes",
+      "relation": "increases_risk",
+      "outcome": "coronary artery disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "20078615",
+      "cause": "dyslipidaemia",
+      "relation": "increases_risk",
+      "outcome": "coronary artery disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "20078615",
+      "cause": "developing a cardiovascular condition disease during follow-up",
+      "relation": "increases_risk",
+      "outcome": "coronary artery disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "31145036",
+      "cause": "proliferative diabetic retinopathy (PDR)",
+      "relation": "increases_risk",
+      "outcome": "asymptomatic obstructive coronary artery disease (AO-CAD)",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "31145036",
+      "cause": "proliferative diabetic retinopathy (PDR)",
+      "relation": "increases_risk",
+      "outcome": "asymptomatic obstructive coronary artery disease (AO-CAD)",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "35067822",
+      "cause": "recommended anticoagulation preadmission",
+      "relation": "protective",
+      "outcome": "acute myocardial infarction (AMI)",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "41776422",
+      "cause": "BMI",
+      "relation": "increases_risk",
+      "outcome": "acute myocardial infarction",
+      "cause_id": "BODY:high_bmi",
+      "decision": "kept"
+    },
+    {
+      "pmid": "41776422",
+      "cause": "LDL cholesterol",
+      "relation": "increases_risk",
+      "outcome": "acute myocardial infarction",
+      "cause_id": "BIO:ldl_cholesterol",
+      "decision": "kept"
+    },
+    {
+      "pmid": "41776422",
+      "cause": "blood glucose",
+      "relation": "increases_risk",
+      "outcome": "acute myocardial infarction",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "38901534",
+      "cause": "T allele of the rs2230806 ABCA1 gene",
+      "relation": "increases_risk",
+      "outcome": "myocardial infarction",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "38901534",
+      "cause": "A allele of the rs1800977 ABCA1 gene",
+      "relation": "protective",
+      "outcome": "myocardial infarction",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
+    },
+    {
+      "pmid": "18193043",
+      "cause": "increased LDL cholesterol concentrations",
+      "relation": "increases_risk",
+      "outcome": "coronary artery disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "21071687",
+      "cause": "TRIB1 TA",
+      "relation": "increases_risk",
+      "outcome": "ischemic heart disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "21071687",
+      "cause": "TRIB1 AA",
+      "relation": "increases_risk",
+      "outcome": "ischemic heart disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "18575631",
+      "cause": "M235T polymorphism in the AGT gene",
+      "relation": "increases_risk",
+      "outcome": "CHD",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "9698119",
+      "cause": "educational level",
+      "relation": "protective",
+      "outcome": "ischaemic heart disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "9698119",
+      "cause": "manual workers",
+      "relation": "increases_risk",
+      "outcome": "ischaemic heart disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "9698119",
+      "cause": "manual workers",
+      "relation": "increases_risk",
+      "outcome": "ischaemic heart disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "7946780",
+      "cause": "coffee drinking",
+      "relation": "increases_risk",
+      "outcome": "coronary heart disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "7946780",
+      "cause": "coffee drinking",
+      "relation": "increases_risk",
+      "outcome": "coronary heart disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "18362232",
+      "cause": "rs1333049",
+      "relation": "increases_risk",
+      "outcome": "coronary artery disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "18362232",
+      "cause": "rs1333049",
+      "relation": "increases_risk",
+      "outcome": "coronary artery disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "18362232",
+      "cause": "rs1333049",
+      "relation": "increases_risk",
+      "outcome": "coronary artery disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "14676252",
+      "cause": "G20210A prothrombin gene variant",
+      "relation": "increases_risk",
+      "outcome": "unspecified ischaemic heart disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "14676252",
+      "cause": "G20210A prothrombin gene variant",
+      "relation": "increases_risk",
+      "outcome": "acute coronary syndromes",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "cause_not_in_sentence"
+    },
+    {
+      "pmid": "14676252",
+      "cause": "G20210A prothrombin gene variant",
+      "relation": "increases_risk",
+      "outcome": "myocardial infarction",
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "cause_not_in_sentence"
+    },
+    {
+      "pmid": "14676252",
+      "cause": "G20210A prothrombin gene variant",
+      "relation": "increases_risk",
+      "outcome": "ischaemic heart disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "37000112",
+      "cause": "elevated serum uric acid (SUA)",
+      "relation": "associated_with",
+      "outcome": "coronary artery disease (CAD)",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "38014580",
+      "cause": "LE8 score",
+      "relation": "protective",
+      "outcome": "coronary heart disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "38014580",
+      "cause": "MetaSig",
+      "relation": "protective",
+      "outcome": "coronary heart disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "38014580",
+      "cause": "MetaSig",
+      "relation": "protective",
+      "outcome": "coronary heart disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "29041963",
+      "cause": "gout",
+      "relation": "protective",
+      "outcome": "incident MI",
+      "cause_id": "DX:M10",
+      "decision": "kept"
+    },
+    {
+      "pmid": "29041963",
+      "cause": "both gout and DM",
+      "relation": "increases_risk",
+      "outcome": "incident MI",
+      "cause_id": "DX:M10",
+      "decision": "kept"
+    },
+    {
+      "pmid": "14972427",
+      "cause": "t-PA antigen",
+      "relation": "increases_risk",
+      "outcome": "coronary heart disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "14972427",
+      "cause": "t-PA antigen",
+      "relation": "increases_risk",
+      "outcome": "coronary heart disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "29578439",
+      "cause": "occupational hazards",
+      "relation": "increases_risk",
+      "outcome": "coronary artery disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "29578439",
+      "cause": "technogenic xenobiotics",
+      "relation": "increases_risk",
+      "outcome": "coronary artery disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "29578439",
+      "cause": "history of OH",
+      "relation": "increases_risk",
+      "outcome": "coronary artery disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "29578439",
+      "cause": "OH exposure",
+      "relation": "increases_risk",
+      "outcome": "coronary artery disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "29578439",
+      "cause": "occupational hazards",
+      "relation": "increases_risk",
+      "outcome": "coronary artery disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "30608542",
+      "cause": "being female",
+      "relation": "increases_risk",
+      "outcome": "ischemic heart disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "21332844",
+      "cause": "rs3746731, Pro541Ser",
+      "relation": "increases_risk",
+      "outcome": "coronary artery disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "21332844",
+      "cause": "CD93 concentration",
+      "relation": "protective",
+      "outcome": "coronary artery disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "27295519",
+      "cause": "nilotinib",
+      "relation": "increases_risk",
+      "outcome": "myocardial infarction",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "27295519",
+      "cause": "dasatinib",
+      "relation": "increases_risk",
+      "outcome": "myocardial infarction",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "27295519",
+      "cause": "TKI use",
+      "relation": "increases_risk",
+      "outcome": "arterial events",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "27339795",
+      "cause": "polyunsaturated fatty acids (PUFA)",
+      "relation": "protective",
+      "outcome": "coronary heart disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "27339795",
+      "cause": "monounsaturated fatty acids (MUFA)",
+      "relation": "protective",
+      "outcome": "coronary heart disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "27339795",
+      "cause": "vitamins (E, B6 and B12, folic acid)",
+      "relation": "protective",
+      "outcome": "coronary heart disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "27339795",
+      "cause": "fiber",
+      "relation": "protective",
+      "outcome": "coronary heart disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "27339795",
+      "cause": "smoking",
+      "relation": "increases_risk",
+      "outcome": "coronary heart disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "27339795",
+      "cause": "hypertension",
+      "relation": "increases_risk",
+      "outcome": "coronary heart disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "27339795",
+      "cause": "metabolic syndrome (MetS)",
+      "relation": "increases_risk",
+      "outcome": "coronary heart disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "34522179",
+      "cause": "diabetes",
+      "relation": "increases_risk",
+      "outcome": "coronary artery disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "34522179",
+      "cause": "hyperlipidemia",
+      "relation": "increases_risk",
+      "outcome": "coronary artery disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "34522179",
+      "cause": "smoking history",
+      "relation": "increases_risk",
+      "outcome": "coronary artery disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "34900087",
+      "cause": "CRP level",
+      "relation": "increases_risk",
+      "outcome": "acute coronary syndrome",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "34900087",
+      "cause": "CRP level",
+      "relation": "increases_risk",
+      "outcome": "major adverse cardiovascular events",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "34900087",
+      "cause": "CRP level",
+      "relation": "increases_risk",
+      "outcome": "myocardial infarction",
+      "cause_id": "BIO:crp",
+      "decision": "kept"
+    },
+    {
+      "pmid": "29912946",
+      "cause": "sialoadenectomy",
+      "relation": "increases_risk",
+      "outcome": "coronary heart disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "37890618",
+      "cause": "hypothyroidism",
+      "relation": "increases_risk",
+      "outcome": "coronary artery disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "10197286",
+      "cause": "periodontal disease",
+      "relation": "increases_risk",
+      "outcome": "CHD",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "10197286",
+      "cause": "severe gingivitis",
+      "relation": "increases_risk",
+      "outcome": "CHD",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "10197286",
+      "cause": "edentulous status",
+      "relation": "increases_risk",
+      "outcome": "CHD",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "31613733",
+      "cause": "rs2228671 gene variability",
+      "relation": "increases_risk",
+      "outcome": "coronary artery disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "31613733",
+      "cause": "LDLR rs2228671-T allele",
+      "relation": "increases_risk",
+      "outcome": "coronary artery disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "31613733",
+      "cause": "LDLR rs72658855 C>T gene variability",
+      "relation": "increases_risk",
+      "outcome": "coronary artery disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "31613733",
+      "cause": "LDLR rs72658855 C>T gene variability",
+      "relation": "increases_risk",
+      "outcome": "coronary artery disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "29337985",
+      "cause": "previous gestational diabetes mellitus",
+      "relation": "increases_risk",
+      "outcome": "ischemic heart disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "37164601",
+      "cause": "RWSmax >12%",
+      "relation": "increases_risk",
+      "outcome": "AMI",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "37133828",
+      "cause": "CAD PRS",
+      "relation": "increases_risk",
+      "outcome": "nonfatal myocardial infarction (MI)",
+      "cause_id": "DX:I25",
+      "decision": "kept"
+    },
+    {
+      "pmid": "19443958",
+      "cause": "alcohol intake",
+      "relation": "protective",
+      "outcome": "CHD",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "28420811",
+      "cause": "T allele of rs8075977 in the 5'-flanking region of the PEDF gene",
+      "relation": "protective",
+      "outcome": "Coronary artery disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "16874153",
+      "cause": "smoking",
+      "relation": "increases_risk",
+      "outcome": "coronary heart disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "16874153",
+      "cause": "elevated blood pressure",
+      "relation": "increases_risk",
+      "outcome": "coronary heart disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "16874153",
+      "cause": "hypertension",
+      "relation": "increases_risk",
+      "outcome": "coronary heart disease",
+      "cause_id": null,
+      "decision": "sentence_not_found"
+    },
+    {
+      "pmid": "16874153",
+      "cause": "diabetes",
+      "relation": "increases_risk",
+      "outcome": "coronary heart disease",
+      "cause_id": null,
+      "decision": "sentence_not_found"
+    },
+    {
+      "pmid": "22075249",
+      "cause": "serum Cp level",
+      "relation": "increases_risk",
+      "outcome": "myocardial infarction",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "28944562",
+      "cause": "MDA-modified collagen type IV IgG",
+      "relation": "increases_risk",
+      "outcome": "myocardial infarction",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "7955177",
+      "cause": "anxiety symptoms",
+      "relation": "increases_risk",
+      "outcome": "coronary heart disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "21386828",
+      "cause": "Inflammatory bowel disease (IBD)",
+      "relation": "increases_risk",
+      "outcome": "coronary artery disease (CAD)",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "21386828",
+      "cause": "elevated white blood cell (WBC) count",
+      "relation": "increases_risk",
+      "outcome": "coronary artery disease (CAD)",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "14671411",
+      "cause": "low birth weight",
+      "relation": "increases_risk",
+      "outcome": "ischaemic heart disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "14671411",
+      "cause": "low circulating IGF-I levels",
+      "relation": "increases_risk",
+      "outcome": "ischaemic heart disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "42356120",
+      "cause": "C. pneumoniae IgG seropositivity",
+      "relation": "increases_risk",
+      "outcome": "acute coronary syndromes",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "32253129",
+      "cause": "end-stage kidney disease",
+      "relation": "increases_risk",
+      "outcome": "ischaemic heart disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "32253129",
+      "cause": "age 30-49",
+      "relation": "increases_risk",
+      "outcome": "ischaemic heart disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "39027474",
+      "cause": "TG/HDL-C ratio",
+      "relation": "increases_risk",
+      "outcome": "CHD",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "39027474",
+      "cause": "TG/HDL-C ratio",
+      "relation": "increases_risk",
+      "outcome": "CHD",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "39027474",
+      "cause": "TG/HDL-C ratio",
+      "relation": "increases_risk",
+      "outcome": "CHD",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "37589137",
+      "cause": "Severe hypercholesterolemia, defined as LDL (low-density lipoprotein) cholesterol (LDL-C) measurement ≥190 mg/dL",
+      "relation": "increases_risk",
+      "outcome": "coronary artery disease (CAD)",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "37589137",
+      "cause": "LDL-C between 210 and 229 mg/dL and LDL-C ≥230 mg/dL",
+      "relation": "increases_risk",
+      "outcome": "coronary artery disease (CAD)",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "37589137",
+      "cause": "monogenic familial hypercholesterolemia",
+      "relation": "increases_risk",
+      "outcome": "coronary artery disease (CAD)",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "37589137",
+      "cause": "elevated Lp(a)",
+      "relation": "increases_risk",
+      "outcome": "coronary artery disease (CAD)",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "37589137",
+      "cause": "two-hit hypercholesterolemia",
+      "relation": "increases_risk",
+      "outcome": "coronary artery disease (CAD)",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "20479152",
+      "cause": "lipoprotein-associated phospholipase A(2)(Lp-PLA2) activity",
+      "relation": "increases_risk",
+      "outcome": "coronary heart disease (CHD)",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "20479152",
+      "cause": "Lp-PLA2 activity",
+      "relation": "increases_risk",
+      "outcome": "coronary heart disease (CHD)",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "27977613",
+      "cause": "acid-reducing vagotomy",
+      "relation": "protective",
+      "outcome": "ischemic heart disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "15925732",
+      "cause": "total cholesterol level above the optimal level of 200 mg/dL",
+      "relation": "increases_risk",
+      "outcome": "myocardial infarction",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "15925732",
+      "cause": "total cholesterol levels >160 mg/dL",
+      "relation": "increases_risk",
+      "outcome": "myocardial infarction",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "10898424",
+      "cause": "pulse pressure",
+      "relation": "increases_risk",
+      "outcome": "coronary heart disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "16040209",
+      "cause": "current and past HRT use",
+      "relation": "protective",
+      "outcome": "myocardial infarction",
+      "cause_id": "EXP:menopausal_hormone_therapy",
+      "decision": "kept"
+    },
+    {
+      "pmid": "18460562",
+      "cause": "plasma resistin levels",
+      "relation": "increases_risk",
+      "outcome": "myocardial infarction",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "23474125",
+      "cause": "ACPA positive",
+      "relation": "increases_risk",
+      "outcome": "coronary artery disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "26542500",
+      "cause": "impaired fasting glucose",
+      "relation": "increases_risk",
+      "outcome": "unrecognized myocardial infarction",
+      "cause_id": "BIO:dysglycaemia",
+      "decision": "kept"
+    },
+    {
+      "pmid": "39578032",
+      "cause": "serum albumin levels",
+      "relation": "protective",
+      "outcome": "coronary artery calcification progression",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "27435083",
+      "cause": "Diabetes mellitus",
+      "relation": "increases_risk",
+      "outcome": "sudden cardiac death",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "27435083",
+      "cause": "low education",
+      "relation": "increases_risk",
+      "outcome": "sudden cardiac death",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "27435083",
+      "cause": "high body mass index",
+      "relation": "increases_risk",
+      "outcome": "sudden cardiac death",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "27435083",
+      "cause": "male sex",
+      "relation": "increases_risk",
+      "outcome": "sudden cardiac death",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "39522052",
+      "cause": "fluoxetine use",
+      "relation": "protective",
+      "outcome": "coronary heart disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "28038444",
+      "cause": "ADPKD",
+      "relation": "increases_risk",
+      "outcome": "acute myocardial infarction (AMI)",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "34523251",
+      "cause": "CPPD",
+      "relation": "increases_risk",
+      "outcome": "myocardial infarction",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "34523251",
+      "cause": "CPPD",
+      "relation": "increases_risk",
+      "outcome": "acute coronary syndrome",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "34523251",
+      "cause": "CPPD",
+      "relation": "increases_risk",
+      "outcome": "stroke",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "27076223",
+      "cause": "male gender",
+      "relation": "increases_risk",
+      "outcome": "coronary artery disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "27076223",
+      "cause": "high BMI (>25 kg/m(2))",
+      "relation": "increases_risk",
+      "outcome": "coronary artery disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "30371280",
+      "cause": "albumin-to-creatinine ratio >30 mg/mmol",
+      "relation": "increases_risk",
+      "outcome": "myocardial infarction",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "30371280",
+      "cause": "eGFR <30 mL/[min·1.73 m2]",
+      "relation": "increases_risk",
+      "outcome": "myocardial infarction",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "26717218",
+      "cause": "temperature",
+      "relation": "increases_risk",
+      "outcome": "STEMI",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "26717218",
+      "cause": "PM(2.5)",
+      "relation": "increases_risk",
+      "outcome": "STEMI",
+      "cause_id": "EXP:air_pollution",
+      "decision": "kept"
+    },
+    {
+      "pmid": "26717218",
+      "cause": "influenza epidemics",
+      "relation": "increases_risk",
+      "outcome": "STEMI",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "9311083",
+      "cause": "number of cardiac risk factors",
+      "relation": "associated_with",
+      "outcome": "coronary artery disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "9311083",
+      "cause": "bradyarrhythmias",
+      "relation": "associated_with",
+      "outcome": "coronary artery disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "17267459",
+      "cause": "total homocysteine",
+      "relation": "increases_risk",
+      "outcome": "coronary and cerebrovascular events",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "17267459",
+      "cause": "vitamin B6",
+      "relation": "protective",
+      "outcome": "coronary and cerebrovascular events",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "21481392",
+      "cause": "IL-18",
+      "relation": "increases_risk",
+      "outcome": "coronary heart disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "28689316",
+      "cause": "dietary LI",
+      "relation": "increases_risk",
+      "outcome": "CHD",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "28689316",
+      "cause": "plasma PL LI",
+      "relation": "increases_risk",
+      "outcome": "CHD",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "30694319",
+      "cause": "LPL score",
+      "relation": "protective",
+      "outcome": "coronary heart disease (CHD)",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "30694319",
+      "cause": "LDLR score",
+      "relation": "protective",
+      "outcome": "coronary heart disease (CHD)",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "10539853",
+      "cause": "high enterovirus antibody level",
+      "relation": "increases_risk",
+      "outcome": "myocardial infarction",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "10539853",
+      "cause": "enterovirus antibodies",
+      "relation": "increases_risk",
+      "outcome": "myocardial infarction",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "10539853",
+      "cause": "enterovirus infections",
+      "relation": "increases_risk",
+      "outcome": "myocardial infarction",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "8709733",
+      "cause": "current smoking",
+      "relation": "increases_risk",
+      "outcome": "acute myocardial infarction",
+      "cause_id": "EXP:tobacco_smoke",
+      "decision": "kept"
+    },
+    {
+      "pmid": "8709733",
+      "cause": "history of hypertension",
+      "relation": "increases_risk",
+      "outcome": "acute myocardial infarction",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "8709733",
+      "cause": "overt diabetes mellitus",
+      "relation": "increases_risk",
+      "outcome": "acute myocardial infarction",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "8709733",
+      "cause": "fasting blood glucose",
+      "relation": "increases_risk",
+      "outcome": "acute myocardial infarction",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "8709733",
+      "cause": "abdominal obesity (as measured by WHR)",
+      "relation": "increases_risk",
+      "outcome": "acute myocardial infarction",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "8709733",
+      "cause": "higher socioeconomic (income) status",
+      "relation": "protective",
+      "outcome": "acute myocardial infarction",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "8709733",
+      "cause": "vegetarianism",
+      "relation": "protective",
+      "outcome": "acute myocardial infarction",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "18593765",
+      "cause": "adiponectin concentrations at the upper end",
+      "relation": "increases_risk",
+      "outcome": "coronary heart disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "29717161",
+      "cause": "GRS_12",
+      "relation": "increases_risk",
+      "outcome": "Coronary heart disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "23948112",
+      "cause": "depression",
+      "relation": "increases_risk",
+      "outcome": "coronary heart disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "21450650",
+      "cause": "current smoking",
+      "relation": "increases_risk",
+      "outcome": "non-fatal acute myocardial infarction",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "21450650",
+      "cause": "smoking ≥25 cigarettes per day",
+      "relation": "increases_risk",
+      "outcome": "non-fatal acute myocardial infarction",
+      "cause_id": "EXP:tobacco_smoke",
+      "decision": "kept"
+    },
+    {
+      "pmid": "21450650",
+      "cause": "living with a smoker",
+      "relation": "increases_risk",
+      "outcome": "non-fatal acute myocardial infarction",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "21450650",
+      "cause": "active and passive smoking",
+      "relation": "associated_with",
+      "outcome": "non-fatal acute myocardial infarction",
+      "cause_id": "EXP:secondhand_smoke",
+      "decision": "kept"
+    },
+    {
+      "pmid": "27161061",
+      "cause": "breast arterial calcifications",
+      "relation": "increases_risk",
+      "outcome": "coronary artery disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "27836869",
+      "cause": "hospital-diagnosed atopic dermatitis",
+      "relation": "increases_risk",
+      "outcome": "myocardial infarction",
+      "cause_id": "DX:L20",
+      "decision": "kept"
+    },
+    {
+      "pmid": "26248811",
+      "cause": "giant cell arteritis",
+      "relation": "increases_risk",
+      "outcome": "myocardial infarction",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "26270347",
+      "cause": "schizophrenia",
+      "relation": "increases_risk",
+      "outcome": "acute myocardial infarction",
+      "cause_id": null,
+      "decision": "sentence_not_found"
+    },
+    {
+      "pmid": "26270347",
+      "cause": "bipolar disorder",
+      "relation": "increases_risk",
+      "outcome": "acute myocardial infarction",
+      "cause_id": null,
+      "decision": "sentence_not_found"
+    },
+    {
+      "pmid": "8696953",
+      "cause": "lower serum bilirubin levels",
+      "relation": "increases_risk",
+      "outcome": "coronary heart disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "8696953",
+      "cause": "low serum bilirubin levels",
+      "relation": "associated_with",
+      "outcome": "coronary heart disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "8696953",
+      "cause": "high-homozygote group",
+      "relation": "protective",
+      "outcome": "coronary heart disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "16893917",
+      "cause": "Particulate matter",
+      "relation": "associated_with",
+      "outcome": "coronary heart disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "16893917",
+      "cause": "Nitrogen oxides",
+      "relation": "associated_with",
+      "outcome": "coronary heart disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "16893917",
+      "cause": "Carbon monoxide",
+      "relation": "associated_with",
+      "outcome": "coronary heart disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "33992511",
+      "cause": "genetically determined serum glycine",
+      "relation": "protective",
+      "outcome": "coronary artery disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "11434790",
+      "cause": "serum homocysteine concentration",
+      "relation": "protective",
+      "outcome": "coronary heart disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "24157289",
+      "cause": "systemic sclerosis",
+      "relation": "increases_risk",
+      "outcome": "acute myocardial infarction",
+      "cause_id": "DX:M34",
+      "decision": "kept"
+    },
+    {
+      "pmid": "24157289",
+      "cause": "hypertension",
+      "relation": "increases_risk",
+      "outcome": "acute myocardial infarction",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "24157289",
+      "cause": "diabetes",
+      "relation": "increases_risk",
+      "outcome": "acute myocardial infarction",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "26573075",
+      "cause": "mean heart dose (MHD)",
+      "relation": "increases_risk",
+      "outcome": "coronary heart disease (CHD)",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "26573075",
+      "cause": "having ≥ 1 classic CHD risk factor (diabetes mellitus, hypertension, or hypercholesterolemia)",
+      "relation": "increases_risk",
+      "outcome": "coronary heart disease (CHD)",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "26573075",
+      "cause": "high level of physical activity",
+      "relation": "protective",
+      "outcome": "coronary heart disease (CHD)",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "23453877",
+      "cause": "hypertriglyceridemic waist phenotype",
+      "relation": "increases_risk",
+      "outcome": "coronary heart disease (CHD)",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "23453877",
+      "cause": "visceral adiposity index (VAI)",
+      "relation": "increases_risk",
+      "outcome": "coronary heart disease (CHD)",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "24769354",
+      "cause": "HIF1A rs2057482 T allele",
+      "relation": "protective",
+      "outcome": "premature coronary artery disease (CAD)",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "37926391",
+      "cause": "physical disability",
+      "relation": "increases_risk",
+      "outcome": "coronary heart disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "37926391",
+      "cause": "moderate physical disability",
+      "relation": "increases_risk",
+      "outcome": "coronary heart disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "37926391",
+      "cause": "female physical disability",
+      "relation": "increases_risk",
+      "outcome": "coronary heart disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "26124619",
+      "cause": "premature graying of hair",
+      "relation": "increases_risk",
+      "outcome": "coronary artery disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "24629507",
+      "cause": "morphine use",
+      "relation": "increases_risk",
+      "outcome": "acute coronary syndrome",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "24629507",
+      "cause": "increasing morphine dosage",
+      "relation": "increases_risk",
+      "outcome": "acute coronary syndrome",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "16642227",
+      "cause": "current use of corticosteroids",
+      "relation": "increases_risk",
+      "outcome": "acute myocardial infarction",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "20688498",
+      "cause": "E2 allele",
+      "relation": "protective",
+      "outcome": "coronary heart disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "20688498",
+      "cause": "saturated fat intake",
+      "relation": "increases_risk",
+      "outcome": "coronary heart disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "1640615",
+      "cause": "homocyst(e)ine",
+      "relation": "increases_risk",
+      "outcome": "coronary heart disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "18682504",
+      "cause": "apolipoprotein(a) 14-15 pentanucleotide repeats",
+      "relation": "increases_risk",
+      "outcome": "ischemic heart disease (IHD)",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "18682504",
+      "cause": "apolipoprotein(a) 14-15 pentanucleotide repeats",
+      "relation": "increases_risk",
+      "outcome": "ischemic heart disease (IHD)",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "18682504",
+      "cause": "apolipoprotein(a) 14-15 pentanucleotide repeats",
+      "relation": "increases_risk",
+      "outcome": "ischemic heart disease (IHD)",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "28002548",
+      "cause": "CKD",
+      "relation": "increases_risk",
+      "outcome": "coronary heart disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "8460359",
+      "cause": "daytime (6-22 h) outdoor traffic noise level category 65-70 dB(A)",
+      "relation": "increases_risk",
+      "outcome": "major IHD",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "8460359",
+      "cause": "daytime (6-22 h) outdoor traffic noise level category 65-70 dB(A)",
+      "relation": "increases_risk",
+      "outcome": "any IHD disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "10080459",
+      "cause": "diabetes",
+      "relation": "increases_risk",
+      "outcome": "myocardial infarction",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "10080459",
+      "cause": "impaired glucose tolerance",
+      "relation": "increases_risk",
+      "outcome": "myocardial infarction",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "10080459",
+      "cause": "impaired fasting glucose",
+      "relation": "increases_risk",
+      "outcome": "myocardial infarction",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "10080459",
+      "cause": "FBG in the third quartile",
+      "relation": "increases_risk",
+      "outcome": "myocardial infarction",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "10080459",
+      "cause": "FBG in the fourth quartile",
+      "relation": "increases_risk",
+      "outcome": "myocardial infarction",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "10080459",
+      "cause": "FBG >5.2 mmol/l",
+      "relation": "increases_risk",
+      "outcome": "myocardial infarction",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "10080459",
+      "cause": "fasting glucose of 4.9 mmol/l",
+      "relation": "increases_risk",
+      "outcome": "myocardial infarction",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "10080459",
+      "cause": "postprandial glucose increase",
+      "relation": "increases_risk",
+      "outcome": "myocardial infarction",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "10080459",
+      "cause": "abdominal obesity",
+      "relation": "increases_risk",
+      "outcome": "myocardial infarction",
+      "cause_id": "BODY:waist_circumference",
+      "decision": "kept"
+    },
+    {
+      "pmid": "10080459",
+      "cause": "lipids",
+      "relation": "increases_risk",
+      "outcome": "myocardial infarction",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "10080459",
+      "cause": "hypertension",
+      "relation": "increases_risk",
+      "outcome": "myocardial infarction",
+      "cause_id": "DX:I10",
+      "decision": "kept"
+    },
+    {
+      "pmid": "10080459",
+      "cause": "smoking",
+      "relation": "increases_risk",
+      "outcome": "myocardial infarction",
+      "cause_id": "EXP:tobacco_smoke",
+      "decision": "kept"
+    },
+    {
+      "pmid": "18945692",
+      "cause": "Factor 1, characterized by high intakes of lean chicken, vegetables, fruit, and polyunsaturated oil",
+      "relation": "protective",
+      "outcome": "myocardial infarction",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "18945692",
+      "cause": "PCA and PLS also each yielded a pattern characterized by moderate intake of alcohol and polyunsaturated oil and low intake of high-fat dairy products",
+      "relation": "protective",
+      "outcome": "myocardial infarction",
+      "cause_id": "BEH:alcohol",
+      "decision": "kept"
+    },
+    {
+      "pmid": "18945692",
+      "cause": "The fourth factor derived from PCA characterized by high intakes of coffee and palm oil",
+      "relation": "increases_risk",
+      "outcome": "myocardial infarction",
+      "cause_id": "BEH:healthy_diet",
+      "decision": "kept"
+    },
+    {
+      "pmid": "12230350",
+      "cause": "active smokers",
+      "relation": "increases_risk",
+      "outcome": "recurrent coronary events",
+      "cause_id": null,
+      "decision": "sentence_not_found"
+    },
+    {
+      "pmid": "12230350",
+      "cause": "former smokers",
+      "relation": "increases_risk",
+      "outcome": "recurrent coronary events",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "12230350",
+      "cause": "quitters",
+      "relation": "increases_risk",
+      "outcome": "recurrent coronary events",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "12230350",
+      "cause": "quitters",
+      "relation": "increases_risk",
+      "outcome": "recurrent coronary events",
+      "cause_id": null,
+      "decision": "sentence_not_found"
+    },
+    {
+      "pmid": "12230350",
+      "cause": "quitters",
+      "relation": "increases_risk",
+      "outcome": "recurrent coronary events",
+      "cause_id": null,
+      "decision": "sentence_not_found"
+    },
+    {
+      "pmid": "19861375",
+      "cause": "migraine with aura",
+      "relation": "increases_risk",
+      "outcome": "myocardial infarction and death due to cardiovascular disease",
+      "cause_id": "DX:G43",
+      "decision": "kept"
+    },
+    {
+      "pmid": "19861375",
+      "cause": "age less than 45 years",
+      "relation": "increases_risk",
+      "outcome": "myocardial infarction and death due to cardiovascular disease",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "19861375",
+      "cause": "smoking",
+      "relation": "increases_risk",
+      "outcome": "myocardial infarction and death due to cardiovascular disease",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "19861375",
+      "cause": "oral contraceptive use",
+      "relation": "increases_risk",
+      "outcome": "myocardial infarction and death due to cardiovascular disease",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "19861375",
+      "cause": "being female",
+      "relation": "increases_risk",
+      "outcome": "myocardial infarction and death due to cardiovascular disease",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "17697156",
+      "cause": "ever snuff use",
+      "relation": "increases_risk",
+      "outcome": "fatal myocardial infarction",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "17697156",
+      "cause": "heavy snuff use (>or=50 g day(-1))",
+      "relation": "increases_risk",
+      "outcome": "fatal myocardial infarction",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "17429317",
+      "cause": "CYP2J2 G-50T polymorphism variant -50T allele",
+      "relation": "protective",
+      "outcome": "coronary heart disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "16157837",
+      "cause": "HbA(1c) level",
+      "relation": "increases_risk",
+      "outcome": "CHD",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "16157837",
+      "cause": "HbA(1c) level",
+      "relation": "increases_risk",
+      "outcome": "CHD",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "16157837",
+      "cause": "HbA(1c) level",
+      "relation": "increases_risk",
+      "outcome": "CHD",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "16157837",
+      "cause": "HbA(1c) level",
+      "relation": "increases_risk",
+      "outcome": "CHD",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "21482083",
+      "cause": "saturated fat",
+      "relation": "increases_risk",
+      "outcome": "myocardial infarction",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "21482083",
+      "cause": "polyunsaturated fats",
+      "relation": "protective",
+      "outcome": "myocardial infarction",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "21482083",
+      "cause": "starchy carbohydrates",
+      "relation": "increases_risk",
+      "outcome": "myocardial infarction",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "21482083",
+      "cause": "glycaemic index",
+      "relation": "increases_risk",
+      "outcome": "myocardial infarction",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "38644522",
+      "cause": "hidradenitis suppurativa (HS)",
+      "relation": "increases_risk",
+      "outcome": "myocardial infarction",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "38644522",
+      "cause": "hidradenitis suppurativa (HS)",
+      "relation": "increases_risk",
+      "outcome": "unspecified heart failure",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "32616164",
+      "cause": "pre-term delivery",
+      "relation": "increases_risk",
+      "outcome": "ischemic heart disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "30021805",
+      "cause": "sports",
+      "relation": "protective",
+      "outcome": "incident MI",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "30021805",
+      "cause": "cycling",
+      "relation": "protective",
+      "outcome": "incident MI",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "30021805",
+      "cause": "gardening",
+      "relation": "protective",
+      "outcome": "incident MI",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "33624094",
+      "cause": "polycythaemia",
+      "relation": "increases_risk",
+      "outcome": "major adverse cardiovascular events (MACE)",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "33624094",
+      "cause": "polycythaemia",
+      "relation": "increases_risk",
+      "outcome": "incident myocardial infarction (MI)",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "33624094",
+      "cause": "polycythaemia",
+      "relation": "increases_risk",
+      "outcome": "incident ischaemic stroke",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "33624094",
+      "cause": "haemoglobin level",
+      "relation": "increases_risk",
+      "outcome": "major adverse cardiovascular events (MACE)",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "26446730",
+      "cause": "miR-125b",
+      "relation": "increases_risk",
+      "outcome": "coronary heart disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "26446730",
+      "cause": "age",
+      "relation": "increases_risk",
+      "outcome": "coronary heart disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "8322776",
+      "cause": "male sex or postmenopausal female",
+      "relation": "associated_with",
+      "outcome": "coronary artery disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "8322776",
+      "cause": "hyperlipidemia",
+      "relation": "associated_with",
+      "outcome": "coronary artery disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "8322776",
+      "cause": "hypertension",
+      "relation": "associated_with",
+      "outcome": "coronary artery disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "8322776",
+      "cause": "smoking history",
+      "relation": "associated_with",
+      "outcome": "coronary artery disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "8322776",
+      "cause": "left ventricular hypertrophy",
+      "relation": "associated_with",
+      "outcome": "coronary artery disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "41843497",
+      "cause": "imidazole propionate",
+      "relation": "increases_risk",
+      "outcome": "coronary heart disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "41843497",
+      "cause": "3-hydroxy-2-ethylpropionate",
+      "relation": "increases_risk",
+      "outcome": "coronary heart disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "41843497",
+      "cause": "4-hydroxyphenylacetate",
+      "relation": "increases_risk",
+      "outcome": "coronary heart disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "41843497",
+      "cause": "trans-4-hydroxyproline",
+      "relation": "increases_risk",
+      "outcome": "coronary heart disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "41843497",
+      "cause": "3-hydroxybutyrate",
+      "relation": "increases_risk",
+      "outcome": "coronary heart disease",
+      "cause_id": null,
+      "decision": "off_target"
+    },
+    {
+      "pmid": "10577993",
+      "cause": "-344C allele",
+      "relation": "increases_risk",
+      "outcome": "myocardial infarction",
+      "cause_id": null,
+      "decision": "sentence_not_found"
+    },
+    {
+      "pmid": "10577993",
+      "cause": "smoking",
+      "relation": "increases_risk",
+      "outcome": "myocardial infarction",
+      "cause_id": "EXP:tobacco_smoke",
+      "decision": "kept"
+    },
+    {
+      "pmid": "10577993",
+      "cause": "decreased HDL cholesterol level",
+      "relation": "increases_risk",
+      "outcome": "myocardial infarction",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    }
+  ]
+}

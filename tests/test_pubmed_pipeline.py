@@ -250,6 +250,12 @@ class CheckTests(unittest.TestCase):
                          ("kept", "BEH:oral_health"))
         self.assertEqual(self.mapper.map(ck.expand("prior PTB history", abstract)), "DX:A15")
 
+    def test_disease_named_only_by_its_abbreviation_in_the_sentence(self):
+        abstract = dict(ABSTRACT, abstract="We studied breast cancer risk (BCR). Alcohol intake raised BCR in premenopausal women.")
+        entry = pc.disease("C50")
+        self.assertEqual(ck.decide(rel("alcohol intake", sentence="Alcohol intake raised BCR in premenopausal women",
+                                       outcome="breast cancer"), abstract, entry, self.mapper)[0], "kept")
+
     def test_confidence_rules(self):
         self.assertEqual(ck.confidence(5, {"cohort": 5}), "high")
         self.assertEqual(ck.confidence(6, {"cross_sectional": 6}), "medium")

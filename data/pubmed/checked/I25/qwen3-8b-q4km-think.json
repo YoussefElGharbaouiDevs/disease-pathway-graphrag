@@ -3,16 +3,17 @@
     "disease": "I25",
     "abstracts_read": 294,
     "read_error": 6,
-    "no_abstract": 0,
-    "relations": 340,
+    "no_abstract": 2,
+    "relations": 337,
     "decisions": {
-      "off_target": 150,
-      "unmapped_cause": 92,
-      "sentence_off_target": 35,
+      "off_target": 148,
+      "kept": 63,
+      "sentence_off_target": 34,
+      "unmapped_cause": 62,
       "sentence_not_found": 21,
-      "kept": 42
+      "cause_not_in_sentence": 9
     },
-    "links": 20,
+    "links": 28,
     "model": "qwen3-8b-q4km-think",
     "prompt_versions": [
       "reader-v3"
@@ -103,6 +104,84 @@
       "status": "automatic"
     },
     {
+      "cause_id": "DX:E78",
+      "cause_name": "Disorders of lipoprotein metabolism and other lipidaemias",
+      "relation": "increases_risk",
+      "disease": "I25",
+      "papers": 4,
+      "pmids": [
+        "34522179",
+        "36691918",
+        "37589137",
+        "39027474"
+      ],
+      "designs": {
+        "case_control": 2,
+        "cross_sectional": 1,
+        "cohort": 1
+      },
+      "confidence": "medium",
+      "cause_texts": [
+        "ApoB",
+        "hyperlipidemia",
+        "TG/HDL-C ratio",
+        "elevated Lp(a)"
+      ],
+      "examples": [
+        {
+          "pmid": "36691918",
+          "sentence": "Likewise, ApoB was independently associated with a 2-fold higher odds ratios of CHD."
+        },
+        {
+          "pmid": "34522179",
+          "sentence": "Diabetes was one of the strongest risk factors in CAD patients, with an odds ratio of 1.98 (p= 0.011), followed by hyperlipidemia at 1.85 (p= 0.021)."
+        },
+        {
+          "pmid": "39027474",
+          "sentence": "multivariate logistic regression showed that TG/HDL-C ratio was a risk factor for CHD among NAFLD patients after adjustment for confounding factors with the odds ratio (OR 1.791, 95% CI 1.344-2.386, P<0.001)."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "BIO:cardiac_biomarkers",
+      "cause_name": "Cardiac and vascular biomarkers",
+      "relation": "increases_risk",
+      "disease": "I25",
+      "papers": 3,
+      "pmids": [
+        "12419296",
+        "37940228",
+        "41015192"
+      ],
+      "designs": {
+        "cohort": 2,
+        "case_control": 1
+      },
+      "confidence": "medium",
+      "cause_texts": [
+        "N-terminal prohormone of brain natriuretic peptide",
+        "proprotein convertase subtilisin/kexin type 9",
+        "von Willebrand factor",
+        "soluble cluster of differentiation 14 (sCD14)"
+      ],
+      "examples": [
+        {
+          "pmid": "37940228",
+          "sentence": "361 proteins were significantly associated at false discovery rate <0.05 with risk of IHD (349 positively, 12 inversely) in CKB, including N-terminal prohormone of brain natriuretic peptide and proprotein convertase subtilisin/kexin type 9."
+        },
+        {
+          "pmid": "12419296",
+          "sentence": "Men in the top third of baseline von Willebrand factor values (tertile cutoff >126 IU.dl(-1)) had an odds ratio for coronary heart disease of 1.83 (95% confidence interval 1.43-2.35; 2P <0.0001) compared with those in the bottom third (tertile cutoff <90 IU.dl(-1)), after adjustments for age and town."
+        },
+        {
+          "pmid": "41015192",
+          "sentence": "higher sCD14 concentrations, but not LBP, were significantly associated with higher risk of CHD, with a risk ratio of 3.01 [95% confidence interval (CI): 1.28, 7.11] when comparing extreme quintiles."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
       "cause_id": "BIO:ldl_cholesterol",
       "cause_name": "LDL cholesterol",
       "relation": "increases_risk",
@@ -173,86 +252,58 @@
       "status": "automatic"
     },
     {
-      "cause_id": "BEH:oral_health",
-      "cause_name": "Oral health and dental care",
+      "cause_id": "EXP:occupational_dust_fumes",
+      "cause_name": "Occupational dust and fumes",
       "relation": "increases_risk",
       "disease": "I25",
       "papers": 2,
       "pmids": [
-        "10197286",
-        "15455730"
+        "29578439",
+        "9698119"
       ],
       "designs": {
-        "meta_analysis": 1,
+        "review": 1,
         "cohort": 1
       },
       "confidence": "medium",
       "cause_texts": [
-        "periodontitis",
-        "periodontal disease"
+        "manual workers",
+        "occupational hazards",
+        "OH exposure"
       ],
       "examples": [
         {
-          "pmid": "15455730",
-          "sentence": "Subjects with periodontitis had an overall adjusted risk of CHD that was 1.15 times (95% confidence interval [CI]: 1.06 to 1.25; P = 0.001) the risk for healthy subjects."
+          "pmid": "9698119",
+          "sentence": "There was a lower risk of IHD among manual workers versus non-manual workers until approximately 1970; thereafter the relationship became inverted."
         },
         {
-          "pmid": "10197286",
-          "sentence": "we found a statistically significant association between periodontal disease and risk of fatal CHD."
+          "pmid": "29578439",
+          "sentence": "OH were demonstrated to contribute to the risk of CAD, and to be directly involved in atherosclerotic coronary artery (CA) injury, its role being equal to that of the classical risk factors, such as arterial hypertension (AH), dyslipidemia, and diabetes mellitus (DM)."
         }
       ],
       "status": "automatic"
     },
     {
-      "cause_id": "DEM:sex",
-      "cause_name": "Sex",
-      "relation": "increases_risk",
-      "disease": "I25",
-      "papers": 2,
-      "pmids": [
-        "20078615",
-        "27076223"
-      ],
-      "designs": {
-        "case_control": 1,
-        "cohort": 1
-      },
-      "confidence": "medium",
-      "cause_texts": [
-        "male gender"
-      ],
-      "examples": [
-        {
-          "pmid": "20078615",
-          "sentence": "Risk factors for CAD were male gender, diabetes, dyslipidaemia and developing a cardiovascular condition disease during follow-up."
-        },
-        {
-          "pmid": "27076223",
-          "sentence": "Males were at 2.07-fold greater risk of having a >80° bifurcation angle and developing CAD than females (P = 0.003)"
-        }
-      ],
-      "status": "automatic"
-    },
-    {
-      "cause_id": "GEN:candidate_gene_variant",
-      "cause_name": "Candidate-gene variants",
+      "cause_id": "BIO:cardiac_biomarkers",
+      "cause_name": "Cardiac and vascular biomarkers",
       "relation": "proposed_mechanism",
       "disease": "I25",
       "papers": 1,
       "pmids": [
-        "12387655"
+        "37940228"
       ],
       "designs": {
-        "meta_analysis": 1
+        "cohort": 1
       },
       "confidence": "low",
       "cause_texts": [
-        "MTHFR 677C-->T polymorphism"
+        "FURIN",
+        "matrix metalloproteinase-3"
       ],
       "examples": [
         {
-          "pmid": "12387655",
-          "sentence": "These results support the hypothesis that impaired folate metabolism, resulting in high homocysteine levels, is causally related to increased risk of CHD."
+          "pmid": "37940228",
+          "sentence": "Further downstream analyses showed that FURIN, which is highly expressed in endothelial cells, is a potential novel target and matrix metalloproteinase-3 a potential repurposing target for IHD."
         }
       ],
       "status": "automatic"
@@ -277,6 +328,30 @@
         {
           "pmid": "28002548",
           "sentence": "Adjusting for demographics, cohort, hypertension, diabetes, hyperlipidemia, and tobacco use, risk differences comparing participants with vs without CKD (per 1000 person-years) were 2.3 (95% CI, 1.2-3.3) for HF, 2.3 (95% CI, 1.2-3.4) for CHD, and 0.8 (95% CI, 0.09-1.5) for stroke."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "DX:K50",
+      "cause_name": "Crohn's disease [regional enteritis]",
+      "relation": "increases_risk",
+      "disease": "I25",
+      "papers": 1,
+      "pmids": [
+        "21386828"
+      ],
+      "designs": {
+        "cohort": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "Inflammatory bowel disease (IBD)"
+      ],
+      "examples": [
+        {
+          "pmid": "21386828",
+          "sentence": "The unadjusted hazard ratio (HR) for developing CAD in the IBD group was 2.85 (95% confidence interval (CI) 1.82-4.46)."
         }
       ],
       "status": "automatic"
@@ -354,30 +429,6 @@
       "status": "automatic"
     },
     {
-      "cause_id": "COND:gestational_diabetes",
-      "cause_name": "Gestational diabetes",
-      "relation": "increases_risk",
-      "disease": "I25",
-      "papers": 1,
-      "pmids": [
-        "29337985"
-      ],
-      "designs": {
-        "cohort": 1
-      },
-      "confidence": "low",
-      "cause_texts": [
-        "previous gestational diabetes mellitus"
-      ],
-      "examples": [
-        {
-          "pmid": "29337985",
-          "sentence": "For ischemic heart disease (IHD), the IRR was 2.78 (95% CI 1.37-5.66), and for cerebrovascular disease 0.95 (95% CI 0.51-1.77; p-value = 0.87), after adjusting for the above covariates and lipid-lowering medication and hypertension at baseline."
-        }
-      ],
-      "status": "automatic"
-    },
-    {
       "cause_id": "BODY:high_bmi",
       "cause_name": "Higher BMI / obesity",
       "relation": "increases_risk",
@@ -441,8 +492,7 @@
       },
       "confidence": "low",
       "cause_texts": [
-        "hypertriglyceridemic waist phenotype",
-        "visceral adiposity index (VAI)"
+        "hypertriglyceridemic waist phenotype"
       ],
       "examples": [
         {
@@ -501,6 +551,54 @@
       "status": "automatic"
     },
     {
+      "cause_id": "BODY:baldness",
+      "cause_name": "Male-pattern baldness",
+      "relation": "increases_risk",
+      "disease": "I25",
+      "papers": 1,
+      "pmids": [
+        "2243260"
+      ],
+      "designs": {
+        "case_control": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "baldness"
+      ],
+      "examples": [
+        {
+          "pmid": "2243260",
+          "sentence": "Three of these articles described case-control studies that showed a positive relationship between baldness and CAD when controlling for CAD risk factors."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "MECH:metabolic_syndrome",
+      "cause_name": "Metabolic syndrome",
+      "relation": "increases_risk",
+      "disease": "I25",
+      "papers": 1,
+      "pmids": [
+        "27339795"
+      ],
+      "designs": {
+        "case_control": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "metabolic syndrome (MetS)"
+      ],
+      "examples": [
+        {
+          "pmid": "27339795",
+          "sentence": "In this population, smoking, hypertension, and metabolic syndrome (MetS) were significantly more common among patients with CHD."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
       "cause_id": "DEM:age",
       "cause_name": "Older age",
       "relation": "increases_risk",
@@ -520,6 +618,30 @@
         {
           "pmid": "26446730",
           "sentence": "the proportion of CHD attributable to the interaction of miR-125b and age was as high as 80%."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "BEH:oral_health",
+      "cause_name": "Oral health and dental care",
+      "relation": "increases_risk",
+      "disease": "I25",
+      "papers": 1,
+      "pmids": [
+        "10197286"
+      ],
+      "designs": {
+        "cohort": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "periodontal disease"
+      ],
+      "examples": [
+        {
+          "pmid": "10197286",
+          "sentence": "we found a statistically significant association between periodontal disease and risk of fatal CHD."
         }
       ],
       "status": "automatic"
@@ -549,6 +671,79 @@
       "status": "automatic"
     },
     {
+      "cause_id": "BIO:dysglycaemia",
+      "cause_name": "Raised blood glucose",
+      "relation": "increases_risk",
+      "disease": "I25",
+      "papers": 1,
+      "pmids": [
+        "16157837"
+      ],
+      "designs": {
+        "cohort": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "HbA(1c) level"
+      ],
+      "examples": [
+        {
+          "pmid": "16157837",
+          "sentence": "In adults with diabetes, the relative risk (RR) of CHD was 2.37 (95% confidence interval [CI], 1.50-3.72) for the highest quintile of HbA(1c) level compared with the lowest after adjustment for CHD risk factors."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "DX:H25",
+      "cause_name": "Senile cataract",
+      "relation": "increases_risk",
+      "disease": "I25",
+      "papers": 1,
+      "pmids": [
+        "27428198"
+      ],
+      "designs": {
+        "cohort": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "cataracts",
+        "cataract surgery"
+      ],
+      "examples": [
+        {
+          "pmid": "27428198",
+          "sentence": "Our finding suggested that patients with cataracts are at an increased risk of subsequent IHD development."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "DEM:sex",
+      "cause_name": "Sex",
+      "relation": "increases_risk",
+      "disease": "I25",
+      "papers": 1,
+      "pmids": [
+        "20078615"
+      ],
+      "designs": {
+        "case_control": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "male gender"
+      ],
+      "examples": [
+        {
+          "pmid": "20078615",
+          "sentence": "Risk factors for CAD were male gender, diabetes, dyslipidaemia and developing a cardiovascular condition disease during follow-up."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
       "cause_id": "EXP:tobacco_smoke",
       "cause_name": "Tobacco smoke",
       "relation": "increases_risk",
@@ -571,27 +766,39 @@
         }
       ],
       "status": "automatic"
+    },
+    {
+      "cause_id": "EXP:traffic_noise",
+      "cause_name": "Traffic noise",
+      "relation": "increases_risk",
+      "disease": "I25",
+      "papers": 1,
+      "pmids": [
+        "8460359"
+      ],
+      "designs": {
+        "cohort": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "daytime (6-22 h) outdoor traffic noise level category 65-70 dB(A)"
+      ],
+      "examples": [
+        {
+          "pmid": "8460359",
+          "sentence": "Based on risk factors, a relative risk greater than 1 was calculated for the incidence of major IHD (RR = 1.1) in both samples for the subjects in this highest noise category, those in the quietest (51-56 dB(A)) serving as a reference using multiple models."
+        }
+      ],
+      "status": "automatic"
     }
   ],
   "unmapped": [
-    [
-      "hba(1c) level",
-      4
-    ],
-    [
-      "tg/hdl-c ratio",
-      3
-    ],
-    [
-      "apolipoprotein(a) 14-15 pentanucleotide repeats",
-      3
-    ],
     [
       "hiv infection",
       2
     ],
     [
-      "manual workers",
+      "proliferative diabetic retinopathy (pdr)",
       2
     ],
     [
@@ -599,59 +806,11 @@
       2
     ],
     [
-      "occupational hazards",
-      2
-    ],
-    [
-      "daytime (6-22 h) outdoor traffic noise level category 65-70 db(a)",
-      2
-    ],
-    [
-      "n-terminal prohormone of brain natriuretic peptide",
-      1
-    ],
-    [
-      "proprotein convertase subtilisin/kexin type 9",
-      1
-    ],
-    [
-      "furin",
-      1
-    ],
-    [
-      "matrix metalloproteinase-3",
-      1
-    ],
-    [
-      "von willebrand factor",
-      1
-    ],
-    [
-      "soluble cluster of differentiation 14 (scd14)",
-      1
-    ],
-    [
-      "cataracts",
-      1
-    ],
-    [
-      "cataract surgery",
-      1
-    ],
-    [
       "npdr",
       1
     ],
     [
-      "baldness",
-      1
-    ],
-    [
       "triglyceride-carrying apolipoproteins (apoc1, apoc3, and apoe)",
-      1
-    ],
-    [
-      "apob",
       1
     ],
     [
@@ -695,10 +854,6 @@
       1
     ],
     [
-      "left-sided rt",
-      1
-    ],
-    [
       "elevated serum uric acid (sua)",
       1
     ],
@@ -708,10 +863,6 @@
     ],
     [
       "t-pa antigen",
-      1
-    ],
-    [
-      "oh exposure",
       1
     ],
     [
@@ -739,23 +890,11 @@
       1
     ],
     [
-      "metabolic syndrome (mets)",
-      1
-    ],
-    [
-      "hyperlipidemia",
-      1
-    ],
-    [
       "sialoadenectomy",
       1
     ],
     [
       "anxiety symptoms",
-      1
-    ],
-    [
-      "inflammatory bowel disease (ibd)",
       1
     ],
     [
@@ -768,10 +907,6 @@
     ],
     [
       "end-stage kidney disease",
-      1
-    ],
-    [
-      "elevated lp(a)",
       1
     ],
     [
@@ -917,32 +1052,32 @@
       "cause": "N-terminal prohormone of brain natriuretic peptide",
       "relation": "increases_risk",
       "outcome": "ischemic heart disease",
-      "cause_id": null,
-      "decision": "unmapped_cause"
+      "cause_id": "BIO:cardiac_biomarkers",
+      "decision": "kept"
     },
     {
       "pmid": "37940228",
       "cause": "proprotein convertase subtilisin/kexin type 9",
       "relation": "increases_risk",
       "outcome": "ischemic heart disease",
-      "cause_id": null,
-      "decision": "unmapped_cause"
+      "cause_id": "BIO:cardiac_biomarkers",
+      "decision": "kept"
     },
     {
       "pmid": "37940228",
       "cause": "FURIN",
       "relation": "proposed_mechanism",
       "outcome": "ischemic heart disease",
-      "cause_id": null,
-      "decision": "unmapped_cause"
+      "cause_id": "BIO:cardiac_biomarkers",
+      "decision": "kept"
     },
     {
       "pmid": "37940228",
       "cause": "matrix metalloproteinase-3",
       "relation": "proposed_mechanism",
       "outcome": "ischemic heart disease",
-      "cause_id": null,
-      "decision": "unmapped_cause"
+      "cause_id": "BIO:cardiac_biomarkers",
+      "decision": "kept"
     },
     {
       "pmid": "29030657",
@@ -1117,8 +1252,8 @@
       "cause": "von Willebrand factor",
       "relation": "increases_risk",
       "outcome": "coronary heart disease",
-      "cause_id": null,
-      "decision": "unmapped_cause"
+      "cause_id": "BIO:cardiac_biomarkers",
+      "decision": "kept"
     },
     {
       "pmid": "12419296",
@@ -1133,8 +1268,8 @@
       "cause": "soluble cluster of differentiation 14 (sCD14)",
       "relation": "increases_risk",
       "outcome": "CHD",
-      "cause_id": null,
-      "decision": "unmapped_cause"
+      "cause_id": "BIO:cardiac_biomarkers",
+      "decision": "kept"
     },
     {
       "pmid": "33660304",
@@ -1197,16 +1332,16 @@
       "cause": "cataracts",
       "relation": "increases_risk",
       "outcome": "ischemic heart disease",
-      "cause_id": null,
-      "decision": "unmapped_cause"
+      "cause_id": "DX:H25",
+      "decision": "kept"
     },
     {
       "pmid": "27428198",
       "cause": "cataract surgery",
       "relation": "increases_risk",
       "outcome": "ischemic heart disease",
-      "cause_id": null,
-      "decision": "unmapped_cause"
+      "cause_id": "DX:H25",
+      "decision": "kept"
     },
     {
       "pmid": "18990318",
@@ -1269,8 +1404,8 @@
       "cause": "periodontitis",
       "relation": "increases_risk",
       "outcome": "coronary heart disease",
-      "cause_id": "BEH:oral_health",
-      "decision": "kept"
+      "cause_id": null,
+      "decision": "sentence_off_target"
     },
     {
       "pmid": "12387655",
@@ -1286,7 +1421,7 @@
       "relation": "proposed_mechanism",
       "outcome": "CHD",
       "cause_id": "GEN:candidate_gene_variant",
-      "decision": "kept"
+      "decision": "cause_not_in_sentence"
     },
     {
       "pmid": "40153750",
@@ -1333,8 +1468,8 @@
       "cause": "baldness",
       "relation": "increases_risk",
       "outcome": "coronary artery disease (CAD)",
-      "cause_id": null,
-      "decision": "unmapped_cause"
+      "cause_id": "BODY:baldness",
+      "decision": "kept"
     },
     {
       "pmid": "40971687",
@@ -1365,8 +1500,8 @@
       "cause": "ApoB",
       "relation": "increases_risk",
       "outcome": "CHD",
-      "cause_id": null,
-      "decision": "unmapped_cause"
+      "cause_id": "DX:E78",
+      "decision": "kept"
     },
     {
       "pmid": "36691918",
@@ -1646,7 +1781,7 @@
       "relation": "increases_risk",
       "outcome": "asymptomatic obstructive coronary artery disease (AO-CAD)",
       "cause_id": null,
-      "decision": "sentence_off_target"
+      "decision": "unmapped_cause"
     },
     {
       "pmid": "31145036",
@@ -1654,7 +1789,7 @@
       "relation": "increases_risk",
       "outcome": "asymptomatic obstructive coronary artery disease (AO-CAD)",
       "cause_id": null,
-      "decision": "sentence_off_target"
+      "decision": "unmapped_cause"
     },
     {
       "pmid": "35067822",
@@ -1749,16 +1884,16 @@
       "cause": "manual workers",
       "relation": "increases_risk",
       "outcome": "ischaemic heart disease",
-      "cause_id": null,
-      "decision": "unmapped_cause"
+      "cause_id": "EXP:occupational_dust_fumes",
+      "decision": "kept"
     },
     {
       "pmid": "9698119",
       "cause": "manual workers",
       "relation": "increases_risk",
       "outcome": "ischaemic heart disease",
-      "cause_id": null,
-      "decision": "unmapped_cause"
+      "cause_id": "EXP:occupational_dust_fumes",
+      "decision": "kept"
     },
     {
       "pmid": "7946780",
@@ -1833,14 +1968,6 @@
       "decision": "sentence_off_target"
     },
     {
-      "pmid": "42684702",
-      "cause": "left-sided RT",
-      "relation": "increases_risk",
-      "outcome": "ischemic heart disease",
-      "cause_id": null,
-      "decision": "unmapped_cause"
-    },
-    {
       "pmid": "37000112",
       "cause": "elevated serum uric acid (SUA)",
       "relation": "associated_with",
@@ -1909,8 +2036,8 @@
       "cause": "occupational hazards",
       "relation": "increases_risk",
       "outcome": "coronary artery disease",
-      "cause_id": null,
-      "decision": "unmapped_cause"
+      "cause_id": "EXP:occupational_dust_fumes",
+      "decision": "kept"
     },
     {
       "pmid": "29578439",
@@ -1933,16 +2060,16 @@
       "cause": "OH exposure",
       "relation": "increases_risk",
       "outcome": "coronary artery disease",
-      "cause_id": null,
-      "decision": "unmapped_cause"
+      "cause_id": "EXP:occupational_dust_fumes",
+      "decision": "kept"
     },
     {
       "pmid": "29578439",
       "cause": "occupational hazards",
       "relation": "increases_risk",
       "outcome": "coronary artery disease",
-      "cause_id": null,
-      "decision": "unmapped_cause"
+      "cause_id": "EXP:occupational_dust_fumes",
+      "decision": "kept"
     },
     {
       "pmid": "30608542",
@@ -2045,8 +2172,8 @@
       "cause": "metabolic syndrome (MetS)",
       "relation": "increases_risk",
       "outcome": "coronary heart disease",
-      "cause_id": null,
-      "decision": "unmapped_cause"
+      "cause_id": "MECH:metabolic_syndrome",
+      "decision": "kept"
     },
     {
       "pmid": "34522179",
@@ -2061,8 +2188,8 @@
       "cause": "hyperlipidemia",
       "relation": "increases_risk",
       "outcome": "coronary artery disease",
-      "cause_id": null,
-      "decision": "unmapped_cause"
+      "cause_id": "DX:E78",
+      "decision": "kept"
     },
     {
       "pmid": "34522179",
@@ -2174,7 +2301,7 @@
       "relation": "increases_risk",
       "outcome": "ischemic heart disease",
       "cause_id": "COND:gestational_diabetes",
-      "decision": "kept"
+      "decision": "cause_not_in_sentence"
     },
     {
       "pmid": "37164601",
@@ -2269,8 +2396,8 @@
       "cause": "Inflammatory bowel disease (IBD)",
       "relation": "increases_risk",
       "outcome": "coronary artery disease (CAD)",
-      "cause_id": null,
-      "decision": "unmapped_cause"
+      "cause_id": "DX:K50",
+      "decision": "kept"
     },
     {
       "pmid": "21386828",
@@ -2325,24 +2452,24 @@
       "cause": "TG/HDL-C ratio",
       "relation": "increases_risk",
       "outcome": "CHD",
-      "cause_id": null,
-      "decision": "unmapped_cause"
+      "cause_id": "DX:E78",
+      "decision": "kept"
     },
     {
       "pmid": "39027474",
       "cause": "TG/HDL-C ratio",
       "relation": "increases_risk",
       "outcome": "CHD",
-      "cause_id": null,
-      "decision": "unmapped_cause"
+      "cause_id": "DX:E78",
+      "decision": "cause_not_in_sentence"
     },
     {
       "pmid": "39027474",
       "cause": "TG/HDL-C ratio",
       "relation": "increases_risk",
       "outcome": "CHD",
-      "cause_id": null,
-      "decision": "unmapped_cause"
+      "cause_id": "DX:E78",
+      "decision": "cause_not_in_sentence"
     },
     {
       "pmid": "37589137",
@@ -2373,8 +2500,8 @@
       "cause": "elevated Lp(a)",
       "relation": "increases_risk",
       "outcome": "coronary artery disease (CAD)",
-      "cause_id": null,
-      "decision": "unmapped_cause"
+      "cause_id": "DX:E78",
+      "decision": "kept"
     },
     {
       "pmid": "37589137",
@@ -2550,7 +2677,7 @@
       "relation": "increases_risk",
       "outcome": "coronary artery disease",
       "cause_id": "DEM:sex",
-      "decision": "kept"
+      "decision": "cause_not_in_sentence"
     },
     {
       "pmid": "27076223",
@@ -2974,7 +3101,7 @@
       "relation": "increases_risk",
       "outcome": "coronary heart disease (CHD)",
       "cause_id": "BODY:waist_circumference",
-      "decision": "kept"
+      "decision": "cause_not_in_sentence"
     },
     {
       "pmid": "24769354",
@@ -3007,22 +3134,6 @@
       "outcome": "coronary heart disease",
       "cause_id": null,
       "decision": "unmapped_cause"
-    },
-    {
-      "pmid": "42017327",
-      "cause": "diabetes",
-      "relation": "increases_risk",
-      "outcome": "Myocardial Infarction",
-      "cause_id": null,
-      "decision": "off_target"
-    },
-    {
-      "pmid": "42017327",
-      "cause": "Multiracial Asian American and Pacific Islander",
-      "relation": "increases_risk",
-      "outcome": "Myocardial Infarction",
-      "cause_id": null,
-      "decision": "off_target"
     },
     {
       "pmid": "26124619",
@@ -3085,24 +3196,24 @@
       "cause": "apolipoprotein(a) 14-15 pentanucleotide repeats",
       "relation": "increases_risk",
       "outcome": "ischemic heart disease (IHD)",
-      "cause_id": null,
-      "decision": "unmapped_cause"
+      "cause_id": "DX:E78",
+      "decision": "cause_not_in_sentence"
     },
     {
       "pmid": "18682504",
       "cause": "apolipoprotein(a) 14-15 pentanucleotide repeats",
       "relation": "increases_risk",
       "outcome": "ischemic heart disease (IHD)",
-      "cause_id": null,
-      "decision": "unmapped_cause"
+      "cause_id": "DX:E78",
+      "decision": "cause_not_in_sentence"
     },
     {
       "pmid": "18682504",
       "cause": "apolipoprotein(a) 14-15 pentanucleotide repeats",
       "relation": "increases_risk",
       "outcome": "ischemic heart disease (IHD)",
-      "cause_id": null,
-      "decision": "unmapped_cause"
+      "cause_id": "DX:E78",
+      "decision": "cause_not_in_sentence"
     },
     {
       "pmid": "28002548",
@@ -3117,16 +3228,16 @@
       "cause": "daytime (6-22 h) outdoor traffic noise level category 65-70 dB(A)",
       "relation": "increases_risk",
       "outcome": "major IHD",
-      "cause_id": null,
-      "decision": "unmapped_cause"
+      "cause_id": "EXP:traffic_noise",
+      "decision": "kept"
     },
     {
       "pmid": "8460359",
       "cause": "daytime (6-22 h) outdoor traffic noise level category 65-70 dB(A)",
       "relation": "increases_risk",
       "outcome": "any IHD disease",
-      "cause_id": null,
-      "decision": "unmapped_cause"
+      "cause_id": "EXP:traffic_noise",
+      "decision": "kept"
     },
     {
       "pmid": "10080459",
@@ -3357,32 +3468,32 @@
       "cause": "HbA(1c) level",
       "relation": "increases_risk",
       "outcome": "CHD",
-      "cause_id": null,
-      "decision": "unmapped_cause"
+      "cause_id": "BIO:dysglycaemia",
+      "decision": "kept"
     },
     {
       "pmid": "16157837",
       "cause": "HbA(1c) level",
       "relation": "increases_risk",
       "outcome": "CHD",
-      "cause_id": null,
-      "decision": "unmapped_cause"
+      "cause_id": "BIO:dysglycaemia",
+      "decision": "kept"
     },
     {
       "pmid": "16157837",
       "cause": "HbA(1c) level",
       "relation": "increases_risk",
       "outcome": "CHD",
-      "cause_id": null,
-      "decision": "unmapped_cause"
+      "cause_id": "BIO:dysglycaemia",
+      "decision": "kept"
     },
     {
       "pmid": "16157837",
       "cause": "HbA(1c) level",
       "relation": "increases_risk",
       "outcome": "CHD",
-      "cause_id": null,
-      "decision": "unmapped_cause"
+      "cause_id": "BIO:dysglycaemia",
+      "decision": "kept"
     },
     {
       "pmid": "21482083",

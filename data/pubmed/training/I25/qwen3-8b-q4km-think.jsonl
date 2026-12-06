@@ -1,5 +1,5 @@
 {"pmid": "22607825", "code": "I25", "relations": []}
-{"pmid": "37940228", "code": "I25", "relations": []}
+{"pmid": "37940228", "code": "I25", "relations": [{"cause": "N-terminal prohormone of brain natriuretic peptide", "relation": "increases_risk", "outcome": "ischemic heart disease", "sentence": "361 proteins were significantly associated at false discovery rate <0.05 with risk of IHD (349 positively, 12 inversely) in CKB, including N-terminal prohormone of brain natriuretic peptide and proprotein convertase subtilisin/kexin type 9.", "study_design": "cohort"}, {"cause": "proprotein convertase subtilisin/kexin type 9", "relation": "increases_risk", "outcome": "ischemic heart disease", "sentence": "361 proteins were significantly associated at false discovery rate <0.05 with risk of IHD (349 positively, 12 inversely) in CKB, including N-terminal prohormone of brain natriuretic peptide and proprotein convertase subtilisin/kexin type 9.", "study_design": "cohort"}, {"cause": "FURIN", "relation": "proposed_mechanism", "outcome": "ischemic heart disease", "sentence": "Further downstream analyses showed that FURIN, which is highly expressed in endothelial cells, is a potential novel target and matrix metalloproteinase-3 a potential repurposing target for IHD.", "study_design": "cohort"}, {"cause": "matrix metalloproteinase-3", "relation": "proposed_mechanism", "outcome": "ischemic heart disease", "sentence": "Further downstream analyses showed that FURIN, which is highly expressed in endothelial cells, is a potential novel target and matrix metalloproteinase-3 a potential repurposing target for IHD.", "study_design": "cohort"}]}
 {"pmid": "39198424", "code": "I25", "relations": []}
 {"pmid": "29030657", "code": "I25", "relations": []}
 {"pmid": "27692917", "code": "I25", "relations": []}
@@ -27,17 +27,17 @@
 {"pmid": "41571323", "code": "I25", "relations": []}
 {"pmid": "21289250", "code": "I25", "relations": []}
 {"pmid": "30500938", "code": "I25", "relations": []}
-{"pmid": "12419296", "code": "I25", "relations": []}
+{"pmid": "12419296", "code": "I25", "relations": [{"cause": "von Willebrand factor", "relation": "increases_risk", "outcome": "coronary heart disease", "sentence": "Men in the top third of baseline von Willebrand factor values (tertile cutoff >126 IU.dl(-1)) had an odds ratio for coronary heart disease of 1.83 (95% confidence interval 1.43-2.35; 2P <0.0001) compared with those in the bottom third (tertile cutoff <90 IU.dl(-1)), after adjustments for age and town.", "study_design": "cohort"}]}
 {"pmid": "35077596", "code": "I25", "relations": []}
 {"pmid": "37116654", "code": "I25", "relations": []}
 {"pmid": "40664496", "code": "I25", "relations": []}
-{"pmid": "41015192", "code": "I25", "relations": []}
+{"pmid": "41015192", "code": "I25", "relations": [{"cause": "soluble cluster of differentiation 14 (sCD14)", "relation": "increases_risk", "outcome": "CHD", "sentence": "higher sCD14 concentrations, but not LBP, were significantly associated with higher risk of CHD, with a risk ratio of 3.01 [95% confidence interval (CI): 1.28, 7.11] when comparing extreme quintiles.", "study_design": "case_control"}]}
 {"pmid": "33660304", "code": "I25", "relations": []}
 {"pmid": "31248546", "code": "I25", "relations": []}
 {"pmid": "38607693", "code": "I25", "relations": []}
 {"pmid": "34215895", "code": "I25", "relations": []}
 {"pmid": "26822952", "code": "I25", "relations": []}
-{"pmid": "27428198", "code": "I25", "relations": []}
+{"pmid": "27428198", "code": "I25", "relations": [{"cause": "cataracts", "relation": "increases_risk", "outcome": "ischemic heart disease", "sentence": "Our finding suggested that patients with cataracts are at an increased risk of subsequent IHD development.", "study_design": "cohort"}, {"cause": "cataract surgery", "relation": "increases_risk", "outcome": "ischemic heart disease", "sentence": "the cataract patients undergoing cataract surgery were associated with a higher risk of IHD compared with those cataract patients without surgery", "study_design": "cohort"}]}
 {"pmid": "18990318", "code": "I25", "relations": []}
 {"pmid": "29947279", "code": "I25", "relations": []}
 {"pmid": "24102370", "code": "I25", "relations": []}
@@ -48,12 +48,12 @@
 {"pmid": "25912789", "code": "I25", "relations": []}
 {"pmid": "37231847", "code": "I25", "relations": []}
 {"pmid": "39089479", "code": "I25", "relations": []}
-{"pmid": "15455730", "code": "I25", "relations": [{"cause": "periodontitis", "relation": "increases_risk", "outcome": "coronary heart disease", "sentence": "Subjects with periodontitis had an overall adjusted risk of CHD that was 1.15 times (95% confidence interval [CI]: 1.06 to 1.25; P = 0.001) the risk for healthy subjects.", "study_design": "meta_analysis"}]}
+{"pmid": "15455730", "code": "I25", "relations": []}
 {"pmid": "39597047", "code": "I25", "relations": []}
 {"pmid": "32970884", "code": "I25", "relations": []}
 {"pmid": "16952926", "code": "I25", "relations": []}
 {"pmid": "37766557", "code": "I25", "relations": []}
-{"pmid": "12387655", "code": "I25", "relations": [{"cause": "MTHFR 677 TT genotype", "relation": "increases_risk", "outcome": "CHD", "sentence": "Individuals with the MTHFR 677 TT genotype had a 16% (OR, 1.16; 95% confidence interval [CI], 1.05-1.28) higher odds of CHD compared with individuals with the CC genotype.", "study_design": "meta_analysis"}, {"cause": "MTHFR 677C-->T polymorphism", "relation": "proposed_mechanism", "outcome": "CHD", "sentence": "These results support the hypothesis that impaired folate metabolism, resulting in high homocysteine levels, is causally related to increased risk of CHD.", "study_design": "meta_analysis"}]}
+{"pmid": "12387655", "code": "I25", "relations": [{"cause": "MTHFR 677 TT genotype", "relation": "increases_risk", "outcome": "CHD", "sentence": "Individuals with the MTHFR 677 TT genotype had a 16% (OR, 1.16; 95% confidence interval [CI], 1.05-1.28) higher odds of CHD compared with individuals with the CC genotype.", "study_design": "meta_analysis"}]}
 {"pmid": "32485439", "code": "I25", "relations": []}
 {"pmid": "35024851", "code": "I25", "relations": []}
 {"pmid": "26655639", "code": "I25", "relations": []}
@@ -63,11 +63,11 @@
 {"pmid": "35871185", "code": "I25", "relations": []}
 {"pmid": "35927634", "code": "I25", "relations": []}
 {"pmid": "26701943", "code": "I25", "relations": []}
-{"pmid": "2243260", "code": "I25", "relations": []}
+{"pmid": "2243260", "code": "I25", "relations": [{"cause": "baldness", "relation": "increases_risk", "outcome": "coronary artery disease (CAD)", "sentence": "Three of these articles described case-control studies that showed a positive relationship between baldness and CAD when controlling for CAD risk factors.", "study_design": "case_control"}]}
 {"pmid": "30697776", "code": "I25", "relations": []}
 {"pmid": "12070000", "code": "I25", "relations": []}
 {"pmid": "40971687", "code": "I25", "relations": []}
-{"pmid": "36691918", "code": "I25", "relations": []}
+{"pmid": "36691918", "code": "I25", "relations": [{"cause": "ApoB", "relation": "increases_risk", "outcome": "CHD", "sentence": "Likewise, ApoB was independently associated with a 2-fold higher odds ratios of CHD.", "study_design": "case_control"}]}
 {"pmid": "36579650", "code": "I25", "relations": []}
 {"pmid": "27495181", "code": "I25", "relations": []}
 {"pmid": "36543162", "code": "I25", "relations": []}
@@ -101,13 +101,12 @@
 {"pmid": "38232222", "code": "I25", "relations": []}
 {"pmid": "28701282", "code": "I25", "relations": []}
 {"pmid": "18575631", "code": "I25", "relations": []}
-{"pmid": "9698119", "code": "I25", "relations": [{"cause": "educational level", "relation": "protective", "outcome": "ischaemic heart disease", "sentence": "Risk of IHD was inversely related to educational level in the period 1982-1993.", "study_design": "review"}]}
+{"pmid": "9698119", "code": "I25", "relations": [{"cause": "educational level", "relation": "protective", "outcome": "ischaemic heart disease", "sentence": "Risk of IHD was inversely related to educational level in the period 1982-1993.", "study_design": "review"}, {"cause": "manual workers", "relation": "increases_risk", "outcome": "ischaemic heart disease", "sentence": "There was a lower risk of IHD among manual workers versus non-manual workers until approximately 1970; thereafter the relationship became inverted.", "study_design": "review"}, {"cause": "manual workers", "relation": "increases_risk", "outcome": "ischaemic heart disease", "sentence": "The odds ratio for IHD in manual workers rose progressively over the period 1960-1993, something that could not be explained by study design, study size, study country or control for confounding factors.", "study_design": "review"}]}
 {"pmid": "7946780", "code": "I25", "relations": []}
 {"pmid": "18362232", "code": "I25", "relations": [{"cause": "rs1333049", "relation": "increases_risk", "outcome": "coronary artery disease", "sentence": "The risk allele (C) of the lead SNP, rs1333049, was uniformly associated with CAD in each study (P<0.05).", "study_design": "meta_analysis"}, {"cause": "rs1333049", "relation": "increases_risk", "outcome": "coronary artery disease", "sentence": "The meta-analysis of the rs1333049 SNP in 12,004 cases and 28,949 controls increased the overall level of evidence for association with CAD to P=6.04x10(-10) (odds ratio, 1.24; 95% confidence interval, 1.20 to 1.29).", "study_design": "meta_analysis"}]}
 {"pmid": "39781527", "code": "I25", "relations": []}
 {"pmid": "14676252", "code": "I25", "relations": [{"cause": "G20210A prothrombin gene variant", "relation": "increases_risk", "outcome": "unspecified ischaemic heart disease", "sentence": "the odds ratio (OR) for unspecified ischaemic heart disease associated with the 20210A allele was 1.21 (95% confidence interval (CI) 0.99 to 1.59, n = 12 034).", "study_design": "meta_analysis"}]}
 {"pmid": "14757691", "code": "I25", "relations": []}
-{"pmid": "42684702", "code": "I25", "relations": []}
 {"pmid": "11028465", "code": "I25", "relations": []}
 {"pmid": "26857161", "code": "I25", "relations": []}
 {"pmid": "37000112", "code": "I25", "relations": []}
@@ -116,13 +115,13 @@
 {"pmid": "36142157", "code": "I25", "relations": []}
 {"pmid": "29041963", "code": "I25", "relations": []}
 {"pmid": "14972427", "code": "I25", "relations": []}
-{"pmid": "29578439", "code": "I25", "relations": []}
+{"pmid": "29578439", "code": "I25", "relations": [{"cause": "occupational hazards", "relation": "increases_risk", "outcome": "coronary artery disease", "sentence": "OH were demonstrated to contribute to the risk of CAD, and to be directly involved in atherosclerotic coronary artery (CA) injury, its role being equal to that of the classical risk factors, such as arterial hypertension (AH), dyslipidemia, and diabetes mellitus (DM).", "study_design": "cohort"}, {"cause": "OH exposure", "relation": "increases_risk", "outcome": "coronary artery disease", "sentence": "According to Caplan-Meyer curves, OH exposure affects the hospital course of STEMI due to the adverse impact of technogenic xenobiotics leading, which contributes to the main mechanisms of CAD progression.", "study_design": "cohort"}, {"cause": "occupational hazards", "relation": "increases_risk", "outcome": "coronary artery disease", "sentence": "Our data suggest occupational hazards as a risk factor for onset and progression of CAD.", "study_design": "cohort"}]}
 {"pmid": "30608542", "code": "I25", "relations": []}
 {"pmid": "21332844", "code": "I25", "relations": [{"cause": "rs3746731, Pro541Ser", "relation": "increases_risk", "outcome": "coronary artery disease", "sentence": "A common nonsynonymous single nucleotide polymorphism (SNP) in the CD93 gene (rs3746731, Pro541Ser) has been associated with risk of coronary artery disease (CAD).", "study_design": "case_control"}]}
 {"pmid": "27295519", "code": "I25", "relations": []}
 {"pmid": "28667203", "code": "I25", "relations": []}
-{"pmid": "27339795", "code": "I25", "relations": [{"cause": "smoking", "relation": "increases_risk", "outcome": "coronary heart disease", "sentence": "In this population, smoking, hypertension, and metabolic syndrome (MetS) were significantly more common among patients with CHD.", "study_design": "case_control"}, {"cause": "hypertension", "relation": "increases_risk", "outcome": "coronary heart disease", "sentence": "In this population, smoking, hypertension, and metabolic syndrome (MetS) were significantly more common among patients with CHD.", "study_design": "case_control"}]}
-{"pmid": "34522179", "code": "I25", "relations": [{"cause": "diabetes", "relation": "increases_risk", "outcome": "coronary artery disease", "sentence": "Diabetes was one of the strongest risk factors in CAD patients, with an odds ratio of 1.98 (p= 0.011), followed by hyperlipidemia at 1.85 (p= 0.021).", "study_design": "cross_sectional"}]}
+{"pmid": "27339795", "code": "I25", "relations": [{"cause": "smoking", "relation": "increases_risk", "outcome": "coronary heart disease", "sentence": "In this population, smoking, hypertension, and metabolic syndrome (MetS) were significantly more common among patients with CHD.", "study_design": "case_control"}, {"cause": "hypertension", "relation": "increases_risk", "outcome": "coronary heart disease", "sentence": "In this population, smoking, hypertension, and metabolic syndrome (MetS) were significantly more common among patients with CHD.", "study_design": "case_control"}, {"cause": "metabolic syndrome (MetS)", "relation": "increases_risk", "outcome": "coronary heart disease", "sentence": "In this population, smoking, hypertension, and metabolic syndrome (MetS) were significantly more common among patients with CHD.", "study_design": "case_control"}]}
+{"pmid": "34522179", "code": "I25", "relations": [{"cause": "diabetes", "relation": "increases_risk", "outcome": "coronary artery disease", "sentence": "Diabetes was one of the strongest risk factors in CAD patients, with an odds ratio of 1.98 (p= 0.011), followed by hyperlipidemia at 1.85 (p= 0.021).", "study_design": "cross_sectional"}, {"cause": "hyperlipidemia", "relation": "increases_risk", "outcome": "coronary artery disease", "sentence": "Diabetes was one of the strongest risk factors in CAD patients, with an odds ratio of 1.98 (p= 0.011), followed by hyperlipidemia at 1.85 (p= 0.021).", "study_design": "cross_sectional"}]}
 {"pmid": "34900087", "code": "I25", "relations": []}
 {"pmid": "41501654", "code": "I25", "relations": []}
 {"pmid": "29912946", "code": "I25", "relations": []}
@@ -136,7 +135,7 @@
 {"pmid": "35085339", "code": "I25", "relations": []}
 {"pmid": "22981257", "code": "I25", "relations": []}
 {"pmid": "40778905", "code": "I25", "relations": []}
-{"pmid": "29337985", "code": "I25", "relations": [{"cause": "previous gestational diabetes mellitus", "relation": "increases_risk", "outcome": "ischemic heart disease", "sentence": "For ischemic heart disease (IHD), the IRR was 2.78 (95% CI 1.37-5.66), and for cerebrovascular disease 0.95 (95% CI 0.51-1.77; p-value = 0.87), after adjusting for the above covariates and lipid-lowering medication and hypertension at baseline.", "study_design": "cohort"}]}
+{"pmid": "29337985", "code": "I25", "relations": []}
 {"pmid": "37164601", "code": "I25", "relations": []}
 {"pmid": "25252038", "code": "I25", "relations": []}
 {"pmid": "32422242", "code": "I25", "relations": []}
@@ -154,14 +153,14 @@
 {"pmid": "40383691", "code": "I25", "relations": []}
 {"pmid": "32134848", "code": "I25", "relations": []}
 {"pmid": "7955177", "code": "I25", "relations": []}
-{"pmid": "21386828", "code": "I25", "relations": []}
+{"pmid": "21386828", "code": "I25", "relations": [{"cause": "Inflammatory bowel disease (IBD)", "relation": "increases_risk", "outcome": "coronary artery disease (CAD)", "sentence": "The unadjusted hazard ratio (HR) for developing CAD in the IBD group was 2.85 (95% confidence interval (CI) 1.82-4.46).", "study_design": "cohort"}]}
 {"pmid": "27390248", "code": "I25", "relations": []}
 {"pmid": "14671411", "code": "I25", "relations": [{"cause": "low birth weight", "relation": "increases_risk", "outcome": "ischaemic heart disease", "sentence": "Low birth weight has been associated with an increased incidence of ischaemic heart disease (IHD) and type 2 diabetes.", "study_design": "review"}]}
 {"pmid": "42356120", "code": "I25", "relations": []}
 {"pmid": "39725180", "code": "I25", "relations": []}
 {"pmid": "32253129", "code": "I25", "relations": []}
-{"pmid": "39027474", "code": "I25", "relations": []}
-{"pmid": "37589137", "code": "I25", "relations": [{"cause": "Severe hypercholesterolemia, defined as LDL (low-density lipoprotein) cholesterol (LDL-C) measurement ≥190 mg/dL", "relation": "increases_risk", "outcome": "coronary artery disease (CAD)", "sentence": "Severe hypercholesterolemia, defined as LDL (low-density lipoprotein) cholesterol (LDL-C) measurement ≥190 mg/dL, is associated with increased risk for coronary artery disease (CAD).", "study_design": "cohort"}, {"cause": "LDL-C between 210 and 229 mg/dL and LDL-C ≥230 mg/dL", "relation": "increases_risk", "outcome": "coronary artery disease (CAD)", "sentence": "Participants with LDL-C between 210 and 229 mg/dL and LDL-C ≥230 mg/dL showed modest increases in incident CAD risk relative to those with LDL-C between 190 and 209 mg/dL (210-229 mg/dL: hazard ratio [HR], 1.3 [95% CI, 1.1-1.7]; ≥230 mg/dL: HR, 1.3 [95% CI, 1.0-1.7]).", "study_design": "cohort"}, {"cause": "monogenic familial hypercholesterolemia", "relation": "increases_risk", "outcome": "coronary artery disease (CAD)", "sentence": "monogenic familial hypercholesterolemia, elevated Lp(a), and two-hit hypercholesterolemia subtypes had increased rates of incident CAD relative to the nongenetic hypercholesterolemia subtype (monogenic familial hypercholesterolemia: HR, 2.3 [95% CI, 1.4-4.0]; elevated Lp(a): HR, 1.5 [95% CI, 1.2-2.0]; two-hit: HR, 1.9 [95% CI, 1.4-2.6]).", "study_design": "cohort"}, {"cause": "two-hit hypercholesterolemia", "relation": "increases_risk", "outcome": "coronary artery disease (CAD)", "sentence": "monogenic familial hypercholesterolemia, elevated Lp(a), and two-hit hypercholesterolemia subtypes had increased rates of incident CAD relative to the nongenetic hypercholesterolemia subtype (monogenic familial hypercholesterolemia: HR, 2.3 [95% CI, 1.4-4.0]; elevated Lp(a): HR, 1.5 [95% CI, 1.2-2.0]; two-hit: HR, 1.9 [95% CI, 1.4-2.6]).", "study_design": "cohort"}]}
+{"pmid": "39027474", "code": "I25", "relations": [{"cause": "TG/HDL-C ratio", "relation": "increases_risk", "outcome": "CHD", "sentence": "multivariate logistic regression showed that TG/HDL-C ratio was a risk factor for CHD among NAFLD patients after adjustment for confounding factors with the odds ratio (OR 1.791, 95% CI 1.344-2.386, P<0.001).", "study_design": "case_control"}]}
+{"pmid": "37589137", "code": "I25", "relations": [{"cause": "Severe hypercholesterolemia, defined as LDL (low-density lipoprotein) cholesterol (LDL-C) measurement ≥190 mg/dL", "relation": "increases_risk", "outcome": "coronary artery disease (CAD)", "sentence": "Severe hypercholesterolemia, defined as LDL (low-density lipoprotein) cholesterol (LDL-C) measurement ≥190 mg/dL, is associated with increased risk for coronary artery disease (CAD).", "study_design": "cohort"}, {"cause": "LDL-C between 210 and 229 mg/dL and LDL-C ≥230 mg/dL", "relation": "increases_risk", "outcome": "coronary artery disease (CAD)", "sentence": "Participants with LDL-C between 210 and 229 mg/dL and LDL-C ≥230 mg/dL showed modest increases in incident CAD risk relative to those with LDL-C between 190 and 209 mg/dL (210-229 mg/dL: hazard ratio [HR], 1.3 [95% CI, 1.1-1.7]; ≥230 mg/dL: HR, 1.3 [95% CI, 1.0-1.7]).", "study_design": "cohort"}, {"cause": "monogenic familial hypercholesterolemia", "relation": "increases_risk", "outcome": "coronary artery disease (CAD)", "sentence": "monogenic familial hypercholesterolemia, elevated Lp(a), and two-hit hypercholesterolemia subtypes had increased rates of incident CAD relative to the nongenetic hypercholesterolemia subtype (monogenic familial hypercholesterolemia: HR, 2.3 [95% CI, 1.4-4.0]; elevated Lp(a): HR, 1.5 [95% CI, 1.2-2.0]; two-hit: HR, 1.9 [95% CI, 1.4-2.6]).", "study_design": "cohort"}, {"cause": "elevated Lp(a)", "relation": "increases_risk", "outcome": "coronary artery disease (CAD)", "sentence": "monogenic familial hypercholesterolemia, elevated Lp(a), and two-hit hypercholesterolemia subtypes had increased rates of incident CAD relative to the nongenetic hypercholesterolemia subtype (monogenic familial hypercholesterolemia: HR, 2.3 [95% CI, 1.4-4.0]; elevated Lp(a): HR, 1.5 [95% CI, 1.2-2.0]; two-hit: HR, 1.9 [95% CI, 1.4-2.6]).", "study_design": "cohort"}, {"cause": "two-hit hypercholesterolemia", "relation": "increases_risk", "outcome": "coronary artery disease (CAD)", "sentence": "monogenic familial hypercholesterolemia, elevated Lp(a), and two-hit hypercholesterolemia subtypes had increased rates of incident CAD relative to the nongenetic hypercholesterolemia subtype (monogenic familial hypercholesterolemia: HR, 2.3 [95% CI, 1.4-4.0]; elevated Lp(a): HR, 1.5 [95% CI, 1.2-2.0]; two-hit: HR, 1.9 [95% CI, 1.4-2.6]).", "study_design": "cohort"}]}
 {"pmid": "11074222", "code": "I25", "relations": []}
 {"pmid": "12393574", "code": "I25", "relations": []}
 {"pmid": "17696633", "code": "I25", "relations": []}
@@ -197,7 +196,7 @@
 {"pmid": "31715169", "code": "I25", "relations": []}
 {"pmid": "34523251", "code": "I25", "relations": []}
 {"pmid": "39917854", "code": "I25", "relations": []}
-{"pmid": "27076223", "code": "I25", "relations": [{"cause": "male gender", "relation": "increases_risk", "outcome": "coronary artery disease", "sentence": "Males were at 2.07-fold greater risk of having a >80° bifurcation angle and developing CAD than females (P = 0.003)", "study_design": "cohort"}, {"cause": "high BMI (>25 kg/m(2))", "relation": "increases_risk", "outcome": "coronary artery disease", "sentence": "patients with high BMI (>25 kg/m(2)) were 2.54-fold more likely to have a >80° bifurcation angle than patients with a normal BMI (P = 0.001) and thus were at greater risk of developing CAD", "study_design": "cohort"}]}
+{"pmid": "27076223", "code": "I25", "relations": [{"cause": "high BMI (>25 kg/m(2))", "relation": "increases_risk", "outcome": "coronary artery disease", "sentence": "patients with high BMI (>25 kg/m(2)) were 2.54-fold more likely to have a >80° bifurcation angle than patients with a normal BMI (P = 0.001) and thus were at greater risk of developing CAD", "study_design": "cohort"}]}
 {"pmid": "39673388", "code": "I25", "relations": []}
 {"pmid": "30371280", "code": "I25", "relations": []}
 {"pmid": "26717218", "code": "I25", "relations": []}
@@ -244,14 +243,13 @@
 {"pmid": "24157289", "code": "I25", "relations": []}
 {"pmid": "26573075", "code": "I25", "relations": [{"cause": "having ≥ 1 classic CHD risk factor (diabetes mellitus, hypertension, or hypercholesterolemia)", "relation": "increases_risk", "outcome": "coronary heart disease (CHD)", "sentence": "Having ≥ 1 classic CHD risk factor (diabetes mellitus, hypertension, or hypercholesterolemia) independently increased CHD risk (rate ratio, 1.5; 95% CI, 1.1 to 2.1).", "study_design": "case_control"}, {"cause": "high level of physical activity", "relation": "protective", "outcome": "coronary heart disease (CHD)", "sentence": "A high level of physical activity was associated with decreased CHD risk (rate ratio, 0.5; 95% CI, 0.3 to 0.8).", "study_design": "case_control"}]}
 {"pmid": "21576652", "code": "I25", "relations": []}
-{"pmid": "23453877", "code": "I25", "relations": [{"cause": "hypertriglyceridemic waist phenotype", "relation": "increases_risk", "outcome": "coronary heart disease (CHD)", "sentence": "Adjusted odds ratios of CHD associated with hypertriglyceridemic waist were 5.18 (95% CI, 2.46-10.9) and 4.63 (2.03-10.5) for women and men, respectively.", "study_design": "case_control"}, {"cause": "visceral adiposity index (VAI)", "relation": "increases_risk", "outcome": "coronary heart disease (CHD)", "sentence": "Adjusted odds ratios of CHD comparing the highest vs. lowest quartile of VAI were 4.44 (95% CI, 2.24-8.82) and 4.23 (1.99-9.00) for women and men, respectively.", "study_design": "case_control"}]}
+{"pmid": "23453877", "code": "I25", "relations": [{"cause": "hypertriglyceridemic waist phenotype", "relation": "increases_risk", "outcome": "coronary heart disease (CHD)", "sentence": "Adjusted odds ratios of CHD associated with hypertriglyceridemic waist were 5.18 (95% CI, 2.46-10.9) and 4.63 (2.03-10.5) for women and men, respectively.", "study_design": "case_control"}]}
 {"pmid": "18931449", "code": "I25", "relations": []}
 {"pmid": "25970579", "code": "I25", "relations": []}
 {"pmid": "24769354", "code": "I25", "relations": [{"cause": "HIF1A rs2057482 T allele", "relation": "protective", "outcome": "premature coronary artery disease (CAD)", "sentence": "Under a dominant model adjusted for age, visceral to subcutaneous adipose tissue (VAT/SAT) ratio, hypertension, type 2 diabetes mellitus (T2DM), HDL-C levels, hypercholesterolemia and hypertriglyceridemia, the rs2057482 T allele was associated with decreased risk of premature CAD when compared to healthy controls (OR = 0.616, P(dom) = 0.020).", "study_design": "case_control"}]}
 {"pmid": "38654635", "code": "I25", "relations": []}
 {"pmid": "26365955", "code": "I25", "relations": []}
 {"pmid": "37926391", "code": "I25", "relations": []}
-{"pmid": "42017327", "code": "I25", "relations": []}
 {"pmid": "26124619", "code": "I25", "relations": []}
 {"pmid": "25511526", "code": "I25", "relations": []}
 {"pmid": "24629507", "code": "I25", "relations": []}
@@ -264,7 +262,7 @@
 {"pmid": "18682504", "code": "I25", "relations": []}
 {"pmid": "28002548", "code": "I25", "relations": [{"cause": "CKD", "relation": "increases_risk", "outcome": "coronary heart disease", "sentence": "Adjusting for demographics, cohort, hypertension, diabetes, hyperlipidemia, and tobacco use, risk differences comparing participants with vs without CKD (per 1000 person-years) were 2.3 (95% CI, 1.2-3.3) for HF, 2.3 (95% CI, 1.2-3.4) for CHD, and 0.8 (95% CI, 0.09-1.5) for stroke.", "study_design": "cohort"}]}
 {"pmid": "23938220", "code": "I25", "relations": []}
-{"pmid": "8460359", "code": "I25", "relations": []}
+{"pmid": "8460359", "code": "I25", "relations": [{"cause": "daytime (6-22 h) outdoor traffic noise level category 65-70 dB(A)", "relation": "increases_risk", "outcome": "major IHD", "sentence": "Based on risk factors, a relative risk greater than 1 was calculated for the incidence of major IHD (RR = 1.1) in both samples for the subjects in this highest noise category, those in the quietest (51-56 dB(A)) serving as a reference using multiple models.", "study_design": "cohort"}, {"cause": "daytime (6-22 h) outdoor traffic noise level category 65-70 dB(A)", "relation": "increases_risk", "outcome": "any IHD disease", "sentence": "Also the prevalence of myocardial infarction (RR = 1.2 and 1.1), ECG ischaemia (RR = 1.2 and 1.4) and any IHD disease (RR = 1.2 and 1.2) showed relative risks slightly greater than 1 in this noise group.", "study_design": "cohort"}]}
 {"pmid": "10080459", "code": "I25", "relations": []}
 {"pmid": "16229850", "code": "I25", "relations": []}
 {"pmid": "26342640", "code": "I25", "relations": []}
@@ -278,7 +276,7 @@
 {"pmid": "19651673", "code": "I25", "relations": []}
 {"pmid": "15650342", "code": "I25", "relations": []}
 {"pmid": "17429317", "code": "I25", "relations": [{"cause": "CYP2J2 G-50T polymorphism variant -50T allele", "relation": "protective", "outcome": "coronary heart disease", "sentence": "The CYP2J2 G-50T polymorphism variant -50T allele was associated with significantly lower risk of incident coronary heart disease in African-Americans (adjusted hazard rate ratio 0.58, 95% confidence interval 0.35-0.96, P=0.036, q=0.051); however, no significant association was observed in Caucasians.", "study_design": "other"}]}
-{"pmid": "16157837", "code": "I25", "relations": []}
+{"pmid": "16157837", "code": "I25", "relations": [{"cause": "HbA(1c) level", "relation": "increases_risk", "outcome": "CHD", "sentence": "In adults with diabetes, the relative risk (RR) of CHD was 2.37 (95% confidence interval [CI], 1.50-3.72) for the highest quintile of HbA(1c) level compared with the lowest after adjustment for CHD risk factors.", "study_design": "cohort"}, {"cause": "HbA(1c) level", "relation": "increases_risk", "outcome": "CHD", "sentence": "In persons without diabetes, the adjusted RR of CHD in the highest quintile of HbA(1c) level was 1.41 (95% CI, 0.90-2.30); however, there was evidence of a nonlinear relationship in this group.", "study_design": "cohort"}, {"cause": "HbA(1c) level", "relation": "increases_risk", "outcome": "CHD", "sentence": "In the adjusted model, the RR of CHD for a 1-percentage point increase in HbA(1c) level was 2.36 (95% CI, 1.43-3.90) in persons without diabetes but with an HbA(1c) level greater than 4.6%.", "study_design": "cohort"}, {"cause": "HbA(1c) level", "relation": "increases_risk", "outcome": "CHD", "sentence": "Elevated HbA(1c) level is an independent risk factor for CHD in persons with and without diabetes.", "study_design": "cohort"}]}
 {"pmid": "21482083", "code": "I25", "relations": []}
 {"pmid": "29171096", "code": "I25", "relations": []}
 {"pmid": "38644522", "code": "I25", "relations": []}

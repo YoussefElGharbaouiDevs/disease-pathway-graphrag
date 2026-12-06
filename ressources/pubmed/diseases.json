@@ -93,6 +93,27 @@
       ],
       "mesh_heading": "Heart Failure",
       "search_extra": "AND (risk[ti] OR incidence[ti] OR incident[ti] OR associat*[ti] OR predict*[ti] OR exposure*[ti] OR \"risk factor\"[ti] OR \"risk factors\"[ti] OR determinant*[ti]) NOT (hospitali*[ti] OR \"heart failure patients\"[ti] OR \"with heart failure\"[ti] OR \"in heart failure\"[ti] OR decompensat*[ti] OR \"ejection fraction\"[ti] OR outcome*[ti] OR device*[ti])"
+    },
+    {
+      "code": "I21",
+      "name": "Heart attack (myocardial infarction)",
+      "full_name": "Acute myocardial infarction",
+      "mesh_heading": "Myocardial Infarction",
+      "outcome_terms": [
+        "myocardial infarction",
+        "acute myocardial infarction",
+        "incident mi",
+        "mi",
+        "ami",
+        "heart attack",
+        "stemi",
+        "nstemi",
+        "acute coronary syndrome",
+        "acute coronary syndromes",
+        "non-fatal myocardial infarction",
+        "nonfatal myocardial infarction"
+      ],
+      "note": "Most papers fetched for I25 study heart attacks. Their relations are checked against I21 with --read-from I25 instead of being dropped as off target."
     }
   ],
   "search_template": "(\"{heading}/etiology\"[MeSH] OR (\"{heading}\"[MeSH] AND (\"Risk Factors\"[MeSH] OR \"risk factor\"[tiab] OR \"risk factors\"[tiab]))) AND (incidence[tiab] OR incident[tiab] OR \"risk of\"[tiab] OR \"developing\"[tiab] OR \"associated with\"[tiab]) AND (cohort[tiab] OR \"case-control\"[tiab] OR \"meta-analysis\"[pt] OR \"Cohort Studies\"[MeSH] OR \"Case-Control Studies\"[MeSH] OR \"Mendelian randomization\"[tiab]) AND hasabstract AND english[la] NOT (exacerbation*[ti] OR mortality[ti] OR survival[ti] OR readmission*[ti] OR prognos*[ti] OR rehabilitation[ti] OR transplant*[ti] OR treatment[ti] OR therapy[ti] OR \"patients with\"[ti] OR complication*[ti] OR arthroplasty[ti] OR surgery[ti])"

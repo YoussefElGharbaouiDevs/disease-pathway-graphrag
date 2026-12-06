@@ -3,17 +3,18 @@
     "disease": "C50",
     "abstracts_read": 299,
     "read_error": 1,
-    "no_abstract": 0,
-    "relations": 655,
+    "no_abstract": 1,
+    "relations": 653,
     "decisions": {
-      "unmapped_cause": 197,
-      "kept": 154,
-      "sentence_off_target": 269,
+      "unmapped_cause": 188,
+      "kept": 200,
+      "sentence_off_target": 204,
+      "cause_not_in_sentence": 26,
       "sentence_not_found": 23,
       "self_loop": 3,
       "off_target": 9
     },
-    "links": 48,
+    "links": 61,
     "model": "qwen3-8b-q4km-think",
     "prompt_versions": [
       "reader-v3"
@@ -21,43 +22,88 @@
   },
   "links": [
     {
+      "cause_id": "GEN:candidate_gene_variant",
+      "cause_name": "Candidate-gene variants",
+      "relation": "increases_risk",
+      "disease": "C50",
+      "papers": 14,
+      "pmids": [
+        "22652248",
+        "24054945",
+        "26728143",
+        "26925658",
+        "26975740",
+        "27070141",
+        "28647900",
+        "31030479",
+        "32334487",
+        "32562117",
+        "32856881",
+        "33927264",
+        "34331480",
+        "42057669"
+      ],
+      "designs": {
+        "case_control": 11,
+        "meta_analysis": 3
+      },
+      "confidence": "high",
+      "cause_texts": [
+        "ADH1C (1-1) + ADH1C (1-2) genotype",
+        "C allele of the rs3798577:T>C variant",
+        "rs1078806",
+        "rs11200014",
+        "rs1219648"
+      ],
+      "examples": [
+        {
+          "pmid": "22652248",
+          "sentence": "genotypes of ADH1C (1-1) + ADH1C (1-2) increased the risk of breast cancer in drinkers (OR = 1.35; 95% CI = 1.03-1.76)."
+        },
+        {
+          "pmid": "27070141",
+          "sentence": "Caucasians with this allele were found to experience significantly increased BC risk (OR = 1.551, 95% CI: 1.037-2.321)."
+        },
+        {
+          "pmid": "26728143",
+          "sentence": "we found that all 10 variants were significantly associated with the risk of breast cancer."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
       "cause_id": "BODY:high_bmi",
       "cause_name": "Higher BMI / obesity",
       "relation": "increases_risk",
       "disease": "C50",
-      "papers": 11,
+      "papers": 10,
       "pmids": [
-        "10817115",
         "12928347",
         "19116382",
         "26193782",
         "27797235",
+        "29193045",
         "31882509",
         "35048536",
         "39874018",
         "40287713",
-        "40439382",
         "9403328"
       ],
       "designs": {
-        "case_control": 6,
-        "cohort": 2,
+        "case_control": 4,
+        "cohort": 3,
         "cross_sectional": 2,
         "other": 1
       },
       "confidence": "high",
       "cause_texts": [
-        "overweight and obese women",
         "body mass index (BMI)",
         "being overweight",
         "BMI greater than 25kg/m2",
-        "body mass index"
+        "body mass index",
+        "obesity (BMI >or=30 kg/m(2))"
       ],
       "examples": [
-        {
-          "pmid": "40439382",
-          "sentence": "Breast cancer risk was found to be increased in women with age after 40 years and elderly especially ≥60 years (OR: 10.18, 95% CI: 4.1388,25.048)"
-        },
         {
           "pmid": "27797235",
           "sentence": "BMI greater than 25kg/m2 (OR=1.57; 95%CI, 1.26-1.90 and OR=1.60; 95%CI, 1.26-2.03), marital status of unmarried (OR=2.03; 95%CI, 1.69-2.44), lack of breast feeding, smoking (current or ever), lack of physical activity and post-menopausal status were found to have significant positive associations with breast cancer."
@@ -65,53 +111,10 @@
         {
           "pmid": "12928347",
           "sentence": "Breast cancer risk increased with increasing BMI (P(trend) =.002)"
-        }
-      ],
-      "status": "automatic"
-    },
-    {
-      "cause_id": "GEN:family_history",
-      "cause_name": "Family history of the disease",
-      "relation": "increases_risk",
-      "disease": "C50",
-      "papers": 9,
-      "pmids": [
-        "18456491",
-        "23817433",
-        "23880155",
-        "25339054",
-        "26434841",
-        "34173131",
-        "39874018",
-        "7557350",
-        "9180149"
-      ],
-      "designs": {
-        "case_control": 6,
-        "meta_analysis": 1,
-        "cohort": 1,
-        "cross_sectional": 1
-      },
-      "confidence": "high",
-      "cause_texts": [
-        "family history of breast cancer",
-        "first-degree family history of breast cancer",
-        "Family history of breast cancer",
-        "family history of a disease",
-        "family history"
-      ],
-      "examples": [
-        {
-          "pmid": "9180149",
-          "sentence": "An increased risk of breast cancer in women with a family history of breast cancer has been demonstrated by many studies using a variety of study designs."
         },
         {
-          "pmid": "34173131",
-          "sentence": "a first-degree family history of breast cancer was associated with an increased risk (OR 1.95; 95% CI 1.47-2.57)."
-        },
-        {
-          "pmid": "23817433",
-          "sentence": "Stronger associations with ER+ than with ER- breast cancer were observed for parity (OR: 0.7 vs. 0.9 for ≥ 3 births vs. nulliparae)"
+          "pmid": "29193045",
+          "sentence": "BMI and WC were robustly associated with increased risk for postmenopausal BC (ptrend <0.001 for both BMI and WC)."
         }
       ],
       "status": "automatic"
@@ -121,22 +124,22 @@
       "cause_name": "Older age",
       "relation": "increases_risk",
       "disease": "C50",
-      "papers": 9,
+      "papers": 10,
       "pmids": [
         "10817115",
         "19858402",
+        "22901191",
         "25339054",
         "25987022",
         "26239694",
         "26434841",
+        "33751344",
         "36373740",
-        "40287713",
         "40439382"
       ],
       "designs": {
-        "case_control": 6,
-        "cohort": 2,
-        "cross_sectional": 1
+        "case_control": 8,
+        "cohort": 2
       },
       "confidence": "high",
       "cause_texts": [
@@ -144,7 +147,7 @@
         "menopausal age at 50 years or older",
         "initial breast cancer before age 40-years",
         "increased age",
-        "age ≥ 40 years old"
+        "age"
       ],
       "examples": [
         {
@@ -165,43 +168,87 @@
     {
       "cause_id": "GEN:candidate_gene_variant",
       "cause_name": "Candidate-gene variants",
-      "relation": "increases_risk",
+      "relation": "protective",
       "disease": "C50",
-      "papers": 8,
+      "papers": 7,
       "pmids": [
-        "22652248",
-        "26728143",
+        "15970791",
+        "24377599",
         "26925658",
-        "26975740",
-        "31030479",
-        "32334487",
-        "32562117",
-        "32856881"
+        "27070141",
+        "29286526",
+        "30846409",
+        "33927264"
       ],
       "designs": {
-        "case_control": 6,
-        "meta_analysis": 2
+        "case_control": 5,
+        "meta_analysis": 1,
+        "cohort": 1
       },
       "confidence": "high",
       "cause_texts": [
-        "ADH1C (1-1) + ADH1C (1-2) genotype",
-        "rs1078806",
-        "rs11200014",
-        "rs1219648",
-        "rs2420946"
+        "XbaI 'G' allele",
+        "rs2228480 AA genotype",
+        "C allele of the rs3798577:T>C variant",
+        "Val/Val genotype",
+        "STK15 rs2273535 SNP"
       ],
       "examples": [
         {
-          "pmid": "22652248",
-          "sentence": "genotypes of ADH1C (1-1) + ADH1C (1-2) increased the risk of breast cancer in drinkers (OR = 1.35; 95% CI = 1.03-1.76)."
+          "pmid": "27070141",
+          "sentence": "the rs2228480 AA genotype was associated with a 26% decreased risk of BC compared with the GG genotype (OR = 0.740, 95% CI: 0.555-0.987)."
         },
         {
-          "pmid": "26728143",
-          "sentence": "we found that all 10 variants were significantly associated with the risk of breast cancer."
+          "pmid": "24377599",
+          "sentence": "a significantly decreased risk of breast cancer was observed among carriers of the XbaI 'G' allele (age-adjusted OR = 0.80; 95% CI = 0.66- 0.97) compared with carriers of the 'A' allele."
         },
         {
-          "pmid": "31030479",
-          "sentence": "Carriers of the XRCC4 c.1394 G>T genotype were observed to have significantly higher risk of developing breast cancer compared to individuals with T/T genotype (OR=2.67, 95% CI: 1.36 – 5.25)."
+          "pmid": "15970791",
+          "sentence": "An inverse association was observed between the Val/Val genotype and breast cancer risk (Val/Val versus Ile/Ile odds ratio=0.68, 95% confidence interval 0.47-0.98)."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "GEN:family_history",
+      "cause_name": "Family history of the disease",
+      "relation": "increases_risk",
+      "disease": "C50",
+      "papers": 7,
+      "pmids": [
+        "18456491",
+        "23880155",
+        "25339054",
+        "26434841",
+        "34173131",
+        "39874018",
+        "9180149"
+      ],
+      "designs": {
+        "case_control": 5,
+        "meta_analysis": 1,
+        "cross_sectional": 1
+      },
+      "confidence": "high",
+      "cause_texts": [
+        "family history of breast cancer",
+        "first-degree family history of breast cancer",
+        "Family history of breast cancer",
+        "family history",
+        "family history of other carcinomas"
+      ],
+      "examples": [
+        {
+          "pmid": "9180149",
+          "sentence": "An increased risk of breast cancer in women with a family history of breast cancer has been demonstrated by many studies using a variety of study designs."
+        },
+        {
+          "pmid": "34173131",
+          "sentence": "a first-degree family history of breast cancer was associated with an increased risk (OR 1.95; 95% CI 1.47-2.57)."
+        },
+        {
+          "pmid": "25339054",
+          "sentence": "Family history of breast cancer (OR=1.94 , 95%CI=1.35-2.78), occupation (OR= 1.65,95%CI=1.20- 2.25), education level (OR=0.50,95%CI=0.28-0.91), parity (OR=0.27, 95%CI=0.12-0.59), menopausal status (OR=3.15, 95%CI=2.35-4.21), age at menarche (OR=0.33, 95%CI=0.15-0.70), and age at the first pregnancy (OR=4.10 , 95%CI=1.13-14.77) were related to the risk of breast cancer."
         }
       ],
       "status": "automatic"
@@ -290,86 +337,6 @@
       "status": "automatic"
     },
     {
-      "cause_id": "EXP:tobacco_smoke",
-      "cause_name": "Tobacco smoke",
-      "relation": "increases_risk",
-      "disease": "C50",
-      "papers": 5,
-      "pmids": [
-        "16766567",
-        "22074863",
-        "24377581",
-        "27797235",
-        "40439382"
-      ],
-      "designs": {
-        "case_control": 4,
-        "cohort": 1
-      },
-      "confidence": "high",
-      "cause_texts": [
-        "smoking",
-        "quit smoking at ≤ 50 years of age",
-        "smoking (current or ever)",
-        "active cigarette smoking",
-        "former smoking"
-      ],
-      "examples": [
-        {
-          "pmid": "40439382",
-          "sentence": "Breast cancer risk was found to be increased in women with age after 40 years and elderly especially ≥60 years (OR: 10.18, 95% CI: 4.1388,25.048)"
-        },
-        {
-          "pmid": "27797235",
-          "sentence": "BMI greater than 25kg/m2 (OR=1.57; 95%CI, 1.26-1.90 and OR=1.60; 95%CI, 1.26-2.03), marital status of unmarried (OR=2.03; 95%CI, 1.69-2.44), lack of breast feeding, smoking (current or ever), lack of physical activity and post-menopausal status were found to have significant positive associations with breast cancer."
-        },
-        {
-          "pmid": "22074863",
-          "sentence": "breast cancer risk was higher in women with more than 20 pack-years of active cigarette smoking than in never smokers (odds ratio (OR) = 1.28, 95% confidence interval (CI): 1.17, 1.39), after controlling for established risk factors other than alcohol consumption and physical inactivity."
-        }
-      ],
-      "status": "automatic"
-    },
-    {
-      "cause_id": "GEN:candidate_gene_variant",
-      "cause_name": "Candidate-gene variants",
-      "relation": "protective",
-      "disease": "C50",
-      "papers": 4,
-      "pmids": [
-        "15970791",
-        "24377599",
-        "26925658",
-        "29286526"
-      ],
-      "designs": {
-        "case_control": 3,
-        "cohort": 1
-      },
-      "confidence": "medium",
-      "cause_texts": [
-        "XbaI 'G' allele",
-        "Val/Val genotype",
-        "STK15 rs2273535 SNP",
-        "TOX3/LOC643714 TT genotype"
-      ],
-      "examples": [
-        {
-          "pmid": "24377599",
-          "sentence": "a significantly decreased risk of breast cancer was observed among carriers of the XbaI 'G' allele (age-adjusted OR = 0.80; 95% CI = 0.66- 0.97) compared with carriers of the 'A' allele."
-        },
-        {
-          "pmid": "15970791",
-          "sentence": "An inverse association was observed between the Val/Val genotype and breast cancer risk (Val/Val versus Ile/Ile odds ratio=0.68, 95% confidence interval 0.47-0.98)."
-        },
-        {
-          "pmid": "26925658",
-          "sentence": "the variant Phe allele in STK15 rs2273535 SNP appeared to protect against breast cancer in Malaysian Chinese."
-        }
-      ],
-      "status": "automatic"
-    },
-    {
       "cause_id": "GEN:candidate_gene_variant",
       "cause_name": "Candidate-gene variants",
       "relation": "associated_with",
@@ -450,16 +417,136 @@
       "status": "automatic"
     },
     {
-      "cause_id": "BODY:high_bmi",
-      "cause_name": "Higher BMI / obesity",
-      "relation": "protective",
+      "cause_id": "BODY:waist_circumference",
+      "cause_name": "Larger waist circumference",
+      "relation": "increases_risk",
       "disease": "C50",
       "papers": 4,
       "pmids": [
-        "10817115",
-        "25339024",
-        "34173131",
-        "9403328"
+        "2138863",
+        "26193782",
+        "29193045",
+        "9264356"
+      ],
+      "designs": {
+        "cohort": 2,
+        "case_control": 2
+      },
+      "confidence": "medium",
+      "cause_texts": [
+        "waist circumference (WC)",
+        "waist-to-hip ratio",
+        "waist circumference",
+        "central obesity as indicated by women with a larger waist to hip ratio"
+      ],
+      "examples": [
+        {
+          "pmid": "29193045",
+          "sentence": "BMI and WC were robustly associated with increased risk for postmenopausal BC (ptrend <0.001 for both BMI and WC)."
+        },
+        {
+          "pmid": "2138863",
+          "sentence": "Women with incident breast cancer had a higher age-adjusted mean waist-to-hip ratio (by 0.013 units, p = 0.030), as well as greater mean weight (by 1.7 kg, p = 0.07), body mass index (by 0.6 kg/m2, p = 0.08), and weight gain since age 18 (by 2.7 kg, p less than 0.01)."
+        },
+        {
+          "pmid": "26193782",
+          "sentence": "Weight, BMI, waist circumference, and waist-to-hip ratio were found to be positively associated with overall breast cancer risk and HRs were greater among postmenopausal women, those with hormonally responsive tumors, and women who were not currently using postmenopausal hormones."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "REPRO:reproductive_history",
+      "cause_name": "Reproductive history",
+      "relation": "associated_with",
+      "disease": "C50",
+      "papers": 4,
+      "pmids": [
+        "23880155",
+        "24270059",
+        "25779378",
+        "39874018"
+      ],
+      "designs": {
+        "cross_sectional": 2,
+        "meta_analysis": 1,
+        "case_control": 1
+      },
+      "confidence": "medium",
+      "cause_texts": [
+        "induced abortion",
+        "spontaneous abortion",
+        "higher parity",
+        "late menopause",
+        "high parity"
+      ],
+      "examples": [
+        {
+          "pmid": "25779378",
+          "sentence": "The combined RRs (95 % CIs) of breast cancer risk were 1.00 (0.94-1.05) [1.00 (0.92-1.08) for cumulative-incidence data and 1.00 (0.94-1.05) for incidence-rate data] for IA, and 1.02 (0.95-1.09) [1.06 (0.96-1.16) for cumulative-incidence data and 1.01 (0.92-1.09) for incidence-rate data] for SA, respectively."
+        },
+        {
+          "pmid": "23880155",
+          "sentence": "women with higher parity tend to have an elevated risk of PABC but reduced risk of non-PABC (p for heterogeneity = 0.097)."
+        },
+        {
+          "pmid": "24270059",
+          "sentence": "Overweight, late menopause, and family history of breast cancer were significantly associated with breast cancer among Chinese women."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "REPRO:reproductive_history",
+      "cause_name": "Reproductive history",
+      "relation": "increases_risk",
+      "disease": "C50",
+      "papers": 4,
+      "pmids": [
+        "22901191",
+        "23817433",
+        "24272196",
+        "36373740"
+      ],
+      "designs": {
+        "case_control": 3,
+        "meta_analysis": 1
+      },
+      "confidence": "medium",
+      "cause_texts": [
+        "induced abortion",
+        "earlier age at menarche (<13 y)",
+        "age at first birth (age ≥ 30 vs. <25 years)",
+        "age at menopause (menopause at age ≥ 50 vs. <50 years)",
+        "increased number of abortion"
+      ],
+      "examples": [
+        {
+          "pmid": "24272196",
+          "sentence": "Compared to people without any history of IA, an increased risk of breast cancer was observed among females who had at least one IA (OR = 1.44, 95 % CI 1.29-1.59, I (2) = 82.6 %, p < 0.001, n = 34)."
+        },
+        {
+          "pmid": "36373740",
+          "sentence": "Earlier age at menarche (<13 y) was associated with a significantly increased risk of breast cancer (OR = 2.66, 95% CI: 1.08-7.51) among premenopausal women only and the luminal A subtype of breast cancer (OR = 3.06, 95% CI: 1.04-8.16)."
+        },
+        {
+          "pmid": "23817433",
+          "sentence": "Stronger associations with ER+ than with ER- breast cancer were observed for parity (OR: 0.7 vs. 0.9 for ≥ 3 births vs. nulliparae)"
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "EXP:tobacco_smoke",
+      "cause_name": "Tobacco smoke",
+      "relation": "increases_risk",
+      "disease": "C50",
+      "papers": 4,
+      "pmids": [
+        "16766567",
+        "22074863",
+        "24377581",
+        "27797235"
       ],
       "designs": {
         "case_control": 3,
@@ -467,10 +554,161 @@
       },
       "confidence": "medium",
       "cause_texts": [
+        "quit smoking at ≤ 50 years of age",
+        "smoking (current or ever)",
+        "active cigarette smoking",
+        "smoking",
+        "former smoking"
+      ],
+      "examples": [
+        {
+          "pmid": "27797235",
+          "sentence": "BMI greater than 25kg/m2 (OR=1.57; 95%CI, 1.26-1.90 and OR=1.60; 95%CI, 1.26-2.03), marital status of unmarried (OR=2.03; 95%CI, 1.69-2.44), lack of breast feeding, smoking (current or ever), lack of physical activity and post-menopausal status were found to have significant positive associations with breast cancer."
+        },
+        {
+          "pmid": "22074863",
+          "sentence": "breast cancer risk was higher in women with more than 20 pack-years of active cigarette smoking than in never smokers (odds ratio (OR) = 1.28, 95% confidence interval (CI): 1.17, 1.39), after controlling for established risk factors other than alcohol consumption and physical inactivity."
+        },
+        {
+          "pmid": "16766567",
+          "sentence": "Moderate or strong associations between smoking and breast cancer risk (OR > 2.0) were observed in four of the eight case-control studies."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "GEN:brca",
+      "cause_name": "BRCA1/2 mutations",
+      "relation": "increases_risk",
+      "disease": "C50",
+      "papers": 3,
+      "pmids": [
+        "19858402",
+        "23880155",
+        "26239694"
+      ],
+      "designs": {
+        "cohort": 2,
+        "case_control": 1
+      },
+      "confidence": "medium",
+      "cause_texts": [
+        "BRCA1 and BRCA2 mutation carriers",
+        "BRCA1 mutations",
+        "BRCA1/2 mutations"
+      ],
+      "examples": [
+        {
+          "pmid": "26239694",
+          "sentence": "BRCA1 and BRCA2 mutation carriers have an increased risk of contralateral breast cancer after primary breast cancer."
+        },
+        {
+          "pmid": "19858402",
+          "sentence": "Members of families with BRCA1 mutations had a 1.6-fold (95% CI, 1.2-fold to 2.3-fold) higher risk of contralateral breast cancer than members of families with BRCA2 mutations."
+        },
+        {
+          "pmid": "23880155",
+          "sentence": "Compared with non-PABC cases, PABC 2 or more years postpartum cases were more likely to carry BRCA1/2 mutations (P = .03)."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "BEH:breastfeeding",
+      "cause_name": "Breastfeeding",
+      "relation": "increases_risk",
+      "disease": "C50",
+      "papers": 3,
+      "pmids": [
+        "22901191",
+        "24289609",
+        "42528293"
+      ],
+      "designs": {
+        "case_control": 3
+      },
+      "confidence": "medium",
+      "cause_texts": [
+        "unilateral breastfeeding",
+        "breastfeeding less than 3 months and over 2 years",
+        "never breastfeeding",
+        "abrupt cessation of breastfeeding"
+      ],
+      "examples": [
+        {
+          "pmid": "24289609",
+          "sentence": "Social and behavioral risk factors for breast cancer were evaluated, among which unfavorable living conditions, chronic stress, unilateral breastfeeding, breastfeeding less than 3 months and over 2 years, abortions, and hereditary predisposition were found to be related with increased breast cancer risk."
+        },
+        {
+          "pmid": "22901191",
+          "sentence": "multivariate model analysis revealed significant independent positive associations of BC with short menstrual cycle, old age at first live birth, never breastfeeding, history of oral contraception experience, increased number of abortion, postmenopausal status, and nulliparity."
+        },
+        {
+          "pmid": "42528293",
+          "sentence": "Previous breast pathology (odds ratio [OR] = 2.2; 95% confidence interval [CI]: 1.45-3.34; p < 0.001) and abrupt cessation of breastfeeding (OR = 2.6; 95% CI: 1.63-4.08; p < 0.001) were the only factors independently associated with the risk of developing PPBC."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "EXP:endocrine_disruptors",
+      "cause_name": "Endocrine-disrupting chemicals",
+      "relation": "increases_risk",
+      "disease": "C50",
+      "papers": 3,
+      "pmids": [
+        "26555153",
+        "36085159",
+        "39244555"
+      ],
+      "designs": {
+        "case_control": 2,
+        "meta_analysis": 1
+      },
+      "confidence": "medium",
+      "cause_texts": [
+        "Perfluorooctanoic acid (PFOA)",
+        "group II PCBs",
+        "group III PCBs",
+        "PCB153 concentrations",
+        "perfluoro-n-decanoic acid (PFDA)"
+      ],
+      "examples": [
+        {
+          "pmid": "26555153",
+          "sentence": "the risk of breast cancer was associated with group II (OR = 1.23, 95% CI: 1.08-1.40) and group III (OR = 1.25, 95% CI: 1.09-1.43) PCBs, but not with group I (OR = 1.10, 95%CI: 0.97-1.24) PCBs or total PCB exposure (OR = 1.09, 95%CI: 0.97-1.22)."
+        },
+        {
+          "pmid": "39244555",
+          "sentence": "The class with the highest PCB153 concentrations had a 69% increased odds of breast cancer compared to the class with the lowest concentrations (95% CI 1.08, 2.64), after adjustment for education and matching factors."
+        },
+        {
+          "pmid": "36085159",
+          "sentence": "Perfluorooctanoic acid (PFOA) and perfluoro-n-decanoic acid (PFDA) were positively associated with breast cancer, and perfluoro-n-tridecanoic acid (PFTrDA) was negatively associated with breast cancer according to both the continuous-PFASs and the quartile-PFASs logistic regression models."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "BODY:high_bmi",
+      "cause_name": "Higher BMI / obesity",
+      "relation": "protective",
+      "disease": "C50",
+      "papers": 3,
+      "pmids": [
+        "25339024",
+        "34173131",
+        "9403328"
+      ],
+      "designs": {
+        "case_control": 2,
+        "cohort": 1
+      },
+      "confidence": "medium",
+      "cause_texts": [
         "body mass index ≥ 30 kg/m2",
         "obesity",
-        "lower BMI",
-        "body mass indices (BMI) below what is considered healthy"
+        "lower BMI"
       ],
       "examples": [
         {
@@ -484,46 +722,6 @@
         {
           "pmid": "25339024",
           "sentence": "Lower BMI showed decreased breast cancer risk in both pre and postmenopausal women (OR, 0.04; 95% CI, 0.00-0.69, OR, 0.28; 95% CI, 0.07-1.11, respectively)."
-        }
-      ],
-      "status": "automatic"
-    },
-    {
-      "cause_id": "BODY:waist_circumference",
-      "cause_name": "Larger waist circumference",
-      "relation": "increases_risk",
-      "disease": "C50",
-      "papers": 4,
-      "pmids": [
-        "12916817",
-        "2138863",
-        "26193782",
-        "9264356"
-      ],
-      "designs": {
-        "case_control": 2,
-        "meta_analysis": 1,
-        "cohort": 1
-      },
-      "confidence": "medium",
-      "cause_texts": [
-        "waist-to-hip ratio",
-        "waist circumference",
-        "central obesity",
-        "central obesity as indicated by women with a larger waist to hip ratio"
-      ],
-      "examples": [
-        {
-          "pmid": "12916817",
-          "sentence": "Amongst pre-menopausal women, central (not general) obesity may be specifically associated with an increased risk of breast cancer."
-        },
-        {
-          "pmid": "2138863",
-          "sentence": "Women with incident breast cancer had a higher age-adjusted mean waist-to-hip ratio (by 0.013 units, p = 0.030), as well as greater mean weight (by 1.7 kg, p = 0.07), body mass index (by 0.6 kg/m2, p = 0.08), and weight gain since age 18 (by 2.7 kg, p less than 0.01)."
-        },
-        {
-          "pmid": "26193782",
-          "sentence": "Weight, BMI, waist circumference, and waist-to-hip ratio were found to be positively associated with overall breast cancer risk and HRs were greater among postmenopausal women, those with hormonally responsive tumors, and women who were not currently using postmenopausal hormones."
         }
       ],
       "status": "automatic"
@@ -603,6 +801,148 @@
       "status": "automatic"
     },
     {
+      "cause_id": "EXP:oral_contraceptives",
+      "cause_name": "Oral contraceptive use",
+      "relation": "protective",
+      "disease": "C50",
+      "papers": 3,
+      "pmids": [
+        "25987022",
+        "40728272",
+        "8604603"
+      ],
+      "designs": {
+        "case_control": 2,
+        "cohort": 1
+      },
+      "confidence": "medium",
+      "cause_texts": [
+        "Use of dienogest for 0.5-1.5 years",
+        "OC use",
+        "ever using oral contraceptives"
+      ],
+      "examples": [
+        {
+          "pmid": "40728272",
+          "sentence": "Use of dienogest for 0.5-1.5 years was associated with a reduced breast cancer risk (aHR 0.72, 95% CI 0.53-0.99), whereas associations for longer durations were inconsistent."
+        },
+        {
+          "pmid": "25987022",
+          "sentence": "A lower risk was found in premenopausal women presently taking OC compared to never users (OR 0.45; 95% CI 0.22-0.90) after adjusting for age, parity and breast feeding, and a family history of breast cancer."
+        },
+        {
+          "pmid": "8604603",
+          "sentence": "the odds ratio of developing breast cancer among women with a first degree relative with breast cancer was about 2, but for those ever using oral contraceptives it was 0.92 and even lower (0.50-0.75) if the cancer was diagnosed before the age of 45 years."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "BEH:physical_activity",
+      "cause_name": "Physical activity level",
+      "relation": "increases_risk",
+      "disease": "C50",
+      "papers": 3,
+      "pmids": [
+        "27797235",
+        "30503310",
+        "34161650"
+      ],
+      "designs": {
+        "case_control": 2,
+        "meta_analysis": 1
+      },
+      "confidence": "medium",
+      "cause_texts": [
+        "sedentary behavior within the occupational domain",
+        "lack of physical activity",
+        "intensity of physical activity"
+      ],
+      "examples": [
+        {
+          "pmid": "34161650",
+          "sentence": "The results from this meta-analysis suggest that sedentary behavior within the occupational domain was associated with a 15.5% increased risk of breast cancer."
+        },
+        {
+          "pmid": "27797235",
+          "sentence": "BMI greater than 25kg/m2 (OR=1.57; 95%CI, 1.26-1.90 and OR=1.60; 95%CI, 1.26-2.03), marital status of unmarried (OR=2.03; 95%CI, 1.69-2.44), lack of breast feeding, smoking (current or ever), lack of physical activity and post-menopausal status were found to have significant positive associations with breast cancer."
+        },
+        {
+          "pmid": "30503310",
+          "sentence": "eating red meat (adjusted odds ratio [aOR] >8 portions/week [p/w] vs. 0-2 p/w, 1.15; 95% confidence interval [CI], 1.04-1.28); eating fish (aOR >8 p/w vs. 0-2 p/w, 1.55; 95% CI, 1.12-2.76), fruit consumption (aOR 0-4 p/w vs. >8 p/w, 1.96; 95% CI, 1.07-3.82), pickle consumption (aOR >8 p/w vs. 7-8 p/w, 1.46; 95% CI, 1.31-1.70), and intensity of physical activity (aOR light vs. vigorous, 1.68; 95% CI, 1.47-1.98) were directly associated with a higher risk of BC in young women."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "BEH:red_processed_meat",
+      "cause_name": "Red and processed meat intake",
+      "relation": "increases_risk",
+      "disease": "C50",
+      "papers": 3,
+      "pmids": [
+        "30183083",
+        "30503310",
+        "35504011"
+      ],
+      "designs": {
+        "case_control": 2,
+        "meta_analysis": 1
+      },
+      "confidence": "medium",
+      "cause_texts": [
+        "red meat (unprocessed)",
+        "processed meat",
+        "cured meat consumption",
+        "eating red meat"
+      ],
+      "examples": [
+        {
+          "pmid": "30183083",
+          "sentence": "Comparing the highest to the lowest category, red meat (unprocessed) consumption was associated with a 6% higher breast cancer risk (pooled RR,1.06; 95% confidence intervals (95%CI):0.99-1.14; I2 = 56.3%), and processed meat consumption was associated with a 9% higher breast cancer risk (pooled RR, 1.09; 95%CI, 1.03-1.16; I2 = 44.4%)."
+        },
+        {
+          "pmid": "35504011",
+          "sentence": "We found that cured meat consumption was significantly associated with the risk of breast cancer [AOR, 1.32; 95% confidence interval 95% (CI), 1.06-1.64]."
+        },
+        {
+          "pmid": "30503310",
+          "sentence": "eating red meat (adjusted odds ratio [aOR] >8 portions/week [p/w] vs. 0-2 p/w, 1.15; 95% confidence interval [CI], 1.04-1.28); eating fish (aOR >8 p/w vs. 0-2 p/w, 1.55; 95% CI, 1.12-2.76), fruit consumption (aOR 0-4 p/w vs. >8 p/w, 1.96; 95% CI, 1.07-3.82), pickle consumption (aOR >8 p/w vs. 7-8 p/w, 1.46; 95% CI, 1.31-1.70), and intensity of physical activity (aOR light vs. vigorous, 1.68; 95% CI, 1.47-1.98) were directly associated with a higher risk of BC in young women."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "BIO:oxysterol",
+      "cause_name": "27-hydroxycholesterol",
+      "relation": "protective",
+      "disease": "C50",
+      "papers": 2,
+      "pmids": [
+        "30016454",
+        "37580793"
+      ],
+      "designs": {
+        "case_control": 2
+      },
+      "confidence": "medium",
+      "cause_texts": [
+        "27-hydroxycholesterol",
+        "27HC"
+      ],
+      "examples": [
+        {
+          "pmid": "30016454",
+          "sentence": "higher serum 27HC levels were associated with lower breast cancer risk (RRQ4vsQ1 = 0.56, 95% CI = 0.36 to 0.87)."
+        },
+        {
+          "pmid": "37580793",
+          "sentence": "27HC levels were inversely related to breast cancer risk (odds ratio [OR] 0.80; 95% confidence interval [CI] 0.58, 1.12), but the association was not statistically significant in the full model."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
       "cause_id": "BEH:alcohol",
       "cause_name": "Alcohol consumption",
       "relation": "protective",
@@ -629,36 +969,6 @@
         {
           "pmid": "21829196",
           "sentence": "Low-to-moderate alcohol consumption was inversely associated with breast cancer risk."
-        }
-      ],
-      "status": "automatic"
-    },
-    {
-      "cause_id": "GEN:brca",
-      "cause_name": "BRCA1/2 mutations",
-      "relation": "increases_risk",
-      "disease": "C50",
-      "papers": 2,
-      "pmids": [
-        "19858402",
-        "26239694"
-      ],
-      "designs": {
-        "cohort": 2
-      },
-      "confidence": "medium",
-      "cause_texts": [
-        "BRCA1 and BRCA2 mutation carriers",
-        "BRCA1 mutations"
-      ],
-      "examples": [
-        {
-          "pmid": "26239694",
-          "sentence": "BRCA1 and BRCA2 mutation carriers have an increased risk of contralateral breast cancer after primary breast cancer."
-        },
-        {
-          "pmid": "19858402",
-          "sentence": "Members of families with BRCA1 mutations had a 1.6-fold (95% CI, 1.2-fold to 2.3-fold) higher risk of contralateral breast cancer than members of families with BRCA2 mutations."
         }
       ],
       "status": "automatic"
@@ -695,155 +1005,31 @@
       "status": "automatic"
     },
     {
-      "cause_id": "EXP:oral_contraceptives",
-      "cause_name": "Oral contraceptive use",
-      "relation": "protective",
-      "disease": "C50",
-      "papers": 2,
-      "pmids": [
-        "25987022",
-        "8604603"
-      ],
-      "designs": {
-        "case_control": 2
-      },
-      "confidence": "medium",
-      "cause_texts": [
-        "OC use",
-        "ever using oral contraceptives"
-      ],
-      "examples": [
-        {
-          "pmid": "25987022",
-          "sentence": "A lower risk was found in premenopausal women presently taking OC compared to never users (OR 0.45; 95% CI 0.22-0.90) after adjusting for age, parity and breast feeding, and a family history of breast cancer."
-        },
-        {
-          "pmid": "8604603",
-          "sentence": "the odds ratio of developing breast cancer among women with a first degree relative with breast cancer was about 2, but for those ever using oral contraceptives it was 0.92 and even lower (0.50-0.75) if the cancer was diagnosed before the age of 45 years."
-        }
-      ],
-      "status": "automatic"
-    },
-    {
-      "cause_id": "BEH:physical_activity",
-      "cause_name": "Physical activity level",
+      "cause_id": "MECH:metabolic_syndrome",
+      "cause_name": "Metabolic syndrome",
       "relation": "increases_risk",
       "disease": "C50",
       "papers": 2,
       "pmids": [
-        "27797235",
-        "34161650"
+        "19361966",
+        "26030767"
       ],
       "designs": {
-        "meta_analysis": 1,
-        "case_control": 1
+        "case_control": 1,
+        "randomized_trial": 1
       },
       "confidence": "medium",
       "cause_texts": [
-        "sedentary behavior within the occupational domain",
-        "lack of physical activity"
+        "metabolic syndrome"
       ],
       "examples": [
         {
-          "pmid": "34161650",
-          "sentence": "The results from this meta-analysis suggest that sedentary behavior within the occupational domain was associated with a 15.5% increased risk of breast cancer."
+          "pmid": "19361966",
+          "sentence": "Metabolic syndrome (i.e. presence of three or more metabolic syndrome components) was significantly associated with breast cancer risk (rate ratio 1.58 [95% confidence interval 1.07-2.33])."
         },
         {
-          "pmid": "27797235",
-          "sentence": "BMI greater than 25kg/m2 (OR=1.57; 95%CI, 1.26-1.90 and OR=1.60; 95%CI, 1.26-2.03), marital status of unmarried (OR=2.03; 95%CI, 1.69-2.44), lack of breast feeding, smoking (current or ever), lack of physical activity and post-menopausal status were found to have significant positive associations with breast cancer."
-        }
-      ],
-      "status": "automatic"
-    },
-    {
-      "cause_id": "BEH:physical_activity",
-      "cause_name": "Physical activity level",
-      "relation": "protective",
-      "disease": "C50",
-      "papers": 2,
-      "pmids": [
-        "19276457",
-        "27779567"
-      ],
-      "designs": {
-        "meta_analysis": 2
-      },
-      "confidence": "medium",
-      "cause_texts": [
-        "moderate-vigorous recreational physical activity",
-        "exercise"
-      ],
-      "examples": [
-        {
-          "pmid": "27779567",
-          "sentence": "Pooled relative risks (RRs, 95% CI) for women with higher versus lower levels of moderate-vigorous recreational activity were RR = 0.80 (0.74-0.87) and RR = 0.79 (0.74-0.84) for premenopausal (43 studies) and postmenopausal (58 studies) breast cancer, respectively, with high heterogeneity."
-        },
-        {
-          "pmid": "19276457",
-          "sentence": "Most studies found that exercise, weight reduction, low-fat diet, and reduced alcohol intake were associated with a decreased risk of breast cancer."
-        }
-      ],
-      "status": "automatic"
-    },
-    {
-      "cause_id": "BEH:red_processed_meat",
-      "cause_name": "Red and processed meat intake",
-      "relation": "increases_risk",
-      "disease": "C50",
-      "papers": 2,
-      "pmids": [
-        "30183083",
-        "35504011"
-      ],
-      "designs": {
-        "meta_analysis": 1,
-        "case_control": 1
-      },
-      "confidence": "medium",
-      "cause_texts": [
-        "red meat (unprocessed)",
-        "processed meat",
-        "cured meat consumption"
-      ],
-      "examples": [
-        {
-          "pmid": "30183083",
-          "sentence": "Comparing the highest to the lowest category, red meat (unprocessed) consumption was associated with a 6% higher breast cancer risk (pooled RR,1.06; 95% confidence intervals (95%CI):0.99-1.14; I2 = 56.3%), and processed meat consumption was associated with a 9% higher breast cancer risk (pooled RR, 1.09; 95%CI, 1.03-1.16; I2 = 44.4%)."
-        },
-        {
-          "pmid": "35504011",
-          "sentence": "We found that cured meat consumption was significantly associated with the risk of breast cancer [AOR, 1.32; 95% confidence interval 95% (CI), 1.06-1.64]."
-        }
-      ],
-      "status": "automatic"
-    },
-    {
-      "cause_id": "REPRO:reproductive_history",
-      "cause_name": "Reproductive history",
-      "relation": "increases_risk",
-      "disease": "C50",
-      "papers": 2,
-      "pmids": [
-        "23817433",
-        "36373740"
-      ],
-      "designs": {
-        "case_control": 2
-      },
-      "confidence": "medium",
-      "cause_texts": [
-        "earlier age at menarche (<13 y)",
-        "age at first birth (age ≥ 30 vs. <25 years)",
-        "age at menopause (menopause at age ≥ 50 vs. <50 years)"
-      ],
-      "examples": [
-        {
-          "pmid": "36373740",
-          "sentence": "Earlier age at menarche (<13 y) was associated with a significantly increased risk of breast cancer (OR = 2.66, 95% CI: 1.08-7.51) among premenopausal women only and the luminal A subtype of breast cancer (OR = 3.06, 95% CI: 1.04-8.16)."
-        },
-        {
-          "pmid": "23817433",
-          "sentence": "Stronger associations with ER+ than with ER- breast cancer were observed for parity (OR: 0.7 vs. 0.9 for ≥ 3 births vs. nulliparae)"
+          "pmid": "26030767",
+          "sentence": "Presence of metabolic syndrome was associated with significantly increased breast cancer risk in all women (HR 1.52, 95%CI 1.14-2.02)."
         }
       ],
       "status": "automatic"
@@ -880,31 +1066,32 @@
       "status": "automatic"
     },
     {
-      "cause_id": "REPRO:reproductive_history",
-      "cause_name": "Reproductive history",
-      "relation": "associated_with",
+      "cause_id": "EXP:secondhand_smoke",
+      "cause_name": "Secondhand smoke",
+      "relation": "increases_risk",
       "disease": "C50",
       "papers": 2,
       "pmids": [
-        "24270059",
-        "39874018"
+        "29071579",
+        "31030479"
       ],
       "designs": {
-        "cross_sectional": 2
+        "case_control": 2
       },
       "confidence": "medium",
       "cause_texts": [
-        "late menopause",
-        "high parity"
+        "XRCC4 c.1394G>T combined with passive smoking",
+        "Passive smoking",
+        "Higher lifetime PS exposure"
       ],
       "examples": [
         {
-          "pmid": "24270059",
-          "sentence": "Overweight, late menopause, and family history of breast cancer were significantly associated with breast cancer among Chinese women."
+          "pmid": "31030479",
+          "sentence": "XRCC4 c.1394G>T combined with passive smoking may also significantly increase risk of breast cancer (OR=14.73; 95% CI= 9.88-18.86)."
         },
         {
-          "pmid": "39874018",
-          "sentence": "early marriage, early first childbirth, high parity, prolonged breastfeeding, and healthy BMI are associated with low breast cancer risk in women"
+          "pmid": "29071579",
+          "sentence": "Ever PS was associated with increased BC risk: OR = 2.22, 95% CI 1.28-3.87."
         }
       ],
       "status": "automatic"
@@ -960,31 +1147,6 @@
     {
       "cause_id": "BEH:breastfeeding",
       "cause_name": "Breastfeeding",
-      "relation": "increases_risk",
-      "disease": "C50",
-      "papers": 1,
-      "pmids": [
-        "24289609"
-      ],
-      "designs": {
-        "case_control": 1
-      },
-      "confidence": "low",
-      "cause_texts": [
-        "unilateral breastfeeding",
-        "breastfeeding less than 3 months and over 2 years"
-      ],
-      "examples": [
-        {
-          "pmid": "24289609",
-          "sentence": "Social and behavioral risk factors for breast cancer were evaluated, among which unfavorable living conditions, chronic stress, unilateral breastfeeding, breastfeeding less than 3 months and over 2 years, abortions, and hereditary predisposition were found to be related with increased breast cancer risk."
-        }
-      ],
-      "status": "automatic"
-    },
-    {
-      "cause_id": "BEH:breastfeeding",
-      "cause_name": "Breastfeeding",
       "relation": "associated_with",
       "disease": "C50",
       "papers": 1,
@@ -1031,6 +1193,198 @@
       "status": "automatic"
     },
     {
+      "cause_id": "DX:K50",
+      "cause_name": "Crohn's disease [regional enteritis]",
+      "relation": "increases_risk",
+      "disease": "C50",
+      "papers": 1,
+      "pmids": [
+        "24866077"
+      ],
+      "designs": {
+        "case_control": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "Crohn's disease"
+      ],
+      "examples": [
+        {
+          "pmid": "24866077",
+          "sentence": "CD was an independent risk factor for breast cancer development (OR = 2.76, 95% CI = 1.2-6.2; p = 0.017), and this is particularly evident in mothers (3.6% vs 1%, p = 0.009 - OR = 3.7, 95% CI 1.4-10)."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "BEH:healthy_diet",
+      "cause_name": "Diet quality",
+      "relation": "associated_with",
+      "disease": "C50",
+      "papers": 1,
+      "pmids": [
+        "26163654"
+      ],
+      "designs": {
+        "meta_analysis": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "vegetable oils"
+      ],
+      "examples": [
+        {
+          "pmid": "26163654",
+          "sentence": "Compared with the lowest vegetable oils consumption, higher intake didn't increased the risk of breast cancer with pooled OR of 0.88 (95% CIs:0.77-1.01)"
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "BEH:healthy_diet",
+      "cause_name": "Diet quality",
+      "relation": "protective",
+      "disease": "C50",
+      "papers": 1,
+      "pmids": [
+        "26163654"
+      ],
+      "designs": {
+        "meta_analysis": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "olive oil"
+      ],
+      "examples": [
+        {
+          "pmid": "26163654",
+          "sentence": "Higher olive oil intake showed a protective effect against breast cancer with OR of 0.74 (95% CIs: 0.60-0.92), which was not significant among the three cohort studies"
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "BEH:healthy_diet",
+      "cause_name": "Diet quality",
+      "relation": "increases_risk",
+      "disease": "C50",
+      "papers": 1,
+      "pmids": [
+        "21487086"
+      ],
+      "designs": {
+        "cohort": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "multivitamin use"
+      ],
+      "examples": [
+        {
+          "pmid": "21487086",
+          "sentence": "Only 1 recent Swedish cohort study concluded that multivitamin use is associated with an increased risk of breast cancer."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "DX:E78",
+      "cause_name": "Disorders of lipoprotein metabolism and other lipidaemias",
+      "relation": "associated_with",
+      "disease": "C50",
+      "papers": 1,
+      "pmids": [
+        "35927682"
+      ],
+      "designs": {
+        "case_control": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "hyperlipidemia"
+      ],
+      "examples": [
+        {
+          "pmid": "35927682",
+          "sentence": "The significant predisposing factors associated with breast cancer development including obesity, hyperlipidemia, thyroid cancer and liver cancer."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "EXP:endocrine_disruptors",
+      "cause_name": "Endocrine-disrupting chemicals",
+      "relation": "proposed_mechanism",
+      "disease": "C50",
+      "papers": 1,
+      "pmids": [
+        "12611469"
+      ],
+      "designs": {
+        "review": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "polychlorinated biphenyls (PCBs)"
+      ],
+      "examples": [
+        {
+          "pmid": "12611469",
+          "sentence": "PCBs have been associated with estrogenic, tumor promoting, and immunosuppressive activities, all of which are relevant in the development of breast cancer."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "EXP:endocrine_disruptors",
+      "cause_name": "Endocrine-disrupting chemicals",
+      "relation": "associated_with",
+      "disease": "C50",
+      "papers": 1,
+      "pmids": [
+        "12611469"
+      ],
+      "designs": {
+        "review": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "environmental PCB exposure"
+      ],
+      "examples": [
+        {
+          "pmid": "12611469",
+          "sentence": "The purpose of this review is to summarize the growing body of epidemiological evidence on the association between environmental PCB exposure and breast cancer risk."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "EXP:endocrine_disruptors",
+      "cause_name": "Endocrine-disrupting chemicals",
+      "relation": "protective",
+      "disease": "C50",
+      "papers": 1,
+      "pmids": [
+        "10385143"
+      ],
+      "designs": {
+        "case_control": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "polychlorinated biphenyls (PCBs)"
+      ],
+      "examples": [
+        {
+          "pmid": "10385143",
+          "sentence": "The associations between circulating concentrations of PCBs and breast cancer were less pronounced but still in the same direction (1974: OR, 0.68; 95% CI, 0.36-12.9; P(trend) = 0.2; and 1989: OR, 0.73; 95% CI, 0.37-1.46; P(trend) = 0.6)."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
       "cause_id": "DX:N80",
       "cause_name": "Endometriosis",
       "relation": "increases_risk",
@@ -1050,54 +1404,6 @@
         {
           "pmid": "18456491",
           "sentence": "Endometriosis was associated with the risk of first-degree relatives of breast cancer (OR=5.69 (95% CI, 2.4-13.3), P<0.001)."
-        }
-      ],
-      "status": "automatic"
-    },
-    {
-      "cause_id": "DX:I10",
-      "cause_name": "Essential (primary) hypertension",
-      "relation": "increases_risk",
-      "disease": "C50",
-      "papers": 1,
-      "pmids": [
-        "23317264"
-      ],
-      "designs": {
-        "case_control": 1
-      },
-      "confidence": "low",
-      "cause_texts": [
-        "hypertension"
-      ],
-      "examples": [
-        {
-          "pmid": "23317264",
-          "sentence": "In crude and adjusted models, hypertensive women had a 4-fold increased risk of breast cancer (adjusted odds ratio: 4.2; 95% confidence interval: 1.8; 9.6) compared to non-hypertensive women in the entire sample."
-        }
-      ],
-      "status": "automatic"
-    },
-    {
-      "cause_id": "GEN:genetic_susceptibility",
-      "cause_name": "Genetic susceptibility",
-      "relation": "protective",
-      "disease": "C50",
-      "papers": 1,
-      "pmids": [
-        "38153744"
-      ],
-      "designs": {
-        "case_control": 1
-      },
-      "confidence": "low",
-      "cause_texts": [
-        "low genetic risk"
-      ],
-      "examples": [
-        {
-          "pmid": "38153744",
-          "sentence": "There was a significant reduction in breast cancer diagnosis among the low-risk group (hazard ratio, 0.39; 95% CI, 0.29-0.52; P < .001)."
         }
       ],
       "status": "automatic"
@@ -1194,6 +1500,78 @@
         {
           "pmid": "36011986",
           "sentence": "Our study found slightly significant breast cancer risk among the following major occupational classifications: manufacturing (OR: 1.027, 95% CI: 1.011-1.043); wholesale and retail trade (OR: 1.068, 95% CI: 1.052-1.084); information and communication (OR: 1.074, 95% CI: 1.043-1.105); financial and insurance activities (OR: 1.109, 95% CI: 1.086-1.133); real estate activities (OR: 1.050, 95% CI: 1.016-1.085); professional, scientific, and technical activities (OR: 1.118, 95% CI: 1.091-1.145); public administration, defense, and social security (OR: 1.054, 95% CI: 1.023-1.087), education (OR: 1.199, 95% CI: 1.168-1.230); and human health and social work activities (OR: 1.125, 95% CI: 1.096-1.156)."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "DX:C22",
+      "cause_name": "Malignant neoplasm of liver and intrahepatic bile ducts",
+      "relation": "associated_with",
+      "disease": "C50",
+      "papers": 1,
+      "pmids": [
+        "35927682"
+      ],
+      "designs": {
+        "case_control": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "liver cancer"
+      ],
+      "examples": [
+        {
+          "pmid": "35927682",
+          "sentence": "The significant predisposing factors associated with breast cancer development including obesity, hyperlipidemia, thyroid cancer and liver cancer."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "DX:C16",
+      "cause_name": "Malignant neoplasm of stomach",
+      "relation": "increases_risk",
+      "disease": "C50",
+      "papers": 1,
+      "pmids": [
+        "35927682"
+      ],
+      "designs": {
+        "case_control": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "gastric cancer"
+      ],
+      "examples": [
+        {
+          "pmid": "35927682",
+          "sentence": "As for patients under the age of 55, gastric cancer does seem to have an impact on the development of breast cancer;"
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "DX:C73",
+      "cause_name": "Malignant neoplasm of thyroid gland",
+      "relation": "associated_with",
+      "disease": "C50",
+      "papers": 1,
+      "pmids": [
+        "35927682"
+      ],
+      "designs": {
+        "case_control": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "thyroid cancer"
+      ],
+      "examples": [
+        {
+          "pmid": "35927682",
+          "sentence": "The significant predisposing factors associated with breast cancer development including obesity, hyperlipidemia, thyroid cancer and liver cancer."
         }
       ],
       "status": "automatic"
@@ -1343,25 +1721,25 @@
       "status": "automatic"
     },
     {
-      "cause_id": "EXP:secondhand_smoke",
-      "cause_name": "Secondhand smoke",
-      "relation": "increases_risk",
+      "cause_id": "BEH:physical_activity",
+      "cause_name": "Physical activity level",
+      "relation": "protective",
       "disease": "C50",
       "papers": 1,
       "pmids": [
-        "31030479"
+        "19276457"
       ],
       "designs": {
-        "case_control": 1
+        "meta_analysis": 1
       },
       "confidence": "low",
       "cause_texts": [
-        "XRCC4 c.1394G>T combined with passive smoking"
+        "exercise"
       ],
       "examples": [
         {
-          "pmid": "31030479",
-          "sentence": "XRCC4 c.1394G>T combined with passive smoking may also significantly increase risk of breast cancer (OR=14.73; 95% CI= 9.88-18.86)."
+          "pmid": "19276457",
+          "sentence": "Most studies found that exercise, weight reduction, low-fat diet, and reduced alcohol intake were associated with a decreased risk of breast cancer."
         }
       ],
       "status": "automatic"
@@ -1386,30 +1764,6 @@
         {
           "pmid": "2138863",
           "sentence": "Two plausible explanations for elevated breast cancer incidence in women with abdominal adiposity include 1) increased concentrations of non-protein-bound estrogens due to reduced sex hormone binding globulin, or 2) increased conversion of adrenal androgens to estrone with abdominal adiposity."
-        }
-      ],
-      "status": "automatic"
-    },
-    {
-      "cause_id": "DEM:sex",
-      "cause_name": "Sex",
-      "relation": "increases_risk",
-      "disease": "C50",
-      "papers": 1,
-      "pmids": [
-        "26261260"
-      ],
-      "designs": {
-        "cohort": 1
-      },
-      "confidence": "low",
-      "cause_texts": [
-        "female sex"
-      ],
-      "examples": [
-        {
-          "pmid": "26261260",
-          "sentence": "Among SMNs, risk was increased for breast cancer (SIR, 5.5; 95% CI, 4.5 to 6.7), renal cancer (SIR, 3.9; 95% CI, 2.0 to 7.5), soft tissue sarcoma (SIR, 2.6; 95% CI, 1.5 to 4.4), and thyroid cancer (SIR, 1.9; 95% CI, 1.0 to 3.5). Female sex (RR, 1.9; 95% CI, 1.3 to 2.6; P < .001) and therapeutic radiation exposure (RR, 2.2; 95% CI, 1.4 to 3.3; P < .001) were associated with an increased for risk for SMN in multivariable analysis."
         }
       ],
       "status": "automatic"
@@ -1463,6 +1817,31 @@
       "status": "automatic"
     },
     {
+      "cause_id": "MECH:systemic_inflammation",
+      "cause_name": "Systemic inflammation",
+      "relation": "increases_risk",
+      "disease": "C50",
+      "papers": 1,
+      "pmids": [
+        "30086486"
+      ],
+      "designs": {
+        "meta_analysis": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "DII score",
+        "higher DII scores"
+      ],
+      "examples": [
+        {
+          "pmid": "30086486",
+          "sentence": "In the subgroup analyses, a more significant association between DII score and increased BCR was noted in premenopausal (OR: 2.03; 95% CI: 1.06-3.00) than in postmenopausal women (OR: 1.52; 95% CI: 0.89-2.16)."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
       "cause_id": "EXP:tobacco_smoke",
       "cause_name": "Tobacco smoke",
       "relation": "proposed_mechanism",
@@ -1485,87 +1864,47 @@
         }
       ],
       "status": "automatic"
+    },
+    {
+      "cause_id": "DX:E55",
+      "cause_name": "Vitamin D deficiency",
+      "relation": "protective",
+      "disease": "C50",
+      "papers": 1,
+      "pmids": [
+        "18711029"
+      ],
+      "designs": {
+        "case_control": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "vitamin D intake"
+      ],
+      "examples": [
+        {
+          "pmid": "18711029",
+          "sentence": "Intake of vitamin D >3.57 microg or 143 IU appeared to have a protective effect against breast cancer."
+        }
+      ],
+      "status": "automatic"
     }
   ],
   "unmapped": [
     [
-      "27-hydroxycholesterol",
+      "cumulative airborne bap exposure",
       3
     ],
     [
-      "induced abortion",
+      "vitamin b12 status",
       2
     ],
     [
-      "lng-ius use",
-      2
-    ],
-    [
-      "polychlorinated biphenyls (pcbs)",
-      2
-    ],
-    [
-      "metabolic syndrome",
-      2
-    ],
-    [
-      "perfluorooctanoic acid (pfoa)",
-      2
-    ],
-    [
-      "blood 25(oh)d level",
-      2
-    ],
-    [
-      "cumulative atmospheric exposure to pcb153",
+      "postmenopausal status",
       2
     ],
     [
       "mutyh-associated polyposis",
-      1
-    ],
-    [
-      "hyperlipidemia",
-      1
-    ],
-    [
-      "thyroid cancer",
-      1
-    ],
-    [
-      "liver cancer",
-      1
-    ],
-    [
-      "gastric cancer",
-      1
-    ],
-    [
-      "vegetable oils",
-      1
-    ],
-    [
-      "olive oil",
-      1
-    ],
-    [
-      "androgen use",
-      1
-    ],
-    [
-      "use of dienogest for 0.5-1.5 years",
-      1
-    ],
-    [
-      "higher dii scores",
-      1
-    ],
-    [
-      "multivitamin use",
-      1
-    ],
-    [
-      "night work",
       1
     ],
     [
@@ -1585,10 +1924,6 @@
       1
     ],
     [
-      "previous abortion",
-      1
-    ],
-    [
       "women who didn't perform routine self-examination",
       1
     ],
@@ -1605,7 +1940,7 @@
       1
     ],
     [
-      "spontaneous abortion",
+      "methylation risk score (mrs)",
       1
     ],
     [
@@ -1625,11 +1960,7 @@
       1
     ],
     [
-      "group ii pcbs",
-      1
-    ],
-    [
-      "group iii pcbs",
+      "mate intake",
       1
     ],
     [
@@ -1641,7 +1972,23 @@
       1
     ],
     [
-      "early initiation of lng-ius use",
+      "cqi",
+      1
+    ],
+    [
+      "glycemic load",
+      1
+    ],
+    [
+      "dietary carbohydrate intake",
+      1
+    ],
+    [
+      "low carbohydrates diet score",
+      1
+    ],
+    [
+      "glycemic index",
       1
     ],
     [
@@ -1713,11 +2060,7 @@
       1
     ],
     [
-      "27hc",
-      1
-    ],
-    [
-      "pcb153 concentrations",
+      "highest 'mate' intake",
       1
     ],
     [
@@ -1757,15 +2100,19 @@
       1
     ],
     [
-      "environmental pcb exposure",
-      1
-    ],
-    [
       "benign breast disease",
       1
     ],
     [
       "young mutation carriers",
+      1
+    ],
+    [
+      "plwh",
+      1
+    ],
+    [
+      "progestin-only subdermal implant use",
       1
     ],
     [
@@ -1786,10 +2133,6 @@
     ],
     [
       "canned fruit/vegetable ≥ consumption once per week",
-      1
-    ],
-    [
-      "perfluoro-n-decanoic acid (pfda)",
       1
     ],
     [
@@ -1837,6 +2180,10 @@
       1
     ],
     [
+      "higher proportion of epithelial tissue",
+      1
+    ],
+    [
       "consumption of polyunsaturated fats (pufa) over 10% of total energy intake",
       1
     ],
@@ -1877,6 +2224,14 @@
       1
     ],
     [
+      "thyroid nodules",
+      1
+    ],
+    [
+      "hyperthyroidism",
+      1
+    ],
+    [
       "four to six individual major life events",
       1
     ],
@@ -1897,7 +2252,7 @@
       1
     ],
     [
-      "serum 25-hydroxyvitamin d deficiency",
+      "cumulative exposure to neighborhood-level risk factors that disproportionately affect black communities",
       1
     ],
     [
@@ -1954,10 +2309,6 @@
     ],
     [
       "low dietary iron intake",
-      1
-    ],
-    [
-      "crohn's disease",
       1
     ],
     [
@@ -2061,6 +2412,18 @@
       1
     ],
     [
+      "trichloroethylene",
+      1
+    ],
+    [
+      "benzene",
+      1
+    ],
+    [
+      "ethylene glycol",
+      1
+    ],
+    [
       "increasing height",
       1
     ],
@@ -2073,11 +2436,15 @@
       1
     ],
     [
-      "km1 homozygotes",
+      "short menstrual cycle",
       1
     ],
     [
-      "therapeutic radiation exposure",
+      "history of oral contraception experience",
+      1
+    ],
+    [
+      "perimenopausal status",
       1
     ],
     [
@@ -2149,11 +2516,19 @@
       1
     ],
     [
-      "vitamin d intake",
+      "higher serum levels of prolactin",
       1
     ],
     [
-      "higher serum levels of prolactin",
+      "eating fish",
+      1
+    ],
+    [
+      "fruit consumption",
+      1
+    ],
+    [
+      "pickle consumption",
       1
     ],
     [
@@ -2201,6 +2576,10 @@
       1
     ],
     [
+      "previous breast pathology",
+      1
+    ],
+    [
       "delayed marriages",
       1
     ],
@@ -2234,6 +2613,14 @@
     ],
     [
       "thyroid-stimulating hormone",
+      1
+    ],
+    [
+      "dominant model",
+      1
+    ],
+    [
+      "recessive model",
       1
     ],
     [
@@ -2271,32 +2658,32 @@
       "cause": "hyperlipidemia",
       "relation": "associated_with",
       "outcome": "breast cancer",
-      "cause_id": null,
-      "decision": "unmapped_cause"
+      "cause_id": "DX:E78",
+      "decision": "kept"
     },
     {
       "pmid": "35927682",
       "cause": "thyroid cancer",
       "relation": "associated_with",
       "outcome": "breast cancer",
-      "cause_id": null,
-      "decision": "unmapped_cause"
+      "cause_id": "DX:C73",
+      "decision": "kept"
     },
     {
       "pmid": "35927682",
       "cause": "liver cancer",
       "relation": "associated_with",
       "outcome": "breast cancer",
-      "cause_id": null,
-      "decision": "unmapped_cause"
+      "cause_id": "DX:C22",
+      "decision": "kept"
     },
     {
       "pmid": "35927682",
       "cause": "gastric cancer",
       "relation": "increases_risk",
       "outcome": "breast cancer",
-      "cause_id": null,
-      "decision": "unmapped_cause"
+      "cause_id": "DX:C16",
+      "decision": "kept"
     },
     {
       "pmid": "35927682",
@@ -2311,16 +2698,16 @@
       "cause": "vegetable oils",
       "relation": "associated_with",
       "outcome": "breast cancer",
-      "cause_id": null,
-      "decision": "unmapped_cause"
+      "cause_id": "BEH:healthy_diet",
+      "decision": "kept"
     },
     {
       "pmid": "26163654",
       "cause": "olive oil",
       "relation": "protective",
       "outcome": "breast cancer",
-      "cause_id": null,
-      "decision": "unmapped_cause"
+      "cause_id": "BEH:healthy_diet",
+      "decision": "kept"
     },
     {
       "pmid": "25505231",
@@ -2335,16 +2722,16 @@
       "cause": "androgen use",
       "relation": "associated_with",
       "outcome": "breast cancer",
-      "cause_id": null,
-      "decision": "unmapped_cause"
+      "cause_id": "EXP:oral_contraceptives",
+      "decision": "cause_not_in_sentence"
     },
     {
       "pmid": "40728272",
       "cause": "Use of dienogest for 0.5-1.5 years",
       "relation": "protective",
       "outcome": "breast cancer",
-      "cause_id": null,
-      "decision": "unmapped_cause"
+      "cause_id": "EXP:oral_contraceptives",
+      "decision": "kept"
     },
     {
       "pmid": "27779567",
@@ -2352,6 +2739,14 @@
       "relation": "protective",
       "outcome": "breast cancer",
       "cause_id": "BEH:physical_activity",
+      "decision": "cause_not_in_sentence"
+    },
+    {
+      "pmid": "30086486",
+      "cause": "DII score",
+      "relation": "increases_risk",
+      "outcome": "breast cancer",
+      "cause_id": "MECH:systemic_inflammation",
       "decision": "kept"
     },
     {
@@ -2359,32 +2754,24 @@
       "cause": "DII score",
       "relation": "increases_risk",
       "outcome": "breast cancer",
-      "cause_id": null,
-      "decision": "sentence_off_target"
-    },
-    {
-      "pmid": "30086486",
-      "cause": "DII score",
-      "relation": "increases_risk",
-      "outcome": "breast cancer",
-      "cause_id": null,
-      "decision": "sentence_off_target"
+      "cause_id": "MECH:systemic_inflammation",
+      "decision": "kept"
     },
     {
       "pmid": "30086486",
       "cause": "higher DII scores",
       "relation": "increases_risk",
       "outcome": "breast cancer",
-      "cause_id": null,
-      "decision": "unmapped_cause"
+      "cause_id": "MECH:systemic_inflammation",
+      "decision": "kept"
     },
     {
       "pmid": "21487086",
       "cause": "multivitamin use",
       "relation": "increases_risk",
       "outcome": "breast cancer",
-      "cause_id": null,
-      "decision": "unmapped_cause"
+      "cause_id": "BEH:healthy_diet",
+      "decision": "kept"
     },
     {
       "pmid": "23308117",
@@ -2423,8 +2810,8 @@
       "cause": "night work",
       "relation": "increases_risk",
       "outcome": "breast cancer",
-      "cause_id": null,
-      "decision": "unmapped_cause"
+      "cause_id": "EXP:night_shift_work",
+      "decision": "cause_not_in_sentence"
     },
     {
       "pmid": "40439382",
@@ -2456,7 +2843,7 @@
       "relation": "increases_risk",
       "outcome": "breast cancer",
       "cause_id": "EXP:tobacco_smoke",
-      "decision": "kept"
+      "decision": "cause_not_in_sentence"
     },
     {
       "pmid": "40439382",
@@ -2480,7 +2867,7 @@
       "relation": "increases_risk",
       "outcome": "breast cancer",
       "cause_id": "BODY:high_bmi",
-      "decision": "kept"
+      "decision": "cause_not_in_sentence"
     },
     {
       "pmid": "40439382",
@@ -2488,15 +2875,15 @@
       "relation": "increases_risk",
       "outcome": "breast cancer",
       "cause_id": "BODY:high_bmi",
-      "decision": "kept"
+      "decision": "cause_not_in_sentence"
     },
     {
       "pmid": "40439382",
       "cause": "previous abortion",
       "relation": "increases_risk",
       "outcome": "breast cancer",
-      "cause_id": null,
-      "decision": "unmapped_cause"
+      "cause_id": "REPRO:reproductive_history",
+      "decision": "cause_not_in_sentence"
     },
     {
       "pmid": "40439382",
@@ -2583,24 +2970,24 @@
       "cause": "induced abortion",
       "relation": "associated_with",
       "outcome": "breast cancer",
-      "cause_id": null,
-      "decision": "unmapped_cause"
+      "cause_id": "REPRO:reproductive_history",
+      "decision": "kept"
     },
     {
       "pmid": "25779378",
       "cause": "spontaneous abortion",
       "relation": "associated_with",
       "outcome": "breast cancer",
-      "cause_id": null,
-      "decision": "unmapped_cause"
+      "cause_id": "REPRO:reproductive_history",
+      "decision": "kept"
     },
     {
       "pmid": "24272196",
       "cause": "induced abortion",
       "relation": "increases_risk",
       "outcome": "breast cancer",
-      "cause_id": null,
-      "decision": "unmapped_cause"
+      "cause_id": "REPRO:reproductive_history",
+      "decision": "kept"
     },
     {
       "pmid": "24272196",
@@ -2647,24 +3034,24 @@
       "cause": "rs2228480 AA genotype",
       "relation": "protective",
       "outcome": "breast cancer",
-      "cause_id": null,
-      "decision": "sentence_off_target"
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
     },
     {
       "pmid": "27070141",
       "cause": "C allele of the rs3798577:T>C variant",
       "relation": "protective",
       "outcome": "breast cancer",
-      "cause_id": null,
-      "decision": "sentence_off_target"
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
     },
     {
       "pmid": "27070141",
       "cause": "C allele of the rs3798577:T>C variant",
       "relation": "increases_risk",
       "outcome": "breast cancer",
-      "cause_id": null,
-      "decision": "sentence_off_target"
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
     },
     {
       "pmid": "42349257",
@@ -2680,7 +3067,7 @@
       "relation": "increases_risk",
       "outcome": "breast cancer",
       "cause_id": null,
-      "decision": "sentence_off_target"
+      "decision": "unmapped_cause"
     },
     {
       "pmid": "42349257",
@@ -2727,16 +3114,16 @@
       "cause": "group II PCBs",
       "relation": "increases_risk",
       "outcome": "breast cancer",
-      "cause_id": null,
-      "decision": "unmapped_cause"
+      "cause_id": "EXP:endocrine_disruptors",
+      "decision": "kept"
     },
     {
       "pmid": "26555153",
       "cause": "group III PCBs",
       "relation": "increases_risk",
       "outcome": "breast cancer",
-      "cause_id": null,
-      "decision": "unmapped_cause"
+      "cause_id": "EXP:endocrine_disruptors",
+      "decision": "kept"
     },
     {
       "pmid": "37940783",
@@ -2752,7 +3139,7 @@
       "relation": "protective",
       "outcome": "breast cancer",
       "cause_id": null,
-      "decision": "sentence_off_target"
+      "decision": "unmapped_cause"
     },
     {
       "pmid": "12916817",
@@ -2776,7 +3163,7 @@
       "relation": "increases_risk",
       "outcome": "breast cancer",
       "cause_id": "BODY:waist_circumference",
-      "decision": "kept"
+      "decision": "cause_not_in_sentence"
     },
     {
       "pmid": "32599354",
@@ -2927,24 +3314,24 @@
       "cause": "LNG-IUS use",
       "relation": "increases_risk",
       "outcome": "breast cancer",
-      "cause_id": null,
-      "decision": "unmapped_cause"
+      "cause_id": "EXP:oral_contraceptives",
+      "decision": "cause_not_in_sentence"
     },
     {
       "pmid": "40080821",
       "cause": "early initiation of LNG-IUS use",
       "relation": "increases_risk",
       "outcome": "breast cancer",
-      "cause_id": null,
-      "decision": "unmapped_cause"
+      "cause_id": "EXP:oral_contraceptives",
+      "decision": "cause_not_in_sentence"
     },
     {
       "pmid": "40080821",
       "cause": "LNG-IUS use",
       "relation": "increases_risk",
       "outcome": "breast cancer",
-      "cause_id": null,
-      "decision": "unmapped_cause"
+      "cause_id": "EXP:oral_contraceptives",
+      "decision": "cause_not_in_sentence"
     },
     {
       "pmid": "34180312",
@@ -2952,7 +3339,7 @@
       "relation": "associated_with",
       "outcome": "breast cancer",
       "cause_id": null,
-      "decision": "sentence_off_target"
+      "decision": "unmapped_cause"
     },
     {
       "pmid": "34180312",
@@ -2960,7 +3347,7 @@
       "relation": "associated_with",
       "outcome": "breast cancer",
       "cause_id": null,
-      "decision": "sentence_off_target"
+      "decision": "unmapped_cause"
     },
     {
       "pmid": "34180312",
@@ -2968,7 +3355,7 @@
       "relation": "associated_with",
       "outcome": "breast cancer",
       "cause_id": null,
-      "decision": "sentence_off_target"
+      "decision": "unmapped_cause"
     },
     {
       "pmid": "34180312",
@@ -2976,7 +3363,7 @@
       "relation": "associated_with",
       "outcome": "breast cancer",
       "cause_id": null,
-      "decision": "sentence_off_target"
+      "decision": "unmapped_cause"
     },
     {
       "pmid": "34180312",
@@ -2984,7 +3371,7 @@
       "relation": "associated_with",
       "outcome": "breast cancer",
       "cause_id": null,
-      "decision": "sentence_off_target"
+      "decision": "unmapped_cause"
     },
     {
       "pmid": "19141781",
@@ -3383,8 +3770,8 @@
       "cause": "a mixture of seven air pollutants (benzo[a]pyrene, cadmium, dioxins, polychlorinated biphenyl 153 (PCB153), nitrogen dioxide (NO2), particulate matter (PM2.5 and PM10))",
       "relation": "increases_risk",
       "outcome": "breast cancer",
-      "cause_id": null,
-      "decision": "sentence_off_target"
+      "cause_id": "EXP:air_pollution",
+      "decision": "cause_not_in_sentence"
     },
     {
       "pmid": "41593633",
@@ -3415,8 +3802,8 @@
       "cause": "a mixture of seven air pollutants (benzo[a]pyrene, cadmium, dioxins, polychlorinated biphenyl 153 (PCB153), nitrogen dioxide (NO2), particulate matter (PM2.5 and PM10))",
       "relation": "increases_risk",
       "outcome": "breast cancer",
-      "cause_id": null,
-      "decision": "sentence_off_target"
+      "cause_id": "EXP:air_pollution",
+      "decision": "cause_not_in_sentence"
     },
     {
       "pmid": "27356713",
@@ -3432,7 +3819,7 @@
       "relation": "protective",
       "outcome": "breast cancer (BC)",
       "cause_id": null,
-      "decision": "sentence_off_target"
+      "decision": "unmapped_cause"
     },
     {
       "pmid": "27356713",
@@ -3447,16 +3834,16 @@
       "cause": "27HC",
       "relation": "protective",
       "outcome": "breast cancer",
-      "cause_id": null,
-      "decision": "unmapped_cause"
+      "cause_id": "BIO:oxysterol",
+      "decision": "kept"
     },
     {
       "pmid": "39244555",
       "cause": "PCB153 concentrations",
       "relation": "increases_risk",
       "outcome": "breast cancer",
-      "cause_id": null,
-      "decision": "unmapped_cause"
+      "cause_id": "EXP:endocrine_disruptors",
+      "decision": "kept"
     },
     {
       "pmid": "39244555",
@@ -3575,16 +3962,16 @@
       "cause": "polychlorinated biphenyls (PCBs)",
       "relation": "proposed_mechanism",
       "outcome": "breast cancer",
-      "cause_id": null,
-      "decision": "unmapped_cause"
+      "cause_id": "EXP:endocrine_disruptors",
+      "decision": "kept"
     },
     {
       "pmid": "12611469",
       "cause": "environmental PCB exposure",
       "relation": "associated_with",
       "outcome": "breast cancer",
-      "cause_id": null,
-      "decision": "unmapped_cause"
+      "cause_id": "EXP:endocrine_disruptors",
+      "decision": "kept"
     },
     {
       "pmid": "24377599",
@@ -3728,7 +4115,7 @@
       "relation": "protective",
       "outcome": "breast cancer",
       "cause_id": null,
-      "decision": "sentence_off_target"
+      "decision": "unmapped_cause"
     },
     {
       "pmid": "34173131",
@@ -3824,7 +4211,7 @@
       "relation": "increases_risk",
       "outcome": "breast cancer",
       "cause_id": null,
-      "decision": "sentence_off_target"
+      "decision": "unmapped_cause"
     },
     {
       "pmid": "26975740",
@@ -3847,8 +4234,8 @@
       "cause": "metabolic syndrome",
       "relation": "increases_risk",
       "outcome": "breast cancer",
-      "cause_id": null,
-      "decision": "unmapped_cause"
+      "cause_id": "MECH:metabolic_syndrome",
+      "decision": "kept"
     },
     {
       "pmid": "19361966",
@@ -4071,16 +4458,16 @@
       "cause": "Perfluorooctanoic acid (PFOA)",
       "relation": "increases_risk",
       "outcome": "breast cancer",
-      "cause_id": null,
-      "decision": "unmapped_cause"
+      "cause_id": "EXP:endocrine_disruptors",
+      "decision": "kept"
     },
     {
       "pmid": "36085159",
       "cause": "perfluoro-n-decanoic acid (PFDA)",
       "relation": "increases_risk",
       "outcome": "breast cancer",
-      "cause_id": null,
-      "decision": "unmapped_cause"
+      "cause_id": "EXP:endocrine_disruptors",
+      "decision": "kept"
     },
     {
       "pmid": "36085159",
@@ -4095,8 +4482,8 @@
       "cause": "Perfluorooctanoic acid (PFOA)",
       "relation": "increases_risk",
       "outcome": "breast cancer",
-      "cause_id": null,
-      "decision": "unmapped_cause"
+      "cause_id": "EXP:endocrine_disruptors",
+      "decision": "kept"
     },
     {
       "pmid": "16766567",
@@ -4143,16 +4530,16 @@
       "cause": "blood 25(OH)D level",
       "relation": "protective",
       "outcome": "breast cancer",
-      "cause_id": null,
-      "decision": "unmapped_cause"
+      "cause_id": "DX:E55",
+      "decision": "cause_not_in_sentence"
     },
     {
       "pmid": "23382798",
       "cause": "blood 25(OH)D level",
       "relation": "protective",
       "outcome": "breast cancer",
-      "cause_id": null,
-      "decision": "unmapped_cause"
+      "cause_id": "DX:E55",
+      "decision": "cause_not_in_sentence"
     },
     {
       "pmid": "31243001",
@@ -4231,48 +4618,48 @@
       "cause": "Passive smoking",
       "relation": "increases_risk",
       "outcome": "breast cancer",
-      "cause_id": null,
-      "decision": "sentence_off_target"
+      "cause_id": "EXP:secondhand_smoke",
+      "decision": "kept"
     },
     {
       "pmid": "29071579",
       "cause": "Higher lifetime PS exposure",
       "relation": "increases_risk",
       "outcome": "breast cancer",
-      "cause_id": null,
-      "decision": "sentence_off_target"
+      "cause_id": "EXP:secondhand_smoke",
+      "decision": "kept"
     },
     {
       "pmid": "28647900",
       "cause": "AURKA T91A (rs2273535) (Phe21Ile) genotype",
       "relation": "increases_risk",
       "outcome": "Breast cancer (BC)",
-      "cause_id": null,
-      "decision": "sentence_off_target"
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
     },
     {
       "pmid": "29193045",
       "cause": "body mass index (BMI)",
       "relation": "increases_risk",
       "outcome": "postmenopausal breast cancer",
-      "cause_id": null,
-      "decision": "sentence_off_target"
+      "cause_id": "BODY:high_bmi",
+      "decision": "kept"
     },
     {
       "pmid": "29193045",
       "cause": "waist circumference (WC)",
       "relation": "increases_risk",
       "outcome": "postmenopausal breast cancer",
-      "cause_id": null,
-      "decision": "sentence_off_target"
+      "cause_id": "BODY:waist_circumference",
+      "decision": "kept"
     },
     {
       "pmid": "29193045",
       "cause": "waist circumference (WC)",
       "relation": "increases_risk",
       "outcome": "premenopausal breast cancer",
-      "cause_id": null,
-      "decision": "sentence_off_target"
+      "cause_id": "BODY:waist_circumference",
+      "decision": "kept"
     },
     {
       "pmid": "24377581",
@@ -4328,7 +4715,7 @@
       "relation": "protective",
       "outcome": "breast cancer",
       "cause_id": "GEN:genetic_susceptibility",
-      "decision": "kept"
+      "decision": "cause_not_in_sentence"
     },
     {
       "pmid": "30139225",
@@ -4504,7 +4891,7 @@
       "relation": "increases_risk",
       "outcome": "breast cancer",
       "cause_id": null,
-      "decision": "sentence_off_target"
+      "decision": "unmapped_cause"
     },
     {
       "pmid": "31882509",
@@ -4599,16 +4986,16 @@
       "cause": "Duffy-null allele (rs2814778)",
       "relation": "increases_risk",
       "outcome": "breast cancer",
-      "cause_id": null,
-      "decision": "sentence_off_target"
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
     },
     {
       "pmid": "33927264",
       "cause": "minor allele of the ANKLE1 missense variant rs2363956",
       "relation": "protective",
       "outcome": "breast cancer",
-      "cause_id": null,
-      "decision": "sentence_off_target"
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
     },
     {
       "pmid": "25877283",
@@ -4632,7 +5019,7 @@
       "relation": "increases_risk",
       "outcome": "breast cancer",
       "cause_id": null,
-      "decision": "sentence_off_target"
+      "decision": "unmapped_cause"
     },
     {
       "pmid": "27905104",
@@ -4640,7 +5027,7 @@
       "relation": "increases_risk",
       "outcome": "breast cancer",
       "cause_id": null,
-      "decision": "sentence_off_target"
+      "decision": "unmapped_cause"
     },
     {
       "pmid": "40440874",
@@ -4688,7 +5075,7 @@
       "relation": "increases_risk",
       "outcome": "breast cancer",
       "cause_id": "GEN:family_history",
-      "decision": "kept"
+      "decision": "cause_not_in_sentence"
     },
     {
       "pmid": "35131884",
@@ -4703,24 +5090,24 @@
       "cause": "27-hydroxycholesterol",
       "relation": "protective",
       "outcome": "breast cancer",
-      "cause_id": null,
-      "decision": "unmapped_cause"
+      "cause_id": "BIO:oxysterol",
+      "decision": "kept"
     },
     {
       "pmid": "37580793",
       "cause": "27-hydroxycholesterol",
       "relation": "protective",
       "outcome": "HR-negative breast cancer",
-      "cause_id": null,
-      "decision": "unmapped_cause"
+      "cause_id": "BIO:oxysterol",
+      "decision": "cause_not_in_sentence"
     },
     {
       "pmid": "37580793",
       "cause": "27-hydroxycholesterol",
       "relation": "protective",
       "outcome": "breast cancer",
-      "cause_id": null,
-      "decision": "unmapped_cause"
+      "cause_id": "BIO:oxysterol",
+      "decision": "kept"
     },
     {
       "pmid": "15226762",
@@ -4767,8 +5154,8 @@
       "cause": "age",
       "relation": "increases_risk",
       "outcome": "breast cancer",
-      "cause_id": null,
-      "decision": "sentence_off_target"
+      "cause_id": "DEM:age",
+      "decision": "kept"
     },
     {
       "pmid": "33751344",
@@ -4856,7 +5243,7 @@
       "relation": "increases_risk",
       "outcome": "breast cancer",
       "cause_id": null,
-      "decision": "sentence_off_target"
+      "decision": "unmapped_cause"
     },
     {
       "pmid": "40017262",
@@ -4864,7 +5251,7 @@
       "relation": "increases_risk",
       "outcome": "breast cancer",
       "cause_id": null,
-      "decision": "sentence_off_target"
+      "decision": "unmapped_cause"
     },
     {
       "pmid": "21875303",
@@ -4919,8 +5306,8 @@
       "cause": "serum 25-hydroxyvitamin D deficiency",
       "relation": "increases_risk",
       "outcome": "breast cancer",
-      "cause_id": null,
-      "decision": "unmapped_cause"
+      "cause_id": "DX:E55",
+      "decision": "cause_not_in_sentence"
     },
     {
       "pmid": "32986372",
@@ -4952,7 +5339,7 @@
       "relation": "increases_risk",
       "outcome": "triple negative breast cancer",
       "cause_id": null,
-      "decision": "sentence_off_target"
+      "decision": "unmapped_cause"
     },
     {
       "pmid": "28903991",
@@ -5039,8 +5426,8 @@
       "cause": "metabolic syndrome",
       "relation": "increases_risk",
       "outcome": "breast cancer",
-      "cause_id": null,
-      "decision": "unmapped_cause"
+      "cause_id": "MECH:metabolic_syndrome",
+      "decision": "kept"
     },
     {
       "pmid": "26030767",
@@ -5112,7 +5499,7 @@
       "relation": "increases_risk",
       "outcome": "breast cancer (BC)",
       "cause_id": null,
-      "decision": "sentence_off_target"
+      "decision": "unmapped_cause"
     },
     {
       "pmid": "33503556",
@@ -5128,7 +5515,7 @@
       "relation": "increases_risk",
       "outcome": "breast cancer (BC)",
       "cause_id": null,
-      "decision": "sentence_off_target"
+      "decision": "unmapped_cause"
     },
     {
       "pmid": "33503556",
@@ -5136,7 +5523,7 @@
       "relation": "increases_risk",
       "outcome": "breast cancer (BC)",
       "cause_id": null,
-      "decision": "sentence_off_target"
+      "decision": "unmapped_cause"
     },
     {
       "pmid": "26298011",
@@ -5304,7 +5691,7 @@
       "relation": "increases_risk",
       "outcome": "breast cancer",
       "cause_id": "DX:I10",
-      "decision": "kept"
+      "decision": "cause_not_in_sentence"
     },
     {
       "pmid": "23658396",
@@ -5343,8 +5730,8 @@
       "cause": "Crohn's disease",
       "relation": "increases_risk",
       "outcome": "breast cancer",
-      "cause_id": null,
-      "decision": "unmapped_cause"
+      "cause_id": "DX:K50",
+      "decision": "kept"
     },
     {
       "pmid": "24866077",
@@ -5736,7 +6123,7 @@
       "relation": "increases_risk",
       "outcome": "breast cancer",
       "cause_id": "DEM:age",
-      "decision": "kept"
+      "decision": "cause_not_in_sentence"
     },
     {
       "pmid": "20237344",
@@ -5800,7 +6187,7 @@
       "relation": "increases_risk",
       "outcome": "male breast cancer",
       "cause_id": null,
-      "decision": "sentence_off_target"
+      "decision": "unmapped_cause"
     },
     {
       "pmid": "29405242",
@@ -5808,7 +6195,7 @@
       "relation": "associated_with",
       "outcome": "male breast cancer",
       "cause_id": null,
-      "decision": "sentence_off_target"
+      "decision": "unmapped_cause"
     },
     {
       "pmid": "29405242",
@@ -5816,7 +6203,7 @@
       "relation": "associated_with",
       "outcome": "male breast cancer",
       "cause_id": null,
-      "decision": "sentence_off_target"
+      "decision": "unmapped_cause"
     },
     {
       "pmid": "19858402",
@@ -5879,24 +6266,8 @@
       "cause": "KM1 homozygotes",
       "relation": "increases_risk",
       "outcome": "breast cancer",
-      "cause_id": null,
-      "decision": "unmapped_cause"
-    },
-    {
-      "pmid": "26261260",
-      "cause": "female sex",
-      "relation": "increases_risk",
-      "outcome": "breast cancer",
-      "cause_id": "DEM:sex",
+      "cause_id": "GEN:candidate_gene_variant",
       "decision": "kept"
-    },
-    {
-      "pmid": "26261260",
-      "cause": "therapeutic radiation exposure",
-      "relation": "increases_risk",
-      "outcome": "breast cancer",
-      "cause_id": null,
-      "decision": "unmapped_cause"
     },
     {
       "pmid": "22901191",
@@ -5904,23 +6275,23 @@
       "relation": "increases_risk",
       "outcome": "breast cancer",
       "cause_id": null,
-      "decision": "sentence_off_target"
+      "decision": "unmapped_cause"
     },
     {
       "pmid": "22901191",
       "cause": "old age at first live birth",
       "relation": "increases_risk",
       "outcome": "breast cancer",
-      "cause_id": null,
-      "decision": "sentence_off_target"
+      "cause_id": "DEM:age",
+      "decision": "kept"
     },
     {
       "pmid": "22901191",
       "cause": "never breastfeeding",
       "relation": "increases_risk",
       "outcome": "breast cancer",
-      "cause_id": null,
-      "decision": "sentence_off_target"
+      "cause_id": "BEH:breastfeeding",
+      "decision": "kept"
     },
     {
       "pmid": "22901191",
@@ -5928,15 +6299,15 @@
       "relation": "increases_risk",
       "outcome": "breast cancer",
       "cause_id": null,
-      "decision": "sentence_off_target"
+      "decision": "unmapped_cause"
     },
     {
       "pmid": "22901191",
       "cause": "increased number of abortion",
       "relation": "increases_risk",
       "outcome": "breast cancer",
-      "cause_id": null,
-      "decision": "sentence_off_target"
+      "cause_id": "REPRO:reproductive_history",
+      "decision": "kept"
     },
     {
       "pmid": "22901191",
@@ -5944,15 +6315,15 @@
       "relation": "increases_risk",
       "outcome": "breast cancer",
       "cause_id": null,
-      "decision": "sentence_off_target"
+      "decision": "unmapped_cause"
     },
     {
       "pmid": "22901191",
       "cause": "nulliparity",
       "relation": "increases_risk",
       "outcome": "breast cancer",
-      "cause_id": null,
-      "decision": "sentence_off_target"
+      "cause_id": "REPRO:reproductive_history",
+      "decision": "kept"
     },
     {
       "pmid": "22901191",
@@ -5960,7 +6331,7 @@
       "relation": "increases_risk",
       "outcome": "breast cancer",
       "cause_id": null,
-      "decision": "sentence_off_target"
+      "decision": "unmapped_cause"
     },
     {
       "pmid": "22901191",
@@ -5968,7 +6339,7 @@
       "relation": "increases_risk",
       "outcome": "breast cancer",
       "cause_id": null,
-      "decision": "sentence_off_target"
+      "decision": "unmapped_cause"
     },
     {
       "pmid": "25339054",
@@ -6159,8 +6530,8 @@
       "cause": "higher parity",
       "relation": "associated_with",
       "outcome": "pregnancy-associated breast cancer",
-      "cause_id": null,
-      "decision": "sentence_off_target"
+      "cause_id": "REPRO:reproductive_history",
+      "decision": "kept"
     },
     {
       "pmid": "23880155",
@@ -6175,8 +6546,8 @@
       "cause": "BRCA1/2 mutations",
       "relation": "increases_risk",
       "outcome": "pregnancy-associated breast cancer",
-      "cause_id": null,
-      "decision": "sentence_off_target"
+      "cause_id": "GEN:brca",
+      "decision": "kept"
     },
     {
       "pmid": "3072560",
@@ -6311,8 +6682,8 @@
       "cause": "polychlorinated biphenyls (PCBs)",
       "relation": "protective",
       "outcome": "breast cancer",
-      "cause_id": null,
-      "decision": "unmapped_cause"
+      "cause_id": "EXP:endocrine_disruptors",
+      "decision": "kept"
     },
     {
       "pmid": "10231159",
@@ -6351,8 +6722,8 @@
       "cause": "vitamin D intake",
       "relation": "protective",
       "outcome": "breast cancer",
-      "cause_id": null,
-      "decision": "unmapped_cause"
+      "cause_id": "DX:E55",
+      "decision": "kept"
     },
     {
       "pmid": "24718887",
@@ -6367,8 +6738,8 @@
       "cause": "eating red meat",
       "relation": "increases_risk",
       "outcome": "breast cancer",
-      "cause_id": null,
-      "decision": "sentence_off_target"
+      "cause_id": "BEH:red_processed_meat",
+      "decision": "kept"
     },
     {
       "pmid": "30503310",
@@ -6376,7 +6747,7 @@
       "relation": "increases_risk",
       "outcome": "breast cancer",
       "cause_id": null,
-      "decision": "sentence_off_target"
+      "decision": "unmapped_cause"
     },
     {
       "pmid": "30503310",
@@ -6384,7 +6755,7 @@
       "relation": "increases_risk",
       "outcome": "breast cancer",
       "cause_id": null,
-      "decision": "sentence_off_target"
+      "decision": "unmapped_cause"
     },
     {
       "pmid": "30503310",
@@ -6392,15 +6763,15 @@
       "relation": "increases_risk",
       "outcome": "breast cancer",
       "cause_id": null,
-      "decision": "sentence_off_target"
+      "decision": "unmapped_cause"
     },
     {
       "pmid": "30503310",
       "cause": "intensity of physical activity",
       "relation": "increases_risk",
       "outcome": "breast cancer",
-      "cause_id": null,
-      "decision": "sentence_off_target"
+      "cause_id": "BEH:physical_activity",
+      "decision": "kept"
     },
     {
       "pmid": "29286526",
@@ -6608,7 +6979,7 @@
       "relation": "increases_risk",
       "outcome": "breast cancer",
       "cause_id": "GEN:family_history",
-      "decision": "kept"
+      "decision": "cause_not_in_sentence"
     },
     {
       "pmid": "10817115",
@@ -6624,7 +6995,7 @@
       "relation": "protective",
       "outcome": "breast cancer",
       "cause_id": "BODY:high_bmi",
-      "decision": "kept"
+      "decision": "cause_not_in_sentence"
     },
     {
       "pmid": "10817115",
@@ -6632,7 +7003,7 @@
       "relation": "increases_risk",
       "outcome": "breast cancer",
       "cause_id": "BODY:high_bmi",
-      "decision": "kept"
+      "decision": "cause_not_in_sentence"
     },
     {
       "pmid": "10817115",
@@ -6743,8 +7114,8 @@
       "cause": "rs145204276 del allele",
       "relation": "protective",
       "outcome": "breast cancer",
-      "cause_id": null,
-      "decision": "sentence_off_target"
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
     },
     {
       "pmid": "12787725",
@@ -6799,16 +7170,16 @@
       "cause": "cumulative atmospheric exposure to PCB153",
       "relation": "increases_risk",
       "outcome": "breast cancer",
-      "cause_id": null,
-      "decision": "unmapped_cause"
+      "cause_id": "EXP:endocrine_disruptors",
+      "decision": "cause_not_in_sentence"
     },
     {
       "pmid": "33450235",
       "cause": "cumulative atmospheric exposure to PCB153",
       "relation": "increases_risk",
       "outcome": "ER-positive breast cancer",
-      "cause_id": null,
-      "decision": "unmapped_cause"
+      "cause_id": "EXP:endocrine_disruptors",
+      "decision": "cause_not_in_sentence"
     },
     {
       "pmid": "16541324",
@@ -6839,8 +7210,8 @@
       "cause": "pathogenic ATM variants",
       "relation": "increases_risk",
       "outcome": "breast cancer",
-      "cause_id": null,
-      "decision": "sentence_off_target"
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
     },
     {
       "pmid": "42057669",
@@ -6880,15 +7251,15 @@
       "relation": "increases_risk",
       "outcome": "postpartum breast cancer",
       "cause_id": null,
-      "decision": "sentence_off_target"
+      "decision": "unmapped_cause"
     },
     {
       "pmid": "42528293",
       "cause": "abrupt cessation of breastfeeding",
       "relation": "increases_risk",
       "outcome": "postpartum breast cancer",
-      "cause_id": null,
-      "decision": "sentence_off_target"
+      "cause_id": "BEH:breastfeeding",
+      "decision": "kept"
     },
     {
       "pmid": "31677238",
@@ -7375,16 +7746,16 @@
       "cause": "XRCC1 399Gln/Gln genotype",
       "relation": "increases_risk",
       "outcome": "breast cancer",
-      "cause_id": null,
-      "decision": "sentence_off_target"
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
     },
     {
       "pmid": "34331480",
       "cause": "XRCC1 399Gln allele",
       "relation": "increases_risk",
       "outcome": "breast cancer",
-      "cause_id": null,
-      "decision": "sentence_off_target"
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
     },
     {
       "pmid": "34331480",
@@ -7392,7 +7763,7 @@
       "relation": "increases_risk",
       "outcome": "breast cancer",
       "cause_id": null,
-      "decision": "sentence_off_target"
+      "decision": "unmapped_cause"
     },
     {
       "pmid": "34331480",
@@ -7400,31 +7771,31 @@
       "relation": "increases_risk",
       "outcome": "breast cancer",
       "cause_id": null,
-      "decision": "sentence_off_target"
+      "decision": "unmapped_cause"
     },
     {
       "pmid": "34331480",
       "cause": "XRCC1 haplotypes 399Gln/194Arg",
       "relation": "increases_risk",
       "outcome": "breast cancer",
-      "cause_id": null,
-      "decision": "sentence_off_target"
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
     },
     {
       "pmid": "34331480",
       "cause": "XRCC1 haplotypes 399Gln/194Trp",
       "relation": "increases_risk",
       "outcome": "breast cancer",
-      "cause_id": null,
-      "decision": "sentence_off_target"
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
     },
     {
       "pmid": "34331480",
       "cause": "XRCC1 gene polymorphism (Arg399Gln)",
       "relation": "increases_risk",
       "outcome": "breast cancer",
-      "cause_id": null,
-      "decision": "sentence_off_target"
+      "cause_id": "GEN:candidate_gene_variant",
+      "decision": "kept"
     },
     {
       "pmid": "18456491",

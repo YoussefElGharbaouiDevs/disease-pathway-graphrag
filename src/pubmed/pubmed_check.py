@@ -151,7 +151,7 @@ def decide(relation, abstract, entry, mapper):
         return "sentence_not_found", None
     if not on_target(relation.get("outcome", ""), entry):
         return "off_target", None
-    if not on_target(relation.get("sentence", ""), entry):
+    if not on_target(expand(relation.get("sentence", ""), abstract), entry):
         return "sentence_off_target", None
     cause_id = mapper.map(relation.get("cause", "")) or mapper.map(expand(relation.get("cause", ""), abstract))
     # "Parental COPD" maps to family history and is kept; a cause that IS the disease is not.
@@ -220,12 +220,15 @@ def check(code, read_rows, abstracts, mapper, entry=None):
     return {"summary": summary, "links": links, "unmapped": unmapped.most_common(), "decisions": decisions}, training
 
 
-def run(code, model):
-    rows = pc.read_jsonl(pc.read_path(code, model))
+def run(code, model, read_from=None):
+    source = read_from or code
+    rows = pc.read_jsonl(pc.read_path(source, model))
     if not rows:
-        raise SystemExit(f"No reader output at {pc.read_path(code, model)}")
-    result, training = check(code, rows, pc.read_jsonl(pc.abstracts_path(code)), Mapper.load())
+        raise SystemExit(f"No reader output at {pc.read_path(source, model)}")
+    result, training = check(code, rows, pc.read_jsonl(pc.abstracts_path(source)), Mapper.load())
     result["summary"].update(model=model, prompt_versions=sorted({r.get("prompt_version", "?") for r in rows}))
+    if read_from:
+        result["summary"]["read_from"] = read_from
     out = pc.DATA / "checked" / code / f"{pc.slug(model)}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -237,8 +240,10 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--disease", required=True)
     parser.add_argument("--model", required=True, help="Model name used by the reader (selects its output file).")
+    parser.add_argument("--read-from", help="Check against another disease's abstracts and reader output, without re-reading "
+                                            "(e.g. --disease I21 --read-from I25: heart-attack relations found while reading for I25).")
     args = parser.parse_args(argv)
-    result, out = run(args.disease, args.model)
+    result, out = run(args.disease, args.model, args.read_from)
     print(json.dumps(result["summary"], indent=2))
     print(f"\nTop links ({len(result['links'])}):")
     for link in result["links"][:15]:

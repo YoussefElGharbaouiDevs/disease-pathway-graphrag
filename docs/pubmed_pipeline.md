@@ -38,6 +38,14 @@ On Groq's free tier, keep `--concurrency 1`. The daily token quota allows roughl
 
 `pubmed_check.py` prints the top links and the **unmapped names**. Add the right ones to `synonyms.json` and run the check again. This needs no new model call.
 
+### Checking a related disease without re-reading
+
+Papers fetched for one disease often study a neighbour: most papers fetched for chronic ischaemic heart disease (I25) are about heart attacks (I21). Their relations are dropped as off-target for I25, but they can be checked against I21 from the same reading:
+
+```powershell
+python src/pubmed/pubmed_check.py --disease I21 --read-from I25 --model <model>
+```
+
 ## Test set (do this before any big run)
 
 ```powershell
