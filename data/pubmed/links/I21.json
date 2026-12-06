@@ -1,0 +1,783 @@
+{
+  "disease": "I21",
+  "name": "Heart attack (myocardial infarction)",
+  "built_at_utc": "2026-12-06T14:35:06+00:00",
+  "model": "Qwen3-8B run locally",
+  "model_id": "qwen3-8b-q4km-think",
+  "prompt_versions": [
+    "reader-v3"
+  ],
+  "read_from": "I25",
+  "abstracts_read": 294,
+  "relations_kept": 35,
+  "test_score": {
+    "testset": "J44 (35 abstracts)",
+    "precision": 0.75,
+    "recall": 0.625,
+    "f1": 0.682
+  },
+  "review_status": "automatic extraction, checked by code, not reviewed by a person",
+  "links": [
+    {
+      "link_id": "PM:I21:EXP:tobacco_smoke",
+      "disease": "I21",
+      "cause_id": "EXP:tobacco_smoke",
+      "cause_name": "Tobacco smoke",
+      "papers": 5,
+      "cause_full_name": "Tobacco smoke",
+      "pmids": [
+        "10080459",
+        "10577993",
+        "21450650",
+        "31248546",
+        "8709733"
+      ],
+      "types": {
+        "increases_risk": 5
+      },
+      "direction": "increases_risk",
+      "designs": {
+        "case_control": 4,
+        "cohort": 1
+      },
+      "confidence": "high",
+      "genetic_variants": false,
+      "jensen": null,
+      "examples": [
+        {
+          "pmid": "31248546",
+          "sentence": "Smoking was associated with a significantly greater increase in STEMI rate for women than men (IRR: 6.62; 95% confidence interval [CI]: 5.98 to 7.31, vs. 4.40; 95% CI: 4.15 to 4.67).",
+          "relation": "increases_risk"
+        },
+        {
+          "pmid": "8709733",
+          "sentence": "The most important predictor of AMI was current smoking (odds ratio [OR] 3.6, p < 0.001) of cigarettes or beedis (a local form of tobacco), with individuals who currently smoked 10 or more per day having an OR of 6.7 (p < 0.001).",
+          "relation": "increases_risk"
+        },
+        {
+          "pmid": "21450650",
+          "sentence": "Smoking ≥25 cigarettes per day was associated with an eight-fold risk of MI.",
+          "relation": "increases_risk"
+        }
+      ],
+      "cause_texts": [
+        "smoking",
+        "current smoking",
+        "smoking ≥25 cigarettes per day"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:I21:DX:M10",
+      "disease": "I21",
+      "cause_id": "DX:M10",
+      "cause_name": "Gout",
+      "papers": 2,
+      "cause_full_name": "Gout",
+      "pmids": [
+        "29041963",
+        "40971687"
+      ],
+      "types": {
+        "increases_risk": 2,
+        "protective": 1
+      },
+      "direction": "mixed",
+      "designs": {
+        "cohort": 3
+      },
+      "confidence": "medium",
+      "genetic_variants": false,
+      "jensen": {
+        "found": false
+      },
+      "examples": [
+        {
+          "pmid": "40971687",
+          "sentence": "Multivariable analysis showed that gout was associated with increased risks for myocardial infarction (hazard ratio [HR]: 1.39, P < 0.001), cerebral infarction (HR: 1.36, P < 0.001), cerebral haemorrhage (HR: 1.50, P < 0.001), and all-cause death (HR: 1.07, P = 0.004).",
+          "relation": "increases_risk"
+        },
+        {
+          "pmid": "29041963",
+          "sentence": "Compared with patients with DM only, patients with both gout and DM had higher HRs for incident MI and stroke (respectively, HR 1.35, 95% CI 1.25-1.47; HR 1.42, 95% CI 1.29-1.56).",
+          "relation": "increases_risk"
+        }
+      ],
+      "cause_texts": [
+        "gout",
+        "both gout and DM"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:I21:BEH:alcohol",
+      "disease": "I21",
+      "cause_id": "BEH:alcohol",
+      "cause_name": "Alcohol consumption",
+      "papers": 1,
+      "cause_full_name": "Alcohol consumption",
+      "pmids": [
+        "18945692"
+      ],
+      "types": {
+        "protective": 1
+      },
+      "direction": "protective",
+      "designs": {
+        "case_control": 1
+      },
+      "confidence": "low",
+      "genetic_variants": false,
+      "jensen": null,
+      "examples": [
+        {
+          "pmid": "18945692",
+          "sentence": "PCA and PLS also each yielded a pattern associated with a significantly decreased risk of myocardial infarction (31% and 23%, respectively); this pattern was characterized by moderate intake of alcohol and polyunsaturated oil and low intake of high-fat dairy products.",
+          "relation": "protective"
+        }
+      ],
+      "cause_texts": [
+        "PCA and PLS also each yielded a pattern characterized by moderate intake of alcohol and polyunsaturated oil and low intake of high-fat dairy products"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:I21:DX:L20",
+      "disease": "I21",
+      "cause_id": "DX:L20",
+      "cause_name": "Atopic dermatitis",
+      "papers": 1,
+      "cause_full_name": "Atopic dermatitis",
+      "pmids": [
+        "27836869"
+      ],
+      "types": {
+        "increases_risk": 1
+      },
+      "direction": "increases_risk",
+      "designs": {
+        "cohort": 1
+      },
+      "confidence": "low",
+      "genetic_variants": false,
+      "jensen": {
+        "found": false
+      },
+      "examples": [
+        {
+          "pmid": "27836869",
+          "sentence": "Hospital-diagnosed AD was associated with increased risk of MI compared with the general population.",
+          "relation": "increases_risk"
+        }
+      ],
+      "cause_texts": [
+        "hospital-diagnosed atopic dermatitis"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:I21:BEH:breastfeeding",
+      "disease": "I21",
+      "cause_id": "BEH:breastfeeding",
+      "cause_name": "Breastfeeding",
+      "papers": 1,
+      "cause_full_name": "Breastfeeding",
+      "pmids": [
+        "40153750"
+      ],
+      "types": {
+        "increases_risk": 1
+      },
+      "direction": "increases_risk",
+      "designs": {
+        "case_control": 1
+      },
+      "confidence": "low",
+      "genetic_variants": false,
+      "jensen": null,
+      "examples": [
+        {
+          "pmid": "40153750",
+          "sentence": "Findings showed that increased STEMI risk was associated with longer lactation period, a higher number of parities, gravidity, and abortions.",
+          "relation": "increases_risk"
+        }
+      ],
+      "cause_texts": [
+        "longer lactation period"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:I21:BIO:crp",
+      "disease": "I21",
+      "cause_id": "BIO:crp",
+      "cause_name": "C-reactive protein",
+      "papers": 1,
+      "cause_full_name": "C-reactive protein",
+      "pmids": [
+        "34900087"
+      ],
+      "types": {
+        "increases_risk": 1
+      },
+      "direction": "increases_risk",
+      "designs": {
+        "case_control": 1
+      },
+      "confidence": "low",
+      "genetic_variants": false,
+      "jensen": null,
+      "examples": [
+        {
+          "pmid": "34900087",
+          "sentence": "There was a significantly higher rate of all-cause mortality and myocardial infarction in patients with higher CRP values during follow-up.",
+          "relation": "increases_risk"
+        }
+      ],
+      "cause_texts": [
+        "CRP level"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:I21:DX:I25",
+      "disease": "I21",
+      "cause_id": "DX:I25",
+      "cause_name": "Coronary heart disease",
+      "papers": 1,
+      "cause_full_name": "Chronic ischaemic heart disease",
+      "pmids": [
+        "24102370"
+      ],
+      "types": {
+        "increases_risk": 1
+      },
+      "direction": "increases_risk",
+      "designs": {
+        "cohort": 1
+      },
+      "confidence": "low",
+      "genetic_variants": false,
+      "jensen": {
+        "found": false
+      },
+      "examples": [
+        {
+          "pmid": "24102370",
+          "sentence": "Previous MI, age (≥65 years), and coronary artery disease were the most predictive risk factors of MI with adjusted hazard ratios (HRs; 95% CI) of 5.47 (5.01-5.97), 1.78 (1.66-1.91), and 1.60 (1.48-1.74), respectively.",
+          "relation": "increases_risk"
+        }
+      ],
+      "cause_texts": [
+        "coronary artery disease"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:I21:BEH:healthy_diet",
+      "disease": "I21",
+      "cause_id": "BEH:healthy_diet",
+      "cause_name": "Diet quality",
+      "papers": 1,
+      "cause_full_name": "Diet quality",
+      "pmids": [
+        "18945692"
+      ],
+      "types": {
+        "increases_risk": 1
+      },
+      "direction": "increases_risk",
+      "designs": {
+        "case_control": 1
+      },
+      "confidence": "low",
+      "genetic_variants": false,
+      "jensen": null,
+      "examples": [
+        {
+          "pmid": "18945692",
+          "sentence": "The fourth factor derived from PCA was significantly associated with a 38% increased risk of myocardial infarction and was characterized by high intakes of coffee and palm oil.",
+          "relation": "increases_risk"
+        }
+      ],
+      "cause_texts": [
+        "The fourth factor derived from PCA characterized by high intakes of coffee and palm oil"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:I21:GEN:genetic_susceptibility",
+      "disease": "I21",
+      "cause_id": "GEN:genetic_susceptibility",
+      "cause_name": "Genetic susceptibility",
+      "papers": 1,
+      "cause_full_name": "Genetic susceptibility",
+      "pmids": [
+        "37133828"
+      ],
+      "types": {
+        "increases_risk": 1
+      },
+      "direction": "increases_risk",
+      "designs": {
+        "cohort": 1
+      },
+      "confidence": "low",
+      "genetic_variants": false,
+      "jensen": null,
+      "examples": [
+        {
+          "pmid": "37133828",
+          "sentence": "CAD PRS was associated with incident MI in non-Hispanic Black (hazard ratio [HR], 1.10; 95% CI, 1.02-1.19), Hispanic (HR, 1.26; 95% CI, 1.09-1.46), and non-Hispanic White (HR, 1.23; 95% CI, 1.18-1.29) participants.",
+          "relation": "increases_risk"
+        }
+      ],
+      "cause_texts": [
+        "CAD PRS"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:I21:BODY:high_bmi",
+      "disease": "I21",
+      "cause_id": "BODY:high_bmi",
+      "cause_name": "Higher BMI / obesity",
+      "papers": 1,
+      "cause_full_name": "Higher BMI / obesity",
+      "pmids": [
+        "41776422"
+      ],
+      "types": {
+        "increases_risk": 1
+      },
+      "direction": "increases_risk",
+      "designs": {
+        "case_control": 1
+      },
+      "confidence": "low",
+      "genetic_variants": false,
+      "jensen": null,
+      "examples": [
+        {
+          "pmid": "41776422",
+          "sentence": "In multivariable analysis, BMI (adjusted OR 1.28 per kg/m², 95% CI 1.08–1.52), LDL cholesterol (adjusted OR 1.14 per 10 mg/dL, 95% CI 1.01–1.29), and blood glucose (adjusted OR 1.16 per 10 mg/dL, 95% CI 1.05–1.29) remained independently associated with AMI risk.",
+          "relation": "increases_risk"
+        }
+      ],
+      "cause_texts": [
+        "BMI"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:I21:DX:I10",
+      "disease": "I21",
+      "cause_id": "DX:I10",
+      "cause_name": "Hypertension",
+      "papers": 1,
+      "cause_full_name": "Essential (primary) hypertension",
+      "pmids": [
+        "10080459"
+      ],
+      "types": {
+        "increases_risk": 1
+      },
+      "direction": "increases_risk",
+      "designs": {
+        "case_control": 1
+      },
+      "confidence": "low",
+      "genetic_variants": false,
+      "jensen": {
+        "found": false
+      },
+      "examples": [
+        {
+          "pmid": "10080459",
+          "sentence": "Glucose, abdominal obesity, lipids, hypertension and smoking were independent multivariate risk factors for myocardial infarction.",
+          "relation": "increases_risk"
+        }
+      ],
+      "cause_texts": [
+        "hypertension"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:I21:EXP:air_pollution",
+      "disease": "I21",
+      "cause_id": "EXP:air_pollution",
+      "cause_name": "Indoor and outdoor air pollution",
+      "papers": 1,
+      "cause_full_name": "Indoor and outdoor air pollution",
+      "pmids": [
+        "26717218"
+      ],
+      "types": {
+        "increases_risk": 1
+      },
+      "direction": "increases_risk",
+      "designs": {
+        "cohort": 1
+      },
+      "confidence": "low",
+      "genetic_variants": false,
+      "jensen": null,
+      "examples": [
+        {
+          "pmid": "26717218",
+          "sentence": "There was a trend for an incremental risk of STEMI for each 10 μg/m³ PM(2.5) increase and during influenza epidemics with IRR of 1.02 (95% CI 1.00-1.04) and 1.07 (95% CI 0.98-1.16), respectively.",
+          "relation": "increases_risk"
+        }
+      ],
+      "cause_texts": [
+        "PM(2.5)"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:I21:BIO:ldl_cholesterol",
+      "disease": "I21",
+      "cause_id": "BIO:ldl_cholesterol",
+      "cause_name": "LDL cholesterol",
+      "papers": 1,
+      "cause_full_name": "LDL cholesterol",
+      "pmids": [
+        "41776422"
+      ],
+      "types": {
+        "increases_risk": 1
+      },
+      "direction": "increases_risk",
+      "designs": {
+        "case_control": 1
+      },
+      "confidence": "low",
+      "genetic_variants": false,
+      "jensen": null,
+      "examples": [
+        {
+          "pmid": "41776422",
+          "sentence": "In multivariable analysis, BMI (adjusted OR 1.28 per kg/m², 95% CI 1.08–1.52), LDL cholesterol (adjusted OR 1.14 per 10 mg/dL, 95% CI 1.01–1.29), and blood glucose (adjusted OR 1.16 per 10 mg/dL, 95% CI 1.05–1.29) remained independently associated with AMI risk.",
+          "relation": "increases_risk"
+        }
+      ],
+      "cause_texts": [
+        "LDL cholesterol"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:I21:BODY:waist_circumference",
+      "disease": "I21",
+      "cause_id": "BODY:waist_circumference",
+      "cause_name": "Larger waist circumference",
+      "papers": 1,
+      "cause_full_name": "Larger waist circumference",
+      "pmids": [
+        "10080459"
+      ],
+      "types": {
+        "increases_risk": 1
+      },
+      "direction": "increases_risk",
+      "designs": {
+        "case_control": 1
+      },
+      "confidence": "low",
+      "genetic_variants": false,
+      "jensen": null,
+      "examples": [
+        {
+          "pmid": "10080459",
+          "sentence": "Glucose, abdominal obesity, lipids, hypertension and smoking were independent multivariate risk factors for myocardial infarction.",
+          "relation": "increases_risk"
+        }
+      ],
+      "cause_texts": [
+        "abdominal obesity"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:I21:EXP:menopausal_hormone_therapy",
+      "disease": "I21",
+      "cause_id": "EXP:menopausal_hormone_therapy",
+      "cause_name": "Menopausal hormone therapy",
+      "papers": 1,
+      "cause_full_name": "Menopausal hormone therapy",
+      "pmids": [
+        "16040209"
+      ],
+      "types": {
+        "protective": 1
+      },
+      "direction": "protective",
+      "designs": {
+        "case_control": 1
+      },
+      "confidence": "low",
+      "genetic_variants": false,
+      "jensen": null,
+      "examples": [
+        {
+          "pmid": "16040209",
+          "sentence": "current and past HRT use were associated with reduced risk estimates for MI compared with no prior use.",
+          "relation": "protective"
+        }
+      ],
+      "cause_texts": [
+        "current and past HRT use"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:I21:DX:G43",
+      "disease": "I21",
+      "cause_id": "DX:G43",
+      "cause_name": "Migraine",
+      "papers": 1,
+      "cause_full_name": "Migraine",
+      "pmids": [
+        "19861375"
+      ],
+      "types": {
+        "increases_risk": 1
+      },
+      "direction": "increases_risk",
+      "designs": {
+        "meta_analysis": 1
+      },
+      "confidence": "low",
+      "genetic_variants": false,
+      "jensen": {
+        "found": false
+      },
+      "examples": [
+        {
+          "pmid": "19861375",
+          "sentence": "Only one study investigated the association between women who had migraine with aura and myocardial infarction and death due to cardiovascular disease, showing a twofold increased risk.",
+          "relation": "increases_risk"
+        }
+      ],
+      "cause_texts": [
+        "migraine with aura"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:I21:DEM:age",
+      "disease": "I21",
+      "cause_id": "DEM:age",
+      "cause_name": "Older age",
+      "papers": 1,
+      "cause_full_name": "Older age",
+      "pmids": [
+        "24102370"
+      ],
+      "types": {
+        "increases_risk": 1
+      },
+      "direction": "increases_risk",
+      "designs": {
+        "cohort": 1
+      },
+      "confidence": "low",
+      "genetic_variants": false,
+      "jensen": null,
+      "examples": [
+        {
+          "pmid": "24102370",
+          "sentence": "Previous MI, age (≥65 years), and coronary artery disease were the most predictive risk factors of MI with adjusted hazard ratios (HRs; 95% CI) of 5.47 (5.01-5.97), 1.78 (1.66-1.91), and 1.60 (1.48-1.74), respectively.",
+          "relation": "increases_risk"
+        }
+      ],
+      "cause_texts": [
+        "age (≥65 years)"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:I21:BEH:oral_health",
+      "disease": "I21",
+      "cause_id": "BEH:oral_health",
+      "cause_name": "Oral health and dental care",
+      "papers": 1,
+      "cause_full_name": "Oral health and dental care",
+      "pmids": [
+        "33660304"
+      ],
+      "types": {
+        "increases_risk": 1
+      },
+      "direction": "increases_risk",
+      "designs": {
+        "cohort": 1
+      },
+      "confidence": "low",
+      "genetic_variants": false,
+      "jensen": null,
+      "examples": [
+        {
+          "pmid": "33660304",
+          "sentence": "The periodontitis group had a greater risk of overall acute coronary syndrome (hazard ratio [95% confidence interval] =1.25 [1.15, 1.35], p < .001) and non-fatal acute coronary syndrome (1.26 [1.16, 1.37], p < .001).",
+          "relation": "increases_risk"
+        }
+      ],
+      "cause_texts": [
+        "periodontitis"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:I21:BIO:dysglycaemia",
+      "disease": "I21",
+      "cause_id": "BIO:dysglycaemia",
+      "cause_name": "Raised blood glucose",
+      "papers": 1,
+      "cause_full_name": "Raised blood glucose",
+      "pmids": [
+        "26542500"
+      ],
+      "types": {
+        "increases_risk": 1
+      },
+      "direction": "increases_risk",
+      "designs": {
+        "cross_sectional": 1
+      },
+      "confidence": "low",
+      "genetic_variants": false,
+      "jensen": null,
+      "examples": [
+        {
+          "pmid": "26542500",
+          "sentence": "After adjustment for multiple risk factors, there was a higher odds of an UMI among those with IFG compared with those with NFG [OR: 1.60 (95% CI: 1.0-2.5); P = .048].",
+          "relation": "increases_risk"
+        }
+      ],
+      "cause_texts": [
+        "impaired fasting glucose"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:I21:EXP:secondhand_smoke",
+      "disease": "I21",
+      "cause_id": "EXP:secondhand_smoke",
+      "cause_name": "Secondhand smoke",
+      "papers": 1,
+      "cause_full_name": "Secondhand smoke",
+      "pmids": [
+        "21450650"
+      ],
+      "types": {
+        "associated_with": 1
+      },
+      "direction": "associated_with",
+      "designs": {
+        "case_control": 1
+      },
+      "confidence": "low",
+      "genetic_variants": false,
+      "jensen": null,
+      "examples": [
+        {
+          "pmid": "21450650",
+          "sentence": "Active and passive smoking accounted for 38% and 8% of MI cases.",
+          "relation": "associated_with"
+        }
+      ],
+      "cause_texts": [
+        "active and passive smoking"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:I21:DX:M34",
+      "disease": "I21",
+      "cause_id": "DX:M34",
+      "cause_name": "Systemic sclerosis",
+      "papers": 1,
+      "cause_full_name": "Systemic sclerosis",
+      "pmids": [
+        "24157289"
+      ],
+      "types": {
+        "increases_risk": 1
+      },
+      "direction": "increases_risk",
+      "designs": {
+        "cohort": 1
+      },
+      "confidence": "low",
+      "genetic_variants": false,
+      "jensen": {
+        "found": false
+      },
+      "examples": [
+        {
+          "pmid": "24157289",
+          "sentence": "systemic sclerosis was found to be an independent risk factor for acute myocardial infarction (HR 2.45).",
+          "relation": "increases_risk"
+        }
+      ],
+      "cause_texts": [
+        "systemic sclerosis"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:I21:GEN:candidate_gene_variant",
+      "disease": "I21",
+      "cause_id": "GEN:candidate_gene_variant",
+      "cause_name": "Candidate-gene variants",
+      "papers": 3,
+      "cause_full_name": "Candidate-gene variants",
+      "pmids": [
+        "24533069",
+        "27893808",
+        "38901534"
+      ],
+      "types": {
+        "increases_risk": 3,
+        "protective": 2
+      },
+      "direction": "mixed",
+      "designs": {
+        "case_control": 2,
+        "cross_sectional": 2,
+        "meta_analysis": 1
+      },
+      "confidence": "medium",
+      "genetic_variants": true,
+      "jensen": null,
+      "examples": [
+        {
+          "pmid": "24533069",
+          "sentence": "The results of our meta-analysis suggested that CETP rs708272 (C>T) polymorphism might be correlated with an increased risk of MI, especially among Caucasians.",
+          "relation": "increases_risk"
+        },
+        {
+          "pmid": "27893808",
+          "sentence": "one SNP (rs2247570) located in LTA4-H, was associated with higher risk of MI when comparing subjects with two copies of the variant allele to homozygotes for the wild type.",
+          "relation": "increases_risk"
+        },
+        {
+          "pmid": "38901534",
+          "sentence": "Our study showed that presence of the T allele of the rs2230806 ABCA1 gene is associated with higher risk of MI, while the A allele of the rs1800977 conferred protection against MI in Slovenian T2DM subjects.",
+          "relation": "increases_risk"
+        }
+      ],
+      "cause_texts": [
+        "CETP rs708272 (C>T) polymorphism",
+        "CETP rs1800775 (C>A) polymorphism",
+        "rs2247570",
+        "rs59439148",
+        "T allele of the rs2230806 ABCA1 gene",
+        "rs9551963"
+      ],
+      "status": "automatic"
+    }
+  ]
+}

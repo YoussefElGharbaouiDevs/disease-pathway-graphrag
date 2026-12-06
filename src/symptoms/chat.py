@@ -9,7 +9,9 @@ No language model takes part in the conversation. Every reply comes from the rev
 3. Symptoms go body area -> part -> a list the user picks from: at most two clarifying rounds, and the
    chat never says which diagnosis is likely.
 4. With a diagnosis open, follow-up text is matched to graph nodes (factor names and aliases) and answered
-   only from that diagnosis's reviewed links, with citations; otherwise it says the papers do not link it.
+   from that diagnosis's reviewed links and its literature links (PubMed pipeline, automatic and code-checked,
+   labelled as such), with citations; otherwise it says the papers do not link it. "What leads to it?" lists
+   the literature's best-supported factors.
 
 respond() is stateless: the browser sends back the state it received.
 """
@@ -18,16 +20,25 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[2]
-for folder in ("src/symptoms", "src/graph"):
+for folder in ("src/symptoms", "src/graph", "src/pubmed"):
     if str(ROOT / folder) not in sys.path:
         sys.path.insert(0, str(ROOT / folder))
 import lookup
 import import_links
+import pubmed_links
+from pubmed_check import Mapper
 
 LIST_LIMIT = 8
+TOP_FACTORS = 6
+CAUSE_QUESTION = re.compile(r"\b(what|which)\b.*\b(lead|leads|cause|causes|caused|risk|risks|factors?|contribut\w*|links?)\b"
+                            r"|\brisk factors?\b|\bwhy\b|\bliterature\b", re.I)
+LIT_WORDS = {"increases_risk": "raises the risk of", "protective": "lowers the risk of",
+             "associated_with": "is associated with", "proposed_mechanism": "is proposed as a pathway to",
+             "mixed": "has mixed findings for"}
 # Plain names for the suggestion buttons; the official ICD-10 name stays on the diagnosis page.
 SHORT_NAMES = {"J44": "COPD", "E11": "Type 2 diabetes", "I25": "Chronic ischaemic heart disease",
-               "I63": "Stroke (cerebral infarction)", "I50": "Heart failure", "C50": "Breast cancer"}
+               "I63": "Stroke (cerebral infarction)", "I50": "Heart failure", "C50": "Breast cancer",
+               "I21": "Heart attack"}
 # Known aliases for diagnoses the explorer already accepts (kept in step with answer.ALIASES by a test).
 EXTRA_ALIASES = {"chronic kidney disease": "N18", "ckd": "N18", "atherosclerosis": "I70", "carpal tunnel syndrome": "G56",
                  "dyspepsia": "K30", "cholelithiasis": "K80", "pneumonia": "J18", "mafld": "K76",
@@ -41,14 +52,30 @@ class Chat:
         self.links = links or import_links.load()
         self.nodes = {n["id"]: n for n in self.links["nodes"]}
         self.claims = None
+        self._literature, self._mapper = {}, None
+
+    def literature(self, code):
+        """Built literature links for a diagnosis (data/pubmed/links), or None."""
+        if code not in self._literature:
+            self._literature[code] = pubmed_links.load_links(code)
+        return self._literature[code]
+
+    def mapper(self):
+        if self._mapper is None:
+            self._mapper = Mapper.load()
+        return self._mapper
 
     def suggestions(self):
         """Always-visible buttons: the featured diagnoses (at least two reviewed explanatory claims), best covered first."""
         if not hasattr(self, "_suggestions"):
             sys.path.insert(0, str(ROOT / "src/evaluation"))
             from run_explanations import featured, load_claims
+            codes = [code for code, _, _ in featured(load_claims(), set(self.dx))]
+            # Diseases covered by the PubMed pipeline are offered too.
+            codes += sorted(p.stem for p in pubmed_links.LINKS_DIR.glob("*.json")
+                            if p.stem in self.dx and p.stem not in codes) if pubmed_links.LINKS_DIR.exists() else []
             self._suggestions = [{"label": SHORT_NAMES.get(code, self.dx[code]["name"]), "code": code,
-                                  "value": "dx:" + code} for code, _, _ in featured(load_claims(), set(self.dx))]
+                                  "value": "dx:" + code} for code in codes]
         return self._suggestions
 
     # ---- building blocks -------------------------------------------------------------------------
@@ -128,21 +155,58 @@ class Chat:
         out["state"] = {"stage": "area_list", "area": area["id"], "part": part["id"]}
         return out
 
-    def follow_up(self, code, text, out):
-        """Answer from reviewed links that end at `code` and involve a node the text names.
+    def literature_line(self, link, name):
+        pmids = ", ".join(link["pmids"][:4]) + (f" and {len(link['pmids']) - 4} more" if len(link["pmids"]) > 4 else "")
+        line = (f"{link['cause_name']} {LIT_WORDS.get(link['direction'], 'is linked to')} {name}: "
+                f"{link['papers']} PubMed paper{'s' if link['papers'] != 1 else ''}, {link['confidence']} confidence "
+                f"[PMID {pmids}].")
+        same = [e for e in link["examples"] if e.get("relation") == link["direction"]] or link["examples"]
+        if same:
+            example = min(same, key=lambda e: len(e["sentence"]))      # the shortest quote reads best in a chat
+            line += f" Example: \"{example['sentence']}\" (PMID {example['pmid']})"
+        return line
 
-        Returns ("answered", out), ("unlinked", message) when a node is named but not linked, or (None, None)."""
+    def short(self, code):
+        return SHORT_NAMES.get(code, self.dx[code]["name"])
+
+    def top_factors(self, code, out):
+        lit = self.literature(code)
+        if not lit or not lit["links"]:
+            return None
+        name = self.short(code)
+        main = [l for l in lit["links"] if not l["genetic_variants"]][:TOP_FACTORS]
+        out["messages"].append(f"Factors the PubMed abstracts link to {name}, best supported first:")
+        out["messages"] += [self.literature_line(l, name) for l in main]
+        genes = next((l for l in lit["links"] if l["genetic_variants"]), None)
+        if genes:
+            out["messages"].append(f"Also {genes['papers']} papers on single-gene variants, shown apart on the page.")
+        out["messages"].append(f"Automatic extraction from {lit['abstracts_read']} abstracts, checked by code, not reviewed "
+                               "by a person. These are associations reported in studies, not proven causes.")
+        return out
+
+    def follow_up(self, code, text, out):
+        """Answer from reviewed links and literature links that end at `code` and involve a factor the text names.
+
+        Returns ("answered", out), ("unlinked", message) when a factor is named but not linked, or (None, None)."""
         mentioned = [n for n in self.links["nodes"]
                      if any(lookup.matches(w, text) for w in [n["name"]] + n.get("aliases", []))]
-        if not mentioned:
+        lit = self.literature(code)
+        lit_id = self.mapper().map(text) if lit else None
+        lit_hits = [l for l in lit["links"] if l["cause_id"] == lit_id] if lit_id else []
+        if not mentioned and not lit_id:
             return None, None
         ids = {n["id"] for n in mentioned}
         hits = [l for l in self.links["links"] if l["link_id"] in import_links.links_for(self.links, code)
                 and ids & set(l["from"] + l.get("via", []))]
-        names = ", ".join(n["name"] for n in mentioned)
+        names = ", ".join(n["name"] for n in mentioned) or self.mapper().names.get(lit_id, lit_id)
+        if not hits and not lit_hits:
+            return "unlinked", (f"Neither the reviewed links nor the PubMed abstracts read for this project connect {names} "
+                                f"to {self.dx[code]['name']}. Missing evidence here is not evidence against a relationship.")
+        for l in lit_hits:
+            out["messages"].append(self.literature_line(l, self.short(code)) +
+                                   " (Automatic extraction, checked by code, not reviewed by a person.)")
         if not hits:
-            return "unlinked", (f"The reviewed links in the indexed papers do not connect {names} to "
-                                f"{self.dx[code]['name']}. Missing evidence here is not evidence against a relationship.")
+            return "answered", out
         if self.claims is None:
             self.claims = import_links.load_claims()
         for l in hits:
@@ -185,6 +249,10 @@ class Chat:
             raise ValueError("Unknown choice")
         if not text or not text.strip():
             raise ValueError("Empty message")
+        if state.get("stage") == "diagnosis" and CAUSE_QUESTION.search(text) and not self.direct_code(text):
+            answered = self.top_factors(state["code"], out)
+            if answered:
+                return answered
         if state.get("stage") == "diagnosis":
             # A factor linked to the open diagnosis wins over leaving it ("what about obesity?" on E11).
             kind, result = self.follow_up(state["code"], text, out)
@@ -199,6 +267,11 @@ class Chat:
                 out["choices"].append({"label": "Start again", "value": "restart"})
                 return out
         tr, hit = self.name_entry(text)
+        if tr and CAUSE_QUESTION.search(text):
+            # "What leads to COPD?": one of the name's diagnoses has literature links, so answer for it directly.
+            covered = [c for c in tr["codes"] if c in self.dx and self.literature(c)]
+            if len(covered) == 1:
+                return self.top_factors(covered[0], self.open(covered[0], out))
         if tr:
             if lookup.asks(tr, hit):
                 return self.ask_name(tr, out)

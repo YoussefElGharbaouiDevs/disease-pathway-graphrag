@@ -59,11 +59,15 @@ class ChatTests(unittest.TestCase):
         e11 = self.chat.respond({"stage": "diagnosis", "code": "E11"}, text="what about obesity?")
         self.assertIsNone(e11["open"])
         self.assertIn("cardiometabolic multimorbidity", self.texts(e11))
-        # On J44, obesity is not linked: say so, and only offer the jump.
+        # On J44, obesity has no reviewed link but the PubMed abstracts link it: answered, labelled automatic.
         j44 = self.chat.respond(on, text="what about obesity?")
         self.assertIsNone(j44["open"])
-        self.assertIn("do not connect", self.texts(j44))
-        self.assertIn("dx:E66", [c["value"] for c in j44["choices"]])
+        self.assertIn("pubmed paper", self.texts(j44))
+        self.assertIn("not reviewed by a person", self.texts(j44))
+        # A factor linked by neither source: say so, never guess.
+        none = self.chat.respond(on, text="what about estradiol?")
+        self.assertIsNone(none["open"])
+        self.assertIn("neither the reviewed links nor the pubmed abstracts", self.texts(none))
 
     def test_never_states_a_likely_diagnosis(self):
         for text in ("my stomach hurts", "sugar problems", "chest", "back pain and stiff joints", "blah blah"):
@@ -90,7 +94,9 @@ class SuggestionTests(unittest.TestCase):
     def test_suggestions_are_the_featured_diagnoses_and_open_them(self):
         chat = Chat()
         s = chat.suggestions()
-        self.assertEqual([x["code"] for x in s], ["I25", "J44", "I63", "C50", "E11", "I50"])
+        codes = [x["code"] for x in s]
+        self.assertEqual(codes[:6], ["I25", "J44", "I63", "C50", "E11", "I50"])   # featured first
+        self.assertTrue(set(codes[6:]) <= {p.stem for p in Path(ROOT, "data/pubmed/links").glob("*.json")})
         self.assertEqual(s[1]["label"], "COPD")
         self.assertEqual(chat.respond(choice=s[1]["value"])["open"], "J44")
 

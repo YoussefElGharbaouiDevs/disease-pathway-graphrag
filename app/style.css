@@ -1,30 +1,30 @@
-:root {color-scheme: light; font: 16px/1.5 "Source Sans 3","Segoe UI",sans-serif; color:#203934; background:#f4f6f3}
+:root {color-scheme: light; font: 16px/1.5 "Source Sans 3","Segoe UI",sans-serif; color:#1b2a3a; background:#f3f7fb}
 * {box-sizing:border-box}
 body {margin:0}
-header {display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid #cdd8d3; padding:16px max(5vw,24px); background:#153f38; color:#fff}
-header strong {font-size:20px} header span {color:#dbebe3}
+header {display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid #cdd9e6; padding:16px max(5vw,24px); background:#17436e; color:#fff}
+header strong {font-size:20px} header span {color:#d6e6f7}
 main {max-width:1450px; margin:auto; padding:30px 4vw}
-form,.card {padding:22px; background:#fff; border:1px solid #d2dbd5; border-radius:10px}
+form,.card {padding:22px; background:#fff; border:1px solid #d2deea; border-radius:10px}
 form {display:flex; gap:18px; align-items:flex-end; flex-wrap:wrap}
 label {display:grid; gap:4px; font-size:14px; font-weight:600}
-input,select,button {font:inherit; border:1px solid #acbeb4; min-height:42px; border-radius:6px; padding:7px 12px}
-input {width:min(360px,72vw)}button {cursor:pointer; background:#155747; color:white; border-color:#155747}
+input,select,button {font:inherit; border:1px solid #a9bfd6; min-height:42px; border-radius:6px; padding:7px 12px}
+input {width:min(360px,72vw)}button {cursor:pointer; background:#1f5f99; color:white; border-color:#1f5f99}
 .heading {display:flex; align-items:center; justify-content:space-between; gap:16px; margin:28px 0 18px}
 h1,h2,h3,p,dl {margin:0 0 12px} h1 {font:clamp(26px,3vw,42px)/1.12 Georgia,serif; margin:5px 0} h2 {font-size:21px} h3 {font-size:19px}
-a {color:#146350;text-underline-offset:3px} a:hover {color:#0b3e31}
+a {color:#1d64a8;text-underline-offset:3px} a:hover {color:#123f6b}
 .columns {display:grid; grid-template-columns:minmax(0,1.65fr) minmax(280px,1fr); align-items:start; gap:16px}
 .card {margin-bottom:16px; min-width:0}
-.path {display:flex; align-items:center; overflow-x:auto; padding:12px 1px; gap:5px; border-top:1px solid #e6ece7}
-.node {display:grid; flex:1 0 95px; max-width:220px; border:1px solid #cbd9d1; border-radius:6px; padding:8px 9px; line-height:1.25; font-size:14px}
-.node b,small {font:600 12px/1.6 "IBM Plex Mono",Consolas,monospace; letter-spacing:.04em; color:#42665a}
-.node.final {background:#def0e7; border-color:#81b69e}
+.path {display:flex; align-items:center; overflow-x:auto; padding:12px 1px; gap:5px; border-top:1px solid #e3ebf4}
+.node {display:grid; flex:1 0 95px; max-width:220px; border:1px solid #c9d8e8; border-radius:6px; padding:8px 9px; line-height:1.25; font-size:14px}
+.node b,small {font:600 12px/1.6 "IBM Plex Mono",Consolas,monospace; letter-spacing:.04em; color:#3f5a78}
+.node.final {background:#e3eefa; border-color:#7aa7d8}
 .arrow {text-decoration:none; font-size:24px; padding:0 4px; border-radius:5px}
-.arrow[aria-current=true] {background:#195746;color:white}
-.muted,.foot {color:#51675e;font-size:14px}.foot {margin:14px 0 0}
-dt {font-size:13px;color:#51675e}dd {margin:0;font-weight:600}
-dl {display:grid; grid-template-columns:1fr auto; gap:3px 12px; background:#f1f5f1; padding:10px 12px}
-article {border-top:1px solid #dde5df; padding:14px 0 4px; margin-top:12px}article p {margin:4px 0 8px}
-summary {cursor:pointer; font-weight:600;color:#235644}blockquote {margin:12px 0; padding:4px 14px; border-left:3px solid #99b8a7;color:#43594e}
+.arrow[aria-current=true] {background:#1f5f99;color:white}
+.muted,.foot {color:#4f6278;font-size:14px}.foot {margin:14px 0 0}
+dt {font-size:13px;color:#4f6278}dd {margin:0;font-weight:600}
+dl {display:grid; grid-template-columns:1fr auto; gap:3px 12px; background:#eef4fa; padding:10px 12px}
+article {border-top:1px solid #dde6f0; padding:14px 0 4px; margin-top:12px}article p {margin:4px 0 8px}
+summary {cursor:pointer; font-weight:600;color:#1f4f80}blockquote {margin:12px 0; padding:4px 14px; border-left:3px solid #9bb7d4;color:#44566b}
 :focus-visible {outline:3px solid #bc6d24;outline-offset:2px}
 @media(max-width:820px){.columns {grid-template-columns:minmax(0,1fr)}main {padding:18px 12px}.heading {align-items:start;flex-direction:column}header span {display:none}.card {padding:16px}.path {gap:2px}}
 
@@ -35,25 +35,112 @@ summary {cursor:pointer; font-weight:600;color:#235644}blockquote {margin:12px 0
 .explanation h3{margin:.9rem 0 .3rem;font-size:1rem}
 .explanation ul{margin:0;padding-left:1.2rem}
 .explanation li{margin:.35rem 0}
-.cite{display:inline-block;font-size:.75rem;padding:0 .35rem;margin-left:.2rem;border:1px solid #9bb8a8;border-radius:4px;text-decoration:none}
+.cite{display:inline-block;font-size:.75rem;padding:0 .35rem;margin-left:.2rem;border:1px solid #9bb7d4;border-radius:4px;text-decoration:none}
 .disclaimer{margin-top:1rem;padding:.6rem .8rem;background:#fff4e0;border-left:3px solid #c98a2b}
-.button{display:inline-block;padding:.5rem .9rem;background:#1f4d3d;color:#fff;border-radius:6px;text-decoration:none}
+.button{display:inline-block;padding:.5rem .9rem;background:#1f5f99;color:#fff;border-radius:6px;text-decoration:none}
 
 /* Step 4b: reviewed paper links */
-.links article { border-left: 3px solid #5b8def; padding-left: .75rem; margin: .75rem 0; }
+.links article { border-left: 3px solid #4a86c8; padding-left: .75rem; margin: .75rem 0; }
 .links .conflict { color: #8a4b00; }
 .links .relation { color: #555; font-style: italic; }
 
 /* Step 5b chat panel */
 .chat .log {max-height: 320px; overflow-y: auto; display: grid; gap: 6px; margin-bottom: 10px}
 .chat .msg {margin: 0; padding: 8px 12px; border-radius: 8px; max-width: 85%; white-space: pre-wrap}
-.chat .msg.user {justify-self: end; background: #def0e7}
-.chat .msg.bot {background: #f1f5f1}
+.chat .msg.user {justify-self: end; background: #e3eefa}
+.chat .msg.bot {background: #eef4fa}
 .chat .msg.urgent {background: #fde8e4; border-left: 4px solid #b3261e; font-weight: 600; max-width: 100%}
 .chat .choices {display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px}
-.chat .choices button, .chat .secondary {background: #fff; color: #155747}
+.chat .choices button, .chat .secondary {background: #fff; color: #1f5f99}
 .chat form {padding: 0; border: 0}
 .chat .suggestions {display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 10px}
-.chat .suggestions button {background: #fff; color: #155747; min-height: 34px; padding: 4px 10px}
-.chat .suggestions button small {color: #6b8178}
-.chat .suggestions button[aria-current=true] {background: #def0e7; border-color: #81b69e}
+.chat .suggestions button {background: #fff; color: #1f5f99; min-height: 34px; padding: 4px 10px}
+.chat .suggestions button small {color: #66788c}
+.chat .suggestions button[aria-current=true] {background: #e3eefa; border-color: #7aa7d8}
+
+/* Step 5: literature links from PubMed */
+.literature article.lit {border-left: 4px solid #8fb1d6; padding-left: .75rem; margin: .6rem 0}
+.literature article.lit.high {border-left-color: #1f5f99}
+.literature article.lit.low {border-left-color: #c9d8e8}
+.literature .count {font-weight: 600; color: #1b2a3a}
+.literature .agree {color: #1f5f99; font-weight: 600}
+.literature .relation {color: #555; font-style: italic}
+.literature .genes {margin-top: 12px; border-top: 1px dashed #c9d8e8; padding-top: 8px}
+
+/* Demo view (default page) */
+.demo-head {display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin: 8px 0 22px; flex-wrap: wrap}
+.demo-head h1 {font-size: clamp(34px, 4vw, 52px)}
+.lede {color: #4f6278; max-width: 60ch}
+.stats {display: flex; gap: 10px}
+.stats div {background: #fff; border: 1px solid #d2deea; border-radius: 10px; padding: 10px 16px; min-width: 120px}
+.stats b {display: block; font: 600 28px/1.1 Georgia, serif; color: #1f5f99}
+.stats span {font-size: 13px; color: #4f6278}
+.demo-grid {display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(320px, 1fr); gap: 16px; align-items: start}
+.demo-grid .content {grid-column: 1; grid-row: 1}
+.demo-grid aside {grid-column: 2; grid-row: 1; position: sticky; top: 16px}
+.picker nav {display: grid; gap: 8px; margin-bottom: 12px}
+.pick-btn {display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid #c9d8e8;
+  border-radius: 8px; text-decoration: none; color: #1b2a3a; font-weight: 600; background: #fff}
+.pick-btn small {font-weight: 400; color: #66788c}
+.pick-btn:hover {border-color: #7aa7d8; background: #eef4fa}
+.pick-btn[aria-current=page] {background: #1f5f99; border-color: #1f5f99; color: #fff}
+.pick-btn[aria-current=page] small {color: #d6e6f7}
+.factor summary {display: grid; grid-template-columns: minmax(140px, 1.2fr) minmax(80px, 2fr) 72px 92px; align-items: center;
+  gap: 12px; padding: 9px 4px; border-top: 1px solid #e3ebf4; list-style: none; font-weight: 400; color: #1b2a3a}
+.factor summary::-webkit-details-marker {display: none}
+.factor[open] summary {background: #eef4fa}
+.fname {font-weight: 600}
+.bar {height: 10px; background: #e3ebf4; border-radius: 5px; overflow: hidden}
+.bar i {display: block; height: 100%; background: #3d7fc4; border-radius: 5px}
+.papers {font-size: 14px; color: #4f6278; text-align: right}
+.chip {font-size: 12px; text-align: center; border-radius: 999px; padding: 2px 8px; border: 1px solid}
+.chip.up {color: #8a3b06; border-color: #e3b089; background: #fdf1e6}
+.chip.down {color: #155747; border-color: #9cc9b4; background: #e8f4ee}
+.chip.mixed, .chip.flat {color: #4f6278; border-color: #c9d8e8; background: #f3f7fb}
+.why {padding: 4px 8px 10px}
+.why blockquote {font-size: 15px}
+.more summary {margin-top: 10px}
+.source {font-size: 13px; color: #66788c; margin: 14px 0 0; border-top: 1px solid #e3ebf4; padding-top: 10px}
+.earlier {list-style: none; padding: 0; margin: 0}
+.earlier li {padding: 10px 0; border-top: 1px solid #e3ebf4}
+.earlier .row {display: flex; align-items: center; gap: 10px; flex-wrap: wrap}
+.earlier .row .papers {margin-left: auto}
+.earlier .quote {margin: 6px 0 0; font-size: 15px; color: #44566b}
+.tag {font-size: 12px; color: #4f6278; border: 1px dashed #b6c8dc; border-radius: 999px; padding: 1px 8px}
+@media (max-width: 900px) {.demo-grid {grid-template-columns: minmax(0, 1fr)} .demo-grid aside {position: static; grid-column: 1; grid-row: 1}
+  .demo-grid .content {grid-row: 2}
+  .factor summary {grid-template-columns: 1fr 72px; } .factor .bar, .factor .chip {display: none}
+  header {flex-wrap: wrap; gap: 10px}}
+
+/* First screen: the question and the disease options */
+header a.home {color: #fff; text-decoration: none; font-weight: 600; font-size: 20px}
+.landing {display: grid; place-items: center; min-height: calc(100vh - 140px)}
+.start {width: min(560px, 100%)}
+.start .bubble {background: #eef4fa; border-radius: 12px 12px 12px 2px; padding: 14px 16px; font-size: 17px; margin-bottom: 16px}
+.start .options {display: grid; gap: 8px; margin-bottom: 12px}
+
+/* Simple view: the graph */
+.graph svg {width: 100%; height: auto; display: block}
+.graph .label {font: 600 17px "Source Sans 3", "Segoe UI", sans-serif; fill: #1b2a3a}
+.graph .count {font: 700 14px "Source Sans 3", "Segoe UI", sans-serif; fill: #1b2a3a}
+.graph .disease {font: 600 20px Georgia, serif; fill: #fff}
+.graph .gnode {cursor: pointer}
+.graph .gnode:hover circle, .graph .gnode:hover rect {fill-opacity: .35; stroke-width: 3.5}
+.graph .gnode:focus-visible {outline: none}
+.graph .gnode:focus-visible circle, .graph .gnode:focus-visible rect {stroke: #bc6d24; stroke-width: 4}
+.legend {display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: #4f6278}
+.legend i {display: inline-block; width: 18px; height: 4px; border-radius: 2px; margin-right: 6px; vertical-align: middle}
+.legend i.up {background: #c4622d} .legend i.down {background: #2f7a62} .legend i.mixed {background: #8a9a92}
+.legend i.box {height: 12px; width: 16px; border: 2px solid #4f6278; background: #fff; border-radius: 3px}
+
+/* Simple view: chains leading to the disease */
+.pathways svg {width: 100%; height: auto; display: block}
+.pathways rect.dx {fill: #fff; stroke: #8fb1d6; stroke-width: 1.5}
+.pathways rect.dx.read {stroke: #1f5f99; stroke-width: 2.5}
+.pathways rect.factor {fill: #fdf1e6; stroke: #e3b089; stroke-width: 1.5}
+.pathways a:hover rect {fill: #e8f1fb}
+.pathways .nlabel {font: 600 19px "Source Sans 3", "Segoe UI", sans-serif; fill: #1b2a3a}
+.pathways .elabel {font: 700 16px "Source Sans 3", "Segoe UI", sans-serif; fill: #8a3b06; paint-order: stroke; stroke: #fff; stroke-width: 4px}
+.pathways .disease {font: 600 23px Georgia, serif; fill: #fff}
+.legend i.reg {background: repeating-linear-gradient(90deg, #9aa8b8 0 6px, transparent 6px 10px)}
+.legend i.pill {height: 12px; width: 18px; border: 1.5px solid #e3b089; background: #fdf1e6; border-radius: 8px}

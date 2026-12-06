@@ -1,0 +1,1559 @@
+{
+  "disease": "J44",
+  "name": "COPD",
+  "built_at_utc": "2026-12-06T14:35:06+00:00",
+  "model": "Qwen3-8B run locally",
+  "model_id": "qwen3-8b-q4km-think",
+  "prompt_versions": [
+    "reader-v3"
+  ],
+  "read_from": null,
+  "abstracts_read": 300,
+  "relations_kept": 206,
+  "test_score": {
+    "testset": "J44 (35 abstracts)",
+    "precision": 0.75,
+    "recall": 0.625,
+    "f1": 0.682
+  },
+  "review_status": "automatic extraction, checked by code, not reviewed by a person",
+  "links": [
+    {
+      "link_id": "PM:J44:EXP:tobacco_smoke",
+      "disease": "J44",
+      "cause_id": "EXP:tobacco_smoke",
+      "cause_name": "Tobacco smoke",
+      "papers": 19,
+      "cause_full_name": "Tobacco smoke",
+      "pmids": [
+        "17439672",
+        "20420725",
+        "24219412",
+        "27056058",
+        "28138235",
+        "28753063",
+        "33690706",
+        "35122562",
+        "36078612",
+        "38022824",
+        "38145085",
+        "38771844",
+        "39225766",
+        "40297844",
+        "40589917",
+        "40953920",
+        "41257811",
+        "42153541",
+        "42328419"
+      ],
+      "types": {
+        "increases_risk": 17,
+        "associated_with": 3,
+        "protective": 1,
+        "proposed_mechanism": 1
+      },
+      "direction": "increases_risk",
+      "designs": {
+        "cohort": 12,
+        "case_control": 9,
+        "mendelian_randomization": 1
+      },
+      "confidence": "high",
+      "genetic_variants": false,
+      "jensen": null,
+      "examples": [
+        {
+          "pmid": "41257811",
+          "sentence": "Hazard ratios (HRs; 95% confidence intervals [CIs]) of COPD risk among early-onset smokers with in utero tobacco exposure, participants with in utero tobacco exposure and high EPS, early-onset smokers with high EPS, and early-onset smokers with high EPS and in utero tobacco exposure were 3.92 (3.54, 4.31), 1.25 (1.15, 1.35), 3.49 (3.11, 3.91), and 3.81 (3.26, 4.46), compared with non-smokers without in utero tobacco exposure, participants without in utero tobacco exposure and low EPS, non-smokers with low EPS, and non-smokers with low EPS and without in utero tobacco exposure, respectively.",
+          "relation": "increases_risk"
+        },
+        {
+          "pmid": "35122562",
+          "sentence": "Smoking increased COPD risk 10.59 (95% CI 6.64-16.88), and high CRF levels decreased COPD risk 0.43 (95% CI 0.25-0.73).",
+          "relation": "increases_risk"
+        },
+        {
+          "pmid": "36078612",
+          "sentence": "The risk of COPD was significantly elevated with an increase in the amount of tobacco smoked daily (p < 0.05), the number of years of smoking (ptrend < 0.05), and the number of packs of cigarettes smoked per year (ptrend < 0.01).",
+          "relation": "increases_risk"
+        },
+        {
+          "pmid": "38022824",
+          "sentence": "the variables associated with the presence of COPD among participants attending MRRH were a history of having ever smoked and a prior history of atopy",
+          "relation": "associated_with"
+        }
+      ],
+      "cause_texts": [
+        "smoking",
+        "in utero tobacco exposure",
+        "early-onset smoking",
+        "amount of tobacco smoked daily",
+        "number of years of smoking",
+        "history of having ever smoked"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:J44:EXP:air_pollution",
+      "disease": "J44",
+      "cause_id": "EXP:air_pollution",
+      "cause_name": "Indoor and outdoor air pollution",
+      "papers": 6,
+      "cause_full_name": "Indoor and outdoor air pollution",
+      "pmids": [
+        "38057083",
+        "39847697",
+        "40263431",
+        "41257811",
+        "41731422",
+        "41973987"
+      ],
+      "types": {
+        "increases_risk": 6
+      },
+      "direction": "increases_risk",
+      "designs": {
+        "cohort": 5,
+        "case_control": 1
+      },
+      "confidence": "high",
+      "genetic_variants": false,
+      "jensen": null,
+      "examples": [
+        {
+          "pmid": "41257811",
+          "sentence": "Hazard ratios (HRs; 95% confidence intervals [CIs]) of COPD risk among early-onset smokers with in utero tobacco exposure, participants with in utero tobacco exposure and high EPS, early-onset smokers with high EPS, and early-onset smokers with high EPS and in utero tobacco exposure were 3.92 (3.54, 4.31), 1.25 (1.15, 1.35), 3.49 (3.11, 3.91), and 3.81 (3.26, 4.46), compared with non-smokers without in utero tobacco exposure, participants without in utero tobacco exposure and low EPS, non-smokers with low EPS, and non-smokers with low EPS and without in utero tobacco exposure, respectively.",
+          "relation": "increases_risk"
+        },
+        {
+          "pmid": "41731422",
+          "sentence": "We observed that each 1 µg/m³ increase in PM2.5 daily average over the 7-day and 1-month periods were associated with a 1.051-fold and 1.059-fold increase in the odds ratio (OR) of COPD, respectively.",
+          "relation": "increases_risk"
+        },
+        {
+          "pmid": "38057083",
+          "sentence": "A dose-response manner can also be observed between higher tertile APS with increased COPD risk and the highest risk was found in the third tertile of the APS (adjusted HR: 1.37, 95% CI: 1.19-1.58, P for trend < 0.001).",
+          "relation": "increases_risk"
+        }
+      ],
+      "cause_texts": [
+        "PM2.5",
+        "air pollution score",
+        "Environmental Pollution Score (EPS) high",
+        "NO2",
+        "nitrogen oxide"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:J44:DX:A15",
+      "disease": "J44",
+      "cause_id": "DX:A15",
+      "cause_name": "Tuberculosis",
+      "papers": 5,
+      "cause_full_name": "Respiratory tuberculosis, bacteriologically and histologically confirmed",
+      "pmids": [
+        "38022824",
+        "38529640",
+        "39993264",
+        "40589917",
+        "42328419"
+      ],
+      "types": {
+        "increases_risk": 5
+      },
+      "direction": "increases_risk",
+      "designs": {
+        "cohort": 4,
+        "case_control": 1
+      },
+      "confidence": "high",
+      "genetic_variants": false,
+      "jensen": {
+        "found": false
+      },
+      "examples": [
+        {
+          "pmid": "38529640",
+          "sentence": "Individuals with a prior history of PTB at baseline had an 87% higher risk of developing incident COPD compared to those without such history [adjusted hazard ratio (aHR) = 1.87; 95% confidence interval (CI): 1.26-2.77; p = 0.002].",
+          "relation": "increases_risk"
+        },
+        {
+          "pmid": "38022824",
+          "sentence": "Patients with a history of asthma and tuberculosis are also probably more likely to develop COPD than those without similar disease conditions",
+          "relation": "increases_risk"
+        },
+        {
+          "pmid": "40589917",
+          "sentence": "tuberculosis diagnosis at an older age (adjusted odds ratio [aOR] 1.04; 95% confidence interval [CI]: 1.01-1.07), lower baseline FEV1 <80% (aOR 3.98; 95% CI: 1.92-8.24), smoking (aOR 3.23; 95% CI: 1.14-9.17), and multilobar involvement of tuberculosis (aOR 2.04; 95% CI: 1.08-3.85) were risk factors for tuberculosis-associated COPD.",
+          "relation": "increases_risk"
+        }
+      ],
+      "cause_texts": [
+        "prior history of PTB",
+        "tuberculosis",
+        "tuberculosis diagnosis at an older age",
+        "multilobar involvement of tuberculosis",
+        "cavitary PTB"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:J44:EXP:biomass_fumes",
+      "disease": "J44",
+      "cause_id": "EXP:biomass_fumes",
+      "cause_name": "Biomass fumes",
+      "papers": 4,
+      "cause_full_name": "Biomass fumes",
+      "pmids": [
+        "16507854",
+        "27486318",
+        "31095433",
+        "37841748"
+      ],
+      "types": {
+        "increases_risk": 4
+      },
+      "direction": "increases_risk",
+      "designs": {
+        "case_control": 3,
+        "cohort": 1
+      },
+      "confidence": "medium",
+      "genetic_variants": false,
+      "jensen": null,
+      "examples": [
+        {
+          "pmid": "16507854",
+          "sentence": "Exposure to wood or charcoal smoke was strongly associated with COPD after adjusting for age and smoking.",
+          "relation": "increases_risk"
+        },
+        {
+          "pmid": "31095433",
+          "sentence": "using coal and wood for cooking was positively associated with COPD, with fully adjusted HRs of 1.06 (95% CI: 0.98, 1.15) and 1.14 (95% CI: 1.06, 1.23), respectively.",
+          "relation": "increases_risk"
+        },
+        {
+          "pmid": "27486318",
+          "sentence": "Biomass smoke is the leading cause of COPD in developing countries such as Turkey.",
+          "relation": "increases_risk"
+        }
+      ],
+      "cause_texts": [
+        "exposure to biomass fuels",
+        "wood or charcoal smoke",
+        "wood or charcoal",
+        "using coal and wood for cooking",
+        "solid fuel for cooking and heating"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:J44:BEH:healthy_diet",
+      "disease": "J44",
+      "cause_id": "BEH:healthy_diet",
+      "cause_name": "Diet quality",
+      "papers": 4,
+      "cause_full_name": "Diet quality",
+      "pmids": [
+        "34959900",
+        "36308984",
+        "37794640",
+        "40573139"
+      ],
+      "types": {
+        "protective": 2,
+        "increases_risk": 1,
+        "associated_with": 1
+      },
+      "direction": "mixed",
+      "designs": {
+        "cohort": 3,
+        "case_control": 1
+      },
+      "confidence": "medium",
+      "genetic_variants": false,
+      "jensen": null,
+      "examples": [
+        {
+          "pmid": "40573139",
+          "sentence": "Greater adherence to healthy dietary patterns was associated with a 14% to 34% reduced risk of COPD (highest vs. lowest quintile).",
+          "relation": "protective"
+        },
+        {
+          "pmid": "36308984",
+          "sentence": "Habitual fish oil supplementation was significantly associated with a lower risk of incident COPD (adjusted HR: 0.88; 95% CI: 0.84-0.93).",
+          "relation": "protective"
+        },
+        {
+          "pmid": "34959900",
+          "sentence": "Participants with high scores for the 'coffee, fat and sweet' pattern had a higher risk of COPD among men but not women.",
+          "relation": "increases_risk"
+        },
+        {
+          "pmid": "37794640",
+          "sentence": "Common risk factors such as educational status, physical activity, dentist visit frequency, oral hygiene regimens and dietary habits were less favourable in patients with COPD.",
+          "relation": "associated_with"
+        }
+      ],
+      "cause_texts": [
+        "healthy dietary patterns",
+        "habitual fish oil supplementation",
+        "coffee, fat and sweet",
+        "dietary habits"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:J44:DEM:age",
+      "disease": "J44",
+      "cause_id": "DEM:age",
+      "cause_name": "Older age",
+      "papers": 4,
+      "cause_full_name": "Older age",
+      "pmids": [
+        "20420725",
+        "27056058",
+        "42153541",
+        "42328419"
+      ],
+      "types": {
+        "increases_risk": 3,
+        "associated_with": 1
+      },
+      "direction": "increases_risk",
+      "designs": {
+        "cohort": 3,
+        "case_control": 1
+      },
+      "confidence": "medium",
+      "genetic_variants": false,
+      "jensen": null,
+      "examples": [
+        {
+          "pmid": "42328419",
+          "sentence": "Older age (≥65 years), active smoking, cavitary PTB, invasive fungal disease, dyspnea, an elevated systemic immune-inflammation index (SII), and a reduced CD4⁺/CD8⁺ T-cell ratio were independently associated with COPD development.",
+          "relation": "increases_risk"
+        },
+        {
+          "pmid": "27056058",
+          "sentence": "Chronic obstructive pulmonary disease (COPD) and periodontitis are chronic inflammatory systemic diseases with common risk factors (smoking and aging).",
+          "relation": "increases_risk"
+        },
+        {
+          "pmid": "20420725",
+          "sentence": "there was an increasing risk of COPD with age.",
+          "relation": "increases_risk"
+        },
+        {
+          "pmid": "42153541",
+          "sentence": "Positive bronchodilator test, age, smoking index, chronic bronchitis/emphysema, airway wall thickening, and elevated eosinophil counts were significantly associated with COPD.",
+          "relation": "associated_with"
+        }
+      ],
+      "cause_texts": [
+        "older age (≥65 years)",
+        "aging",
+        "age"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:J44:BIO:biological_ageing",
+      "disease": "J44",
+      "cause_id": "BIO:biological_ageing",
+      "cause_name": "Accelerated biological ageing",
+      "papers": 3,
+      "cause_full_name": "Accelerated biological ageing",
+      "pmids": [
+        "32747609",
+        "39488025",
+        "41519740"
+      ],
+      "types": {
+        "increases_risk": 3,
+        "proposed_mechanism": 1
+      },
+      "direction": "increases_risk",
+      "designs": {
+        "cohort": 4
+      },
+      "confidence": "medium",
+      "genetic_variants": false,
+      "jensen": null,
+      "examples": [
+        {
+          "pmid": "32747609",
+          "sentence": "Baseline accelerated epigenetic aging was significantly associated with incident COPD.",
+          "relation": "increases_risk"
+        },
+        {
+          "pmid": "41519740",
+          "sentence": "Biological older was associated with higher COPD incidence [15.94 vs. 7.00/1,000 person-years; rate ratios (RR) = 2.28, 95% confidence intervals (95% CI) = 1.22-4.40].",
+          "relation": "increases_risk"
+        },
+        {
+          "pmid": "39488025",
+          "sentence": "For each 1-year increase in PhenoAgeAccel, the risk of asthma, COPD, and ILD increased by 2.8 %, 4.3 %, and 5.7 %, respectively.",
+          "relation": "increases_risk"
+        }
+      ],
+      "cause_texts": [
+        "accelerated epigenetic aging",
+        "change in age acceleration (follow-up - baseline)",
+        "biological older",
+        "PhenoAgeAccel"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:J44:DX:J45",
+      "disease": "J44",
+      "cause_id": "DX:J45",
+      "cause_name": "Asthma",
+      "papers": 3,
+      "cause_full_name": "Asthma",
+      "pmids": [
+        "24646659",
+        "26351837",
+        "38022824"
+      ],
+      "types": {
+        "increases_risk": 3
+      },
+      "direction": "increases_risk",
+      "designs": {
+        "cohort": 2,
+        "case_control": 1
+      },
+      "confidence": "medium",
+      "genetic_variants": false,
+      "jensen": {
+        "found": false
+      },
+      "examples": [
+        {
+          "pmid": "38022824",
+          "sentence": "Patients with a history of asthma and tuberculosis are also probably more likely to develop COPD than those without similar disease conditions",
+          "relation": "increases_risk"
+        },
+        {
+          "pmid": "24646659",
+          "sentence": "children with severe asthma had an adjusted 32 times higher risk for developing COPD (95% CI 3.4 to 269).",
+          "relation": "increases_risk"
+        },
+        {
+          "pmid": "26351837",
+          "sentence": "childhood asthma was associated with an increased risk of COPD (odds ratio, 6.37; 95% confidence interval, 3.73-10.94)",
+          "relation": "increases_risk"
+        }
+      ],
+      "cause_texts": [
+        "history of asthma",
+        "severe asthma",
+        "childhood asthma"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:J44:GEN:genetic_susceptibility",
+      "disease": "J44",
+      "cause_id": "GEN:genetic_susceptibility",
+      "cause_name": "Genetic susceptibility",
+      "papers": 3,
+      "cause_full_name": "Genetic susceptibility",
+      "pmids": [
+        "31910693",
+        "32649918",
+        "38886662"
+      ],
+      "types": {
+        "increases_risk": 3
+      },
+      "direction": "increases_risk",
+      "designs": {
+        "case_control": 2,
+        "cohort": 1
+      },
+      "confidence": "medium",
+      "genetic_variants": false,
+      "jensen": null,
+      "examples": [
+        {
+          "pmid": "31910693",
+          "sentence": "A genetic susceptibility to impaired lung function carries an increased risk of developing COPD characterized by increased eosinophil counts and severe airflow obstruction.",
+          "relation": "increases_risk"
+        },
+        {
+          "pmid": "32649918",
+          "sentence": "The polygenic risk score was associated with COPD in European (odds ratio [OR] per SD 1·81 [95% CI 1·74-1·88] and non-European (1·42 [1·34-1·51]) populations.",
+          "relation": "increases_risk"
+        },
+        {
+          "pmid": "38886662",
+          "sentence": "The PRS was determined in the target groups using the summary statistics from our base group, yielding an effective association with COPD (odds ratio [OR] 1.09, 95% confidence interval [CI] 1.02-1.17, p = 0.011).",
+          "relation": "increases_risk"
+        }
+      ],
+      "cause_texts": [
+        "polygenic risk score",
+        "genetic susceptibility to impaired lung function",
+        "PRS of COPD"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:J44:BODY:high_bmi",
+      "disease": "J44",
+      "cause_id": "BODY:high_bmi",
+      "cause_name": "Higher BMI / obesity",
+      "papers": 3,
+      "cause_full_name": "Higher BMI / obesity",
+      "pmids": [
+        "17439672",
+        "40790505",
+        "40953920"
+      ],
+      "types": {
+        "increases_risk": 3
+      },
+      "direction": "increases_risk",
+      "designs": {
+        "cohort": 1,
+        "mendelian_randomization": 1,
+        "case_control": 1
+      },
+      "confidence": "medium",
+      "genetic_variants": false,
+      "jensen": null,
+      "examples": [
+        {
+          "pmid": "40790505",
+          "sentence": "Compared with participants who maintained normal weight, stable obesity participants had increased risk of COPD from age 25 years to 10 years before the survey (OR = 1.45, 95% CI = 1.15 to 1.83), in the 10 years period before the survey (OR = 1.75, 95% CI = 1.47 to 2.08), and from age 25 years to survey (OR = 1.84, 95% CI = 1.46 to 2.31).",
+          "relation": "increases_risk"
+        },
+        {
+          "pmid": "40953920",
+          "sentence": "Separately, both high BMI and tobacco smoking increased the risk for COPD (Ps<0.001).",
+          "relation": "increases_risk"
+        },
+        {
+          "pmid": "17439672",
+          "sentence": "Smoking was found to be the most important determinant for COPD, followed by poor education and low body mass index adjusted for confounders.",
+          "relation": "increases_risk"
+        }
+      ],
+      "cause_texts": [
+        "stable obesity",
+        "weight gain in adulthood",
+        "substantial weight gain of more than 20 kg",
+        "high BMI",
+        "low body mass index"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:J44:BEH:physical_activity",
+      "disease": "J44",
+      "cause_id": "BEH:physical_activity",
+      "cause_name": "Physical activity level",
+      "papers": 3,
+      "cause_full_name": "Physical activity level",
+      "pmids": [
+        "37794640",
+        "40258726",
+        "41196101"
+      ],
+      "types": {
+        "increases_risk": 1,
+        "protective": 1,
+        "associated_with": 1
+      },
+      "direction": "mixed",
+      "designs": {
+        "mendelian_randomization": 1,
+        "cohort": 1,
+        "case_control": 1
+      },
+      "confidence": "medium",
+      "genetic_variants": false,
+      "jensen": null,
+      "examples": [
+        {
+          "pmid": "40258726",
+          "sentence": "A 2-sample Mendelian randomization (MR) analysis estimated a causal relationship between a 1.5-hour increase in television watching and a rise in COPD risk (OR = 2.725, 95% CI = 1.989-3.777, P = 7.113 × 10-10).",
+          "relation": "increases_risk"
+        },
+        {
+          "pmid": "41196101",
+          "sentence": "Moderate or high levels of physical activity were associated with a lower risk of developing chronic obstructive pulmonary disease across all genetic risk groups, highlighting the need to tailor activity interventions for genetically susceptible individuals.",
+          "relation": "protective"
+        },
+        {
+          "pmid": "37794640",
+          "sentence": "Common risk factors such as educational status, physical activity, dentist visit frequency, oral hygiene regimens and dietary habits were less favourable in patients with COPD.",
+          "relation": "associated_with"
+        }
+      ],
+      "cause_texts": [
+        "television watching",
+        "physical activity"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:J44:MECH:systemic_inflammation",
+      "disease": "J44",
+      "cause_id": "MECH:systemic_inflammation",
+      "cause_name": "Systemic inflammation",
+      "papers": 3,
+      "cause_full_name": "Systemic inflammation",
+      "pmids": [
+        "27382273",
+        "31390957",
+        "42328419"
+      ],
+      "types": {
+        "increases_risk": 2,
+        "associated_with": 1,
+        "proposed_mechanism": 1
+      },
+      "direction": "increases_risk",
+      "designs": {
+        "meta_analysis": 3,
+        "cohort": 1
+      },
+      "confidence": "medium",
+      "genetic_variants": false,
+      "jensen": null,
+      "examples": [
+        {
+          "pmid": "27382273",
+          "sentence": "The overall result showed that TNF-α -308 G/A polymorphisms were significantly associated with increased COPD risk in both the codominant genetic and allelic models.",
+          "relation": "increases_risk"
+        },
+        {
+          "pmid": "42328419",
+          "sentence": "Older age (≥65 years), active smoking, cavitary PTB, invasive fungal disease, dyspnea, an elevated systemic immune-inflammation index (SII), and a reduced CD4⁺/CD8⁺ T-cell ratio were independently associated with COPD development.",
+          "relation": "increases_risk"
+        },
+        {
+          "pmid": "31390957",
+          "sentence": "The results indicated a significant increase in TNF-α level in the COPD group compared with the control group (SMD: 1.24, 95% CI: 0.78-1.71, p < 0.00001).",
+          "relation": "associated_with"
+        }
+      ],
+      "cause_texts": [
+        "TNF-α -308 G/A polymorphisms",
+        "AA genotype of TNF-α -308",
+        "an elevated systemic immune-inflammation index (SII)",
+        "TNF-α level",
+        "TNF-α"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:J44:SOC:socioeconomic_status",
+      "disease": "J44",
+      "cause_id": "SOC:socioeconomic_status",
+      "cause_name": "Low socioeconomic status",
+      "papers": 2,
+      "cause_full_name": "Low socioeconomic status",
+      "pmids": [
+        "17439672",
+        "37794640"
+      ],
+      "types": {
+        "increases_risk": 1,
+        "associated_with": 1
+      },
+      "direction": "increases_risk",
+      "designs": {
+        "case_control": 2
+      },
+      "confidence": "medium",
+      "genetic_variants": false,
+      "jensen": null,
+      "examples": [
+        {
+          "pmid": "17439672",
+          "sentence": "Smoking was found to be the most important determinant for COPD, followed by poor education and low body mass index adjusted for confounders.",
+          "relation": "increases_risk"
+        },
+        {
+          "pmid": "37794640",
+          "sentence": "Common risk factors such as educational status, physical activity, dentist visit frequency, oral hygiene regimens and dietary habits were less favourable in patients with COPD.",
+          "relation": "associated_with"
+        }
+      ],
+      "cause_texts": [
+        "poor education",
+        "educational status"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:J44:EXP:occupational_dust_fumes",
+      "disease": "J44",
+      "cause_id": "EXP:occupational_dust_fumes",
+      "cause_name": "Occupational dust and fumes",
+      "papers": 2,
+      "cause_full_name": "Occupational dust and fumes",
+      "pmids": [
+        "26123003",
+        "29574416"
+      ],
+      "types": {
+        "increases_risk": 2
+      },
+      "direction": "increases_risk",
+      "designs": {
+        "cohort": 1,
+        "case_control": 1
+      },
+      "confidence": "medium",
+      "genetic_variants": false,
+      "jensen": null,
+      "examples": [
+        {
+          "pmid": "29574416",
+          "sentence": "Participants exposed to biological dust had a higher incidence of COPD compared with those unexposed (relative risk (RR) 1.6, 95% CI 1.1 to 2.3)",
+          "relation": "increases_risk"
+        },
+        {
+          "pmid": "26123003",
+          "sentence": "occupational exposures to vapors, gases, dusts, and fumes (VGDF) increase COPD risk.",
+          "relation": "increases_risk"
+        }
+      ],
+      "cause_texts": [
+        "biological dust",
+        "occupational exposures to vapors, gases, dusts, and fumes (VGDF)",
+        "a measure of all VGDF exposures combined"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:J44:BEH:oral_health",
+      "disease": "J44",
+      "cause_id": "BEH:oral_health",
+      "cause_name": "Oral health and dental care",
+      "papers": 2,
+      "cause_full_name": "Oral health and dental care",
+      "pmids": [
+        "23094025",
+        "37794640"
+      ],
+      "types": {
+        "increases_risk": 1,
+        "associated_with": 1
+      },
+      "direction": "increases_risk",
+      "designs": {
+        "meta_analysis": 1,
+        "case_control": 1
+      },
+      "confidence": "medium",
+      "genetic_variants": false,
+      "jensen": null,
+      "examples": [
+        {
+          "pmid": "23094025",
+          "sentence": "Based on random-effects meta-analysis, a significant association between PD and COPD was identified (odds ratio = 2.08, 95% confidence interval = 1.48-2.91; P<0.001), with sensitivity analysis showing that the result was robust.",
+          "relation": "increases_risk"
+        },
+        {
+          "pmid": "37794640",
+          "sentence": "Common risk factors such as educational status, physical activity, dentist visit frequency, oral hygiene regimens and dietary habits were less favourable in patients with COPD.",
+          "relation": "associated_with"
+        }
+      ],
+      "cause_texts": [
+        "periodontal disease",
+        "dentist visit frequency",
+        "oral hygiene regimens"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:J44:EXP:secondhand_smoke",
+      "disease": "J44",
+      "cause_id": "EXP:secondhand_smoke",
+      "cause_name": "Secondhand smoke",
+      "papers": 2,
+      "cause_full_name": "Secondhand smoke",
+      "pmids": [
+        "38553570",
+        "39225766"
+      ],
+      "types": {
+        "increases_risk": 2
+      },
+      "direction": "increases_risk",
+      "designs": {
+        "cohort": 2
+      },
+      "confidence": "medium",
+      "genetic_variants": false,
+      "jensen": null,
+      "examples": [
+        {
+          "pmid": "38553570",
+          "sentence": "an additional hour of exposure to SHS per week was associated with a 1.03-fold increased likelihood of developing COPD after adjusting for confounders (RR = 1.03; 95% CI 1.00 to 1.05; P value = 0.027).",
+          "relation": "increases_risk"
+        },
+        {
+          "pmid": "39225766",
+          "sentence": "weekly SHS exposure was associated with a slightly higher COPD risk [HR (95% CI) = 1.06 (1.01, 1.12)].",
+          "relation": "increases_risk"
+        }
+      ],
+      "cause_texts": [
+        "secondhand smoke",
+        "weekly SHS exposure"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:J44:COND:aatd",
+      "disease": "J44",
+      "cause_id": "COND:aatd",
+      "cause_name": "Alpha-1 antitrypsin deficiency",
+      "papers": 1,
+      "cause_full_name": "Alpha-1 antitrypsin deficiency",
+      "pmids": [
+        "32917839"
+      ],
+      "types": {
+        "associated_with": 1,
+        "increases_risk": 1
+      },
+      "direction": "increases_risk",
+      "designs": {
+        "cohort": 2
+      },
+      "confidence": "low",
+      "genetic_variants": false,
+      "jensen": null,
+      "examples": [
+        {
+          "pmid": "32917839",
+          "sentence": "The ZZ genotype of alpha-1 antitrypsin deficiency (AATD) is associated with COPD regardless of smoking.",
+          "relation": "associated_with"
+        }
+      ],
+      "cause_texts": [
+        "ZZ genotype of alpha-1 antitrypsin deficiency (AATD)",
+        "MZ-AATD"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:J44:COND:atopy",
+      "disease": "J44",
+      "cause_id": "COND:atopy",
+      "cause_name": "Atopy",
+      "papers": 1,
+      "cause_full_name": "Atopy",
+      "pmids": [
+        "38022824"
+      ],
+      "types": {
+        "associated_with": 1
+      },
+      "direction": "associated_with",
+      "designs": {
+        "case_control": 1
+      },
+      "confidence": "low",
+      "genetic_variants": false,
+      "jensen": null,
+      "examples": [
+        {
+          "pmid": "38022824",
+          "sentence": "the variables associated with the presence of COPD among participants attending MRRH were a history of having ever smoked and a prior history of atopy",
+          "relation": "associated_with"
+        }
+      ],
+      "cause_texts": [
+        "prior history of atopy"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:J44:BIO:eosinophilia",
+      "disease": "J44",
+      "cause_id": "BIO:eosinophilia",
+      "cause_name": "Blood eosinophilia",
+      "papers": 1,
+      "cause_full_name": "Blood eosinophilia",
+      "pmids": [
+        "41731422"
+      ],
+      "types": {
+        "increases_risk": 1
+      },
+      "direction": "increases_risk",
+      "designs": {
+        "case_control": 1
+      },
+      "confidence": "low",
+      "genetic_variants": false,
+      "jensen": null,
+      "examples": [
+        {
+          "pmid": "41731422",
+          "sentence": "The exposure-response curves indicate that individuals with blood eosinophilia (≥ 2%) exhibit consistent increases in the odds of COPD in response to rising PM2.5 levels.",
+          "relation": "increases_risk"
+        }
+      ],
+      "cause_texts": [
+        "blood eosinophilia"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:J44:BIO:crp",
+      "disease": "J44",
+      "cause_id": "BIO:crp",
+      "cause_name": "C-reactive protein",
+      "papers": 1,
+      "cause_full_name": "C-reactive protein",
+      "pmids": [
+        "39780163"
+      ],
+      "types": {
+        "increases_risk": 1
+      },
+      "direction": "increases_risk",
+      "designs": {
+        "case_control": 1
+      },
+      "confidence": "low",
+      "genetic_variants": false,
+      "jensen": null,
+      "examples": [
+        {
+          "pmid": "39780163",
+          "sentence": "CRP gene[rs1130864-A allele (OR, 1.77; 95% CI 1.11-2.81); G/A + A/A genotype (OR, 1.75; 95% CI 1.07-2.84)], FCAR gene[rs4806606-G (OR, 0.72; 95% CI 0.53-0.98); rs8112766-G (OR, 0.79; 95% CI 0.64-0.98)] and FCGR2A gene[rs4656308-C (OR, 0.74; 95% CI 0.55-1.00); rs4656309-T (OR, 0.81; 95% CI 0.66-0.99)] are independent influential factors for COPD.",
+          "relation": "increases_risk"
+        }
+      ],
+      "cause_texts": [
+        "CRP gene[rs1130864-A allele (OR, 1.77; 95% CI 1.11-2.81); G/A + A/A genotype (OR, 1.75; 95% CI 1.07-2.84)]"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:J44:BEH:cardiorespiratory_fitness",
+      "disease": "J44",
+      "cause_id": "BEH:cardiorespiratory_fitness",
+      "cause_name": "Cardiorespiratory fitness",
+      "papers": 1,
+      "cause_full_name": "Cardiorespiratory fitness",
+      "pmids": [
+        "35122562"
+      ],
+      "types": {
+        "protective": 1
+      },
+      "direction": "protective",
+      "designs": {
+        "cohort": 1
+      },
+      "confidence": "low",
+      "genetic_variants": false,
+      "jensen": null,
+      "examples": [
+        {
+          "pmid": "35122562",
+          "sentence": "Smoking increased COPD risk 10.59 (95% CI 6.64-16.88), and high CRF levels decreased COPD risk 0.43 (95% CI 0.25-0.73).",
+          "relation": "protective"
+        }
+      ],
+      "cause_texts": [
+        "high CRF levels"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:J44:DX:J42",
+      "disease": "J44",
+      "cause_id": "DX:J42",
+      "cause_name": "Chronic bronchitis",
+      "papers": 1,
+      "cause_full_name": "Unspecified chronic bronchitis",
+      "pmids": [
+        "38145085"
+      ],
+      "types": {
+        "increases_risk": 1
+      },
+      "direction": "increases_risk",
+      "designs": {
+        "case_control": 1
+      },
+      "confidence": "low",
+      "genetic_variants": false,
+      "jensen": {
+        "found": false
+      },
+      "examples": [
+        {
+          "pmid": "38145085",
+          "sentence": "It was discovered that prior history of chronic bronchitis, long-term wheezing symptoms, and environmental exposure-including smoking and biofuel combustion-were risk factors for COPD.",
+          "relation": "increases_risk"
+        }
+      ],
+      "cause_texts": [
+        "prior history of chronic bronchitis"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:J44:GEN:family_history",
+      "disease": "J44",
+      "cause_id": "GEN:family_history",
+      "cause_name": "Family history of the disease",
+      "papers": 1,
+      "cause_full_name": "Family history of the disease",
+      "pmids": [
+        "35706707"
+      ],
+      "types": {
+        "increases_risk": 1
+      },
+      "direction": "increases_risk",
+      "designs": {
+        "case_control": 1
+      },
+      "confidence": "low",
+      "genetic_variants": false,
+      "jensen": null,
+      "examples": [
+        {
+          "pmid": "35706707",
+          "sentence": "Apart from one, all the studies found an increased odds ratio for COPD in individuals with parental COPD.",
+          "relation": "increases_risk"
+        }
+      ],
+      "cause_texts": [
+        "parental COPD"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:J44:DX:K50",
+      "disease": "J44",
+      "cause_id": "DX:K50",
+      "cause_name": "Inflammatory bowel disease",
+      "papers": 1,
+      "cause_full_name": "Crohn's disease [regional enteritis]",
+      "pmids": [
+        "39370033"
+      ],
+      "types": {
+        "increases_risk": 1
+      },
+      "direction": "increases_risk",
+      "designs": {
+        "cohort": 1
+      },
+      "confidence": "low",
+      "genetic_variants": false,
+      "jensen": {
+        "found": false
+      },
+      "examples": [
+        {
+          "pmid": "39370033",
+          "sentence": "The adjusted HRs of developing chronic obstructive pulmonary disease (HR 1.54; 95% confidence interval [CI], 1.33-1.79) and asthma (HR 1.52; 95% CI, 1.29-1.79) were higher for those with inflammatory bowel disease when compared with inflammatory bowel disease-free participants.",
+          "relation": "increases_risk"
+        }
+      ],
+      "cause_texts": [
+        "inflammatory bowel disease",
+        "Crohn's disease"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:J44:BODY:waist_circumference",
+      "disease": "J44",
+      "cause_id": "BODY:waist_circumference",
+      "cause_name": "Larger waist circumference",
+      "papers": 1,
+      "cause_full_name": "Larger waist circumference",
+      "pmids": [
+        "40221581"
+      ],
+      "types": {
+        "increases_risk": 1
+      },
+      "direction": "increases_risk",
+      "designs": {
+        "cohort": 1
+      },
+      "confidence": "low",
+      "genetic_variants": false,
+      "jensen": null,
+      "examples": [
+        {
+          "pmid": "40221581",
+          "sentence": "MetS is consistently linked to SAD and may facilitate progression from SAD to COPD; its components, HTG, LHDL-C and AO, were associated with a significantly increased risk of COPD.",
+          "relation": "increases_risk"
+        }
+      ],
+      "cause_texts": [
+        "high triacylglycerols (HTG), low high-density lipoprotein cholesterol (LHDL-C) and abdominal obesity (AO)"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:J44:BIO:low_alt",
+      "disease": "J44",
+      "cause_id": "BIO:low_alt",
+      "cause_name": "Low alanine aminotransferase",
+      "papers": 1,
+      "cause_full_name": "Low alanine aminotransferase",
+      "pmids": [
+        "34290312"
+      ],
+      "types": {
+        "increases_risk": 1
+      },
+      "direction": "increases_risk",
+      "designs": {
+        "cohort": 1
+      },
+      "confidence": "low",
+      "genetic_variants": false,
+      "jensen": null,
+      "examples": [
+        {
+          "pmid": "34290312",
+          "sentence": "The Cox regression analysis in males revealed that a lower ALT level, as a continuous variable, was a significant risk factor for COPD development [univariable, hazard ratio (HR): 0.992, 95% confidence interval (CI): 0.991-0.994; multivariable, HR: 0.998, 95% CI: 0.996-0.999].",
+          "relation": "increases_risk"
+        }
+      ],
+      "cause_texts": [
+        "lower ALT level"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:J44:MECH:metabolic_syndrome",
+      "disease": "J44",
+      "cause_id": "MECH:metabolic_syndrome",
+      "cause_name": "Metabolic syndrome",
+      "papers": 1,
+      "cause_full_name": "Metabolic syndrome",
+      "pmids": [
+        "40221581"
+      ],
+      "types": {
+        "increases_risk": 1
+      },
+      "direction": "increases_risk",
+      "designs": {
+        "cohort": 1
+      },
+      "confidence": "low",
+      "genetic_variants": false,
+      "jensen": null,
+      "examples": [
+        {
+          "pmid": "40221581",
+          "sentence": "Our study examined how metabolic syndrome (MetS) affects the risk of small airway dysfunction (SAD) and its progression to chronic obstructive pulmonary disease (COPD).",
+          "relation": "increases_risk"
+        }
+      ],
+      "cause_texts": [
+        "metabolic syndrome (MetS)",
+        "MetS and SAD"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:J44:EXP:metal_exposure",
+      "disease": "J44",
+      "cause_id": "EXP:metal_exposure",
+      "cause_name": "Metal exposure",
+      "papers": 1,
+      "cause_full_name": "Metal exposure",
+      "pmids": [
+        "36078612"
+      ],
+      "types": {
+        "increases_risk": 1
+      },
+      "direction": "increases_risk",
+      "designs": {
+        "case_control": 1
+      },
+      "confidence": "low",
+      "genetic_variants": false,
+      "jensen": null,
+      "examples": [
+        {
+          "pmid": "36078612",
+          "sentence": "Compared with the low metal exposure group, the adjusted OR was 1.22 (95% CI: 0.85-1.76) in the medium exposure group (mining/production workers) and 1.50 (95% CI: 1.03-2.18) in the high exposure group; smoking and metal exposure had a combined effect on the incidence of COPD (pinteraction < 0.01), with an OR of 4.60 for those with >40 pack-years of smoking who also had the highest metal exposures.",
+          "relation": "increases_risk"
+        }
+      ],
+      "cause_texts": [
+        "metal exposure"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:J44:GEN:mloy",
+      "disease": "J44",
+      "cause_id": "GEN:mloy",
+      "cause_name": "Mosaic loss of chromosome Y",
+      "papers": 1,
+      "cause_full_name": "Mosaic loss of chromosome Y",
+      "pmids": [
+        "39401857"
+      ],
+      "types": {
+        "increases_risk": 1
+      },
+      "direction": "increases_risk",
+      "designs": {
+        "cohort": 1
+      },
+      "confidence": "low",
+      "genetic_variants": false,
+      "jensen": null,
+      "examples": [
+        {
+          "pmid": "39401857",
+          "sentence": "Results from the two cohorts showed that expanded mLOY was associated with increased risks of all lung diseases (HR 1.19 (95% CI 1.04-1.36)), COPD (HR 1.20 (95% CI 1.13-1.28)), lung cancer (HR 1.34 (95% CI 1.21-1.48)) and IPF (HR 1.34 (95% CI 1.16-1.56) in the UKB.",
+          "relation": "increases_risk"
+        }
+      ],
+      "cause_texts": [
+        "expanded mLOY"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:J44:BEH:red_processed_meat",
+      "disease": "J44",
+      "cause_id": "BEH:red_processed_meat",
+      "cause_name": "Red and processed meat intake",
+      "papers": 1,
+      "cause_full_name": "Red and processed meat intake",
+      "pmids": [
+        "18400725"
+      ],
+      "types": {
+        "increases_risk": 1
+      },
+      "direction": "increases_risk",
+      "designs": {
+        "cohort": 1
+      },
+      "confidence": "low",
+      "genetic_variants": false,
+      "jensen": null,
+      "examples": [
+        {
+          "pmid": "18400725",
+          "sentence": "Cured meat consumption was positively associated with COPD risk after adjustment for age, smoking, and multiple other potential confounders.",
+          "relation": "increases_risk"
+        }
+      ],
+      "cause_texts": [
+        "cured meat consumption"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:J44:BIO:lung_function",
+      "disease": "J44",
+      "cause_id": "BIO:lung_function",
+      "cause_name": "Reduced lung function",
+      "papers": 1,
+      "cause_full_name": "Reduced lung function",
+      "pmids": [
+        "38886662"
+      ],
+      "types": {
+        "protective": 1
+      },
+      "direction": "protective",
+      "designs": {
+        "case_control": 1
+      },
+      "confidence": "low",
+      "genetic_variants": false,
+      "jensen": null,
+      "examples": [
+        {
+          "pmid": "38886662",
+          "sentence": "Furthermore, replication a previous lung function trait PRS model in our target group, showed a significant association of COPD susceptibility with PRS of Forced Expiratory Volume in one second (FEV1)/Forced Vital Capacity (FCV) (OR 0.89, 95% CI 0.83-0.95, p = 0.001).",
+          "relation": "protective"
+        }
+      ],
+      "cause_texts": [
+        "PRS of Forced Expiratory Volume in one second (FEV1)/Forced Vital Capacity (FCV)"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:J44:REPRO:reproductive_history",
+      "disease": "J44",
+      "cause_id": "REPRO:reproductive_history",
+      "cause_name": "Reproductive history",
+      "papers": 1,
+      "cause_full_name": "Reproductive history",
+      "pmids": [
+        "38057083"
+      ],
+      "types": {
+        "increases_risk": 1
+      },
+      "direction": "increases_risk",
+      "designs": {
+        "cohort": 1
+      },
+      "confidence": "low",
+      "genetic_variants": false,
+      "jensen": null,
+      "examples": [
+        {
+          "pmid": "38057083",
+          "sentence": "The risk of COPD reached its highest in the fourth quartile of the RRS (adjusted HR: 2.23, 95% CI: 1.76-2.82, P for trend < 0.001).",
+          "relation": "increases_risk"
+        }
+      ],
+      "cause_texts": [
+        "reproductive risk score"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:J44:DX:M05",
+      "disease": "J44",
+      "cause_id": "DX:M05",
+      "cause_name": "Rheumatoid arthritis",
+      "papers": 1,
+      "cause_full_name": "Seropositive rheumatoid arthritis",
+      "pmids": [
+        "38365176"
+      ],
+      "types": {
+        "increases_risk": 1
+      },
+      "direction": "increases_risk",
+      "designs": {
+        "cohort": 1
+      },
+      "confidence": "low",
+      "genetic_variants": false,
+      "jensen": {
+        "found": false
+      },
+      "examples": [
+        {
+          "pmid": "38365176",
+          "sentence": "Patients with RA showed a higher risk of developing COPD (aHR, 2.11; 95% CI, 1.96-2.28) compared with the control group.",
+          "relation": "increases_risk"
+        }
+      ],
+      "cause_texts": [
+        "RA",
+        "seropositive RA"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:J44:DEM:sex",
+      "disease": "J44",
+      "cause_id": "DEM:sex",
+      "cause_name": "Sex",
+      "papers": 1,
+      "cause_full_name": "Sex",
+      "pmids": [
+        "33690706"
+      ],
+      "types": {
+        "increases_risk": 1
+      },
+      "direction": "increases_risk",
+      "designs": {
+        "cohort": 1
+      },
+      "confidence": "low",
+      "genetic_variants": false,
+      "jensen": null,
+      "examples": [
+        {
+          "pmid": "33690706",
+          "sentence": "Smoking duration, year-since-quit (if former smokers), sex, and interaction of sex and smoking duration are significantly associated with the incidence of diagnosed COPD.",
+          "relation": "increases_risk"
+        }
+      ],
+      "cause_texts": [
+        "sex"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:J44:BIO:sp_d",
+      "disease": "J44",
+      "cause_id": "BIO:sp_d",
+      "cause_name": "Surfactant protein D level",
+      "papers": 1,
+      "cause_full_name": "Surfactant protein D level",
+      "pmids": [
+        "29191953"
+      ],
+      "types": {
+        "protective": 1
+      },
+      "direction": "protective",
+      "designs": {
+        "mendelian_randomization": 1
+      },
+      "confidence": "low",
+      "genetic_variants": false,
+      "jensen": null,
+      "examples": [
+        {
+          "pmid": "29191953",
+          "sentence": "variants associated with increased serum SP-D levels decreased the risk of COPD (estimate -0.19, p=6.46×10-03)",
+          "relation": "protective"
+        }
+      ],
+      "cause_texts": [
+        "serum SP-D levels"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:J44:DX:K51",
+      "disease": "J44",
+      "cause_id": "DX:K51",
+      "cause_name": "Ulcerative colitis",
+      "papers": 1,
+      "cause_full_name": "Ulcerative colitis",
+      "pmids": [
+        "39370033"
+      ],
+      "types": {
+        "increases_risk": 1
+      },
+      "direction": "increases_risk",
+      "designs": {
+        "cohort": 1
+      },
+      "confidence": "low",
+      "genetic_variants": false,
+      "jensen": {
+        "found": false
+      },
+      "examples": [
+        {
+          "pmid": "39370033",
+          "sentence": "Participants with Crohn's disease and ulcerative colitis were also found to have a higher risk of chronic obstructive pulmonary disease (Crohn's disease: HR 1.71; 95% CI, 1.36-2.15; ulcerative colitis: HR 1.45; 95% CI, 1.20-1.75) and asthma",
+          "relation": "increases_risk"
+        }
+      ],
+      "cause_texts": [
+        "ulcerative colitis"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:J44:GEN:candidate_gene_variant",
+      "disease": "J44",
+      "cause_id": "GEN:candidate_gene_variant",
+      "cause_name": "Candidate-gene variants",
+      "papers": 33,
+      "cause_full_name": "Candidate-gene variants",
+      "pmids": [
+        "19996190",
+        "20516053",
+        "22176972",
+        "22796760",
+        "25158257",
+        "25241909",
+        "25488093",
+        "27323020",
+        "27382273",
+        "27789940",
+        "28138235",
+        "28360516",
+        "28464990",
+        "28753063",
+        "28865600",
+        "31270965",
+        "31564855",
+        "31564857",
+        "32383462",
+        "32593204",
+        "33545665",
+        "37817181",
+        "38757624",
+        "38771844",
+        "39583968",
+        "39650745",
+        "39723714",
+        "39733814",
+        "39780163",
+        "39847405",
+        "40072291",
+        "40074049",
+        "42889849"
+      ],
+      "types": {
+        "increases_risk": 28,
+        "protective": 12,
+        "associated_with": 2
+      },
+      "direction": "mixed",
+      "designs": {
+        "case_control": 25,
+        "meta_analysis": 11,
+        "cohort": 6
+      },
+      "confidence": "high",
+      "genetic_variants": true,
+      "jensen": null,
+      "examples": [
+        {
+          "pmid": "37817181",
+          "sentence": "In our study, EPHX T113C C allele, GSTM1 null, GSTT1 null, GSTP1 A313G G and C341T T allele, CYP1A1 MspI C allele, SOD3 A213G G allele and L type in Ho-1 showed increased COPD risk, especially in Asians.",
+          "relation": "increases_risk"
+        },
+        {
+          "pmid": "27382273",
+          "sentence": "Individuals with the GA or AA genotype were more susceptible to COPD development than those with the GG genotype.",
+          "relation": "increases_risk"
+        },
+        {
+          "pmid": "25241909",
+          "sentence": "we identified a new genome-wide significant locus on chromosome 11p15.5 (rs34391416, OR = 1.93, P = 4.99 × 10-8) as well as significant associations of known COPD SNPs within FAM13A.",
+          "relation": "increases_risk"
+        },
+        {
+          "pmid": "25488093",
+          "sentence": "the GC-1F allele and GC-2 allele were associated with COPD risk with pooled odds ratios of 1.44 (95% CI 1.14-1.83, P = 0.002) and 0.83 (95% CI 0.69-0.996, P = 0.045), respectively.",
+          "relation": "protective"
+        }
+      ],
+      "cause_texts": [
+        "EPHX T113C C allele",
+        "GSTM1 null",
+        "GSTT1 null",
+        "GSTP1 C341T T allele",
+        "CYP1A1 MspI C allele",
+        "T allele in CAT C262T"
+      ],
+      "status": "automatic"
+    }
+  ]
+}

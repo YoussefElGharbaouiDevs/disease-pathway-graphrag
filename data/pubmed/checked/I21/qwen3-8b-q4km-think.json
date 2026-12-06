@@ -14,7 +14,7 @@
       "self_loop": 1,
       "cause_not_in_sentence": 2
     },
-    "links": 23,
+    "links": 24,
     "model": "qwen3-8b-q4km-think",
     "prompt_versions": [
       "reader-v3"
@@ -129,36 +129,6 @@
         {
           "pmid": "38901534",
           "sentence": "Our study showed that presence of the T allele of the rs2230806 ABCA1 gene is associated with higher risk of MI, while the A allele of the rs1800977 conferred protection against MI in Slovenian T2DM subjects."
-        }
-      ],
-      "status": "automatic"
-    },
-    {
-      "cause_id": "DX:I25",
-      "cause_name": "Chronic ischaemic heart disease",
-      "relation": "increases_risk",
-      "disease": "I21",
-      "papers": 2,
-      "pmids": [
-        "24102370",
-        "37133828"
-      ],
-      "designs": {
-        "cohort": 2
-      },
-      "confidence": "medium",
-      "cause_texts": [
-        "coronary artery disease",
-        "CAD PRS"
-      ],
-      "examples": [
-        {
-          "pmid": "24102370",
-          "sentence": "Previous MI, age (≥65 years), and coronary artery disease were the most predictive risk factors of MI with adjusted hazard ratios (HRs; 95% CI) of 5.47 (5.01-5.97), 1.78 (1.66-1.91), and 1.60 (1.48-1.74), respectively."
-        },
-        {
-          "pmid": "37133828",
-          "sentence": "CAD PRS was associated with incident MI in non-Hispanic Black (hazard ratio [HR], 1.10; 95% CI, 1.02-1.19), Hispanic (HR, 1.26; 95% CI, 1.09-1.46), and non-Hispanic White (HR, 1.23; 95% CI, 1.18-1.29) participants."
         }
       ],
       "status": "automatic"
@@ -290,6 +260,30 @@
       "status": "automatic"
     },
     {
+      "cause_id": "DX:I25",
+      "cause_name": "Chronic ischaemic heart disease",
+      "relation": "increases_risk",
+      "disease": "I21",
+      "papers": 1,
+      "pmids": [
+        "24102370"
+      ],
+      "designs": {
+        "cohort": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "coronary artery disease"
+      ],
+      "examples": [
+        {
+          "pmid": "24102370",
+          "sentence": "Previous MI, age (≥65 years), and coronary artery disease were the most predictive risk factors of MI with adjusted hazard ratios (HRs; 95% CI) of 5.47 (5.01-5.97), 1.78 (1.66-1.91), and 1.60 (1.48-1.74), respectively."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
       "cause_id": "BEH:healthy_diet",
       "cause_name": "Diet quality",
       "relation": "increases_risk",
@@ -333,6 +327,30 @@
         {
           "pmid": "10080459",
           "sentence": "Glucose, abdominal obesity, lipids, hypertension and smoking were independent multivariate risk factors for myocardial infarction."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "GEN:genetic_susceptibility",
+      "cause_name": "Genetic susceptibility",
+      "relation": "increases_risk",
+      "disease": "I21",
+      "papers": 1,
+      "pmids": [
+        "37133828"
+      ],
+      "designs": {
+        "cohort": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "CAD PRS"
+      ],
+      "examples": [
+        {
+          "pmid": "37133828",
+          "sentence": "CAD PRS was associated with incident MI in non-Hispanic Black (hazard ratio [HR], 1.10; 95% CI, 1.02-1.19), Hispanic (HR, 1.26; 95% CI, 1.09-1.46), and non-Hispanic White (HR, 1.23; 95% CI, 1.18-1.29) participants."
         }
       ],
       "status": "automatic"
@@ -2090,7 +2108,7 @@
       "cause": "CAD PRS",
       "relation": "increases_risk",
       "outcome": "nonfatal myocardial infarction (MI)",
-      "cause_id": "DX:I25",
+      "cause_id": "GEN:genetic_susceptibility",
       "decision": "kept"
     },
     {

@@ -1,0 +1,973 @@
+{
+  "disease": "I25",
+  "name": "Chronic ischaemic heart disease",
+  "built_at_utc": "2026-12-06T14:35:06+00:00",
+  "model": "Qwen3-8B run locally",
+  "model_id": "qwen3-8b-q4km-think",
+  "prompt_versions": [
+    "reader-v3"
+  ],
+  "read_from": null,
+  "abstracts_read": 294,
+  "relations_kept": 63,
+  "test_score": {
+    "testset": "J44 (35 abstracts)",
+    "precision": 0.75,
+    "recall": 0.625,
+    "f1": 0.682
+  },
+  "review_status": "automatic extraction, checked by code, not reviewed by a person",
+  "links": [
+    {
+      "link_id": "PM:I25:DX:E78",
+      "disease": "I25",
+      "cause_id": "DX:E78",
+      "cause_name": "Hyperlipidemia",
+      "papers": 4,
+      "cause_full_name": "Disorders of lipoprotein metabolism and other lipidaemias",
+      "pmids": [
+        "34522179",
+        "36691918",
+        "37589137",
+        "39027474"
+      ],
+      "types": {
+        "increases_risk": 4
+      },
+      "direction": "increases_risk",
+      "designs": {
+        "case_control": 2,
+        "cross_sectional": 1,
+        "cohort": 1
+      },
+      "confidence": "medium",
+      "genetic_variants": false,
+      "jensen": {
+        "found": false
+      },
+      "examples": [
+        {
+          "pmid": "36691918",
+          "sentence": "Likewise, ApoB was independently associated with a 2-fold higher odds ratios of CHD.",
+          "relation": "increases_risk"
+        },
+        {
+          "pmid": "34522179",
+          "sentence": "Diabetes was one of the strongest risk factors in CAD patients, with an odds ratio of 1.98 (p= 0.011), followed by hyperlipidemia at 1.85 (p= 0.021).",
+          "relation": "increases_risk"
+        },
+        {
+          "pmid": "39027474",
+          "sentence": "multivariate logistic regression showed that TG/HDL-C ratio was a risk factor for CHD among NAFLD patients after adjustment for confounding factors with the odds ratio (OR 1.791, 95% CI 1.344-2.386, P<0.001).",
+          "relation": "increases_risk"
+        }
+      ],
+      "cause_texts": [
+        "ApoB",
+        "hyperlipidemia",
+        "TG/HDL-C ratio",
+        "elevated Lp(a)"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:I25:BIO:cardiac_biomarkers",
+      "disease": "I25",
+      "cause_id": "BIO:cardiac_biomarkers",
+      "cause_name": "Cardiac and vascular biomarkers",
+      "papers": 3,
+      "cause_full_name": "Cardiac and vascular biomarkers",
+      "pmids": [
+        "12419296",
+        "37940228",
+        "41015192"
+      ],
+      "types": {
+        "increases_risk": 3,
+        "proposed_mechanism": 1
+      },
+      "direction": "increases_risk",
+      "designs": {
+        "cohort": 3,
+        "case_control": 1
+      },
+      "confidence": "medium",
+      "genetic_variants": false,
+      "jensen": null,
+      "examples": [
+        {
+          "pmid": "37940228",
+          "sentence": "361 proteins were significantly associated at false discovery rate <0.05 with risk of IHD (349 positively, 12 inversely) in CKB, including N-terminal prohormone of brain natriuretic peptide and proprotein convertase subtilisin/kexin type 9.",
+          "relation": "increases_risk"
+        },
+        {
+          "pmid": "12419296",
+          "sentence": "Men in the top third of baseline von Willebrand factor values (tertile cutoff >126 IU.dl(-1)) had an odds ratio for coronary heart disease of 1.83 (95% confidence interval 1.43-2.35; 2P <0.0001) compared with those in the bottom third (tertile cutoff <90 IU.dl(-1)), after adjustments for age and town.",
+          "relation": "increases_risk"
+        },
+        {
+          "pmid": "41015192",
+          "sentence": "higher sCD14 concentrations, but not LBP, were significantly associated with higher risk of CHD, with a risk ratio of 3.01 [95% confidence interval (CI): 1.28, 7.11] when comparing extreme quintiles.",
+          "relation": "increases_risk"
+        }
+      ],
+      "cause_texts": [
+        "N-terminal prohormone of brain natriuretic peptide",
+        "proprotein convertase subtilisin/kexin type 9",
+        "von Willebrand factor",
+        "soluble cluster of differentiation 14 (sCD14)",
+        "FURIN",
+        "matrix metalloproteinase-3"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:I25:BIO:ldl_cholesterol",
+      "disease": "I25",
+      "cause_id": "BIO:ldl_cholesterol",
+      "cause_name": "LDL cholesterol",
+      "papers": 3,
+      "cause_full_name": "LDL cholesterol",
+      "pmids": [
+        "18193043",
+        "26573075",
+        "37589137"
+      ],
+      "types": {
+        "increases_risk": 3
+      },
+      "direction": "increases_risk",
+      "designs": {
+        "meta_analysis": 1,
+        "cohort": 1,
+        "case_control": 1
+      },
+      "confidence": "medium",
+      "genetic_variants": false,
+      "jensen": null,
+      "examples": [
+        {
+          "pmid": "18193043",
+          "sentence": "Notably, the 11 independent variants associated with increased LDL cholesterol concentrations in our study also showed increased frequency in a sample of coronary artery disease cases versus controls.",
+          "relation": "increases_risk"
+        },
+        {
+          "pmid": "37589137",
+          "sentence": "Severe hypercholesterolemia, defined as LDL (low-density lipoprotein) cholesterol (LDL-C) measurement ≥190 mg/dL, is associated with increased risk for coronary artery disease (CAD).",
+          "relation": "increases_risk"
+        },
+        {
+          "pmid": "26573075",
+          "sentence": "Having ≥ 1 classic CHD risk factor (diabetes mellitus, hypertension, or hypercholesterolemia) independently increased CHD risk (rate ratio, 1.5; 95% CI, 1.1 to 2.1).",
+          "relation": "increases_risk"
+        }
+      ],
+      "cause_texts": [
+        "increased LDL cholesterol concentrations",
+        "Severe hypercholesterolemia, defined as LDL (low-density lipoprotein) cholesterol (LDL-C) measurement ≥190 mg/dL",
+        "LDL-C between 210 and 229 mg/dL and LDL-C ≥230 mg/dL",
+        "monogenic familial hypercholesterolemia",
+        "two-hit hypercholesterolemia"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:I25:EXP:occupational_dust_fumes",
+      "disease": "I25",
+      "cause_id": "EXP:occupational_dust_fumes",
+      "cause_name": "Occupational dust and fumes",
+      "papers": 2,
+      "cause_full_name": "Occupational dust and fumes",
+      "pmids": [
+        "29578439",
+        "9698119"
+      ],
+      "types": {
+        "increases_risk": 2
+      },
+      "direction": "increases_risk",
+      "designs": {
+        "review": 1,
+        "cohort": 1
+      },
+      "confidence": "medium",
+      "genetic_variants": false,
+      "jensen": null,
+      "examples": [
+        {
+          "pmid": "9698119",
+          "sentence": "There was a lower risk of IHD among manual workers versus non-manual workers until approximately 1970; thereafter the relationship became inverted.",
+          "relation": "increases_risk"
+        },
+        {
+          "pmid": "29578439",
+          "sentence": "OH were demonstrated to contribute to the risk of CAD, and to be directly involved in atherosclerotic coronary artery (CA) injury, its role being equal to that of the classical risk factors, such as arterial hypertension (AH), dyslipidemia, and diabetes mellitus (DM).",
+          "relation": "increases_risk"
+        }
+      ],
+      "cause_texts": [
+        "manual workers",
+        "occupational hazards",
+        "OH exposure"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:I25:DX:E11",
+      "disease": "I25",
+      "cause_id": "DX:E11",
+      "cause_name": "Type 2 diabetes",
+      "papers": 2,
+      "cause_full_name": "Non-insulin-dependent diabetes mellitus",
+      "pmids": [
+        "20078615",
+        "34522179"
+      ],
+      "types": {
+        "increases_risk": 2
+      },
+      "direction": "increases_risk",
+      "designs": {
+        "case_control": 1,
+        "cross_sectional": 1
+      },
+      "confidence": "medium",
+      "genetic_variants": false,
+      "jensen": {
+        "found": false
+      },
+      "examples": [
+        {
+          "pmid": "20078615",
+          "sentence": "Risk factors for CAD were male gender, diabetes, dyslipidaemia and developing a cardiovascular condition disease during follow-up.",
+          "relation": "increases_risk"
+        },
+        {
+          "pmid": "34522179",
+          "sentence": "Diabetes was one of the strongest risk factors in CAD patients, with an odds ratio of 1.98 (p= 0.011), followed by hyperlipidemia at 1.85 (p= 0.021).",
+          "relation": "increases_risk"
+        }
+      ],
+      "cause_texts": [
+        "diabetes"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:I25:DX:H25",
+      "disease": "I25",
+      "cause_id": "DX:H25",
+      "cause_name": "Cataract",
+      "papers": 1,
+      "cause_full_name": "Senile cataract",
+      "pmids": [
+        "27428198"
+      ],
+      "types": {
+        "increases_risk": 1
+      },
+      "direction": "increases_risk",
+      "designs": {
+        "cohort": 1
+      },
+      "confidence": "low",
+      "genetic_variants": false,
+      "jensen": {
+        "found": false
+      },
+      "examples": [
+        {
+          "pmid": "27428198",
+          "sentence": "Our finding suggested that patients with cataracts are at an increased risk of subsequent IHD development.",
+          "relation": "increases_risk"
+        }
+      ],
+      "cause_texts": [
+        "cataracts",
+        "cataract surgery"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:I25:DX:N18",
+      "disease": "I25",
+      "cause_id": "DX:N18",
+      "cause_name": "Chronic kidney disease",
+      "papers": 1,
+      "cause_full_name": "Chronic renal failure",
+      "pmids": [
+        "28002548"
+      ],
+      "types": {
+        "increases_risk": 1
+      },
+      "direction": "increases_risk",
+      "designs": {
+        "cohort": 1
+      },
+      "confidence": "low",
+      "genetic_variants": false,
+      "jensen": {
+        "found": false
+      },
+      "examples": [
+        {
+          "pmid": "28002548",
+          "sentence": "Adjusting for demographics, cohort, hypertension, diabetes, hyperlipidemia, and tobacco use, risk differences comparing participants with vs without CKD (per 1000 person-years) were 2.3 (95% CI, 1.2-3.3) for HF, 2.3 (95% CI, 1.2-3.4) for CHD, and 0.8 (95% CI, 0.09-1.5) for stroke.",
+          "relation": "increases_risk"
+        }
+      ],
+      "cause_texts": [
+        "CKD"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:I25:MECH:dyslipidaemia",
+      "disease": "I25",
+      "cause_id": "MECH:dyslipidaemia",
+      "cause_name": "Dyslipidaemia",
+      "papers": 1,
+      "cause_full_name": "Dyslipidaemia",
+      "pmids": [
+        "20078615"
+      ],
+      "types": {
+        "increases_risk": 1
+      },
+      "direction": "increases_risk",
+      "designs": {
+        "case_control": 1
+      },
+      "confidence": "low",
+      "genetic_variants": false,
+      "jensen": null,
+      "examples": [
+        {
+          "pmid": "20078615",
+          "sentence": "Risk factors for CAD were male gender, diabetes, dyslipidaemia and developing a cardiovascular condition disease during follow-up.",
+          "relation": "increases_risk"
+        }
+      ],
+      "cause_texts": [
+        "dyslipidaemia"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:I25:GEN:family_history",
+      "disease": "I25",
+      "cause_id": "GEN:family_history",
+      "cause_name": "Family history of the disease",
+      "papers": 1,
+      "cause_full_name": "Family history of the disease",
+      "pmids": [
+        "29980385"
+      ],
+      "types": {
+        "increases_risk": 1
+      },
+      "direction": "increases_risk",
+      "designs": {
+        "cohort": 1
+      },
+      "confidence": "low",
+      "genetic_variants": false,
+      "jensen": null,
+      "examples": [
+        {
+          "pmid": "29980385",
+          "sentence": "The OR of developing CHD in patients with a family history of premature CVD is 6.86 (1.32-35.67, P=.02).",
+          "relation": "increases_risk"
+        }
+      ],
+      "cause_texts": [
+        "family history of premature CVD"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:I25:BODY:high_bmi",
+      "disease": "I25",
+      "cause_id": "BODY:high_bmi",
+      "cause_name": "Higher BMI / obesity",
+      "papers": 1,
+      "cause_full_name": "Higher BMI / obesity",
+      "pmids": [
+        "27076223"
+      ],
+      "types": {
+        "increases_risk": 1
+      },
+      "direction": "increases_risk",
+      "designs": {
+        "cohort": 1
+      },
+      "confidence": "low",
+      "genetic_variants": false,
+      "jensen": null,
+      "examples": [
+        {
+          "pmid": "27076223",
+          "sentence": "patients with high BMI (>25 kg/m(2)) were 2.54-fold more likely to have a >80° bifurcation angle than patients with a normal BMI (P = 0.001) and thus were at greater risk of developing CAD",
+          "relation": "increases_risk"
+        }
+      ],
+      "cause_texts": [
+        "high BMI (>25 kg/m(2))"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:I25:DX:I10",
+      "disease": "I25",
+      "cause_id": "DX:I10",
+      "cause_name": "Hypertension",
+      "papers": 1,
+      "cause_full_name": "Essential (primary) hypertension",
+      "pmids": [
+        "27339795"
+      ],
+      "types": {
+        "increases_risk": 1
+      },
+      "direction": "increases_risk",
+      "designs": {
+        "case_control": 1
+      },
+      "confidence": "low",
+      "genetic_variants": false,
+      "jensen": {
+        "found": false
+      },
+      "examples": [
+        {
+          "pmid": "27339795",
+          "sentence": "In this population, smoking, hypertension, and metabolic syndrome (MetS) were significantly more common among patients with CHD.",
+          "relation": "increases_risk"
+        }
+      ],
+      "cause_texts": [
+        "hypertension"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:I25:EXP:air_pollution",
+      "disease": "I25",
+      "cause_id": "EXP:air_pollution",
+      "cause_name": "Indoor and outdoor air pollution",
+      "papers": 1,
+      "cause_full_name": "Indoor and outdoor air pollution",
+      "pmids": [
+        "16893917"
+      ],
+      "types": {
+        "associated_with": 1
+      },
+      "direction": "associated_with",
+      "designs": {
+        "review": 1
+      },
+      "confidence": "low",
+      "genetic_variants": false,
+      "jensen": null,
+      "examples": [
+        {
+          "pmid": "16893917",
+          "sentence": "Particulate matter, nitrogen oxides, and carbon monoxide were the pollutants most often linked with coronary heart disease.",
+          "relation": "associated_with"
+        }
+      ],
+      "cause_texts": [
+        "Particulate matter",
+        "Nitrogen oxides",
+        "Carbon monoxide"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:I25:DX:K50",
+      "disease": "I25",
+      "cause_id": "DX:K50",
+      "cause_name": "Inflammatory bowel disease",
+      "papers": 1,
+      "cause_full_name": "Crohn's disease [regional enteritis]",
+      "pmids": [
+        "21386828"
+      ],
+      "types": {
+        "increases_risk": 1
+      },
+      "direction": "increases_risk",
+      "designs": {
+        "cohort": 1
+      },
+      "confidence": "low",
+      "genetic_variants": false,
+      "jensen": {
+        "found": false
+      },
+      "examples": [
+        {
+          "pmid": "21386828",
+          "sentence": "The unadjusted hazard ratio (HR) for developing CAD in the IBD group was 2.85 (95% confidence interval (CI) 1.82-4.46).",
+          "relation": "increases_risk"
+        }
+      ],
+      "cause_texts": [
+        "Inflammatory bowel disease (IBD)"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:I25:BODY:waist_circumference",
+      "disease": "I25",
+      "cause_id": "BODY:waist_circumference",
+      "cause_name": "Larger waist circumference",
+      "papers": 1,
+      "cause_full_name": "Larger waist circumference",
+      "pmids": [
+        "23453877"
+      ],
+      "types": {
+        "increases_risk": 1
+      },
+      "direction": "increases_risk",
+      "designs": {
+        "case_control": 1
+      },
+      "confidence": "low",
+      "genetic_variants": false,
+      "jensen": null,
+      "examples": [
+        {
+          "pmid": "23453877",
+          "sentence": "Adjusted odds ratios of CHD associated with hypertriglyceridemic waist were 5.18 (95% CI, 2.46-10.9) and 4.63 (2.03-10.5) for women and men, respectively.",
+          "relation": "increases_risk"
+        }
+      ],
+      "cause_texts": [
+        "hypertriglyceridemic waist phenotype"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:I25:EARLY:low_birth_weight",
+      "disease": "I25",
+      "cause_id": "EARLY:low_birth_weight",
+      "cause_name": "Low birth weight",
+      "papers": 1,
+      "cause_full_name": "Low birth weight",
+      "pmids": [
+        "14671411"
+      ],
+      "types": {
+        "increases_risk": 1
+      },
+      "direction": "increases_risk",
+      "designs": {
+        "review": 1
+      },
+      "confidence": "low",
+      "genetic_variants": false,
+      "jensen": null,
+      "examples": [
+        {
+          "pmid": "14671411",
+          "sentence": "Low birth weight has been associated with an increased incidence of ischaemic heart disease (IHD) and type 2 diabetes.",
+          "relation": "increases_risk"
+        }
+      ],
+      "cause_texts": [
+        "low birth weight"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:I25:SOC:socioeconomic_status",
+      "disease": "I25",
+      "cause_id": "SOC:socioeconomic_status",
+      "cause_name": "Low socioeconomic status",
+      "papers": 1,
+      "cause_full_name": "Low socioeconomic status",
+      "pmids": [
+        "9698119"
+      ],
+      "types": {
+        "protective": 1
+      },
+      "direction": "protective",
+      "designs": {
+        "review": 1
+      },
+      "confidence": "low",
+      "genetic_variants": false,
+      "jensen": null,
+      "examples": [
+        {
+          "pmid": "9698119",
+          "sentence": "Risk of IHD was inversely related to educational level in the period 1982-1993.",
+          "relation": "protective"
+        }
+      ],
+      "cause_texts": [
+        "educational level"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:I25:BODY:baldness",
+      "disease": "I25",
+      "cause_id": "BODY:baldness",
+      "cause_name": "Male-pattern baldness",
+      "papers": 1,
+      "cause_full_name": "Male-pattern baldness",
+      "pmids": [
+        "2243260"
+      ],
+      "types": {
+        "increases_risk": 1
+      },
+      "direction": "increases_risk",
+      "designs": {
+        "case_control": 1
+      },
+      "confidence": "low",
+      "genetic_variants": false,
+      "jensen": null,
+      "examples": [
+        {
+          "pmid": "2243260",
+          "sentence": "Three of these articles described case-control studies that showed a positive relationship between baldness and CAD when controlling for CAD risk factors.",
+          "relation": "increases_risk"
+        }
+      ],
+      "cause_texts": [
+        "baldness"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:I25:MECH:metabolic_syndrome",
+      "disease": "I25",
+      "cause_id": "MECH:metabolic_syndrome",
+      "cause_name": "Metabolic syndrome",
+      "papers": 1,
+      "cause_full_name": "Metabolic syndrome",
+      "pmids": [
+        "27339795"
+      ],
+      "types": {
+        "increases_risk": 1
+      },
+      "direction": "increases_risk",
+      "designs": {
+        "case_control": 1
+      },
+      "confidence": "low",
+      "genetic_variants": false,
+      "jensen": null,
+      "examples": [
+        {
+          "pmid": "27339795",
+          "sentence": "In this population, smoking, hypertension, and metabolic syndrome (MetS) were significantly more common among patients with CHD.",
+          "relation": "increases_risk"
+        }
+      ],
+      "cause_texts": [
+        "metabolic syndrome (MetS)"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:I25:DEM:age",
+      "disease": "I25",
+      "cause_id": "DEM:age",
+      "cause_name": "Older age",
+      "papers": 1,
+      "cause_full_name": "Older age",
+      "pmids": [
+        "26446730"
+      ],
+      "types": {
+        "increases_risk": 1
+      },
+      "direction": "increases_risk",
+      "designs": {
+        "case_control": 1
+      },
+      "confidence": "low",
+      "genetic_variants": false,
+      "jensen": null,
+      "examples": [
+        {
+          "pmid": "26446730",
+          "sentence": "the proportion of CHD attributable to the interaction of miR-125b and age was as high as 80%.",
+          "relation": "increases_risk"
+        }
+      ],
+      "cause_texts": [
+        "age"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:I25:BEH:oral_health",
+      "disease": "I25",
+      "cause_id": "BEH:oral_health",
+      "cause_name": "Oral health and dental care",
+      "papers": 1,
+      "cause_full_name": "Oral health and dental care",
+      "pmids": [
+        "10197286"
+      ],
+      "types": {
+        "increases_risk": 1
+      },
+      "direction": "increases_risk",
+      "designs": {
+        "cohort": 1
+      },
+      "confidence": "low",
+      "genetic_variants": false,
+      "jensen": null,
+      "examples": [
+        {
+          "pmid": "10197286",
+          "sentence": "we found a statistically significant association between periodontal disease and risk of fatal CHD.",
+          "relation": "increases_risk"
+        }
+      ],
+      "cause_texts": [
+        "periodontal disease"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:I25:BEH:physical_activity",
+      "disease": "I25",
+      "cause_id": "BEH:physical_activity",
+      "cause_name": "Physical activity level",
+      "papers": 1,
+      "cause_full_name": "Physical activity level",
+      "pmids": [
+        "26573075"
+      ],
+      "types": {
+        "protective": 1
+      },
+      "direction": "protective",
+      "designs": {
+        "case_control": 1
+      },
+      "confidence": "low",
+      "genetic_variants": false,
+      "jensen": null,
+      "examples": [
+        {
+          "pmid": "26573075",
+          "sentence": "A high level of physical activity was associated with decreased CHD risk (rate ratio, 0.5; 95% CI, 0.3 to 0.8).",
+          "relation": "protective"
+        }
+      ],
+      "cause_texts": [
+        "high level of physical activity"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:I25:BIO:dysglycaemia",
+      "disease": "I25",
+      "cause_id": "BIO:dysglycaemia",
+      "cause_name": "Raised blood glucose",
+      "papers": 1,
+      "cause_full_name": "Raised blood glucose",
+      "pmids": [
+        "16157837"
+      ],
+      "types": {
+        "increases_risk": 1
+      },
+      "direction": "increases_risk",
+      "designs": {
+        "cohort": 1
+      },
+      "confidence": "low",
+      "genetic_variants": false,
+      "jensen": null,
+      "examples": [
+        {
+          "pmid": "16157837",
+          "sentence": "In adults with diabetes, the relative risk (RR) of CHD was 2.37 (95% confidence interval [CI], 1.50-3.72) for the highest quintile of HbA(1c) level compared with the lowest after adjustment for CHD risk factors.",
+          "relation": "increases_risk"
+        }
+      ],
+      "cause_texts": [
+        "HbA(1c) level"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:I25:DEM:sex",
+      "disease": "I25",
+      "cause_id": "DEM:sex",
+      "cause_name": "Sex",
+      "papers": 1,
+      "cause_full_name": "Sex",
+      "pmids": [
+        "20078615"
+      ],
+      "types": {
+        "increases_risk": 1
+      },
+      "direction": "increases_risk",
+      "designs": {
+        "case_control": 1
+      },
+      "confidence": "low",
+      "genetic_variants": false,
+      "jensen": null,
+      "examples": [
+        {
+          "pmid": "20078615",
+          "sentence": "Risk factors for CAD were male gender, diabetes, dyslipidaemia and developing a cardiovascular condition disease during follow-up.",
+          "relation": "increases_risk"
+        }
+      ],
+      "cause_texts": [
+        "male gender"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:I25:EXP:tobacco_smoke",
+      "disease": "I25",
+      "cause_id": "EXP:tobacco_smoke",
+      "cause_name": "Tobacco smoke",
+      "papers": 1,
+      "cause_full_name": "Tobacco smoke",
+      "pmids": [
+        "27339795"
+      ],
+      "types": {
+        "increases_risk": 1
+      },
+      "direction": "increases_risk",
+      "designs": {
+        "case_control": 1
+      },
+      "confidence": "low",
+      "genetic_variants": false,
+      "jensen": null,
+      "examples": [
+        {
+          "pmid": "27339795",
+          "sentence": "In this population, smoking, hypertension, and metabolic syndrome (MetS) were significantly more common among patients with CHD.",
+          "relation": "increases_risk"
+        }
+      ],
+      "cause_texts": [
+        "smoking"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:I25:EXP:traffic_noise",
+      "disease": "I25",
+      "cause_id": "EXP:traffic_noise",
+      "cause_name": "Traffic noise",
+      "papers": 1,
+      "cause_full_name": "Traffic noise",
+      "pmids": [
+        "8460359"
+      ],
+      "types": {
+        "increases_risk": 1
+      },
+      "direction": "increases_risk",
+      "designs": {
+        "cohort": 1
+      },
+      "confidence": "low",
+      "genetic_variants": false,
+      "jensen": null,
+      "examples": [
+        {
+          "pmid": "8460359",
+          "sentence": "Based on risk factors, a relative risk greater than 1 was calculated for the incidence of major IHD (RR = 1.1) in both samples for the subjects in this highest noise category, those in the quietest (51-56 dB(A)) serving as a reference using multiple models.",
+          "relation": "increases_risk"
+        }
+      ],
+      "cause_texts": [
+        "daytime (6-22 h) outdoor traffic noise level category 65-70 dB(A)"
+      ],
+      "status": "automatic"
+    },
+    {
+      "link_id": "PM:I25:GEN:candidate_gene_variant",
+      "disease": "I25",
+      "cause_id": "GEN:candidate_gene_variant",
+      "cause_name": "Candidate-gene variants",
+      "papers": 10,
+      "cause_full_name": "Candidate-gene variants",
+      "pmids": [
+        "12387655",
+        "14676252",
+        "17429317",
+        "18362232",
+        "20688498",
+        "21332844",
+        "24769354",
+        "28420811",
+        "30694319",
+        "31613733"
+      ],
+      "types": {
+        "increases_risk": 5,
+        "protective": 5
+      },
+      "direction": "mixed",
+      "designs": {
+        "case_control": 4,
+        "meta_analysis": 3,
+        "other": 2,
+        "mendelian_randomization": 1
+      },
+      "confidence": "high",
+      "genetic_variants": true,
+      "jensen": null,
+      "examples": [
+        {
+          "pmid": "12387655",
+          "sentence": "Individuals with the MTHFR 677 TT genotype had a 16% (OR, 1.16; 95% confidence interval [CI], 1.05-1.28) higher odds of CHD compared with individuals with the CC genotype.",
+          "relation": "increases_risk"
+        },
+        {
+          "pmid": "18362232",
+          "sentence": "The risk allele (C) of the lead SNP, rs1333049, was uniformly associated with CAD in each study (P<0.05).",
+          "relation": "increases_risk"
+        },
+        {
+          "pmid": "14676252",
+          "sentence": "the odds ratio (OR) for unspecified ischaemic heart disease associated with the 20210A allele was 1.21 (95% confidence interval (CI) 0.99 to 1.59, n = 12 034).",
+          "relation": "increases_risk"
+        },
+        {
+          "pmid": "28420811",
+          "sentence": "The frequency of its T allele was significantly higher in the controls (52.7%) than that in the CAD group (46.2%) (adjusted OR = 0.88, 95% CI: 0.80-0.96; P = 0.005).",
+          "relation": "protective"
+        }
+      ],
+      "cause_texts": [
+        "rs1333049",
+        "MTHFR 677 TT genotype",
+        "G20210A prothrombin gene variant",
+        "rs3746731, Pro541Ser",
+        "rs2228671 gene variability",
+        "T allele of rs8075977 in the 5'-flanking region of the PEDF gene"
+      ],
+      "status": "automatic"
+    }
+  ]
+}

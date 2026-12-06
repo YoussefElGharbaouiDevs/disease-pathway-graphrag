@@ -1,22 +1,64 @@
 {
   "summary": {
     "disease": "J44",
-    "abstracts_read": 40,
+    "abstracts_read": 67,
     "read_error": 0,
     "no_abstract": 0,
-    "relations": 71,
+    "relations": 125,
     "decisions": {
-      "kept": 62,
-      "sentence_off_target": 7,
-      "unmapped_cause": 2
+      "kept": 105,
+      "sentence_off_target": 9,
+      "cause_not_in_sentence": 2,
+      "unmapped_cause": 9
     },
-    "links": 21,
+    "links": 40,
     "model": "openai/gpt-oss-120b",
     "prompt_versions": [
       "reader-v3"
     ]
   },
   "links": [
+    {
+      "cause_id": "EXP:tobacco_smoke",
+      "cause_name": "Tobacco smoke",
+      "relation": "increases_risk",
+      "disease": "J44",
+      "papers": 5,
+      "pmids": [
+        "35122562",
+        "36078612",
+        "38022824",
+        "40589917",
+        "41257811"
+      ],
+      "designs": {
+        "cohort": 3,
+        "case_control": 2
+      },
+      "confidence": "high",
+      "cause_texts": [
+        "smoking",
+        "in utero tobacco exposure",
+        "early-life smoking",
+        "early-onset smokers with in utero tobacco exposure",
+        "participants with in utero tobacco exposure and high EPS"
+      ],
+      "examples": [
+        {
+          "pmid": "38022824",
+          "sentence": "This brings to our attention the fact that smoking remains a major risk factor for COPD in this setting, just as it is in developed countries."
+        },
+        {
+          "pmid": "41257811",
+          "sentence": "Our findings suggest that in utero tobacco exposure, early-life smoking, and environmental pollution independently and jointly increase the incidence of COPD."
+        },
+        {
+          "pmid": "40589917",
+          "sentence": "Multivariate analysis revealed that a tuberculosis diagnosis at an older age (adjusted odds ratio [aOR] 1.04; 95% confidence interval [CI]: 1.01-1.07), lower baseline FEV1 <80% (aOR 3.98; 95% CI: 1.92-8.24), smoking (aOR 3.23; 95% CI: 1.14-9.17), and multilobar involvement of tuberculosis (aOR 2.04; 95% CI: 1.08-3.85) were risk factors for tuberculosis-associated COPD."
+        }
+      ],
+      "status": "automatic"
+    },
     {
       "cause_id": "GEN:candidate_gene_variant",
       "cause_name": "Candidate-gene variants",
@@ -48,11 +90,51 @@
         },
         {
           "pmid": "27382273",
-          "sentence": "The overall result showed that TNF-α -308 G/A polymorphisms were significantly associated with increased COPD risk in both the codominant genetic and allelic models."
+          "sentence": "Individuals with the GA or AA genotype were more susceptible to COPD development than those with the GG genotype."
         },
         {
           "pmid": "25241909",
           "sentence": "For CB COPD relative to smoking controls, we identified a new genome-wide significant locus on chromosome 11p15.5 (rs34391416, OR = 1.93, P = 4.99 × 10-8) as well as significant associations of known COPD SNPs within FAM13A."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "EXP:tobacco_smoke",
+      "cause_name": "Tobacco smoke",
+      "relation": "associated_with",
+      "disease": "J44",
+      "papers": 4,
+      "pmids": [
+        "33690706",
+        "36078612",
+        "38022824",
+        "39406869"
+      ],
+      "designs": {
+        "case_control": 2,
+        "cohort": 2
+      },
+      "confidence": "medium",
+      "cause_texts": [
+        "a history of having ever smoked",
+        "smoking",
+        "Smoking history",
+        "both exposures to metals and smoking",
+        "Smoking duration"
+      ],
+      "examples": [
+        {
+          "pmid": "38022824",
+          "sentence": "The results of our study suggest that the variables associated with the presence of COPD among participants attending MRRH were a history of having ever smoked and a prior history of atopy."
+        },
+        {
+          "pmid": "39406869",
+          "sentence": "Smoking history was more frequent in COPD patients (P = .022)."
+        },
+        {
+          "pmid": "36078612",
+          "sentence": "Both exposures to metals and smoking were associated with the risk of COPD, and there was an interaction between the two exposures for the risk of COPD."
         }
       ],
       "status": "automatic"
@@ -95,15 +177,15 @@
       "status": "automatic"
     },
     {
-      "cause_id": "EXP:tobacco_smoke",
-      "cause_name": "Tobacco smoke",
+      "cause_id": "DX:A15",
+      "cause_name": "Respiratory tuberculosis, bacteriologically and histologically confirmed",
       "relation": "increases_risk",
       "disease": "J44",
       "papers": 3,
       "pmids": [
         "38022824",
-        "40589917",
-        "41257811"
+        "38529640",
+        "40589917"
       ],
       "designs": {
         "cohort": 2,
@@ -111,24 +193,119 @@
       },
       "confidence": "medium",
       "cause_texts": [
-        "smoking",
-        "in utero tobacco exposure",
-        "early-life smoking",
-        "early-onset smokers with in utero tobacco exposure",
-        "participants with in utero tobacco exposure and high EPS"
+        "prior PTB history",
+        "tuberculosis",
+        "a tuberculosis diagnosis at an older age",
+        "multilobar involvement of tuberculosis",
+        "prior history of PTB"
       ],
       "examples": [
         {
           "pmid": "38022824",
-          "sentence": "This brings to our attention the fact that smoking remains a major risk factor for COPD in this setting, just as it is in developed countries."
-        },
-        {
-          "pmid": "41257811",
-          "sentence": "Our findings suggest that in utero tobacco exposure, early-life smoking, and environmental pollution independently and jointly increase the incidence of COPD."
+          "sentence": "Patients with a history of asthma and tuberculosis are also probably more likely to develop COPD than those without similar disease conditions."
         },
         {
           "pmid": "40589917",
           "sentence": "Multivariate analysis revealed that a tuberculosis diagnosis at an older age (adjusted odds ratio [aOR] 1.04; 95% confidence interval [CI]: 1.01-1.07), lower baseline FEV1 <80% (aOR 3.98; 95% CI: 1.92-8.24), smoking (aOR 3.23; 95% CI: 1.14-9.17), and multilobar involvement of tuberculosis (aOR 2.04; 95% CI: 1.08-3.85) were risk factors for tuberculosis-associated COPD."
+        },
+        {
+          "pmid": "38529640",
+          "sentence": "Individuals with a prior history of PTB at baseline had an 87% higher risk of developing incident COPD compared to those without such history [adjusted hazard ratio (aHR) = 1.87; 95% confidence interval (CI): 1.26-2.77; p = 0.002]."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "BIO:biological_ageing",
+      "cause_name": "Accelerated biological ageing",
+      "relation": "increases_risk",
+      "disease": "J44",
+      "papers": 2,
+      "pmids": [
+        "32747609",
+        "38061785"
+      ],
+      "designs": {
+        "cohort": 2
+      },
+      "confidence": "medium",
+      "cause_texts": [
+        "PhenoAgeAccel",
+        "biologically older",
+        "Accelerated epigenetic aging"
+      ],
+      "examples": [
+        {
+          "pmid": "38061785",
+          "sentence": "The results showed significant associations of PhenoAgeAccel with increased risk of idiopathic pulmonary fibrosis (IPF) (hazard ratio (HR) 1.52, 95% CI 1.45-1.59), COPD (HR 1.54, 95% CI 1.51-1.57) and asthma (HR 1.18, 95% CI 1.15-1.20) per 5-year increase and decreased lung function."
+        },
+        {
+          "pmid": "32747609",
+          "sentence": "Accelerated epigenetic aging, both baseline measures and changes over time, may be a risk factor for COPD and reduced lung function."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "EXP:biomass_fumes",
+      "cause_name": "Biomass fumes",
+      "relation": "associated_with",
+      "disease": "J44",
+      "papers": 2,
+      "pmids": [
+        "16507854",
+        "31095433"
+      ],
+      "designs": {
+        "case_control": 1,
+        "cohort": 1
+      },
+      "confidence": "medium",
+      "cause_texts": [
+        "Exposure to wood or charcoal smoke",
+        "cooking with solid fuel",
+        "use of solid fuel for cooking and heating"
+      ],
+      "examples": [
+        {
+          "pmid": "16507854",
+          "sentence": "Exposure to wood or charcoal smoke was strongly associated with COPD after adjusting for age and smoking."
+        },
+        {
+          "pmid": "31095433",
+          "sentence": "The positive association between cooking with solid fuel and COPD appeared to be limited to women and never- (vs. ever-) smokers."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "EXP:biomass_fumes",
+      "cause_name": "Biomass fumes",
+      "relation": "increases_risk",
+      "disease": "J44",
+      "papers": 2,
+      "pmids": [
+        "16507854",
+        "31095433"
+      ],
+      "designs": {
+        "case_control": 1,
+        "cohort": 1
+      },
+      "confidence": "medium",
+      "cause_texts": [
+        "wood smoke",
+        "charcoal smoke",
+        "higher number of years of solid fuel use for heating"
+      ],
+      "examples": [
+        {
+          "pmid": "16507854",
+          "sentence": "Wood or charcoal alone independently increased risk of COPD (odds ratio (OR) 1.8 and 1.5, respectively), but only the combination of both was statistically significant (OR 4.5)."
+        },
+        {
+          "pmid": "31095433",
+          "sentence": "COPD risk increased with a higher number of years of solid fuel use for heating and wood use for cooking."
         }
       ],
       "status": "automatic"
@@ -194,90 +371,26 @@
       "status": "automatic"
     },
     {
-      "cause_id": "DX:A15",
-      "cause_name": "Respiratory tuberculosis, bacteriologically and histologically confirmed",
-      "relation": "increases_risk",
-      "disease": "J44",
-      "papers": 2,
-      "pmids": [
-        "38022824",
-        "40589917"
-      ],
-      "designs": {
-        "case_control": 1,
-        "cohort": 1
-      },
-      "confidence": "medium",
-      "cause_texts": [
-        "tuberculosis",
-        "a tuberculosis diagnosis at an older age",
-        "multilobar involvement of tuberculosis"
-      ],
-      "examples": [
-        {
-          "pmid": "38022824",
-          "sentence": "Patients with a history of asthma and tuberculosis are also probably more likely to develop COPD than those without similar disease conditions."
-        },
-        {
-          "pmid": "40589917",
-          "sentence": "Multivariate analysis revealed that a tuberculosis diagnosis at an older age (adjusted odds ratio [aOR] 1.04; 95% confidence interval [CI]: 1.01-1.07), lower baseline FEV1 <80% (aOR 3.98; 95% CI: 1.92-8.24), smoking (aOR 3.23; 95% CI: 1.14-9.17), and multilobar involvement of tuberculosis (aOR 2.04; 95% CI: 1.08-3.85) were risk factors for tuberculosis-associated COPD."
-        }
-      ],
-      "status": "automatic"
-    },
-    {
-      "cause_id": "EXP:tobacco_smoke",
-      "cause_name": "Tobacco smoke",
-      "relation": "associated_with",
-      "disease": "J44",
-      "papers": 2,
-      "pmids": [
-        "38022824",
-        "39406869"
-      ],
-      "designs": {
-        "case_control": 1,
-        "cohort": 1
-      },
-      "confidence": "medium",
-      "cause_texts": [
-        "a history of having ever smoked",
-        "smoking",
-        "Smoking history"
-      ],
-      "examples": [
-        {
-          "pmid": "38022824",
-          "sentence": "The results of our study suggest that the variables associated with the presence of COPD among participants attending MRRH were a history of having ever smoked and a prior history of atopy."
-        },
-        {
-          "pmid": "39406869",
-          "sentence": "Smoking history was more frequent in COPD patients (P = .022)."
-        }
-      ],
-      "status": "automatic"
-    },
-    {
       "cause_id": "BIO:biological_ageing",
       "cause_name": "Accelerated biological ageing",
-      "relation": "increases_risk",
+      "relation": "associated_with",
       "disease": "J44",
       "papers": 1,
       "pmids": [
-        "38061785"
+        "32747609"
       ],
       "designs": {
         "cohort": 1
       },
       "confidence": "low",
       "cause_texts": [
-        "PhenoAgeAccel",
-        "biologically older"
+        "Baseline accelerated epigenetic aging",
+        "The change in age acceleration (follow-up - baseline)"
       ],
       "examples": [
         {
-          "pmid": "38061785",
-          "sentence": "The results showed significant associations of PhenoAgeAccel with increased risk of idiopathic pulmonary fibrosis (IPF) (hazard ratio (HR) 1.52, 95% CI 1.45-1.59), COPD (HR 1.54, 95% CI 1.51-1.57) and asthma (HR 1.18, 95% CI 1.15-1.20) per 5-year increase and decreased lung function."
+          "pmid": "32747609",
+          "sentence": "Baseline accelerated epigenetic aging was significantly associated with incident COPD."
         }
       ],
       "status": "automatic"
@@ -327,6 +440,55 @@
         {
           "pmid": "38022824",
           "sentence": "The results of our study suggest that the variables associated with the presence of COPD among participants attending MRRH were a history of having ever smoked and a prior history of atopy."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "BEH:cardiorespiratory_fitness",
+      "cause_name": "Cardiorespiratory fitness",
+      "relation": "protective",
+      "disease": "J44",
+      "papers": 1,
+      "pmids": [
+        "35122562"
+      ],
+      "designs": {
+        "cohort": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "high CRF levels"
+      ],
+      "examples": [
+        {
+          "pmid": "35122562",
+          "sentence": "Smoking increased COPD risk 10.59 (95% CI 6.64-16.88), and high CRF levels decreased COPD risk 0.43 (95% CI 0.25-0.73)."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "BEH:cardiorespiratory_fitness",
+      "cause_name": "Cardiorespiratory fitness",
+      "relation": "increases_risk",
+      "disease": "J44",
+      "papers": 1,
+      "pmids": [
+        "35122562"
+      ],
+      "designs": {
+        "cohort": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "smoker-low CRF",
+        "smoker-high CRF"
+      ],
+      "examples": [
+        {
+          "pmid": "35122562",
+          "sentence": "Compared with non-smoker-low CRF, smoker-low CRF was associated with an increased COPD risk in multivariable analysis 9.79 (95% CI 5.61-17.08), with attenuated but persisting evidence of an association for smoker-high CRF and COPD risk 6.10 (95% CI 3.22-11.57)."
         }
       ],
       "status": "automatic"
@@ -383,6 +545,30 @@
       "status": "automatic"
     },
     {
+      "cause_id": "GEN:family_history",
+      "cause_name": "Family history of the disease",
+      "relation": "increases_risk",
+      "disease": "J44",
+      "papers": 1,
+      "pmids": [
+        "35706707"
+      ],
+      "designs": {
+        "review": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "parental COPD"
+      ],
+      "examples": [
+        {
+          "pmid": "35706707",
+          "sentence": "This review indicates that parental COPD is associated with a higher risk of COPD in offspring."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
       "cause_id": "GEN:genetic_susceptibility",
       "cause_name": "Genetic susceptibility",
       "relation": "increases_risk",
@@ -402,6 +588,55 @@
         {
           "pmid": "38061785",
           "sentence": "Participants with high genetic risk and who were biologically older had the highest risk of incident IPF (HR 5.24, 95% CI 3.91-7.02), COPD (HR 2.99, 95% CI 2.66-3.36) and asthma (HR 2.07, 95% CI 1.86-2.31)."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "BODY:high_bmi",
+      "cause_name": "Higher BMI / obesity",
+      "relation": "increases_risk",
+      "disease": "J44",
+      "papers": 1,
+      "pmids": [
+        "40790505"
+      ],
+      "designs": {
+        "cross_sectional": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "stable obesity",
+        "substantial weight gain of more than 20 kg"
+      ],
+      "examples": [
+        {
+          "pmid": "40790505",
+          "sentence": "Compared with participants who maintained normal weight, stable obesity participants had increased risk of COPD from age 25 years to 10 years before the survey (OR = 1.45, 95% CI = 1.15 to 1.83), in the 10 years period before the survey (OR = 1.75, 95% CI = 1.47 to 2.08), and from age 25 years to survey (OR = 1.84, 95% CI = 1.46 to 2.31)."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "BODY:high_bmi",
+      "cause_name": "Higher BMI / obesity",
+      "relation": "associated_with",
+      "disease": "J44",
+      "papers": 1,
+      "pmids": [
+        "40790505"
+      ],
+      "designs": {
+        "cross_sectional": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "weight gain in adulthood"
+      ],
+      "examples": [
+        {
+          "pmid": "40790505",
+          "sentence": "Three periods indicate that weight gain in adulthood was associated with risk of COPD."
         }
       ],
       "status": "automatic"
@@ -435,6 +670,31 @@
       "status": "automatic"
     },
     {
+      "cause_id": "BIO:low_alt",
+      "cause_name": "Low alanine aminotransferase",
+      "relation": "increases_risk",
+      "disease": "J44",
+      "papers": 1,
+      "pmids": [
+        "34290312"
+      ],
+      "designs": {
+        "cohort": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "lower ALT level",
+        "lower ALT level groups (groups 1-4; < 40 IU/L)"
+      ],
+      "examples": [
+        {
+          "pmid": "34290312",
+          "sentence": "The Cox regression analysis in males revealed that a lower ALT level, as a continuous variable, was a significant risk factor for COPD development [univariable, hazard ratio (HR): 0.992, 95% confidence interval (CI): 0.991-0.994; multivariable, HR: 0.998, 95% CI: 0.996-0.999]."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
       "cause_id": "SOC:socioeconomic_status",
       "cause_name": "Low socioeconomic status",
       "relation": "associated_with",
@@ -454,6 +714,55 @@
         {
           "pmid": "37794640",
           "sentence": "Common risk factors such as educational status, physical activity, dentist visit frequency, oral hygiene regimens and dietary habits were less favourable in patients with COPD."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "EXP:metal_exposure",
+      "cause_name": "Metal exposure",
+      "relation": "increases_risk",
+      "disease": "J44",
+      "papers": 1,
+      "pmids": [
+        "36078612"
+      ],
+      "designs": {
+        "case_control": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "high metal exposure",
+        "smoking and metal exposure"
+      ],
+      "examples": [
+        {
+          "pmid": "36078612",
+          "sentence": "Compared with the low metal exposure group, the adjusted OR was 1.22 (95% CI: 0.85-1.76) in the medium exposure group (mining/production workers) and 1.50 (95% CI: 1.03-2.18) in the high exposure group; smoking and metal exposure had a combined effect on the incidence of COPD (pinteraction < 0.01), with an OR of 4.60 for those with >40 pack-years of smoking who also had the highest metal exposures."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "EXP:metal_exposure",
+      "cause_name": "Metal exposure",
+      "relation": "associated_with",
+      "disease": "J44",
+      "papers": 1,
+      "pmids": [
+        "36078612"
+      ],
+      "designs": {
+        "case_control": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "medium metal exposure"
+      ],
+      "examples": [
+        {
+          "pmid": "36078612",
+          "sentence": "Compared with the low metal exposure group, the adjusted OR was 1.22 (95% CI: 0.85-1.76) in the medium exposure group (mining/production workers) and 1.50 (95% CI: 1.03-2.18) in the high exposure group; smoking and metal exposure had a combined effect on the incidence of COPD (pinteraction < 0.01), with an OR of 4.60 for those with >40 pack-years of smoking who also had the highest metal exposures."
         }
       ],
       "status": "automatic"
@@ -507,6 +816,31 @@
       "status": "automatic"
     },
     {
+      "cause_id": "EXP:occupational_dust_fumes",
+      "cause_name": "Occupational dust and fumes",
+      "relation": "increases_risk",
+      "disease": "J44",
+      "papers": 1,
+      "pmids": [
+        "29574416"
+      ],
+      "designs": {
+        "cohort": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "biological dust",
+        "gases and fumes"
+      ],
+      "examples": [
+        {
+          "pmid": "29574416",
+          "sentence": "Participants exposed to biological dust had a higher incidence of COPD compared with those unexposed (relative risk (RR) 1.6, 95% CI 1.1 to 2.3), as did those exposed to gases and fumes (RR 1.5, 95% CI 1.0 to 2.2) and pesticides (RR 2.2, 95% CI 1.1 to 3.8)."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
       "cause_id": "BEH:oral_health",
       "cause_name": "Oral health and dental care",
       "relation": "associated_with",
@@ -527,6 +861,54 @@
         {
           "pmid": "37794640",
           "sentence": "Common risk factors such as educational status, physical activity, dentist visit frequency, oral hygiene regimens and dietary habits were less favourable in patients with COPD."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "BEH:oral_health",
+      "cause_name": "Oral health and dental care",
+      "relation": "increases_risk",
+      "disease": "J44",
+      "papers": 1,
+      "pmids": [
+        "23094025"
+      ],
+      "designs": {
+        "meta_analysis": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "PD"
+      ],
+      "examples": [
+        {
+          "pmid": "23094025",
+          "sentence": "Based on current evidence, PD is a significant and independent risk factor of COPD."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "EXP:pesticides",
+      "cause_name": "Pesticide exposure",
+      "relation": "increases_risk",
+      "disease": "J44",
+      "papers": 1,
+      "pmids": [
+        "29574416"
+      ],
+      "designs": {
+        "cohort": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "pesticides"
+      ],
+      "examples": [
+        {
+          "pmid": "29574416",
+          "sentence": "Participants exposed to biological dust had a higher incidence of COPD compared with those unexposed (relative risk (RR) 1.6, 95% CI 1.1 to 2.3), as did those exposed to gases and fumes (RR 1.5, 95% CI 1.0 to 2.2) and pesticides (RR 2.2, 95% CI 1.1 to 3.8)."
         }
       ],
       "status": "automatic"
@@ -556,25 +938,49 @@
       "status": "automatic"
     },
     {
-      "cause_id": "BIO:lung_function",
-      "cause_name": "Reduced lung function",
+      "cause_id": "BEH:physical_activity",
+      "cause_name": "Physical activity level",
       "relation": "increases_risk",
       "disease": "J44",
       "papers": 1,
       "pmids": [
-        "40589917"
+        "40258726"
+      ],
+      "designs": {
+        "mendelian_randomization": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "1.5-hour increase in television watching"
+      ],
+      "examples": [
+        {
+          "pmid": "40258726",
+          "sentence": "A 2-sample Mendelian randomization (MR) analysis estimated a causal relationship between a 1.5-hour increase in television watching and a rise in COPD risk (OR = 2.725, 95% CI = 1.989-3.777, P = 7.113 × 10-10)."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "BEH:red_processed_meat",
+      "cause_name": "Red and processed meat intake",
+      "relation": "increases_risk",
+      "disease": "J44",
+      "papers": 1,
+      "pmids": [
+        "18400725"
       ],
       "designs": {
         "cohort": 1
       },
       "confidence": "low",
       "cause_texts": [
-        "lower baseline FEV1 <80%"
+        "cured meat consumption"
       ],
       "examples": [
         {
-          "pmid": "40589917",
-          "sentence": "Multivariate analysis revealed that a tuberculosis diagnosis at an older age (adjusted odds ratio [aOR] 1.04; 95% confidence interval [CI]: 1.01-1.07), lower baseline FEV1 <80% (aOR 3.98; 95% CI: 1.92-8.24), smoking (aOR 3.23; 95% CI: 1.14-9.17), and multilobar involvement of tuberculosis (aOR 2.04; 95% CI: 1.08-3.85) were risk factors for tuberculosis-associated COPD."
+          "pmid": "18400725",
+          "sentence": "Cured meat consumption was positively associated with COPD risk after adjustment for age, smoking, and multiple other potential confounders."
         }
       ],
       "status": "automatic"
@@ -598,7 +1004,103 @@
       "examples": [
         {
           "pmid": "38553570",
-          "sentence": "The RR of incident COPD development was significantly higher in the exposure group than that in the no exposure group after adjusting for confounders (RR = 1.49; 95% CI 1.04 to 2.14; P value = 0.031)."
+          "sentence": "There is a dose-response relationship between the duration of exposure to SHS and the risk of incident COPD, which demonstrates that an additional hour of exposure to SHS per week was associated with a 1.03-fold increased likelihood of developing COPD after adjusting for confounders (RR = 1.03; 95% CI 1.00 to 1.05; P value = 0.027)."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "DEM:sex",
+      "cause_name": "Sex",
+      "relation": "associated_with",
+      "disease": "J44",
+      "papers": 1,
+      "pmids": [
+        "33690706"
+      ],
+      "designs": {
+        "cohort": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "sex"
+      ],
+      "examples": [
+        {
+          "pmid": "33690706",
+          "sentence": "Smoking duration, year-since-quit (if former smokers), sex, and interaction of sex and smoking duration are significantly associated with the incidence of diagnosed COPD."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "BIO:sp_d",
+      "cause_name": "Surfactant protein D level",
+      "relation": "protective",
+      "disease": "J44",
+      "papers": 1,
+      "pmids": [
+        "29191953"
+      ],
+      "designs": {
+        "mendelian_randomization": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "increased serum SP-D levels"
+      ],
+      "examples": [
+        {
+          "pmid": "29191953",
+          "sentence": "In Mendelian randomisation analyses, variants associated with increased serum SP-D levels decreased the risk of COPD (estimate -0.19, p=6.46×10-03) and slowed the lung function decline (estimate=0.0038, p=7.68×10-3)."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "BIO:sp_d",
+      "cause_name": "Surfactant protein D level",
+      "relation": "associated_with",
+      "disease": "J44",
+      "papers": 1,
+      "pmids": [
+        "29191953"
+      ],
+      "designs": {
+        "mendelian_randomization": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "circulating SP-D levels in blood"
+      ],
+      "examples": [
+        {
+          "pmid": "29191953",
+          "sentence": "Circulating SP-D levels in blood are associated with chronic obstructive pulmonary disease (COPD), although causality remains elusive."
+        }
+      ],
+      "status": "automatic"
+    },
+    {
+      "cause_id": "MECH:systemic_inflammation",
+      "cause_name": "Systemic inflammation",
+      "relation": "increases_risk",
+      "disease": "J44",
+      "papers": 1,
+      "pmids": [
+        "27382273"
+      ],
+      "designs": {
+        "meta_analysis": 1
+      },
+      "confidence": "low",
+      "cause_texts": [
+        "TNF-α -308 G/A polymorphisms"
+      ],
+      "examples": [
+        {
+          "pmid": "27382273",
+          "sentence": "The overall result showed that TNF-α -308 G/A polymorphisms were significantly associated with increased COPD risk in both the codominant genetic and allelic models."
         }
       ],
       "status": "automatic"
@@ -611,6 +1113,34 @@
     ],
     [
       "fam13a",
+      1
+    ],
+    [
+      "group 1",
+      1
+    ],
+    [
+      "length of exposure",
+      1
+    ],
+    [
+      "intensity of exposure in both summer and winter",
+      1
+    ],
+    [
+      "combination of both",
+      1
+    ],
+    [
+      "weight change",
+      1
+    ],
+    [
+      "using wood for cooking",
+      1
+    ],
+    [
+      "wood use for cooking",
       1
     ]
   ],
@@ -845,7 +1375,7 @@
       "relation": "increases_risk",
       "outcome": "COPD",
       "cause_id": "EXP:secondhand_smoke",
-      "decision": "kept"
+      "decision": "cause_not_in_sentence"
     },
     {
       "pmid": "38553570",
@@ -1012,7 +1542,7 @@
       "cause": "TNF-α -308 G/A polymorphisms",
       "relation": "increases_risk",
       "outcome": "COPD",
-      "cause_id": "GEN:candidate_gene_variant",
+      "cause_id": "MECH:systemic_inflammation",
       "decision": "kept"
     },
     {
@@ -1165,7 +1695,7 @@
       "relation": "increases_risk",
       "outcome": "tuberculosis-associated COPD",
       "cause_id": "BIO:lung_function",
-      "decision": "kept"
+      "decision": "cause_not_in_sentence"
     },
     {
       "pmid": "40589917",
@@ -1181,6 +1711,438 @@
       "relation": "increases_risk",
       "outcome": "tuberculosis-associated COPD",
       "cause_id": "DX:A15",
+      "decision": "kept"
+    },
+    {
+      "pmid": "23094025",
+      "cause": "PD",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "BEH:oral_health",
+      "decision": "kept"
+    },
+    {
+      "pmid": "40258726",
+      "cause": "1.5-hour increase in television watching",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "BEH:physical_activity",
+      "decision": "kept"
+    },
+    {
+      "pmid": "35706707",
+      "cause": "parental COPD",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "GEN:family_history",
+      "decision": "kept"
+    },
+    {
+      "pmid": "35706707",
+      "cause": "parental COPD",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "GEN:family_history",
+      "decision": "kept"
+    },
+    {
+      "pmid": "38529640",
+      "cause": "prior history of PTB",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "DX:A15",
+      "decision": "kept"
+    },
+    {
+      "pmid": "38529640",
+      "cause": "prior PTB history",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "DX:A15",
+      "decision": "kept"
+    },
+    {
+      "pmid": "38529640",
+      "cause": "prior PTB history",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "DX:A15",
+      "decision": "kept"
+    },
+    {
+      "pmid": "38529640",
+      "cause": "prior PTB history",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "DX:A15",
+      "decision": "kept"
+    },
+    {
+      "pmid": "38529640",
+      "cause": "prior PTB history",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "DX:A15",
+      "decision": "kept"
+    },
+    {
+      "pmid": "38529640",
+      "cause": "prior PTB history",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "DX:A15",
+      "decision": "kept"
+    },
+    {
+      "pmid": "34290312",
+      "cause": "group 1",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "34290312",
+      "cause": "lower ALT level",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "BIO:low_alt",
+      "decision": "kept"
+    },
+    {
+      "pmid": "34290312",
+      "cause": "lower ALT level groups (groups 1-4; < 40 IU/L)",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "BIO:low_alt",
+      "decision": "kept"
+    },
+    {
+      "pmid": "35122562",
+      "cause": "Smoking",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "EXP:tobacco_smoke",
+      "decision": "kept"
+    },
+    {
+      "pmid": "35122562",
+      "cause": "high CRF levels",
+      "relation": "protective",
+      "outcome": "COPD",
+      "cause_id": "BEH:cardiorespiratory_fitness",
+      "decision": "kept"
+    },
+    {
+      "pmid": "35122562",
+      "cause": "smoker-low CRF",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "BEH:cardiorespiratory_fitness",
+      "decision": "kept"
+    },
+    {
+      "pmid": "35122562",
+      "cause": "smoker-high CRF",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "BEH:cardiorespiratory_fitness",
+      "decision": "kept"
+    },
+    {
+      "pmid": "16507854",
+      "cause": "Exposure to wood or charcoal smoke",
+      "relation": "associated_with",
+      "outcome": "COPD",
+      "cause_id": "EXP:biomass_fumes",
+      "decision": "kept"
+    },
+    {
+      "pmid": "16507854",
+      "cause": "length of exposure",
+      "relation": "associated_with",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "16507854",
+      "cause": "Intensity of exposure in both summer and winter",
+      "relation": "associated_with",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "16507854",
+      "cause": "wood smoke",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "EXP:biomass_fumes",
+      "decision": "kept"
+    },
+    {
+      "pmid": "16507854",
+      "cause": "charcoal smoke",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "EXP:biomass_fumes",
+      "decision": "kept"
+    },
+    {
+      "pmid": "16507854",
+      "cause": "combination of both",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "32747609",
+      "cause": "Baseline accelerated epigenetic aging",
+      "relation": "associated_with",
+      "outcome": "COPD",
+      "cause_id": "BIO:biological_ageing",
+      "decision": "kept"
+    },
+    {
+      "pmid": "32747609",
+      "cause": "The change in age acceleration (follow-up - baseline)",
+      "relation": "associated_with",
+      "outcome": "COPD",
+      "cause_id": "BIO:biological_ageing",
+      "decision": "kept"
+    },
+    {
+      "pmid": "32747609",
+      "cause": "Accelerated epigenetic aging",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "BIO:biological_ageing",
+      "decision": "kept"
+    },
+    {
+      "pmid": "40790505",
+      "cause": "stable obesity",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "BODY:high_bmi",
+      "decision": "kept"
+    },
+    {
+      "pmid": "40790505",
+      "cause": "weight gain in adulthood",
+      "relation": "associated_with",
+      "outcome": "COPD",
+      "cause_id": "BODY:high_bmi",
+      "decision": "kept"
+    },
+    {
+      "pmid": "40790505",
+      "cause": "substantial weight gain of more than 20 kg",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "BODY:high_bmi",
+      "decision": "kept"
+    },
+    {
+      "pmid": "40790505",
+      "cause": "weight change",
+      "relation": "associated_with",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "31095433",
+      "cause": "using wood for cooking",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "31095433",
+      "cause": "heating with coal",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "31095433",
+      "cause": "heating with wood",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "sentence_off_target"
+    },
+    {
+      "pmid": "31095433",
+      "cause": "higher number of years of solid fuel use for heating",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "EXP:biomass_fumes",
+      "decision": "kept"
+    },
+    {
+      "pmid": "31095433",
+      "cause": "wood use for cooking",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": null,
+      "decision": "unmapped_cause"
+    },
+    {
+      "pmid": "31095433",
+      "cause": "cooking with solid fuel",
+      "relation": "associated_with",
+      "outcome": "COPD",
+      "cause_id": "EXP:biomass_fumes",
+      "decision": "kept"
+    },
+    {
+      "pmid": "31095433",
+      "cause": "use of solid fuel for cooking and heating",
+      "relation": "associated_with",
+      "outcome": "COPD",
+      "cause_id": "EXP:biomass_fumes",
+      "decision": "kept"
+    },
+    {
+      "pmid": "29574416",
+      "cause": "biological dust",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "EXP:occupational_dust_fumes",
+      "decision": "kept"
+    },
+    {
+      "pmid": "29574416",
+      "cause": "gases and fumes",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "EXP:occupational_dust_fumes",
+      "decision": "kept"
+    },
+    {
+      "pmid": "29574416",
+      "cause": "pesticides",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "EXP:pesticides",
+      "decision": "kept"
+    },
+    {
+      "pmid": "36078612",
+      "cause": "amount of tobacco smoked daily",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "EXP:tobacco_smoke",
+      "decision": "kept"
+    },
+    {
+      "pmid": "36078612",
+      "cause": "number of years of smoking",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "EXP:tobacco_smoke",
+      "decision": "kept"
+    },
+    {
+      "pmid": "36078612",
+      "cause": "number of packs of cigarettes smoked per year",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "EXP:tobacco_smoke",
+      "decision": "kept"
+    },
+    {
+      "pmid": "36078612",
+      "cause": "high metal exposure",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "EXP:metal_exposure",
+      "decision": "kept"
+    },
+    {
+      "pmid": "36078612",
+      "cause": "medium metal exposure",
+      "relation": "associated_with",
+      "outcome": "COPD",
+      "cause_id": "EXP:metal_exposure",
+      "decision": "kept"
+    },
+    {
+      "pmid": "36078612",
+      "cause": "smoking and metal exposure",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "EXP:metal_exposure",
+      "decision": "kept"
+    },
+    {
+      "pmid": "36078612",
+      "cause": "both exposures to metals and smoking",
+      "relation": "associated_with",
+      "outcome": "COPD",
+      "cause_id": "EXP:tobacco_smoke",
+      "decision": "kept"
+    },
+    {
+      "pmid": "33690706",
+      "cause": "Smoking duration",
+      "relation": "associated_with",
+      "outcome": "COPD",
+      "cause_id": "EXP:tobacco_smoke",
+      "decision": "kept"
+    },
+    {
+      "pmid": "33690706",
+      "cause": "year-since-quit (if former smokers)",
+      "relation": "associated_with",
+      "outcome": "COPD",
+      "cause_id": "EXP:tobacco_smoke",
+      "decision": "kept"
+    },
+    {
+      "pmid": "33690706",
+      "cause": "sex",
+      "relation": "associated_with",
+      "outcome": "COPD",
+      "cause_id": "DEM:sex",
+      "decision": "kept"
+    },
+    {
+      "pmid": "33690706",
+      "cause": "interaction of sex and smoking duration",
+      "relation": "associated_with",
+      "outcome": "COPD",
+      "cause_id": "EXP:tobacco_smoke",
+      "decision": "kept"
+    },
+    {
+      "pmid": "29191953",
+      "cause": "increased serum SP-D levels",
+      "relation": "protective",
+      "outcome": "COPD",
+      "cause_id": "BIO:sp_d",
+      "decision": "kept"
+    },
+    {
+      "pmid": "29191953",
+      "cause": "circulating SP-D levels in blood",
+      "relation": "associated_with",
+      "outcome": "COPD",
+      "cause_id": "BIO:sp_d",
+      "decision": "kept"
+    },
+    {
+      "pmid": "18400725",
+      "cause": "cured meat consumption",
+      "relation": "increases_risk",
+      "outcome": "COPD",
+      "cause_id": "BEH:red_processed_meat",
       "decision": "kept"
     }
   ]

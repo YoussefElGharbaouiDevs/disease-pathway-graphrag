@@ -89,6 +89,8 @@ class FakeClient:
             return []
         if "MATCH (l:Link" in statement:
             return fake_links(parameters["id"].split(":")[-1])
+        if "MATCH (l:PubMedLink" in statement:          # not imported: the explorer falls back to the built file
+            return []
         raise AssertionError("Unexpected query: " + statement[:60])
 
 
@@ -154,6 +156,35 @@ class SharedRetrieverTests(unittest.TestCase):
         self.assertEqual(spy.call_count, explorer_calls + 20)
         self.assertTrue(all(call.args[0] is self.retriever for call in spy.call_args_list))
 
+    def test_page_shows_literature_links_and_says_when_not_imported(self):
+        if not (ROOT / "data/pubmed/links/J44.json").exists():
+            self.skipTest("no built literature links")
+        page = self.serve("/?disease=J44&depth=1&details=1")
+        self.assertIn("What the literature links to COPD", page)
+        self.assertIn("Not reviewed by a person", page)
+        self.assertIn("not yet imported into Neo4j", page)
+        self.assertIn("https://pubmed.ncbi.nlm.nih.gov/", page)
+
+    def test_first_screen_offers_only_the_disease_options(self):
+        page = self.serve("/")
+        self.assertIn("Which disease do you want to explore?", page)
+        self.assertIn('href="/?disease=J44"', page)
+        self.assertNotIn("What leads to", page)                          # results appear only after a choice
+
+    def test_default_page_is_the_simple_demo_view(self):
+        if not (ROOT / "data/pubmed/links/J44.json").exists():
+            self.skipTest("no built literature links")
+        page = self.serve("/?disease=J44&depth=1")
+        self.assertIn("What leads to COPD", page)
+        self.assertIn("Earlier diagnoses linked to COPD", page)
+        self.assertIn("Full research view", page)
+        self.assertIn("Choose a disease", page)
+        self.assertIn('<section class="card pathways">', page)            # chains of nodes leading to the disease
+        self.assertIn('href="/?disease=C50"', page)                      # diseases are buttons
+        self.assertNotIn('placeholder="A diagnosis', page)               # nothing to type on the simple page
+        self.assertNotIn("Raw search results for reviewers", page)       # research details stay in the full view
+        self.assertNotIn("more often followed by", page)                 # no registry numbers on the simple page
+
     def test_copd_returns_unreviewed_candidates_outside_claim_pages_and_off_the_arrows(self):
         packet = json.loads(self.serve("/evidence.json?disease=J44&depth=1"))
         candidates = packet["candidate_evidence"]
@@ -163,7 +194,7 @@ class SharedRetrieverTests(unittest.TestCase):
         for passage in outside:
             self.assertEqual(passage["review_status"], "unreviewed_candidate_evidence")
             self.assertTrue(passage["url"] and passage["pages"] and passage["element_ids"])
-        page = self.serve("/?disease=J44&depth=1")
+        page = self.serve("/?disease=J44&depth=1&details=1")
         arrows = page.split('<h2>Link evidence</h2>', 1)[1].split("</aside>", 1)[0]
         self.assertNotIn("Unreviewed candidate", arrows)
         for passage in outside:

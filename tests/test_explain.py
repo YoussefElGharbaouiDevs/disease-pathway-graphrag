@@ -298,15 +298,17 @@ class ExplorerExplanationTests(unittest.TestCase):
 
     def test_explanation_only_when_requested(self):
         llm = FakeLLM(reply(GOOD))
-        page = self.serve("/?disease=J44&depth=1", llm)
+        page = self.serve("/?disease=J44&depth=1&details=1", llm)
         self.assertIn("Generate a cited explanation", page)
+        self.assertIn("Explain it in plain words", self.serve("/?disease=J44&depth=1", llm))    # demo view
         self.assertEqual(llm.calls, [])
         page = self.serve("/?disease=J44&depth=1&explain=1", llm)
         self.assertIn("Conditions recorded before this diagnosis", page)
         self.assertIn("not medical advice", page)
 
     def test_no_model_configured_hides_the_button(self):
-        self.assertNotIn("Generate a cited explanation", self.serve("/?disease=J44&depth=1", None))
+        self.assertNotIn("Generate a cited explanation", self.serve("/?disease=J44&depth=1&details=1", None))
+        self.assertNotIn("Explain it in plain words", self.serve("/?disease=J44&depth=1", None))
 
 
 if __name__ == "__main__":

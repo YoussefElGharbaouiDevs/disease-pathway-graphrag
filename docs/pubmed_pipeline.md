@@ -14,7 +14,23 @@ The configuration lives in data, not code:
 - `ressources/pubmed/synonyms.json`: what extracted causes map to, plus the reviewed 4b nodes and the Jensen diagnoses.
 - `ressources/pubmed/reader_prompt.md`: the reader prompt. Its first line is its version, recorded on every output line.
 
-Storing step 5 (Neo4j) and the explorer panel come next.
+| 5. Links, graph and app | `src/pubmed/pubmed_links.py` | `data/pubmed/links/<code>.json`, then Neo4j | Yes |
+
+## Step 5: links in the graph, the explorer and the chat
+
+```powershell
+python src/pubmed/pubmed_links.py build      # one link per cause, for every checked disease
+python src/pubmed/pubmed_links.py import     # local Neo4j (Jensen graph imported first)
+python app/explorer.py
+```
+
+- **One link per cause.** Papers are counted across relation types, because "raises the risk" and "associated with" are hard to tell apart even for a person. The types stay as detail, and the direction is the dominant one ("mixed" only when the minority direction has at least a quarter of the papers).
+- **The model per disease** is the one whose checked output covers the most abstracts, unless `--model` is given.
+- **Candidate-gene variants** are flagged and shown apart, folded under the other causes: they are many small, often unreplicated single-gene studies, grouped into one node.
+- **Registry agreement:** a cause that is a Jensen diagnosis says whether the registry has the same pair (cause → disease).
+- **Graph:** `(:PubMedLink)-[:FROM]->(cause)`, `(:PubMedLink)-[:TO]->(:Diagnosis)`, `(:PubMedArticle {pmid})-[:SUPPORTS {sentence}]->(:PubMedLink)`. A new import rebuilds the links of the diseases it contains; Jensen, evidence and the reviewed 4b links are untouched.
+- **Explorer:** "What the literature links to …" panel, with paper counts, confidence, registry agreement, quoted sentences and PubMed links, labelled automatic and not reviewed by a person. Before the import it reads the built file, and says so.
+- **Chat:** "what leads to it?" lists the best-supported factors; "what about smoking?" answers from the reviewed links and the literature links, each labelled.
 
 ## Setup
 

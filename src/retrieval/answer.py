@@ -15,6 +15,8 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src/graph"))
 from neo4j_client import Client, PROJECT_ID
 from import_links import query_links
+sys.path.insert(0, str(ROOT / "src/pubmed"))
+import pubmed_links
 
 ALIASES = {
     "copd": "J44", "chronic obstructive pulmonary disease": "J44",
@@ -228,6 +230,8 @@ def retrieve(question, code=None, direction=None, depth=1, limit=3, client=None,
         "observed_trajectories": trajectories, "candidate_evidence": candidates,
         # Step 4b: accepted, author-reviewed paper links ending at FINAL (backward-only), not clinically reviewed.
         "reviewed_links": query_links(client, code),
+        # Step 5 (PubMed pipeline): automatic, code-checked literature links ending at FINAL.
+        "literature_links": literature_links(client, code),
         "coverage": {"directly_annotated_relationship_ids": sorted(path_ids & qualified),
                      "unannotated_relationship_ids": sorted(path_ids - qualified),
                      "has_target_mechanism_or_factor_context": bool(mechanisms)},
@@ -235,6 +239,44 @@ def retrieve(question, code=None, direction=None, depth=1, limit=3, client=None,
         "search_method": (f"Shared paper retriever ({search['mode']}, profile {search['profile']}) over "
                           f"{len(search['sources_searched'])} indexed papers; ranks are relevance, not evidence certainty."),
     }
+
+
+def literature_links(client, code):
+    """Literature links for `code` from Neo4j; before the import has run, from the built file (marked as such)."""
+    built = pubmed_links.load_links(code)
+    try:
+        links = pubmed_links.query_links(client, code)
+    except RuntimeError:
+        links = []
+    source = "neo4j"
+    if not links and built:
+        links, source = built["links"], "file (not yet imported into Neo4j)"
+    if not links:
+        return {"links": [], "source": None}
+    meta = {k: built.get(k) for k in ("name", "model", "abstracts_read", "relations_kept", "test_score", "review_status",
+                                      "read_from", "built_at_utc")} if built else {}
+    return dict(meta, links=links, source=source)
+
+
+DIRECTION_WORDS = {"increases_risk": "raises the risk of", "protective": "lowers the risk of",
+                   "associated_with": "is associated with", "proposed_mechanism": "is proposed as a pathway to",
+                   "mixed": "has mixed findings for"}
+
+
+def literature_section(lit, name):
+    if not lit or not lit.get("links"):
+        return []
+    lines = ["## Factors linked to this diagnosis in PubMed abstracts", "",
+             f"Automatic extraction from {lit.get('abstracts_read', '?')} abstracts by {lit.get('model', '?')}; every relation "
+             "was checked by code (the quoted sentence is in the abstract and names the factor and the disease). "
+             "Not reviewed by a person. Associations reported in studies, not proven causes.", ""]
+    for l in lit["links"]:
+        pmids = ", ".join(f"[{p}](https://pubmed.ncbi.nlm.nih.gov/{p}/)" for p in l["pmids"][:6])
+        more = f" and {len(l['pmids']) - 6} more" if len(l["pmids"]) > 6 else ""
+        tag = " (candidate-gene variants, shown apart)" if l.get("genetic_variants") else ""
+        lines.append(f"- **{l['cause_name']}** {DIRECTION_WORDS.get(l['direction'], 'is linked to')} {name}{tag}: "
+                     f"{l['papers']} paper(s), {l['confidence']} confidence. PubMed: {pmids}{more}.")
+    return lines + [""]
 
 
 def citation(claim):
@@ -292,6 +334,7 @@ def render_answer(packet):
                 lines += [f"- **{claim['claim_type'].replace('_', ' ')}:** {claim['statement']} {citation(claim)}",
                           f"  Scope: {claim['scope_note']}"]
             lines.append("")
+    lines += literature_section(packet.get("literature_links"), diagnosis["name"])
     lines += ["## Limitations", ""]
     for claim in packet["limitations"]:
         lines.append(f"- {claim['statement']} {citation(claim)}")

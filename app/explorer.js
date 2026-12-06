@@ -1,3 +1,9 @@
+// Simple view: a refresh goes back to the first screen, where a disease is chosen again.
+{
+  const nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+  if (nav && nav.type === "reload" && document.querySelector("main[data-simple]")) location.replace("/");
+}
+
 const links = [...document.querySelectorAll(".arrow")];
 const panels = [...document.querySelectorAll(".edge")];
 
@@ -21,6 +27,9 @@ if (chat) {
     get() { try { return JSON.parse(sessionStorage.getItem("chat") || "null"); } catch { return null; } },
     set(v) { try { sessionStorage.setItem("chat", JSON.stringify(v)); } catch {} },
   };
+  // A refresh starts a clean chat; moving to another disease from the chat keeps the conversation.
+  const nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+  if (nav && nav.type === "reload") store.set(null);
   const saved = store.get();
   let state = (saved && saved.state) || (chat.dataset.code ? {stage: "diagnosis", code: chat.dataset.code} : {stage: "start"});
   // Arriving on a diagnosis page by any route puts the chat on that diagnosis.
@@ -77,3 +86,16 @@ if (chat) {
     store.set(null); log.replaceChildren(); render([]);
   });
 }
+
+
+// Simple view: clicking a graph node opens that factor's evidence below it.
+function openFactor() {
+  const row = location.hash && document.querySelector("details.factor" + CSS.escape(location.hash));
+  if (!row) return;
+  const more = row.closest("details.more");
+  if (more) more.open = true;
+  row.open = true;
+  row.scrollIntoView({behavior: "smooth", block: "center"});
+}
+window.addEventListener("hashchange", openFactor);
+openFactor();
