@@ -1,6 +1,6 @@
 {
   "schema_version": "pubmed-diseases-1",
-  "note": "Diseases prepared through the PubMed pipeline. Search strings and outcome terms live here, not in code. The search asks for papers on what leads TO the disease: the MeSH heading's etiology subheading, or the heading with risk-factor terms, in observational or pooled designs, and leaves out titles about people who already have the disease (exacerbations, mortality, readmission, treatment, transplant). A disease may set its own \"search\" to override the template. Outcome terms are matched as whole words after normalisation. A disease may add \"search_extra\" (appended to the search): E11, I63 and I50 have one because their first search check (LUCID_PC, December 2026) found fewer than half relevant titles; it requires a risk word in the title and leaves out titles about people who already have the disease.",
+  "note": "Diseases prepared through the PubMed pipeline. Search strings and outcome terms live here, not in code. The search asks for papers on what leads TO the disease: the MeSH heading's etiology subheading, or the heading with risk-factor terms, in observational or pooled designs, and leaves out titles about people who already have the disease (exacerbations, mortality, readmission, treatment, transplant). A disease may set its own \"search\" to override the template. Outcome terms are matched as whole words after normalisation. A disease may add \"search_extra\" (appended to the search): E11, I63 and I50 have one because their first search check (LUCID_PC, December 2026) found fewer than half relevant titles; it requires a risk word in the title and leaves out titles about people who already have the disease. A15, J45, E78, I10 and K50 are middle diseases: papers link them to a disease already read, and reading them lets the app build chains from papers alone (X leads to Y, which leads to the disease).",
   "diseases": [
     {
       "code": "J44",
@@ -114,6 +114,96 @@
         "nonfatal myocardial infarction"
       ],
       "note": "Most papers fetched for I25 study heart attacks. Their relations are checked against I21 with --read-from I25 instead of being dropped as off target."
+    },
+    {
+      "code": "A15",
+      "name": "Tuberculosis",
+      "full_name": "Respiratory tuberculosis",
+      "mesh_heading": "Tuberculosis",
+      "outcome_terms": [
+        "tuberculosis",
+        "pulmonary tuberculosis",
+        "active tuberculosis",
+        "tb",
+        "ptb",
+        "tuberculosis disease",
+        "incident tuberculosis"
+      ],
+      "search_extra": "AND (risk[ti] OR incidence[ti] OR incident[ti] OR associat*[ti] OR predict*[ti] OR exposure*[ti] OR \"risk factor\"[ti] OR \"risk factors\"[ti] OR determinant*[ti]) NOT (\"drug-resistant\"[ti] OR MDR[ti] OR \"treatment outcome*\"[ti] OR \"anti-tuberculosis\"[ti] OR antituberculosis[ti] OR \"tuberculosis patients\"[ti] OR \"with tuberculosis\"[ti])",
+      "note": "Middle disease: papers link it to COPD (J44). Read so chains can go one step further back."
+    },
+    {
+      "code": "J45",
+      "name": "Asthma",
+      "full_name": "Asthma",
+      "mesh_heading": "Asthma",
+      "outcome_terms": [
+        "asthma",
+        "childhood asthma",
+        "adult-onset asthma",
+        "incident asthma",
+        "wheeze",
+        "wheezing",
+        "asthma development",
+        "new-onset asthma"
+      ],
+      "search_extra": "AND (risk[ti] OR incidence[ti] OR incident[ti] OR associat*[ti] OR predict*[ti] OR exposure*[ti] OR \"risk factor\"[ti] OR \"risk factors\"[ti] OR determinant*[ti]) NOT (\"asthma control\"[ti] OR \"asthmatic patients\"[ti] OR \"with asthma\"[ti] OR \"severe asthma\"[ti] OR biologic*[ti] OR inhaler*[ti] OR attack*[ti])",
+      "note": "Middle disease: papers link it to COPD (J44)."
+    },
+    {
+      "code": "E78",
+      "name": "High cholesterol",
+      "full_name": "Disorders of lipoprotein metabolism and other lipidaemias",
+      "mesh_heading": "Dyslipidemias",
+      "outcome_terms": [
+        "dyslipidemia",
+        "dyslipidaemia",
+        "hyperlipidemia",
+        "hyperlipidaemia",
+        "hypercholesterolemia",
+        "hypercholesterolaemia",
+        "high cholesterol",
+        "hypertriglyceridemia",
+        "hypertriglyceridaemia",
+        "lipid disorders",
+        "incident dyslipidemia"
+      ],
+      "search_extra": "AND (risk[ti] OR incidence[ti] OR incident[ti] OR associat*[ti] OR predict*[ti] OR exposure*[ti] OR \"risk factor\"[ti] OR \"risk factors\"[ti] OR determinant*[ti]) NOT (statin*[ti] OR \"lipid-lowering\"[ti] OR \"familial hypercholesterolemia\"[ti] OR \"with dyslipidemia\"[ti] OR \"with hypercholesterolemia\"[ti])",
+      "note": "Middle disease: papers link it to chronic ischaemic heart disease (I25) and breast cancer (C50)."
+    },
+    {
+      "code": "I10",
+      "name": "High blood pressure",
+      "full_name": "Essential (primary) hypertension",
+      "mesh_heading": "Hypertension",
+      "outcome_terms": [
+        "hypertension",
+        "high blood pressure",
+        "elevated blood pressure",
+        "raised blood pressure",
+        "incident hypertension",
+        "new-onset hypertension",
+        "essential hypertension"
+      ],
+      "search_extra": "AND (risk[ti] OR incidence[ti] OR incident[ti] OR associat*[ti] OR predict*[ti] OR exposure*[ti] OR \"risk factor\"[ti] OR \"risk factors\"[ti] OR determinant*[ti]) NOT (\"hypertensive patients\"[ti] OR \"with hypertension\"[ti] OR \"in hypertension\"[ti] OR antihypertensive*[ti] OR \"blood pressure control\"[ti] OR pregnancy[ti] OR preeclampsia[ti] OR \"pulmonary hypertension\"[ti] OR \"portal hypertension\"[ti] OR \"intracranial hypertension\"[ti] OR resistant[ti])",
+      "note": "Middle disease: papers link it to heart attack (I21) and chronic ischaemic heart disease (I25)."
+    },
+    {
+      "code": "K50",
+      "name": "Inflammatory bowel disease",
+      "full_name": "Crohn's disease (inflammatory bowel disease)",
+      "mesh_heading": "Inflammatory Bowel Diseases",
+      "outcome_terms": [
+        "inflammatory bowel disease",
+        "inflammatory bowel diseases",
+        "ibd",
+        "crohn's disease",
+        "crohn disease",
+        "ulcerative colitis",
+        "incident ibd"
+      ],
+      "search_extra": "AND (risk[ti] OR incidence[ti] OR incident[ti] OR associat*[ti] OR predict*[ti] OR exposure*[ti] OR \"risk factor\"[ti] OR \"risk factors\"[ti] OR determinant*[ti]) NOT (\"patients with\"[ti] OR \"with inflammatory bowel disease\"[ti] OR flare*[ti] OR colectomy[ti] OR biologic*[ti] OR infliximab[ti] OR \"anti-tnf\"[ti] OR remission[ti])",
+      "note": "Middle disease: papers link it to COPD, breast cancer and chronic ischaemic heart disease. Ulcerative colitis is counted with it."
     }
   ],
   "search_template": "(\"{heading}/etiology\"[MeSH] OR (\"{heading}\"[MeSH] AND (\"Risk Factors\"[MeSH] OR \"risk factor\"[tiab] OR \"risk factors\"[tiab]))) AND (incidence[tiab] OR incident[tiab] OR \"risk of\"[tiab] OR \"developing\"[tiab] OR \"associated with\"[tiab]) AND (cohort[tiab] OR \"case-control\"[tiab] OR \"meta-analysis\"[pt] OR \"Cohort Studies\"[MeSH] OR \"Case-Control Studies\"[MeSH] OR \"Mendelian randomization\"[tiab]) AND hasabstract AND english[la] NOT (exacerbation*[ti] OR mortality[ti] OR survival[ti] OR readmission*[ti] OR prognos*[ti] OR rehabilitation[ti] OR transplant*[ti] OR treatment[ti] OR therapy[ti] OR \"patients with\"[ti] OR complication*[ti] OR arthroplasty[ti] OR surgery[ti])"

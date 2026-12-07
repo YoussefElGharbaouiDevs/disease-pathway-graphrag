@@ -2,7 +2,7 @@
 
 You are a Claude Code session running on **LUCID_PC**, a contributor's machine with a GPU. It runs the GPU-heavy jobs of the project: reading PubMed abstracts with a local model, and, only if asked, fine-tuning a model. The project is developed on the owner's laptop. This machine runs jobs and sends results back on a branch.
 
-Read this whole file, then `docs/pubmed_pipeline.md`. Then do Step 0 and report before going further.
+Read this whole file, then `docs/pubmed_pipeline.md`. Then go to **Job C (§5b)**: the model was chosen in the last run, so only a short Step 0 is needed.
 
 ---
 
@@ -13,7 +13,7 @@ Read this whole file, then `docs/pubmed_pipeline.md`. Then do Step 0 and report 
 - **Backward only.** The user picks a final diagnosis. The system shows the factors and earlier conditions leading to it, never what the disease causes.
 - **Knowledge comes from PubMed.** For each disease, abstracts are fetched, a model extracts cause relations, code checks them, and they are merged into links that count distinct supporting papers (PMIDs).
 - **The Jensen 2014 registry** (trajectories from 6.2 million Danish patients) is kept as an independent check.
-- **Diseases:** COPD (J44), type 2 diabetes (E11), chronic ischaemic heart disease (I25), stroke (I63), breast cancer (C50), heart failure (I50).
+- **Diseases read:** COPD (J44), breast cancer (C50), chronic ischaemic heart disease (I25), heart attack (I21, from the I25 abstracts). **Prepared, not read:** type 2 diabetes (E11), stroke (I63), heart failure (I50), and the middle diseases of Job C: tuberculosis (A15), asthma (J45), high cholesterol (E78), high blood pressure (I10), inflammatory bowel disease (K50).
 
 ## 2. Current state (December 2026)
 
@@ -30,7 +30,7 @@ The pipeline is on `main`, in `src/pubmed/`:
 - Searches, synonyms and the disease list are data files in `ressources/pubmed/`.
 - **COPD test set:** 35 abstracts, 25 gold relations. 20 were picked at random (16 have no relation, to measure false positives) and 15 were chosen by title as risk-factor studies (to measure recall).
 - **Reference score to beat or match** (Groq `openai/gpt-oss-120b`, after the code checks): **precision 0.73, recall 1.00, F1 0.84**; F1 ignoring the relation type: 1.00.
-- Only COPD has been run so far. **The searches for the other five diseases have never been run**: check them before reading (Job A, step 4).
+- Your last run (branch `lucid/read-2026-12-04`) read J44, C50 and I25 with Qwen3-8B; it is merged into `main`. **Your current job is Job C (§5b).**
 
 ## 3. Hard rules
 
@@ -82,6 +82,31 @@ Only after the user confirms Step 0. Below, `<base>` is the server URL (e.g. `ht
    - Log progress to a file under `.local/`, and give a time estimate after the first 100 abstracts.
    - Report each disease's check summary: decisions, top links, unmapped names. Do not edit the synonyms yourself; the owner adds them.
 6. **Never drop an abstract silently.** A malformed answer is retried, then recorded with `"error"`.
+
+## 5b. Job C — Middle diseases (chains from papers) — CURRENT JOB
+
+**Why.** Papers already link some diagnoses to the diseases read so far (tuberculosis and asthma → COPD; high cholesterol → heart disease…). Reading those *middle* diseases as targets tells us what leads to them, so the app can draw chains from papers alone: X → middle disease → final disease. The app joins the steps automatically once the middle disease has links; nothing else changes.
+
+**The model is already chosen**: use the same model, quantization and server as the last run (Qwen3-8B, thinking on, llama.cpp, unless the user says otherwise). Do not re-score candidates. Do Step 0 items 1 and 2 only (pull `main`, run the pipeline tests, check the GPU is free), report in three lines, then start.
+
+**Order** (most useful first): `A15` tuberculosis, `J45` asthma, `E78` high cholesterol, `I10` high blood pressure, `K50` inflammatory bowel disease. If time remains: `E11` type 2 diabetes.
+
+For each code, in that order:
+
+1. **Fetch and check the search** (no key needed):
+   ```
+   python src/pubmed/pubmed_fetch.py --disease <code> --limit 300 --replace
+   ```
+   Report `matches_in_pubmed` and 15 random titles with how many are about what leads TO the disease. **These searches have never been run.** If fewer than about half look relevant, skip that code, note it in `run_info.json`, and go to the next one; do not edit the search.
+2. **Read and check:**
+   ```
+   python src/pubmed/pubmed_read.py --disease <code> --provider local --base-url <base> --model <model> --concurrency <n>
+   python src/pubmed/pubmed_read.py --disease <code> --provider local --base-url <base> --model <model> --concurrency <n> --retry-errors
+   python src/pubmed/pubmed_check.py --disease <code> --model <model>
+   ```
+3. **Commit and push after each disease** on the same branch `lucid/middle-<YYYY-MM-DD>` (see §7), so the owner gets results as they finish instead of all at the end. Update `run_info.json` each time.
+
+Runs are long (roughly 8 hours per disease on the last setup): leave the machine on, log to `.local/`, and resume after any interruption (the reader skips PMIDs already read). The rules in §3 hold: never push to `main`, never commit `.local/`.
 
 ## 6. Job B — Fine-tuning (only if the user explicitly asks)
 
