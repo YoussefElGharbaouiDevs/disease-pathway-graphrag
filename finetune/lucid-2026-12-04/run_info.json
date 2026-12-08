@@ -1,0 +1,22 @@
+{
+  "job": "B - fine-tune Qwen3-4B reader (QLoRA)",
+  "machine": "LUCID_PC",
+  "status": "not run",
+  "checked_utc": "2026-12-08",
+  "what_happened": "The training data was built (train 807, val 51; see data_summary.json) and the scripts were written, but the Qwen3-4B base model download failed partway (huggingface download exited with code 1 after 8 of 10 files; only model-00003-of-00003.safetensors is on disk). train.py was therefore never started: there is no adapter, no checkpoint, no training log and no train_metrics.json.",
+  "epochs_completed": 0,
+  "stopped_early": "not started",
+  "scores": "none: there is no fine-tuned model, and the Qwen3-4B base could not be served either (weights incomplete)",
+  "reference_table_after_checks": [
+    {"model": "Groq gpt-oss-120b (reference)", "precision": 0.73, "recall": 1.00, "f1": 0.84, "f1_type_ignored": 1.00},
+    {"model": "Qwen3-8B thinking (teacher)", "precision": 0.75, "recall": 0.63, "f1": 0.68, "f1_type_ignored": 0.91},
+    {"model": "Qwen3-4B base", "precision": null, "recall": null, "f1": null, "f1_type_ignored": null},
+    {"model": "Qwen3-4B fine-tuned", "precision": null, "recall": null, "f1": null, "f1_type_ignored": null}
+  ],
+  "environment_ready": {
+    "gpu": "NVIDIA GeForce RTX 4060 Ti, 8188 MiB",
+    "python_packages": "torch 2.14.1+cu130 (CUDA available), transformers, peft, bitsandbytes installed in .venv"
+  },
+  "to_finish": "Re-download Qwen/Qwen3-4B into .local/models/Qwen3-4B, run train.py, then score base and fine-tuned on the J44 test set. Waiting for the user's go-ahead; Job C (middle diseases) runs first because it is the priority and needs the GPU.",
+  "code_changes": "none"
+}
