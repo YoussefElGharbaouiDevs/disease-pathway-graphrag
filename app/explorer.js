@@ -19,7 +19,7 @@ window.addEventListener("hashchange", selectLink);
 selectLink();
 
 
-// Step 5b chat panel. The server answers from reviewed data only (src/symptoms/chat.py); no model here.
+// Step 5b chat panel. The server answers from reviewed and automatically checked data (src/symptoms/chat.py); no model here.
 const chat = document.querySelector("#chat");
 if (chat) {
   const log = chat.querySelector(".log"), choices = chat.querySelector(".choices"), form = chat.querySelector("form");
@@ -62,11 +62,17 @@ if (chat) {
     } catch (e) { line("bot", "Sorry, that did not work. Try again."); return; }
     if (reply.urgent) { line("urgent", reply.urgent); history.push(["urgent", reply.urgent]); }
     for (const m of reply.messages) { line("bot", m); history.push(["bot", m]); }
+    if (reply.literature_source) {
+      const meta = reply.literature_source;
+      const note = "Evidence source: " + meta.source + " · " + meta.build_id.slice(0, 12);
+      line("bot", note);
+      history.push(["bot", note]);
+    }
     state = reply.state;
     render(reply.choices);
     store.set({state, history: history.slice(-40), choices: reply.choices});
     if (reply.open && reply.open !== chat.dataset.code) {
-      location.href = "/?" + new URLSearchParams({disease: reply.open, depth: chat.dataset.depth || "2"}) + "#chat";
+      location.href = "/?" + new URLSearchParams({disease: reply.open, depth: chat.dataset.depth || "2", details: "1"}) + "#chat";
     }
   }
   for (const b of chat.querySelectorAll(".suggestions button")) {
@@ -90,8 +96,8 @@ if (chat) {
 
 // Simple view: clicking a graph node opens that factor's evidence below it.
 function openFactor() {
-  const row = location.hash && document.querySelector("details.factor" + CSS.escape(location.hash));
-  if (!row) return;
+  const row = location.hash && document.getElementById(location.hash.slice(1));
+  if (!row || !row.matches("details.factor")) return;
   const more = row.closest("details.more");
   if (more) more.open = true;
   row.open = true;

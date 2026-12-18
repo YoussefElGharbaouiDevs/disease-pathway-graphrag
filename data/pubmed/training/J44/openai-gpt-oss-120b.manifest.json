@@ -1,0 +1,17 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "prompt_versions": [
+    "reader-v3"
+  ],
+  "holdout": {
+    "label_files": {
+      "J44_labels.jsonl": "1177065ac02cb7af297d8dec6d40f7bf8d33ca54f27c3cbc79c8dc67846bf717"
+    }
+  },
+  "input_sha256": "fea8b7006125cae28a609c44dcffaab35a48ef649965cfe0ea7d33cd87a8aa88",
+  "held_out": 35,
+  "excluded": 35,
+  "training": 32,
+  "duplicates": 0,
+  "training_sha256": "b72c9d7daa76994d322a69a6e002d63e108bb1ba709c456925304d9efbc6e4a9"
+}

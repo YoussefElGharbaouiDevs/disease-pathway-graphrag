@@ -59,7 +59,7 @@ def parse_answer(content):
     for item in relations:
         if not isinstance(item, dict):
             raise ValueError("a relation is not an object")
-        missing = [k for k in ("cause", "relation", "outcome", "sentence") if not str(item.get(k, "")).strip()]
+        missing = [k for k in ("cause", "relation", "outcome", "sentence") if not isinstance(item.get(k), str) or not item[k].strip()]
         if missing:
             raise ValueError(f"a relation lacks {', '.join(missing)}")
         cleaned.append({"cause": str(item["cause"]).strip(), "relation": str(item["relation"]).strip(),
@@ -106,11 +106,13 @@ def run(code, client, limit=None, pmids=None, concurrency=1, retry_errors=False,
     abstracts = pc.read_jsonl(pc.abstracts_path(code)) if abstracts is None else abstracts
     if not abstracts:
         raise SystemExit(f"No abstracts for {code}. Run: python src/pubmed/pubmed_fetch.py --disease {code}")
-    previous = pc.read_jsonl(out)
-    if retry_errors:
-        previous = [r for r in previous if not r.get("error")]
-        pc.write_jsonl(out, previous)
-    done = {r["pmid"] for r in previous}
+    previous = {r["pmid"]: r for r in pc.read_jsonl(out)}
+    abstracts = list({a["pmid"]: a for a in abstracts}.values())
+    # A PMID alone cannot identify a reading after a prompt or source revision.
+    fingerprints = {a["pmid"]: pc.digest([model, version, system, user_message(entry, a)]) for a in abstracts}
+    done = {pmid for pmid, row in previous.items()
+            if pmid in fingerprints and row.get("input_hash") == fingerprints[pmid]
+            and not (retry_errors and row.get("error"))}
     todo = select(abstracts, done, pmids, limit)
     if pmids is not None:
         absent = set(pmids) - {a["pmid"] for a in abstracts}
@@ -122,10 +124,17 @@ def run(code, client, limit=None, pmids=None, concurrency=1, retry_errors=False,
 
     def work(abstract):
         row = read_one(client, system, entry, abstract, json_mode=json_mode, max_tokens=max_tokens)
-        row.update(code=code, model=model, prompt_version=version)
+        row.update(code=code, model=model, prompt_version=version, input_hash=fingerprints[abstract["pmid"]],
+                   source_hash=pc.digest(pc.full_text(abstract)))
         with lock:
-            with out.open("a", encoding="utf-8", newline="\n") as handle:
-                handle.write(json.dumps(row, ensure_ascii=False) + "\n")
+            # Checkpoint only completed rows. A failed filtered retry must not
+            # delete other failures or the last successful reading.
+            old = previous.get(row["pmid"])
+            if row.get("error") and old and not old.get("error"):
+                pc.write_jsonl(pc.LOCAL / "failed_retries" / out.stem / f"{code}-{row['pmid']}.jsonl", [row])
+            else:
+                previous[row["pmid"]] = row
+                pc.write_jsonl(out, previous.values())
             counts["error" if row.get("error") else "ok"] += 1
             n = counts["ok"] + counts["error"]
             if n % 10 == 0 or n == len(todo):

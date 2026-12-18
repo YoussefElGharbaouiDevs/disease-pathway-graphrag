@@ -6,6 +6,19 @@ Users select a final disease and trace possible contributors backwards. Each dis
 
 Every displayed connection should retain its supporting publication and evidence location. Associations, temporal sequences and reviewed causal findings are represented distinctly.
 
+## Test a fresh public checkout
+
+Use Python 3.13 or 3.14 in a virtual environment. From the repository root run the following commands.
+
+~~~bash
+python -m pip install -r requirements.txt numpy==2.4.5
+python scripts/test_public.py
+~~~
+
+This command prepares public inputs in a temporary directory. It runs offline tests for extraction, mapping, citations, training exclusions and the explorer, including local HTTP requests with a simulated graph and language model. It leaves your local evidence and database alone. The GitHub Actions public job uses the same command.
+
+For the actual explorer, follow [Public setup and research prerequisites](docs/public_setup.md). For current PubMed data and migration notes, see [the pipeline guide](docs/pubmed_pipeline.md).
+
 ## Project structure
 
 ```text
@@ -37,7 +50,7 @@ Two Jensen supplementary workbooks provide 4,014 published directional diagnosis
 2. Checked source values, inspected twenty examples and recorded assistant extraction review.
 3. Imported the dataset and source references into a local Neo4j instance.
 4. Tested bounded backward, forward and combined searches.
-5. Indexed 165 pages from 14 papers and added 27 checked evidence statements from eight papers. Local retrieval now returns graph paths and cited extractive answers, with explicit evidence gaps. LLM synthesis remains unconnected.
+5. Indexed 165 pages from 14 papers and added 27 checked evidence statements from eight papers. Local retrieval now returns graph paths and cited extractive answers, with explicit evidence gaps. Optional cited explanations use a configured model with validation and fallback.
 
 ## Documentation
 
@@ -66,17 +79,17 @@ Two Jensen supplementary workbooks provide 4,014 published directional diagnosis
 
 ## Development status
 
-The local prototype graph retains 681 diagnosis nodes, 4,014 temporal associations and 1,171 complete trajectories, now accompanied by paper-page and checked-claim evidence. Source checks, graph read-back, repeat-import verification and bounded searches passed. The retrieval CLI produces cited answers using checked paraphrases, retaining conflicting evidence and reporting missing explanations. Two pair connections currently have direct annotations; general disease context does not explain the remaining connections automatically. The web explorer displays incoming paths and cited evidence per connection. Since step 1, the explorer and the evaluation runner share one paper retriever (since step 3, the locked semantic-p90 hybrid configuration with neighbour expansion) that searches all eligible indexed papers; its results are shown separately as unreviewed candidate passages, never as explanations. Clinical review and LLM synthesis remain pending. See the linked instructions for commands. Credentials, runtime files and generated data remain outside version control.
+The local prototype graph retains 681 diagnosis nodes, 4,014 temporal associations and 1,171 complete trajectories, now accompanied by paper-page and checked-claim evidence. Source checks, graph read-back, repeat-import verification and bounded searches passed. The retrieval CLI produces cited answers using checked paraphrases, retaining conflicting evidence and reporting missing explanations. Two pair connections currently have direct annotations; general disease context does not explain the remaining connections automatically. The web explorer displays incoming paths and cited evidence per connection. Since step 1, the explorer and the evaluation runner share one paper retriever (since step 3, the locked semantic-p90 hybrid configuration with neighbour expansion) that searches all eligible indexed papers; its results are shown separately as unreviewed candidate passages, never as explanations. Clinical review remains pending. Generated explanations are optional. See the linked instructions for commands. Credentials, runtime files and full PubMed abstracts remain local. The repository includes derived PubMed findings and filtered training targets.
 
 ## Open the disease explorer
 
-From the project directory:
+After preparing the index and importing the reviewed graph as described in [the setup guide](docs/public_setup.md), run these commands on Windows.
 
 ~~~powershell
 .\.venv\Scripts\python.exe src/graph/local_neo4j.py start
-.\.venv\Scripts\python.exe app/explorer.py
+.\.venv\Scripts\python.exe app/explorer.py --profile public
 ~~~
 
 The explorer loads the pinned MiniLM model once at startup and stops if it is unavailable (`--mode bm25_diagnostic` runs lexical search only, labelled as such). `--profile local` is the default on this machine; use `--profile public` for anything shared.
 
-Open [the local explorer](http://127.0.0.1:8765/). It opens on COPD (J44). Select a disease and depth, then click an arrow to inspect the Jensen pair and any checked paper passage. Export the cited answer from the results. The local retrieval API at `/evidence.json?disease=J44&depth=2` returns the same evidence for future answer generation.
+Open [the local explorer](http://127.0.0.1:8765/). Choose a disease. Open Full research view to select a depth, use chat and inspect the evidence behind registry pairs. Export the cited answer from the results. The local retrieval API at `/evidence.json?disease=J44&depth=2` returns the same evidence for future answer generation.

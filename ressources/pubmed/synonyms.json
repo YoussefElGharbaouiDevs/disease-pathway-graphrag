@@ -196,8 +196,6 @@
       "pulmonary tuberculosis"
     ],
     "K50": [
-      "inflammatory bowel disease",
-      "ibd",
       "crohn's disease",
       "crohn disease"
     ],
@@ -206,11 +204,9 @@
     ],
     "E55": [
       "vitamin d deficiency",
-      "low vitamin d",
-      "25(oh)d",
-      "blood 25(oh)d level",
-      "serum 25-hydroxyvitamin d",
-      "vitamin d"
+      "deficiency of vitamin d",
+      "vitamin d deficient",
+      "25-hydroxyvitamin d deficiency"
     ],
     "C73": [
       "thyroid cancer"
@@ -246,6 +242,9 @@
     "B20": [
       "hiv infection",
       "hiv"
+    ],
+    "K51": [
+      "ulcerative colitis"
     ]
   },
   "nodes": [
@@ -865,6 +864,39 @@
         "baldness",
         "male pattern baldness",
         "androgenetic alopecia"
+      ]
+    },
+    {
+      "id": "EXP:vitamin_d_intake",
+      "label": "Exposure",
+      "name": "Vitamin D intake",
+      "aliases": [
+        "intake of vitamin d",
+        "dietary vitamin d",
+        "vitamin d supplementation"
+      ]
+    },
+    {
+      "id": "BIO:vitamin_d_level",
+      "label": "Biomarker",
+      "name": "Measured vitamin D level",
+      "aliases": [
+        "low vitamin d",
+        "25(oh)d",
+        "blood 25(oh)d level",
+        "serum 25-hydroxyvitamin d",
+        "vitamin d level",
+        "vitamin d levels"
+      ]
+    },
+    {
+      "id": "COND:ibd",
+      "label": "Condition",
+      "name": "Inflammatory bowel disease (unspecified subtype)",
+      "aliases": [
+        "inflammatory bowel disease",
+        "inflammatory bowel diseases",
+        "ibd"
       ]
     }
   ],

@@ -162,21 +162,21 @@ class SharedRetrieverTests(unittest.TestCase):
         page = self.serve("/?disease=J44&depth=1&details=1")
         self.assertIn("What the literature links to COPD", page)
         self.assertIn("Not reviewed by a person", page)
-        self.assertIn("not yet imported into Neo4j", page)
+        self.assertIn("local file (no graph links)", page)
         self.assertIn("https://pubmed.ncbi.nlm.nih.gov/", page)
 
     def test_first_screen_offers_only_the_disease_options(self):
         page = self.serve("/")
         self.assertIn("Which disease do you want to explore?", page)
         self.assertIn('href="/?disease=J44"', page)
-        self.assertNotIn("What leads to", page)                          # results appear only after a choice
+        self.assertNotIn("Factors linked to", page)                          # results appear only after a choice
 
     def test_default_page_is_the_simple_demo_view(self):
         if not (ROOT / "data/pubmed/links/J44.json").exists():
             self.skipTest("no built literature links")
         page = self.serve("/?disease=J44&depth=1")
-        self.assertIn("What leads to COPD", page)
-        self.assertIn("Earlier diagnoses linked to COPD", page)
+        self.assertIn("Factors linked to COPD", page)
+        self.assertIn("Other diagnoses linked to COPD", page)
         self.assertIn("Full research view", page)
         self.assertIn("Choose a disease", page)
         self.assertIn('<section class="card pathways">', page)            # chains of nodes leading to the disease

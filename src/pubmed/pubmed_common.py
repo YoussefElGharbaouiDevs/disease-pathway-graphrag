@@ -10,6 +10,8 @@ Where things live:
     data/pubmed/checked/<code>/<model>.json  check decisions and merged links (tracked)
     data/pubmed/training/<code>/<model>.jsonl  training targets: PMID -> checked relations (tracked, no abstract text)
 """
+import hashlib
+import tempfile
 import json
 import os
 import re
@@ -73,12 +75,29 @@ def read_jsonl(path):
     return rows
 
 
-def write_jsonl(path, rows):
+def digest(data):
+    payload = json.dumps(data, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
+def atomic_text(path, text):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("w", encoding="utf-8", newline="\n") as handle:
-        for row in rows:
-            handle.write(json.dumps(row, ensure_ascii=False) + "\n")
+    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as handle:
+        temp = Path(handle.name)
+    try:
+        temp.write_text(text, encoding="utf-8", newline="\n")
+        temp.replace(path)
+    finally:
+        temp.unlink(missing_ok=True)
+
+
+def write_jsonl(path, rows):
+    atomic_text(path, "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows))
+
+
+def write_json(path, data):
+    atomic_text(path, json.dumps(data, indent=2, ensure_ascii=False) + "\n")
 
 
 def load_diseases(path=RES / "diseases.json"):

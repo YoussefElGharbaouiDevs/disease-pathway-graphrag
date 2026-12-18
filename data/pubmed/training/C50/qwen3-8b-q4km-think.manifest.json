@@ -1,0 +1,17 @@
+{
+  "model": "qwen3-8b-q4km-think",
+  "prompt_versions": [
+    "reader-v3"
+  ],
+  "holdout": {
+    "label_files": {
+      "J44_labels.jsonl": "1177065ac02cb7af297d8dec6d40f7bf8d33ca54f27c3cbc79c8dc67846bf717"
+    }
+  },
+  "input_sha256": "3309f1ead84779a0290b5482699bdb81cdd0b65b9aaf8c331634193d643341de",
+  "held_out": 35,
+  "excluded": 0,
+  "training": 296,
+  "duplicates": 0,
+  "training_sha256": "3309f1ead84779a0290b5482699bdb81cdd0b65b9aaf8c331634193d643341de"
+}

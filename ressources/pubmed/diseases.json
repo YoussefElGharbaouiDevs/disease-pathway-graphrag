@@ -190,20 +190,24 @@
     },
     {
       "code": "K50",
-      "name": "Inflammatory bowel disease",
-      "full_name": "Crohn's disease (inflammatory bowel disease)",
-      "mesh_heading": "Inflammatory Bowel Diseases",
+      "name": "Crohn's disease",
+      "full_name": "Crohn's disease [regional enteritis]",
+      "mesh_heading": "Crohn Disease",
       "outcome_terms": [
-        "inflammatory bowel disease",
-        "inflammatory bowel diseases",
-        "ibd",
         "crohn's disease",
-        "crohn disease",
-        "ulcerative colitis",
-        "incident ibd"
+        "crohn disease"
       ],
       "search_extra": "AND (risk[ti] OR incidence[ti] OR incident[ti] OR associat*[ti] OR predict*[ti] OR exposure*[ti] OR \"risk factor\"[ti] OR \"risk factors\"[ti] OR determinant*[ti]) NOT (\"patients with\"[ti] OR \"with inflammatory bowel disease\"[ti] OR flare*[ti] OR colectomy[ti] OR biologic*[ti] OR infliximab[ti] OR \"anti-tnf\"[ti] OR remission[ti])",
-      "note": "Middle disease: papers link it to COPD, breast cancer and chronic ischaemic heart disease. Ulcerative colitis is counted with it."
+      "note": "Keep unspecified inflammatory bowel disease and ulcerative colitis separate."
+    },
+    {
+      "code": "K51",
+      "name": "Ulcerative colitis",
+      "full_name": "Ulcerative colitis",
+      "mesh_heading": "Colitis, Ulcerative",
+      "outcome_terms": [
+        "ulcerative colitis"
+      ]
     }
   ],
   "search_template": "(\"{heading}/etiology\"[MeSH] OR (\"{heading}\"[MeSH] AND (\"Risk Factors\"[MeSH] OR \"risk factor\"[tiab] OR \"risk factors\"[tiab]))) AND (incidence[tiab] OR incident[tiab] OR \"risk of\"[tiab] OR \"developing\"[tiab] OR \"associated with\"[tiab]) AND (cohort[tiab] OR \"case-control\"[tiab] OR \"meta-analysis\"[pt] OR \"Cohort Studies\"[MeSH] OR \"Case-Control Studies\"[MeSH] OR \"Mendelian randomization\"[tiab]) AND hasabstract AND english[la] NOT (exacerbation*[ti] OR mortality[ti] OR survival[ti] OR readmission*[ti] OR prognos*[ti] OR rehabilitation[ti] OR transplant*[ti] OR treatment[ti] OR therapy[ti] OR \"patients with\"[ti] OR complication*[ti] OR arthroplasty[ti] OR surgery[ti])"

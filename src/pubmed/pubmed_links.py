@@ -21,7 +21,7 @@ import argparse
 import csv
 import json
 import sys
-from collections import Counter
+from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -79,47 +79,67 @@ def display_names(mapper_names):
     return names
 
 
+def examples(findings):
+    """Select one example per direction first, including opposing results from one PMID."""
+    selected = []
+    for kind in pc.RELATIONS:
+        match = next((e for e in findings if e["relation"] == kind), None)
+        if match:
+            selected.append(match)
+    for e in findings:
+        if len(selected) < 4 and e["pmid"] not in {s["pmid"] for s in selected}:
+            selected.append(e)
+    return [{k: e[k] for k in ("sentence", "pmid", "relation", "cause")} for e in selected]
+
+
 def build_links(checked, code, mapper_names, pairs):
-    """Checked output (pubmed_check) -> one link per cause, most papers first, gene variants last."""
-    by_cause = {}
-    for link in checked["links"]:
-        entry = by_cause.setdefault(link["cause_id"], {"pmids": set(), "types": Counter(), "designs": Counter(),
-                                                       "examples": [], "cause_texts": []})
-        entry["pmids"].update(link["pmids"])
-        entry["types"][link["relation"]] += link["papers"]
-        entry["designs"].update(link["designs"])
-        for example in link["examples"]:
-            if len(entry["examples"]) < 4 and example["pmid"] not in {e["pmid"] for e in entry["examples"]}:
-                entry["examples"].append(dict(example, relation=link["relation"]))
-        entry["cause_texts"] += [t for t in link["cause_texts"] if t not in entry["cause_texts"]][:6]
+    by_cause = defaultdict(list)
+    for group in checked["links"]:
+        if not group.get("findings") or set(group["pmids"]) != {e["pmid"] for e in group["findings"]}:
+            raise ValueError("Missing full findings. Migrate legacy files or recheck the source abstracts.")
+        by_cause[group["cause_id"]].extend(group["findings"])
     out, full_names = [], mapper_names
     mapper_names = display_names(mapper_names)
-    for cause_id, e in by_cause.items():
+    for cause_id, findings in by_cause.items():
+        by_pmid = defaultdict(list)
+        for e in findings:
+            by_pmid[e["pmid"]].append(e)
+        types, designs, votes = Counter(), Counter(), Counter()
+        for group in by_pmid.values():
+            kinds = {e["relation"] for e in group}
+            types.update(sorted(kinds))
+            reported = {e["study_design"] for e in group}
+            designs[next(iter(reported)) if len(reported) == 1 else "conflicting_reports"] += 1
+            # A study reporting opposing directions has one mixed vote.
+            votes[direction(dict.fromkeys(kinds, 1))] += 1
+        label = "mixed" if votes["mixed"] else direction(votes)
         jensen = None
         if cause_id.startswith("DX:"):
             pair = pairs.get((cause_id[3:], code))
             jensen = ({"found": True, "patients": int(pair["n_patients"]), "relative_risk": round(float(pair["relative_risk"]), 2),
                        "source_row": pair["source_row"]} if pair else {"found": False})
-        types = dict(e["types"].most_common())
         out.append({"link_id": f"PM:{code}:{cause_id}", "disease": code, "cause_id": cause_id,
-                    "cause_name": mapper_names.get(cause_id, cause_id), "papers": len(e["pmids"]),
+                    "cause_name": mapper_names.get(cause_id, cause_id), "papers": len(by_pmid),
                     "cause_full_name": full_names.get(cause_id, cause_id),
-                    "pmids": sorted(e["pmids"]), "types": types, "direction": direction(types),
-                    "designs": dict(e["designs"].most_common()),
-                    "confidence": confidence(len(e["pmids"]), e["designs"]),
+                    "pmids": sorted(by_pmid), "types": dict(types.most_common()), "direction": label,
+                    "designs": dict(designs.most_common()), "paper_votes": dict(votes),
+                    "confidence": confidence(len(by_pmid), designs),
                     "genetic_variants": cause_id == GENE_NODE, "jensen": jensen,
-                    "examples": e["examples"], "cause_texts": e["cause_texts"][:6], "status": "automatic"})
-    out.sort(key=lambda l: (l["genetic_variants"], -l["papers"], l["cause_name"]))
+                    "findings": findings, "examples": examples(findings),
+                    "cause_texts": list(dict.fromkeys(e["cause"] for e in findings)), "status": "automatic"})
+    out.sort(key=lambda l: (l["genetic_variants"], -l["papers"], l["cause_name"], l["link_id"]))
     return out
 
 
-def pick_model(code):
-    """The model whose checked output for this disease is based on the most abstracts."""
+def pick_model(code, allow_partial=False):
+    """Prefer the largest eligible set of unique, source-matched PMIDs."""
     folder = pc.DATA / "checked" / code
     best = None
     for path in sorted(folder.glob("*.json")) if folder.exists() else []:
         summary = pc.load_json(path)["summary"]
-        if best is None or summary["abstracts_read"] > best[1]["abstracts_read"]:
+        if not summary.get("checked_pmids") or (summary.get("partial") and not allow_partial):
+            continue
+        if best is None or summary["checked_pmids"] > best[1]["checked_pmids"]:
             best = (path, summary)
     return best
 
@@ -128,13 +148,26 @@ def test_score(model_slug):
     path = pc.DATA / "scores" / "J44" / f"{model_slug}.json"
     if not path.exists():
         return None
-    after = pc.load_json(path)["after_checks"]["strict"]
-    return {"testset": "J44 (35 abstracts)", "precision": after["precision"], "recall": after["recall"], "f1": after["f1"]}
+    score = pc.load_json(path)
+    if pc.slug(score["model"]) != model_slug or score["disease"] != "J44":
+        return None
+    after = score["after_checks"]["strict"]
+    labels = pc.read_jsonl(pc.RES / "testset" / f"{score['disease']}_labels.jsonl")
+    if len(labels) != score["abstracts"] or any(not l.get("labelled_by") for l in labels):
+        return None
+    return {"disease": score["disease"], "abstracts": score["abstracts"], "model": score["model"],
+            "stage": "historical strict score after checks", "labels": sorted({l["labelled_by"] for l in labels}),
+            "precision": after["precision"], "recall": after["recall"], "f1": after["f1"]}
 
 
-def build(code=None, model=None):
+def build_id(doc):
+    return pc.digest({k: v for k, v in doc.items() if k not in ("built_at_utc", "build_id", "source")})
+
+
+def build(code=None, model=None, allow_partial=False):
     codes = [code] if code else sorted(p.name for p in (pc.DATA / "checked").iterdir() if p.is_dir())
     mapper, pairs, written = Mapper.load(), jensen_pairs(), []
+    pending = []
     for c in codes:
         if model:
             path = pc.DATA / "checked" / c / f"{pc.slug(model)}.json"
@@ -142,10 +175,12 @@ def build(code=None, model=None):
                 raise SystemExit(f"No checked output for {c} with {model}")
             summary = pc.load_json(path)["summary"]
         else:
-            found = pick_model(c)
+            found = pick_model(c, allow_partial)
             if not found:
-                continue
+                raise SystemExit(f"No eligible checked build for {c}. Inspect coverage before using --allow-partial.")
             path, summary = found
+        if not summary.get("checked_pmids") or (summary.get("partial") and not allow_partial):
+            raise SystemExit(f"Refusing incomplete build for {c}")
         checked = pc.load_json(path)
         entry = pc.disease(c)
         links = build_links(checked, c, mapper.names, pairs)
@@ -153,60 +188,111 @@ def build(code=None, model=None):
                "model": MODEL_LABELS.get(summary["model"], summary["model"]), "model_id": summary["model"],
                "prompt_versions": summary.get("prompt_versions"),
                "read_from": summary.get("read_from"), "abstracts_read": summary["abstracts_read"],
-               "relations_kept": summary["decisions"].get("kept", 0), "test_score": test_score(path.stem),
+               "checked_pmids": summary["checked_pmids"], "partial": summary["partial"],
+               "provenance": summary.get("provenance"), "relations_kept": summary["decisions"].get("kept", 0), "test_score": test_score(path.stem) if c == "J44" else None,
                "review_status": "automatic extraction, checked by code, not reviewed by a person",
                "links": links}
         LINKS_DIR.mkdir(parents=True, exist_ok=True)
         out = LINKS_DIR / f"{c}.json"
-        out.write_text(json.dumps(doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        doc["build_id"] = build_id(doc)
+        validate_evidence(doc)
+        pending.append((out, doc))
         written.append((c, len(links), summary["model"], out))
+    for out, doc in pending:
+        pc.write_json(out, doc)
     return written
 
 
 def load_links(code):
     path = LINKS_DIR / f"{code}.json"
-    return pc.load_json(path) if path.exists() else None
+    if not path.exists():
+        return None
+    doc = pc.load_json(path)
+    if doc["disease"] != code or doc.get("build_id") != build_id(doc):
+        raise ValueError(f"Stale or incomplete PubMed file for {code}. Rebuild before use.")
+    return doc
 
 
-# ---- Neo4j ----------------------------------------------------------------------------------------
 LINK_QUERY = """
 MATCH (l:PubMedLink {project_id:$project, disease:$code})
-RETURN l.link_id AS link_id, l.cause_id AS cause_id, l.cause_name AS cause_name, l.papers AS papers,
-       l.direction AS direction, l.confidence AS confidence, l.genetic_variants AS genetic_variants,
-       l.details AS details
-ORDER BY l.genetic_variants, l.papers DESC, l.cause_name
+RETURN l.details AS details, l.build_meta AS build_meta
+ORDER BY l.genetic_variants, l.papers DESC, l.cause_name, l.link_id
 """
 
 
-def query_links(client, code):
-    """Literature links ending at `code` (backward-only: TO is always the selected disease)."""
+def graph_snapshot(client, code):
     rows = client.query(LINK_QUERY, {"project": PROJECT_ID, "code": code})
-    for row in rows:
-        row.update(json.loads(row.pop("details")))
-    return rows
+    if not rows:
+        return None
+    metas = {r.get("build_meta") for r in rows}
+    if len(metas) != 1 or None in metas:
+        raise ValueError("Unversioned or mixed PubMed graph. Reimport the built links.")
+    doc = json.loads(metas.pop())
+    doc["links"] = sorted((json.loads(row["details"]) for row in rows),
+                          key=lambda l: (l["genetic_variants"], -l["papers"], l["cause_name"], l["link_id"]))
+    if doc["disease"] != code or doc.get("build_id") != build_id(doc):
+        raise ValueError("Graph build verification failed")
+    return doc
+
+
+def query_links(client, code):
+    return (graph_snapshot(client, code) or {"links": []})["links"]
+
+
+def snapshot(code, client=None):
+    """Never combine file metadata with graph rows. Fresh files win version conflicts."""
+    built = load_links(code)
+    reason = "local file"
+    if client is not None:
+        try:
+            graph = graph_snapshot(client, code)
+        except (RuntimeError, OSError, ValueError, KeyError) as exc:
+            if built is None:
+                raise RuntimeError("No verified PubMed snapshot available") from exc
+            reason = "local file (graph query or verification failed)"
+        else:
+            if graph and (not built or built["build_id"] == graph["build_id"]):
+                return dict(graph, source="neo4j")
+            reason = "local file (graph version differs)" if graph else "local file (no graph links)"
+    return dict(built, source=reason) if built else {"links": [], "source": None}
+
+
+def validate_evidence(doc):
+    if not doc["links"]:
+        raise ValueError("Refusing to replace graph data with an empty build")
+    if doc.get("build_id") != build_id(doc):
+        raise ValueError("Invalid PubMed build fingerprint")
+    for link in doc["links"]:
+        rows = link.get("findings", [])
+        ids = {e["pmid"] for e in rows}
+        if (not ids or sorted(ids) != link["pmids"] or len(ids) != link["papers"]
+                or link["disease"] != doc["disease"] or sum(link["designs"].values()) != len(ids)):
+            raise ValueError(f"Incomplete evidence: {link['link_id']}")
+        for e in rows:
+            payload = {k: v for k, v in e.items() if k != "finding_id"}
+            if (not e["sentence"].strip() or e["relation"] not in pc.RELATIONS
+                    or e["finding_id"] != pc.digest([doc["disease"], link["cause_id"], payload])):
+                raise ValueError(f"Invalid finding: {link['link_id']}")
 
 
 def statements(docs, labels):
     links, factors, papers = [], {}, []
     for doc in docs:
+        validate_evidence(doc)
+        meta = json.dumps({k: v for k, v in doc.items() if k != "links"}, ensure_ascii=False)
         for l in doc["links"]:
-            details = {k: l[k] for k in ("pmids", "types", "designs", "jensen", "examples", "cause_texts")}
-            details.update(model=doc["model"], test_score=doc["test_score"], review_status=doc["review_status"])
             links.append({"link_id": l["link_id"], "disease": l["disease"], "cause_id": l["cause_id"],
                           "cause_name": l["cause_name"], "papers": l["papers"], "direction": l["direction"],
                           "confidence": l["confidence"], "genetic_variants": l["genetic_variants"],
                           "status": "automatic", "model": doc["model"], "project_id": PROJECT_ID,
-                          "details": json.dumps(details, ensure_ascii=False),
+                          "details": json.dumps(l, ensure_ascii=False), "build_meta": meta,
                           "to_id": "S006:ICD10:" + l["disease"],
                           "from_dx": "S006:ICD10:" + l["cause_id"][3:] if l["cause_id"].startswith("DX:") else None})
             if not l["cause_id"].startswith("DX:"):
                 factors[l["cause_id"]] = {"id": l["cause_id"], "name": l["cause_name"],
                                           "label": labels.get(l["cause_id"], "Factor"), "project_id": PROJECT_ID}
-            sentences = {e["pmid"]: e for e in l["examples"]}
-            for pmid in l["pmids"]:
-                e = sentences.get(pmid, {})
-                papers.append({"pmid": pmid, "link_id": l["link_id"], "sentence": e.get("sentence"),
-                               "relation": e.get("relation"), "project_id": PROJECT_ID})
+            for e in l["findings"]:
+                papers.append(dict(e, link_id=l["link_id"], project_id=PROJECT_ID))
     by_label = {}
     for f in factors.values():
         by_label.setdefault(f["label"], []).append(f)
@@ -237,7 +323,7 @@ def statements(docs, labels):
         {"statement": "UNWIND $rows AS row MERGE (p:PubMedArticle {pmid:row.pmid}) "
                       "SET p.project_id = row.project_id, p.url = 'https://pubmed.ncbi.nlm.nih.gov/' + row.pmid + '/' "
                       "WITH p, row MATCH (l:PubMedLink {link_id:row.link_id}) "
-                      "MERGE (p)-[s:SUPPORTS]->(l) SET s.sentence = row.sentence, s.relation = row.relation",
+                      "MERGE (p)-[s:SUPPORTS {finding_id:row.finding_id}]->(l) SET s = row",
          "parameters": {"rows": papers}},
     ]
     return out, links, papers
@@ -252,6 +338,7 @@ def import_links(root=pc.ROOT):
     client = Client(root)
     have = {r["code"] for r in client.query("MATCH (d:Diagnosis {project_id:$p}) RETURN d.code AS code", {"p": PROJECT_ID})}
     missing = sorted({d["disease"] for d in docs} - have)
+    missing += sorted({l["cause_id"][3:] for d in docs for l in d["links"] if l["cause_id"].startswith("DX:")} - have)
     if missing:
         raise SystemExit(f"Import the Jensen graph first; diagnoses missing: {missing}")
     batch, links, papers = statements(docs, node_labels(root))
@@ -267,6 +354,15 @@ def import_links(root=pc.ROOT):
                               "RETURN l.link_id AS id", {"p": PROJECT_ID})
     if unattached:
         raise SystemExit(f"Links without a cause or a disease: {[r['id'] for r in unattached][:10]}")
+    supports = client.query(
+        "MATCH (p:PubMedArticle)-[s:SUPPORTS]->(l:PubMedLink {project_id:$project}) "
+        "WHERE l.disease IN $codes RETURN p.pmid AS pmid, l.link_id AS link_id, s.finding_id AS finding_id, "
+        "s.sentence AS sentence, s.relation AS relation",
+        {"project": PROJECT_ID, "codes": [d["disease"] for d in docs]})
+    def signatures(rows):
+        return Counter(tuple(r[k] for k in ("pmid", "link_id", "finding_id", "sentence", "relation")) for r in rows)
+    if signatures(supports) != signatures(papers):
+        raise SystemExit("PubMed support read-back differs from the accepted findings")
     return {d["disease"]: len(d["links"]) for d in docs}, len({p["pmid"] for p in papers})
 
 
@@ -276,10 +372,11 @@ def main(argv=None):
     b = sub.add_parser("build")
     b.add_argument("--disease")
     b.add_argument("--model", help="Default: the model whose checked output covers the most abstracts.")
+    b.add_argument("--allow-partial", action="store_true")
     sub.add_parser("import")
     args = parser.parse_args(argv)
     if args.command == "build":
-        for code, n, model, out in build(args.disease, args.model):
+        for code, n, model, out in build(args.disease, args.model, args.allow_partial):
             print(f"{code}: {n} links from {model} -> {out.relative_to(pc.ROOT)}")
     else:
         try:

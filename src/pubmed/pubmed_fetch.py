@@ -145,6 +145,8 @@ def run(code, limit=300, pmid_list=None, client=None, out=None, replace=False):
     for record in records:
         record["code"] = code
     merged = merge(existing, records)
+    if not merged:
+        raise FetchError("No abstracts returned. Existing data was left unchanged.")
     pc.write_jsonl(out, merged)
     return {"disease": code, "matches_in_pubmed": total, "requested": len(pmids), "already_had": len(pmids) - len(missing),
             "downloaded": len(records), "without_abstract": len(missing) - len(records), "stored": len(merged),

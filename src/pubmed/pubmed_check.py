@@ -24,6 +24,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import pubmed_common as pc
+import pubmed_training as training_export
 
 STRONG_DESIGNS = {"cohort", "meta_analysis", "randomized_trial", "mendelian_randomization"}
 PUBTYPE_DESIGNS = {"meta-analysis": "meta_analysis", "systematic review": "meta_analysis",
@@ -86,6 +87,10 @@ class Mapper:
 
     def map(self, text):
         words = _words(text)
+        if "DX:E55" in self.names and re.search(r"\b(?:vitamin d deficien(?:cy|t)|deficiency of vitamin d)\b", words):
+            if re.search(r"\b(?:intake|supplementation)\b", words):
+                return None
+            return "DX:E55"
         best, best_len = {}, 0
         for alias, ids in self.aliases.items():
             if f" {alias} " in words:
@@ -142,6 +147,29 @@ def design_of(relation, abstract):
     return "other"
 
 
+NULL_RESULT = re.compile(
+    r"\b(?:no (?:statistically |significant |clear |consistent |positive |independent |evidence of (?:an? )?)*"
+    r"(?:association|relationship|correlation|link|effect|increase|difference|increased risk)|"
+    r"(?:not|never) (?:statistically |significantly |independently |positively )*"
+    r"(?:associated|related|linked|correlated|increase[ds]?|significant|predict(?:ive)?)|"
+    r"unrelated|non[- ]significant|failed to (?:show|find|detect))\b", re.I)
+
+
+def assertion_decision(sentence, cause_id, entry, mapper):
+    """Veto explicit null results and quarantine ambiguous comparisons."""
+    if not NULL_RESULT.search(sentence):
+        return "kept"
+    clauses = re.split(r";|\b(?:whereas|but|however|while|although)\b", sentence, flags=re.I)
+    relevant = [c for c in clauses if mapper.names_in(cause_id, c) and on_target(c, entry)]
+    if len(relevant) == 1 and not NULL_RESULT.search(relevant[0]):
+        if all(on_target(c, entry) and not mapper.names_in(cause_id, c)
+               for c in clauses if NULL_RESULT.search(c)):
+            return "kept"
+    if len(clauses) > 1 or re.search(r"\b(?:protective effect|higher|lower|reduced|declined|subgroup)\b", sentence, re.I):
+        return "review_comparison"
+    return "null_result"
+
+
 def decide(relation, abstract, entry, mapper):
     """One relation -> (reason, cause_id). reason is 'kept' or the first failed check."""
     if relation.get("relation") not in pc.RELATIONS:
@@ -158,10 +186,12 @@ def decide(relation, abstract, entry, mapper):
     if cause_id == f"DX:{entry['code']}" or (cause_id is None and on_target(relation.get("cause", ""), entry)):
         return "self_loop", cause_id
     if cause_id is None:
+        if "vitamin d" in pc.normalise(relation.get("cause", "")):
+            return "review_concept", None
         return "unmapped_cause", None
     if not mapper.names_in(cause_id, expand(relation.get("sentence", ""), abstract)):
         return "cause_not_in_sentence", cause_id
-    return "kept", cause_id
+    return assertion_decision(expand(relation["sentence"], abstract), cause_id, entry, mapper), cause_id
 
 
 def confidence(papers, designs):
@@ -172,40 +202,16 @@ def confidence(papers, designs):
     return "low"
 
 
-def check(code, read_rows, abstracts, mapper, entry=None):
-    entry = entry or pc.disease(code)
-    by_pmid = {a["pmid"]: a for a in abstracts}
-    decisions, unmapped, training = [], Counter(), []
-    reasons = Counter()
-    groups = defaultdict(lambda: {"pmids": set(), "design_by_pmid": {}, "examples": [], "cause_texts": Counter()})
-    skipped = {"read_error": 0, "no_abstract": 0}
-    for row in read_rows:
-        if row.get("error"):
-            skipped["read_error"] += 1
-            continue
-        abstract = by_pmid.get(row["pmid"])
-        if abstract is None:
-            skipped["no_abstract"] += 1
-            continue
-        kept_here = []
-        for relation in row.get("relations", []):
-            reason, cause_id = decide(relation, abstract, entry, mapper)
-            reasons[reason] += 1
-            decisions.append({"pmid": row["pmid"], "cause": relation.get("cause"), "relation": relation.get("relation"),
-                              "outcome": relation.get("outcome"), "cause_id": cause_id, "decision": reason})
-            if reason == "unmapped_cause":
-                unmapped[pc.normalise(relation.get("cause", ""))] += 1
-            if reason != "kept":
-                continue
-            design = design_of(relation, abstract)
-            group = groups[(cause_id, relation["relation"])]
-            group["pmids"].add(row["pmid"])
-            group["design_by_pmid"].setdefault(row["pmid"], design)
-            group["cause_texts"][relation["cause"]] += 1
-            if len(group["examples"]) < 3 and row["pmid"] not in {e["pmid"] for e in group["examples"]}:
-                group["examples"].append({"pmid": row["pmid"], "sentence": relation["sentence"]})
-            kept_here.append({k: relation[k] for k in ("cause", "relation", "outcome", "sentence")} | {"study_design": design})
-        training.append({"pmid": row["pmid"], "code": code, "relations": kept_here})
+def grouped_links(code, findings, mapper):
+    groups = defaultdict(lambda: {"pmids": set(), "design_by_pmid": {}, "findings": {}, "cause_texts": Counter()})
+    for cause_id, key, relation in findings:
+        group = groups[cause_id, relation["relation"]]
+        item = dict(relation, pmid=key)
+        uid = pc.digest([code, cause_id, item])
+        group["findings"][uid] = dict(item, finding_id=uid)
+        group["pmids"].add(key)
+        group["design_by_pmid"].setdefault(key, relation["study_design"])
+        group["cause_texts"][relation["cause"]] += 1
     links = []
     for (cause_id, relation), group in groups.items():
         designs = dict(Counter(group["design_by_pmid"].values()).most_common())
@@ -213,27 +219,83 @@ def check(code, read_rows, abstracts, mapper, entry=None):
                       "disease": code, "papers": len(group["pmids"]), "pmids": sorted(group["pmids"]),
                       "designs": designs, "confidence": confidence(len(group["pmids"]), designs),
                       "cause_texts": [t for t, _ in group["cause_texts"].most_common(5)],
-                      "examples": group["examples"], "status": "automatic"})
+                      "findings": list(group["findings"].values()), "status": "automatic"})
     links.sort(key=lambda l: (-l["papers"], l["cause_name"]))
-    summary = {"disease": code, "abstracts_read": len(read_rows) - skipped["read_error"], **skipped,
-               "relations": sum(reasons.values()), "decisions": dict(reasons), "links": len(links)}
-    return {"summary": summary, "links": links, "unmapped": unmapped.most_common(), "decisions": decisions}, training
+    return links
 
 
-def run(code, model, read_from=None):
+def check(code, read_rows, abstracts, mapper, entry=None):
+    entry = entry or pc.disease(code)
+    by_pmid = {a["pmid"]: a for a in abstracts if a.get("abstract")}
+    decisions, unmapped, findings = [], Counter(), []
+    checked = []
+    skipped = Counter(read_error=0, no_abstract=0, stale_source=0)
+    rows = {row["pmid"]: row for row in read_rows}
+    for key, row in rows.items():
+        abstract = by_pmid.get(key)
+        if row.get("error"):
+            skipped["read_error"] += 1
+            continue
+        if not abstract:
+            skipped["no_abstract"] += 1
+            continue
+        if row.get("source_hash") and row["source_hash"] != pc.digest(pc.full_text(abstract)):
+            skipped["stale_source"] += 1
+            continue
+        checked.append(key)
+        for relation in row.get("relations", []):
+            reason, cause_id = decide(relation, abstract, entry, mapper)
+            decisions.append({"pmid": key, "cause": relation.get("cause"), "relation": relation.get("relation"),
+                              "outcome": relation.get("outcome"), "cause_id": cause_id, "decision": reason})
+            if reason == "unmapped_cause":
+                unmapped[pc.normalise(relation.get("cause", ""))] += 1
+            if reason == "kept":
+                findings.append((cause_id, key, dict(relation, study_design=design_of(relation, abstract))))
+    links = grouped_links(code, findings, mapper)
+    unread = len(by_pmid.keys() - rows.keys())
+    summary = dict(disease=code, abstracts_read=len(rows) - skipped["read_error"], **skipped,
+                   unread=unread, checked_pmids=len(checked), partial=bool(sum(skipped.values()) or unread),
+                   relations=len(decisions), decisions=dict(Counter(d["decision"] for d in decisions)), links=len(links))
+    doc = dict(summary=summary, checked_pmids=checked, links=links, unmapped=unmapped.most_common(), decisions=decisions)
+    return doc, training_export.from_checked(doc)
+
+
+def save(result):
+    summary = result["summary"]
+    code, model = summary["disease"], summary["model"]
+    stem = pc.slug(model)
+    out = pc.DATA / "checked" / code / f"{stem}.json"
+    if not result["checked_pmids"]:
+        raise ValueError("No matching source abstracts. Previous outputs preserved.")
+    if not result["links"] and out.exists() and pc.load_json(out).get("links"):
+        raise ValueError("Empty build cannot replace previously accepted links. Inspect the source data.")
+    training_export.export(training_export.from_checked(result), pc.DATA / "training" / code / f"{stem}.jsonl",
+                           model, summary["prompt_versions"])
+    pc.write_json(out, result)
+    return result, out
+
+
+def run(code, model, read_from=None, allow_partial=False):
+    from pubmed_read import load_prompt, user_message
     source = read_from or code
     rows = pc.read_jsonl(pc.read_path(source, model))
-    if not rows:
-        raise SystemExit(f"No reader output at {pc.read_path(source, model)}")
-    result, training = check(code, rows, pc.read_jsonl(pc.abstracts_path(source)), Mapper.load())
-    result["summary"].update(model=model, prompt_versions=sorted({r.get("prompt_version", "?") for r in rows}))
+    abstracts = pc.read_jsonl(pc.abstracts_path(source))
+    if not rows or not abstracts:
+        raise SystemExit("Missing reader output or source abstracts. Previous outputs preserved.")
+    version, system = load_prompt()
+    entry = pc.disease(source)
+    inputs = {a["pmid"]: pc.digest([model, version, system, user_message(entry, a)]) for a in abstracts}
+    for row in rows:
+        if row["pmid"] in inputs and not row.get("error") and row.get("input_hash") != inputs[row["pmid"]]:
+            raise SystemExit("Stale or unversioned readings. Re-run pubmed_read before checking.")
+    result, _ = check(code, rows, abstracts, Mapper.load())
+    summary = result["summary"]
+    summary.update(model=model, prompt_versions=sorted({r.get("prompt_version", "?") for r in rows}))
     if read_from:
-        result["summary"]["read_from"] = read_from
-    out = pc.DATA / "checked" / code / f"{pc.slug(model)}.json"
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    pc.write_jsonl(pc.DATA / "training" / code / f"{pc.slug(model)}.jsonl", training)
-    return result, out
+        summary["read_from"] = read_from
+    if summary["partial"] and not allow_partial:
+        raise SystemExit(f"Incomplete input. Outputs preserved. Inspect before using --allow-partial: {summary}")
+    return save(result)
 
 
 def main(argv=None):
@@ -242,8 +304,9 @@ def main(argv=None):
     parser.add_argument("--model", required=True, help="Model name used by the reader (selects its output file).")
     parser.add_argument("--read-from", help="Check against another disease's abstracts and reader output, without re-reading "
                                             "(e.g. --disease I21 --read-from I25: heart-attack relations found while reading for I25).")
+    parser.add_argument("--allow-partial", action="store_true")
     args = parser.parse_args(argv)
-    result, out = run(args.disease, args.model, args.read_from)
+    result, out = run(args.disease, args.model, args.read_from, args.allow_partial)
     print(json.dumps(result["summary"], indent=2))
     print(f"\nTop links ({len(result['links'])}):")
     for link in result["links"][:15]:

@@ -1,5 +1,6 @@
 """Run the read-only disease explorer on localhost with python app/explorer.py."""
 import argparse
+import base64
 import json
 import sys
 from html import escape
@@ -119,7 +120,7 @@ def literature_item(l, name):
                 if j.get("found") else ' · not among the registry pairs')
     types = ", ".join(f'{LIT_TYPES.get(t, t)} {n}' for t, n in l["types"].items())
     designs = ", ".join(f'{d.replace("_", " ")} {n}' for d, n in l["designs"].items())
-    examples = sorted(l["examples"], key=lambda e: len(e["sentence"]))         # short quotes first
+    examples = l.get("findings", l["examples"])
     quotes = ''.join(f'<blockquote>{h(e["sentence"])}<br><small>{h(LIT_TYPES.get(e.get("relation"), ""))}</small> '
                      f'{pubmed(e["pmid"])}</blockquote>' for e in examples)
     others = ", ".join(pubmed(p) for p in l["pmids"] if p not in {e["pmid"] for e in l["examples"]})
@@ -127,9 +128,36 @@ def literature_item(l, name):
             f'<span class="relation">{h(LIT_DIRECTION.get(l["direction"], "is linked to"))}</span> {h(name)}</p>'
             f'<p class="muted"><span class="count">{l["papers"]} paper{"s" if l["papers"] != 1 else ""}</span> · '
             f'{h(l["confidence"])} confidence{registry}</p>'
-            f'<details><summary>Evidence</summary><p class="muted">Findings: {h(types)} · Designs: {h(designs)}</p>'
+            f'<details><summary>Evidence</summary><p class="muted">Papers by finding (may overlap): {h(types)} · Designs by paper: {h(designs)}</p>'
             f'<p class="muted">Written in the papers as: {h("; ".join(l["cause_texts"]))}</p>{quotes}'
             + (f'<p class="muted">Other papers: {others}</p>' if others else '') + '</details></article>')
+
+
+def benchmark_note(lit):
+    score = lit.get("test_score")
+    if not score or score.get("disease") != lit.get("disease") or not score.get("disease"):
+        return ""
+    labels = " · ".join(score["labels"])
+    return (f' Historical {score["disease"]} reader benchmark on {score["abstracts"]} abstracts '
+            f'({score["model"]}, strict after checks): precision {score["precision"]:.2f}, '
+            f'recall {score["recall"]:.3f}. Reference labels: {labels}.')
+
+
+def source_note(lit):
+    return (f'Source: {lit.get("source", "local file")} · build {lit.get("build_id", "unknown")[:12]} · '
+            f'{lit.get("checked_pmids", "?")} abstracts checked'
+            + (" (partial coverage)" if lit.get("partial") else "") + ". "
+            + (lit.get("provenance") or "") + " Confidence is a paper-count and study-design heuristic.")
+
+
+def export_link(packet, args):
+    if "explanation" in packet:
+        # A download of exactly this response, without a second model call.
+        text = explanation_markdown(packet["explanation"]) + "\n" + render_answer(packet)
+        encoded = base64.b64encode(text.encode("utf-8")).decode("ascii")
+        return (f'<a download="{h(packet["diagnosis"]["code"])}-evidence.md" '
+                f'href="data:text/markdown;charset=utf-8;base64,{encoded}">Export displayed answer ↓</a>')
+    return f'<a href="/export?{h(args)}">Export cited evidence ↓</a>'
 
 
 def literature_view(lit, name):
@@ -139,9 +167,7 @@ def literature_view(lit, name):
     name = lit.get("name") or name                    # the plain name (COPD), not the ICD title
     main = [l for l in lit["links"] if not l.get("genetic_variants")]
     genes = [l for l in lit["links"] if l.get("genetic_variants")]
-    score = lit.get("test_score")
-    quality = (f' Reader precision on the hand-labelled COPD test set: {score["precision"]:.2f} '
-               f'(recall {score["recall"]:.2f}).' if score else '')
+    quality = benchmark_note(lit) + " " + source_note(lit)
     gene_block = ''.join(f'<details class="genes"><summary>Candidate-gene variants · {l["papers"]} papers</summary>'
                          '<p class="muted">Shown apart: many small single-gene studies, often not replicated. '
                          'Different genes are grouped here, so the count is not the strength of one finding.</p>'
@@ -200,7 +226,7 @@ def chat_view(code, depth, suggestions=()):
             '<form><input name="q" autocomplete="off" aria-label="Message" '
             'placeholder="A diagnosis, where in the body, or a factor such as smoking"><button>Send</button>'
             '<button type="button" class="clear secondary">Clear</button></form>'
-            '<p class="muted">Answers come only from this project\'s reviewed data. Not medical advice; '
+            '<p class="muted">Answers use author-reviewed links and automatic PubMed findings. Clinical review is pending. Not medical advice; '
             'it cannot tell you what you have.</p></section>')
 
 
@@ -209,14 +235,14 @@ def screen(packet, diagnoses, depth, llm_available=False, suggestions=()):
     options = ''.join(f'<option value="{h(d["code"])}">{h(d["name"])}</option>' for d in diagnoses)
     options += ''.join(f'<option value="{h(alias)}">{h(c)}</option>' for alias, c in ALIASES.items())
     depths = ''.join(f'<option value="{i}"{" selected" if i == depth else ""}>{i} step{"s" if i > 1 else ""}</option>' for i in (1, 2, 3))
-    form = (f'<form action="/"><label>Final disease<input list="diseases" name="disease" value="{h(code)}" required>'
+    form = (f'<form action="/"><input type="hidden" name="details" value="1"><label>Final disease<input list="diseases" name="disease" value="{h(code)}" required>'
             f'<datalist id="diseases">{options}</datalist></label><label>Search depth<select name="depth">{depths}</select></label>'
             '<button>Explore paths</button></form>')
     args = urlencode({"disease": code, "depth": depth})
     if "explanation" in packet:
         explanation = explanation_html(packet["explanation"])
     elif llm_available:
-        explanation = (f'<section class="card explanation"><a class="button" href="/?{args}&explain=1">'
+        explanation = (f'<section class="card explanation"><a class="button" href="/?{args}&details=1&explain=1">'
                        'Generate a cited explanation</a><p class="muted">A language model rewrites only the evidence on this '
                        'page; every sentence must cite it and pass automatic checks.</p></section>')
     else:
@@ -231,7 +257,7 @@ def screen(packet, diagnoses, depth, llm_available=False, suggestions=()):
                        + trajectories + '</ul></details>') if trajectories else ''
     return (f'<header><strong>Disease Pathway Explorer</strong><span>Research workspace</span></header><main>'
             f'{form}{chat_view(code, depth, suggestions)}<div class="heading"><div><small>Final diagnosis · {h(code)}</small><h1>{h(name)}</h1></div>'
-            f'<span><a href="/?{args}">Simple view</a> · <a href="/export?{args}">Export cited answer ↓</a></span></div>{explanation}{path_view(packet)}'
+            f'<span><a href="/?{args}">Simple view</a> · {export_link(packet, args)}</span></div>{explanation}{path_view(packet)}'
             + literature_view(packet.get("literature_links"), name)
             + links_view(packet.get("reviewed_links", [])) +
             '<section class="card"><h2>Research on this diagnosis</h2>'
@@ -243,70 +269,78 @@ def screen(packet, diagnoses, depth, llm_available=False, suggestions=()):
 
 # ---- Demo view: the default page. The full research view stays one click away (?details=1). -----------
 import math
-from functools import lru_cache
 
 CHAINS = 8
 FACTORS_PER_STEP = 2
-
-
-@lru_cache(maxsize=64)
-def read_links(code):
-    """Literature links of a disease the pipeline has read, as {cause_id: link}; empty when not read."""
-    doc = pubmed_links.load_links(code)
-    return {l["cause_id"]: l for l in doc["links"] if not l.get("genetic_variants")} if doc else {}
 
 
 def node_id(l):
     return "f-" + "".join(ch if ch.isalnum() else "-" for ch in l["cause_id"].lower())
 
 
-def chains_for(packet, code, name):
-    """Chains of nodes ending at the disease: 'this leads to that, which leads to the disease'.
+def chains_for(packet, code, name, client=None):
+    """Build bounded simple paths. Each edge carries its own provenance."""
+    limit = packet.get("depth", 2)
+    final = f"DX:{code}"
+    names, registry, snapshots = {final: name}, {}, {}
+    if "literature_links" in packet:
+        snapshots[code] = packet["literature_links"] or {"links": []}
 
-    Built from (a) earlier diagnoses the papers link to the disease, (b) the registry paths stored in Neo4j,
-    and (c) one step further back wherever the earlier diagnosis has itself been read (its own top factors).
-    A node is (cause_id, label); an edge carries its paper count, or 0 when only the registry records it."""
-    names = {f"DX:{code}": name}
+    def literature(target):
+        if target not in snapshots:
+            snapshots[target] = pubmed_links.snapshot(target, client)
+        return {l["cause_id"]: l for l in snapshots[target]["links"] if not l["genetic_variants"]}
+
     chains = []
     for path in packet["paths"]:
         nodes = [f"DX:{c}" for c in path["codes"]]
-        names.update({f"DX:{c}": SHORT_NAMES.get(c, n) for c, n in zip(path["codes"], path["names"])})
-        chains.append(nodes)
-    for cause_id, l in read_links(code).items():
-        if cause_id.startswith("DX:"):
-            names[cause_id] = l["cause_name"]
-            chains.append([cause_id, f"DX:{code}"])
-    longer = []
-    for chain in chains:
-        first = chain[0]
-        if len(chain) < 4 and first.startswith("DX:"):
-            back = sorted(read_links(first[3:]).values(), key=lambda l: -l["papers"])[:FACTORS_PER_STEP]
-            for l in back:
-                if l["cause_id"] not in chain:
-                    names[l["cause_id"]] = l["cause_name"]
-                    longer.append([l["cause_id"]] + chain)
-    def papers(a, b):
-        link = read_links(b[3:]).get(a) if b.startswith("DX:") else None
-        return link["papers"] if link else 0
-    registry = {(a, b) for path in packet["paths"] for a, b in zip([f"DX:{c}" for c in path["codes"]],
-                                                                    [f"DX:{c}" for c in path["codes"][1:]])}
-    scored, seen = [], set()
-    for chain in longer + chains:
-        if tuple(chain) in seen:
+        if len(nodes) < 2 or nodes[-1] != final or len(set(nodes)) != len(nodes):
             continue
-        seen.add(tuple(chain))
-        edges = [(a, b, papers(a, b), (a, b) in registry) for a, b in zip(chain, chain[1:])]
-        score = sum(e[2] for e in edges) + sum(0.5 for e in edges if not e[2])
-        scored.append((len([e for e in edges if e[2]]), score, chain, edges))
-    scored.sort(key=lambda t: (-t[0], -t[1], len(t[2])))
-    return [(c, e) for _, _, c, e in scored[:CHAINS]], names
+        names.update({n: SHORT_NAMES.get(n[3:], label) for n, label in zip(nodes, path["names"])})
+        for i, pair in enumerate(zip(nodes, nodes[1:])):
+            registry[pair] = path["source_rows"][i] if path.get("source_rows") else None
+        chains.append(nodes[-(limit + 1):])
+    for node, link in literature(code).items():
+        if node.startswith("DX:") and node != final:
+            names[node] = link["cause_name"]
+            chains.append([node, final])
+    # Extend once through a node with its own reading. Do not assume a
+    # combined path was observed in any one study.
+    for chain in list(chains):
+        if len(chain) - 1 >= limit:
+            continue
+        earlier = literature(chain[0][3:])
+        choices = [l for k, l in earlier.items() if k not in chain]
+        for link in sorted(choices, key=lambda l: -l["papers"])[:FACTORS_PER_STEP]:
+            names[link["cause_id"]] = link["cause_name"]
+            chains.append([link["cause_id"]] + chain)
+    scored = []
+    for chain in dict.fromkeys(map(tuple, chains)):
+        edges = []
+        for a, b in zip(chain, chain[1:]):
+            link = literature(b[3:]).get(a)
+            doc = snapshots[b[3:]]
+            row = registry.get((a, b))
+            if link and (link.get("jensen") or {}).get("found"):
+                row = link["jensen"]["source_row"]
+            edges.append(dict(start=a, end=b, papers=link["papers"] if link else 0,
+                              direction=link["direction"] if link else "registry",
+                              pmids=link["pmids"] if link else [], registry_row=row,
+                              link_id=link["link_id"] if link else None,
+                              source=doc.get("source") if link else "Jensen registry",
+                              build_id=doc.get("build_id") if link else None))
+        scored.append(dict(nodes=list(chain), edges=edges, composed=len(edges) > 1))
+    scored.sort(key=lambda c: (-sum(bool(e["papers"]) for e in c["edges"]),
+                               -sum(e["papers"] or 0.5 for e in c["edges"]), len(c["nodes"])))
+    return {"chains": scored[:CHAINS], "names": names, "available": [k for k, d in snapshots.items() if d["links"]]}
 
 
 def pathway_view(packet, code, name):
-    """'This leads to that, which leads to the disease', drawn as columns from left to right."""
-    chains, names = chains_for(packet, code, name)
+    graph = packet.get("pathway") or chains_for(packet, code, name)
+    names = graph["names"]
+    chains = [(c["nodes"], c["edges"]) for c in graph["chains"]]
     if not chains:
-        return ''
+        return ""
     depth = max(len(c) for c, _ in chains)
     columns = [[] for _ in range(depth)]          # column depth-1 is the disease
     for chain, _ in chains:
@@ -324,19 +358,26 @@ def pathway_view(packet, code, name):
     box_w, box_h = 230, 48
     edges = []
     drawn = set()
+    evidence = []
     for _, chain_edges in chains:
-        for a, b, n, in_registry in chain_edges:
+        for edge in chain_edges:
+            a, b, n = edge["start"], edge["end"], edge["papers"]
             if (a, b) in drawn:
                 continue
             drawn.add((a, b))
+            kind = CHIP.get(edge["direction"], ("registry order", ""))[0]
+            citations = ", ".join(pubmed(key) for key in edge["pmids"])
+            if edge["registry_row"]:
+                citations += f' <a href="{JENSEN}">Jensen table 1, row {h(edge["registry_row"])}</a>'
+            evidence.append(f'<li>{h(names[a])} · <b>{h(kind)}</b> · {h(names[b])} '
+                            f'({h(edge["source"])} {h((edge["build_id"] or "")[:12])}) {citations}</li>')
             (x1, y1), (x2, y2) = where[a], where[b]
             x1, x2 = x1 + box_w / 2, x2 - (box_w / 2 + 6 if b != f"DX:{code}" else 82)
             mid = (x1 + x2) / 2
             style = (f'stroke="#c4622d" stroke-width="{1.5 + min(n, 20) / 4:.1f}" stroke-opacity=".6"' if n else
                      'stroke="#9aa8b8" stroke-width="1.6" stroke-dasharray="6 5"')
-            # The count sits at the start of the edge: edges meet at the disease, labels there would overlap.
-            label = (f'<text x="{x1 + 12:.0f}" y="{y1 - 7:.0f}" text-anchor="start" class="elabel">'
-                     f'{n} paper{"s" if n != 1 else ""}</text>' if n else '')
+            label = (f'<text x="{mid:.0f}" y="{(y1+y2)/2 - 7:.0f}" text-anchor="middle" class="elabel">'
+                     f'{len(evidence)} · {h(kind)}{f" ({n})" if n else ""}</text>')
             edges.append(f'<path d="M{x1:.0f},{y1:.0f} C{mid:.0f},{y1:.0f} {mid:.0f},{y2:.0f} {x2:.0f},{y2:.0f}" fill="none" '
                          f'{style} marker-end="url(#{"lit" if n else "reg"}-arrow)"/>{label}')
     nodes = []
@@ -348,7 +389,7 @@ def pathway_view(packet, code, name):
                          f'<text x="{x:.0f}" y="{y + 6:.0f}" text-anchor="middle" class="disease">{h(label)}</text>')
             continue
         is_dx = node.startswith("DX:")
-        read = is_dx and read_links(node[3:])
+        read = is_dx and node[3:] in graph["available"]
         shape = (f'<rect x="{x - box_w / 2:.0f}" y="{y - box_h / 2:.0f}" width="{box_w}" height="{box_h}" '
                  f'rx="{8 if is_dx else 20}" class="{"dx" if is_dx else "factor"}{" read" if read else ""}"/>'
                  f'<text x="{x:.0f}" y="{y + 5:.0f}" text-anchor="middle" class="nlabel">{h(label)}</text>')
@@ -362,12 +403,12 @@ def pathway_view(packet, code, name):
               '<span><i class="reg"></i>often diagnosed one after the other in Danish hospital records (6.2 million patients)</span>'
               '<span><i class="box"></i>a disease</span><span><i class="pill"></i>a factor</span>'
               '<span>diseases with a darker border open their own page</span></div>')
-    return (f'<section class="card pathways"><h2>How it builds up</h2>'
-            f'<p class="muted">Chains that lead to {h(name)}: what comes first on the left, {h(name)} on the right.</p>'
-            f'<svg viewBox="0 0 {w} {hgt:.0f}" role="img" aria-label="Chains of factors and diseases leading to {h(name)}">'
+    return (f'<section class="card pathways"><h2>Evidence connections</h2>'
+            f'<p class="muted">Links to {h(name)}. Multiple steps combine separate findings. '
+            'They do not establish causation or a single observed sequence.</p>'
+            f'<svg viewBox="0 0 {w} {hgt:.0f}" role="img" aria-label="Evidence connections for {h(name)}">'
             f'<defs>{markers}</defs>{"".join(edges)}{"".join(nodes)}</svg>{legend}'
-            '<p class="source">Nodes and links from the Neo4j graph: PubMed literature links, and disease pairs from the Danish '
-            f'national patient registry, 1996–2010 (<a href="{JENSEN}">Jensen et al., 2014 ↗</a>)</p></section>')
+            f'<details><summary>Sources for each connection</summary><ol>{"".join(evidence)}</ol></details></section>')
 
 
 DEMO_FACTORS = 10
@@ -379,7 +420,8 @@ CHIP = {"increases_risk": ("raises risk", "up"), "protective": ("lowers risk", "
 def factor_row(l, top):
     label, kind = CHIP.get(l["direction"], ("linked", "flat"))
     width = max(4, round(100 * l["papers"] / top))
-    examples = sorted(l["examples"], key=lambda e: len(e["sentence"]))[:2]
+    examples = (l["examples"] if l["direction"] == "mixed" else
+                sorted(l["examples"], key=lambda e: (e["relation"] != l["direction"], len(e["sentence"])))[:2])
     quotes = ''.join(f'<blockquote>{h(e["sentence"])} {pubmed(e["pmid"])}</blockquote>' for e in examples)
     j = l.get("jensen")
     registry = ('' if not j else f'<p class="muted">Also seen in the Danish registry: {j["patients"]:,} patients.</p>'
@@ -394,7 +436,7 @@ def factor_row(l, top):
 
 def demo_factors(lit, name):
     if not lit or not lit.get("links"):
-        return ('<section class="card"><h2>What leads to it</h2><p class="muted">The literature has not been read for this '
+        return ('<section class="card"><h2>Factors in the literature</h2><p class="muted">The literature has not been read for this '
                 'diagnosis yet. The registry view below still applies.</p></section>')
     main = [l for l in lit["links"] if not l.get("genetic_variants")]
     genes = [l for l in lit["links"] if l.get("genetic_variants")]
@@ -405,9 +447,8 @@ def demo_factors(lit, name):
             + ''.join(factor_row(l, top) for l in rest) + '</details>') if rest else ''
     gene_line = (f'<p class="muted">Plus {sum(l["papers"] for l in genes)} papers on single-gene variants, '
                  'kept apart: small studies that are often not replicated.</p>') if genes else ''
-    score = lit.get("test_score")
-    quality = f' · precision {score["precision"]:.2f} on a hand-labelled test set' if score else ''
-    return (f'<section class="card"><h2>What leads to {h(name)}</h2>'
+    quality = benchmark_note(lit) + " " + source_note(lit)
+    return (f'<section class="card"><h2>Factors linked to {h(name)}</h2>'
             '<p class="muted">Factors that research papers link to it. Longer bars mean more papers; click a factor for the evidence.</p>'
             f'<div class="factors">{rows}</div>{more}{gene_line}'
             f'<p class="source">From {h(lit.get("abstracts_read", "?"))} PubMed abstracts read by {h(lit.get("model", "a model"))} '
@@ -429,12 +470,16 @@ def demo_earlier(packet, name):
         code = l["cause_id"][3:]
         explained.add(code)
         label, kind = CHIP.get(l["direction"], ("linked", "flat"))
-        quote = min(l["examples"], key=lambda e: len(e["sentence"])) if l["examples"] else None
+        selected = sorted(l["examples"], key=lambda e: (e["relation"] != l["direction"], len(e["sentence"])))
+        if l["direction"] == "mixed":
+            selected = [e for e in selected if e["relation"] in ("increases_risk", "protective")]
+        else:
+            selected = selected[:1]
         tag = '<span class="tag">also in the registry</span>' if code in registry else ''
         rows.append(f'<li><div class="row"><span class="fname">{h(l["cause_name"])}</span>{tag}'
                     f'<span class="papers">{l["papers"]} paper{"s" if l["papers"] != 1 else ""}</span>'
                     f'<span class="chip {kind}">{h(label)}</span></div>'
-                    + (f'<p class="quote">“{h(quote["sentence"])}” {pubmed(quote["pmid"])}</p>' if quote else '') + '</li>')
+                    + ''.join(f'<p class="quote">“{h(e["sentence"])}” {pubmed(e["pmid"])}</p>' for e in selected) + '</li>')
     for code, (earlier, rid) in registry.items():
         if code in explained or len(rows) >= DEMO_EARLIER + 2:      # a reviewed explanation always gets a row
             continue
@@ -451,7 +496,7 @@ def demo_earlier(packet, name):
             f'{h(", ".join(unexplained))}.</p>') if unexplained else ''
     body = f'<ul class="earlier">{"".join(rows)}</ul>' if rows else (
         f'<p class="muted">No paper read so far links an earlier diagnosis to {h(name)}.</p>')
-    return (f'<section class="card"><h2>Earlier diagnoses linked to {h(name)}</h2>'
+    return (f'<section class="card"><h2>Other diagnoses linked to {h(name)}</h2>'
             '<p class="muted">Other diseases that the papers connect to it, with what they say.</p>'
             f'{body}{rest}<p class="source">Papers: PubMed abstracts and reviewed project papers · registry: '
             f'<a href="{JENSEN}">Jensen et al., 2014 ↗</a></p></section>')
@@ -502,7 +547,7 @@ def demo_screen(packet, diagnoses, depth, llm_available=False, suggestions=()):
     stats = (f'<div class="stats"><div><b>{n_factors}</b><span>factors from the literature</span></div>'
              f'<div><b>{h(lit.get("abstracts_read", 0))}</b><span>abstracts read</span></div>'
              f'<div><b>{len({l["cause_id"] for l in lit.get("links", []) if l["cause_id"].startswith("DX:")})}</b>'
-             '<span>earlier diagnoses in the papers</span></div></div>')
+             '<span>linked diagnoses in the papers</span></div></div>')
     # No search bar and no free text: a disease is chosen from buttons.
     return (f'<header><a class="home" href="/">Disease Pathway Explorer</a><span>Choose a disease on the right</span></header>'
             '<main class="demo" data-simple="1">'
@@ -510,7 +555,7 @@ def demo_screen(packet, diagnoses, depth, llm_available=False, suggestions=()):
             '<p class="lede">What the research and the registry connect to this disease, before it is diagnosed.</p></div>'
             f'{stats}</div><div class="demo-grid"><aside>{picker_view(code)}</aside>'
             f'<div class="content">{explanation}{pathway_view(packet, code, name)}{demo_factors(lit, name)}{demo_earlier(packet, name)}</div></div>'
-            f'<p class="foot"><a href="/?{args}&details=1">Full research view</a> · <a href="/export?{args}">Export cited answer ↓</a>'
+            f'<p class="foot"><a href="/?{args}&details=1">Full research view</a> · {export_link(packet, args)}'
             ' · Research prototype, not medical advice.</p></main>')
 
 
@@ -523,11 +568,15 @@ class Handler(BaseHTTPRequestHandler):
             if not 0 < size <= 20000:
                 raise ValueError("Message too long")
             body = json.loads(self.rfile.read(size))
+            if not isinstance(body, dict):
+                raise ValueError("Invalid chat message")
             text = body.get("text")
             if text is not None and (not isinstance(text, str) or len(text) > 500):
                 raise ValueError("Message too long")
             reply = self.server.chat.respond(body.get("state"), text=text, choice=body.get("choice"))
-        except (ValueError, KeyError, StopIteration, TypeError):
+        except (RuntimeError, OSError):
+            return self.send(503, json.dumps({"error": "Evidence unavailable."}).encode(), "application/json")
+        except (ValueError, KeyError, StopIteration, TypeError, AttributeError):
             return self.send(400, json.dumps({"error": "Could not read that message."}).encode(), "application/json")
         self.send(200, json.dumps(reply, ensure_ascii=False).encode(), "application/json; charset=utf-8")
 
@@ -566,11 +615,12 @@ class Handler(BaseHTTPRequestHandler):
             code = resolve_code(term, diagnoses)
             packet = retrieve(f"What could have contributed to {code}?", code, depth=depth, limit=3, client=client,
                               paper_retriever=self.server.paper_retriever, claim_map=self.server.claim_map)
+            packet["pathway"] = chains_for(packet, code, SHORT_NAMES.get(code, packet["diagnosis"]["name"]), client)
         except ValueError as exc:
             message = "Choose one disease name or ICD code from the list." if "recognized matches" in str(exc) else str(exc)
             return self.send(400, f'<p>{h(message)}</p><a href="/">Return to explorer</a>'.encode())
         except (RuntimeError, OSError):
-            return self.send(503, b'<p>The local Neo4j database is unavailable. Start it and refresh.</p><a href="/">Retry</a>')
+            return self.send(503, b'<p>Evidence could not be loaded. Check Neo4j and the imported evidence versions.</p><a href="/">Retry</a>')
         if params.get("explain", ["0"])[0] == "1":
             packet["explanation"] = explain(packet, getattr(self.server, "llm", None))
         if url.path == "/evidence.json":
@@ -610,7 +660,7 @@ if __name__ == "__main__":
         server.paper_retriever = retriever
         server.llm = llm
         server.claim_map = load_claim_map(retriever)
-        server.chat = Chat()
+        server.chat = Chat(literature_client=Client())
         print(f"Paper retriever ready: {args.mode}, profile {args.profile}, {len(retriever.sources)} papers, "
               f"{len(retriever.chunks)} passages", flush=True)
         print(f"Disease explorer: http://127.0.0.1:{args.port}", flush=True)

@@ -28,6 +28,12 @@ class BuildTests(unittest.TestCase):
             checked_link("DX:F10", "increases_risk", ["12"]),
         ]}
         pairs = {("F10", "J44"): {"n_patients": "1234", "relative_risk": "2.345", "source_row": "99"}}
+        for group in self.checked["links"]:
+            group["findings"] = []
+            for key in group["pmids"]:
+                item = dict(pmid=key, relation=group["relation"], cause=group["cause_id"], outcome="COPD",
+                            study_design="cohort", sentence="A supporting sentence for this finding.")
+                group["findings"].append(dict(item, finding_id=pl.pc.digest(["J44", group["cause_id"], item])))
         self.links = pl.build_links(self.checked, "J44", {"EXP:tobacco_smoke": "Tobacco smoke"}, pairs)
         self.by = {l["cause_id"]: l for l in self.links}
 
@@ -51,6 +57,7 @@ class BuildTests(unittest.TestCase):
 
     def test_statements_are_backward_only_and_schema_comes_first(self):
         doc = {"disease": "J44", "model": "m", "test_score": None, "review_status": "automatic", "links": self.links}
+        doc["build_id"] = pl.build_id(doc)
         batch, links, papers = pl.statements([doc], {"EXP:tobacco_smoke": "Exposure", "BEH:alcohol": "Behaviour"})
         first_write = next(i for i, s in enumerate(batch) if not s["statement"].startswith("CREATE CONSTRAINT"))
         self.assertTrue(all(not s["statement"].startswith("CREATE CONSTRAINT") for s in batch[first_write:]))

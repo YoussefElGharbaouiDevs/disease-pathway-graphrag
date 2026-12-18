@@ -20,7 +20,7 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[2]
-for folder in ("src/symptoms", "src/graph", "src/pubmed"):
+for folder in ("src/symptoms", "src/graph", "src/pubmed", "src/retrieval"):
     if str(ROOT / folder) not in sys.path:
         sys.path.insert(0, str(ROOT / folder))
 import lookup
@@ -46,19 +46,20 @@ EXTRA_ALIASES = {"chronic kidney disease": "N18", "ckd": "N18", "atherosclerosis
 
 
 class Chat:
-    def __init__(self, table=None, diagnoses=None, links=None):
+    def __init__(self, table=None, diagnoses=None, links=None, literature_client=None):
         self.table = table or lookup.load()
         self.dx = diagnoses or lookup.graph_diagnoses()
         self.links = links or import_links.load()
         self.nodes = {n["id"]: n for n in self.links["nodes"]}
         self.claims = None
-        self._literature, self._mapper = {}, None
+        self.literature_client = literature_client
+        self._mapper = None
 
     def literature(self, code):
-        """Built literature links for a diagnosis (data/pubmed/links), or None."""
-        if code not in self._literature:
-            self._literature[code] = pubmed_links.load_links(code)
-        return self._literature[code]
+        if code not in self.dx:
+            raise ValueError("Unknown diagnosis")
+        doc = pubmed_links.snapshot(code, self.literature_client)
+        return doc if doc["links"] else None
 
     def mapper(self):
         if self._mapper is None:
@@ -102,6 +103,23 @@ class Chat:
             if lookup.matches(d["name"], low):
                 return code
         return next((c for a, c in EXTRA_ALIASES.items() if lookup.matches(a, low) and c in self.dx), None)
+
+    def cause_targets(self, text):
+        """Resolve named targets before falling back to the selected diagnosis."""
+        targets = {c for c in re.findall(r"\b[A-Z]\d{2}\b", text.upper()) if c in self.dx}
+        names = {d["name"]: c for c, d in self.dx.items()}
+        names.update({label: c for c, label in SHORT_NAMES.items()})
+        names.update(EXTRA_ALIASES)
+        names["myocardial infarction"] = "I21"
+        from answer import ALIASES
+        names.update(ALIASES)
+        targets.update(code for name, code in names.items() if code in self.dx and lookup.matches(name, text))
+        for entry in self.table["name_translations"]:
+            if targets.intersection(entry["codes"]):
+                continue  # An exact display name already resolves this broader family.
+            if any(lookup.matches(name, text) for name in lookup.entry_terms(entry)):
+                targets.update(c for c in entry["codes"] if c in self.dx)
+        return sorted(targets)
 
     def areas(self, text):
         return [a for a in self.table["body_areas"] if any(lookup.matches(t, text) for t in a["terms"])]
@@ -158,11 +176,14 @@ class Chat:
     def literature_line(self, link, name):
         pmids = ", ".join(link["pmids"][:4]) + (f" and {len(link['pmids']) - 4} more" if len(link["pmids"]) > 4 else "")
         line = (f"{link['cause_name']} {LIT_WORDS.get(link['direction'], 'is linked to')} {name}: "
-                f"{link['papers']} PubMed paper{'s' if link['papers'] != 1 else ''}, {link['confidence']} confidence "
+                f"{link['papers']} PubMed paper{'s' if link['papers'] != 1 else ''}, {link['confidence']} confidence by project heuristic "
                 f"[PMID {pmids}].")
         same = [e for e in link["examples"] if e.get("relation") == link["direction"]] or link["examples"]
-        if same:
-            example = min(same, key=lambda e: len(e["sentence"]))      # the shortest quote reads best in a chat
+        if link["direction"] == "mixed":
+            same = [e for e in same if e["relation"] in ("protective", "increases_risk")]
+        else:
+            same = sorted(same, key=lambda e: len(e["sentence"]))[:1]
+        for example in same:
             line += f" Example: \"{example['sentence']}\" (PMID {example['pmid']})"
         return line
 
@@ -174,6 +195,7 @@ class Chat:
         if not lit or not lit["links"]:
             return None
         name = self.short(code)
+        out["literature_source"] = {k: lit.get(k) for k in ("source", "build_id")}
         main = [l for l in lit["links"] if not l["genetic_variants"]][:TOP_FACTORS]
         out["messages"].append(f"Factors the PubMed abstracts link to {name}, best supported first:")
         out["messages"] += [self.literature_line(l, name) for l in main]
@@ -202,6 +224,8 @@ class Chat:
         if not hits and not lit_hits:
             return "unlinked", (f"Neither the reviewed links nor the PubMed abstracts read for this project connect {names} "
                                 f"to {self.dx[code]['name']}. Missing evidence here is not evidence against a relationship.")
+        if lit_hits:
+            out["literature_source"] = {k: lit.get(k) for k in ("source", "build_id")}
         for l in lit_hits:
             out["messages"].append(self.literature_line(l, self.short(code)) +
                                    " (Automatic extraction, checked by code, not reviewed by a person.)")
@@ -249,10 +273,27 @@ class Chat:
             raise ValueError("Unknown choice")
         if not text or not text.strip():
             raise ValueError("Empty message")
-        if state.get("stage") == "diagnosis" and CAUSE_QUESTION.search(text) and not self.direct_code(text):
-            answered = self.top_factors(state["code"], out)
-            if answered:
-                return answered
+        if CAUSE_QUESTION.search(text):
+            targets = self.cause_targets(text)
+            if len(targets) > 1:
+                out["messages"].append("Which diagnosis should I look up?")
+                out["choices"] = [{"label": self.label(c), "value": "dx:" + c} for c in targets]
+                out["state"] = {"stage": "name_choice"}
+                return out
+            if targets:
+                code = targets[0]
+                self.open(code, out)
+                if not self.top_factors(code, out):
+                    out["messages"].append(f"No PubMed factors are available here for {self.short(code)}.")
+                return out
+            if re.search(r"\b(?:leads? to|causes?|risk factors? for|contributes? to)\s+(?!(?:it|this|that|the condition|the disease)\b)\w", text, re.I):
+                out["messages"].append("Which diagnosis do you mean? Please choose its name or ICD code.")
+                out["state"] = {"stage": "start"}
+                return out
+            if state.get("stage") == "diagnosis":
+                answered = self.top_factors(state["code"], out)
+                if answered:
+                    return answered
         if state.get("stage") == "diagnosis":
             # A factor linked to the open diagnosis wins over leaving it ("what about obesity?" on E11).
             kind, result = self.follow_up(state["code"], text, out)
@@ -267,11 +308,6 @@ class Chat:
                 out["choices"].append({"label": "Start again", "value": "restart"})
                 return out
         tr, hit = self.name_entry(text)
-        if tr and CAUSE_QUESTION.search(text):
-            # "What leads to COPD?": one of the name's diagnoses has literature links, so answer for it directly.
-            covered = [c for c in tr["codes"] if c in self.dx and self.literature(c)]
-            if len(covered) == 1:
-                return self.top_factors(covered[0], self.open(covered[0], out))
         if tr:
             if lookup.asks(tr, hit):
                 return self.ask_name(tr, out)

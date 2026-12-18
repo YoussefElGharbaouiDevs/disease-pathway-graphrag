@@ -6,6 +6,7 @@ No LLM/API is called. Free-text question routing is deliberately bounded.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -167,15 +168,38 @@ def load_claim_map(paper_retriever):
 
 
 def locked_status(search):
-    """Report the step 3 lock at display time; the pinned retriever code is left untouched."""
+    """Only the complete runtime configuration earns the locked label."""
+    unknown = "configuration unverified"
     try:
         final = json.loads((ROOT / "evaluation/v1_2/final_configuration.json").read_text(encoding="utf-8"))
         rc = final["retrieval_configuration"]
-        if final.get("locked") and search.get("index_sha256") == rc["index_sha256"]:
+        if not final["locked"] or search.get("index_sha256") != rc["index_sha256"]:
+            return unknown
+        unknown = "index hash matches, configuration unverified"
+        embedding, budget = search["embedding"], search["budget"]
+        tokenizer = budget["tokenizer"]
+        checks = (
+            search["index_id"] == rc["index_id"],
+            search["profile"] == rc["corpus"]["eligibility_profile"],
+            len(set(search["sources_searched"])) == rc["corpus"]["sources"],
+            search["mode"] == "hybrid",
+            search["query_policy"] == rc["query_policy"],
+            search["expansion"] == rc["expansion"].split()[0],
+            search["fusion"] == rc["fusion"],
+            embedding["name"] == rc["embedding"]["model"],
+            embedding["revision"] == rc["embedding"]["revision"],
+            embedding["device"] == rc["embedding"]["device"],
+            embedding["pooling"].startswith("token-weighted windows"),
+            all(budget[k] == rc["budget"][k] for k in ("max_passages", "max_tokens")),
+            f"{tokenizer['name']}@{tokenizer['revision']}" == rc["budget"]["reference_tokenizer"],
+            all(hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == digest
+                for path, digest in rc["code_sha256"].items()),
+        )
+        if all(checks):
             return "locked configuration"
-    except (OSError, ValueError, KeyError):
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
         pass
-    return search.get("index_status")
+    return unknown
 
 
 def retrieve(question, code=None, direction=None, depth=1, limit=3, client=None, paper_retriever=None, claim_map=None):
@@ -242,20 +266,7 @@ def retrieve(question, code=None, direction=None, depth=1, limit=3, client=None,
 
 
 def literature_links(client, code):
-    """Literature links for `code` from Neo4j; before the import has run, from the built file (marked as such)."""
-    built = pubmed_links.load_links(code)
-    try:
-        links = pubmed_links.query_links(client, code)
-    except RuntimeError:
-        links = []
-    source = "neo4j"
-    if not links and built:
-        links, source = built["links"], "file (not yet imported into Neo4j)"
-    if not links:
-        return {"links": [], "source": None}
-    meta = {k: built.get(k) for k in ("name", "model", "abstracts_read", "relations_kept", "test_score", "review_status",
-                                      "read_from", "built_at_utc")} if built else {}
-    return dict(meta, links=links, source=source)
+    return pubmed_links.snapshot(code, client)
 
 
 DIRECTION_WORDS = {"increases_risk": "raises the risk of", "protective": "lowers the risk of",
@@ -270,6 +281,9 @@ def literature_section(lit, name):
              f"Automatic extraction from {lit.get('abstracts_read', '?')} abstracts by {lit.get('model', '?')}; every relation "
              "was checked by code (the quoted sentence is in the abstract and names the factor and the disease). "
              "Not reviewed by a person. Associations reported in studies, not proven causes.", ""]
+    lines += [f"Source: {lit.get('source')} · build {lit.get('build_id', 'unknown')} · "
+              f"{lit.get('checked_pmids', '?')} abstracts checked. Confidence uses a paper-count and design heuristic.",
+              lit.get("provenance") or "", ""]
     for l in lit["links"]:
         pmids = ", ".join(f"[{p}](https://pubmed.ncbi.nlm.nih.gov/{p}/)" for p in l["pmids"][:6])
         more = f" and {len(l['pmids']) - 6} more" if len(l["pmids"]) > 6 else ""
@@ -335,6 +349,18 @@ def render_answer(packet):
                           f"  Scope: {claim['scope_note']}"]
             lines.append("")
     lines += literature_section(packet.get("literature_links"), diagnosis["name"])
+    graph = packet.get("pathway")
+    if graph and graph["chains"]:
+        lines += ["## Explorer connections", "", "Multiple steps combine separate findings and do not establish causation.", ""]
+        for chain in graph["chains"]:
+            lines.append("### " + " · ".join(graph["names"][n] for n in chain["nodes"]))
+            for e in chain["edges"]:
+                sources = ", ".join(f"[PMID {p}](https://pubmed.ncbi.nlm.nih.gov/{p}/)" for p in e["pmids"])
+                if e["registry_row"]:
+                    sources += f" Jensen, Supplementary Data 1, row {e['registry_row']}"
+                lines.append(f"- {graph['names'][e['start']]} · {e['direction']} · {graph['names'][e['end']]} "
+                             f"({e['source']}, {(e['build_id'] or '')[:12]}) {sources}")
+            lines.append("")
     lines += ["## Limitations", ""]
     for claim in packet["limitations"]:
         lines.append(f"- {claim['statement']} {citation(claim)}")

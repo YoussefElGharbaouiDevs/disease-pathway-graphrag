@@ -13,7 +13,7 @@ Read this whole file, then `docs/pubmed_pipeline.md`. Then go to **Job C (§5b)*
 - **Backward only.** The user picks a final diagnosis. The system shows the factors and earlier conditions leading to it, never what the disease causes.
 - **Knowledge comes from PubMed.** For each disease, abstracts are fetched, a model extracts cause relations, code checks them, and they are merged into links that count distinct supporting papers (PMIDs).
 - **The Jensen 2014 registry** (trajectories from 6.2 million Danish patients) is kept as an independent check.
-- **Diseases read:** COPD (J44), breast cancer (C50), chronic ischaemic heart disease (I25), heart attack (I21, from the I25 abstracts). **Prepared, not read:** type 2 diabetes (E11), stroke (I63), heart failure (I50), and the middle diseases of Job C: tuberculosis (A15), asthma (J45), high cholesterol (E78), high blood pressure (I10), inflammatory bowel disease (K50).
+- **Diseases read:** COPD (J44), breast cancer (C50), chronic ischaemic heart disease (I25), heart attack (I21, from the I25 abstracts). **Prepared, not read:** type 2 diabetes (E11), stroke (I63), heart failure (I50), and the middle diseases of Job C: tuberculosis (A15), asthma (J45), high cholesterol (E78), high blood pressure (I10), Crohn’s disease (K50).
 
 ## 2. Current state (December 2026)
 
@@ -44,7 +44,7 @@ The pipeline is on `main`, in `src/pubmed/`:
 
 ## 4. Step 0 — The machine, the repo and the model (report, then wait)
 
-1. **Repo.** `git pull` on `main`. Report the latest commit, and run `python -m unittest tests.test_pubmed_pipeline` (all must pass).
+1. **Repo.** `git pull` on `main`. For a fresh checkout, prepare public inputs with `python scripts/test_public.py --prepare-only` as described in docs/public_setup.md. Report the latest commit, and run `python -m unittest tests.test_pubmed_pipeline` (all must pass).
 2. **Measure this machine's own resources:** OS, GPU model(s), total and free GPU memory, system RAM, free disk, CUDA version, Python version. Nothing about the hardware is assumed in this file.
 3. **Look for models already on this machine:** `ollama list`, the Hugging Face cache, LM Studio, vLLM or llama.cpp folders, or anything the user points to. Prefer a model already present to a download.
 4. **Shortlist the strongest instruction-tuned models that fit** in GPU memory, with room for a 4–8k context and batching. Choose the largest size and the best quantization that fit, not the smallest that works. Include at most one download candidate, and only if it is clearly stronger than what is installed.
@@ -89,7 +89,7 @@ Only after the user confirms Step 0. Below, `<base>` is the server URL (e.g. `ht
 
 **The model is already chosen**: use the same model, quantization and server as the last run (Qwen3-8B, thinking on, llama.cpp, unless the user says otherwise). Do not re-score candidates. Do Step 0 items 1 and 2 only (pull `main`, run the pipeline tests, check the GPU is free), report in three lines, then start.
 
-**Order** (most useful first): `A15` tuberculosis, `J45` asthma, `E78` high cholesterol, `I10` high blood pressure, `K50` inflammatory bowel disease. If time remains: `E11` type 2 diabetes.
+**Order** (most useful first): `A15` tuberculosis, `J45` asthma, `E78` high cholesterol, `I10` high blood pressure, `K50` Crohn’s disease. If time remains: `E11` type 2 diabetes.
 
 For each code, in that order:
 
@@ -106,7 +106,7 @@ For each code, in that order:
    ```
 3. **Commit and push after each disease** on the same branch `lucid/middle-<YYYY-MM-DD>` (see §7), so the owner gets results as they finish instead of all at the end. Update `run_info.json` each time.
 
-Runs are long (roughly 8 hours per disease on the last setup): leave the machine on, log to `.local/`, and resume after any interruption (the reader skips PMIDs already read). The rules in §3 hold: never push to `main`, never commit `.local/`.
+Runs are long (roughly 8 hours per disease on the last setup): leave the machine on, log to `.local/`, and resume after any interruption (the reader skips PMIDs already read). Incomplete runs require explicit inspection before using --allow-partial. The rules in §3 hold: never push to `main`, never commit `.local/`.
 
 ## 6. Job B — Fine-tuning (only if the user explicitly asks)
 

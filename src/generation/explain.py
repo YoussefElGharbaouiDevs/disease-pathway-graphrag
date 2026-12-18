@@ -14,7 +14,7 @@ import json
 import re
 from html import escape
 
-PROMPT_VERSION = "explain-v10"
+PROMPT_VERSION = "explain-v11"
 DISCLAIMER = ("This summary describes population research and is not medical advice. It cannot tell you what you "
               "have or what caused your condition. Discuss these findings with a doctor.")
 SECTIONS = {
@@ -233,7 +233,7 @@ overview, the registry paths and the coverage gap; do not write about registry p
 10. Use only words and facts found in the evidence items you cite. Do not add new interpretations.
 11. Each section cites only these evidence kinds: contributors -> contributing factor, association or trial result;
    mechanisms -> proposed mechanism; conflicts -> conflicting findings; limitations -> limitation.
-12. Keep numbers as the evidence gives them; do not replace a count with "many". Do not write evidence ids in the text.
+12. Copy quantitative or comparative statements exactly, excluding the Scope note. Preserve negation; do not replace a count with "many". Do not write evidence ids in the text.
 Return JSON only: {{"sentences": [{{"section": "<section>", "text": "<sentence>", "cite": ["<id>", ...]}}]}}"""
 
 
@@ -246,15 +246,46 @@ def user_prompt(packet, items):
             f"Evidence items:\n{json.dumps(evidence, ensure_ascii=False, indent=1)}")
 
 
+QUANTITY = re.compile(r"(?<!\w)(?:[<>≤≥=±+-]\s*)?\d+(?:[,.]\d+)*(?:\s*(?:%|mg|kg|g|ml|mmol/l|days?|months?|years?|weeks?|participants?|patients?|people))?", re.I)
+UP = re.compile(r"\b(?:higher|greater|more|increase\w*|raise[ds]?|elevated|above)\b", re.I)
+DOWN = re.compile(r"\b(?:lower|less|fewer|decrease\w*|reduc\w*|protective|below)\b", re.I)
+
+
+def preserves_claim(text, source):
+    """Reject changed polarity and numbers, using one statement at a time."""
+    source = source.split(" Scope:", 1)[0].translate(HYPHENS)
+    norm = lambda s: " ".join(s.lower().strip(" .").split())
+    if norm(text) == norm(source):
+        return True
+    if len(NEGATION.findall(text)) != len(NEGATION.findall(source)):
+        return False
+    if any(bool(rx.search(text)) != bool(rx.search(source)) for rx in (UP, DOWN)):
+        return False
+    # Preserve the operands as well as the direction. Allow only conservative
+    # paraphrases for numerical, subgroup and comparative claims.
+    if (QUANTITY.search(text + " " + source) or UP.search(source) or DOWN.search(source)
+            or re.search(r"\b(?:not associated|no association|not linked|no link|compared with|versus|positively|negatively|inverse|inversely)\b",
+                         source + " " + text, re.I)):
+        def facts(s):
+            s = re.sub(r"\b(?:the (?:study|authors) (?:found|reported) (?:that )?|there was )", "", norm(s))
+            s = re.sub(r"\bpeople\b", "participants", s)
+            s = re.sub(r"\b(?:was not associated with|had no association with)\b", "no association with", s)
+            return re.findall(r"\d+(?:[.,]\d+)*|[^\W\d_]+|[%<>≤≥=±+/-]", s)
+        return facts(text) == facts(source)
+    return True
+
+
 def validate(content, items, vocabulary=()):
     """Return (sentences, errors). Errors are short, specific and fed back on retry."""
     kinds = {item["id"]: item["kind"] for item in items}
+    statements = {item["id"]: item["text"] for item in items}
     texts = {item["id"]: item["label"] + " " + item["text"] for item in items}
     composed = {item["id"] for item in items if item.get("composed")}
     try:
         data = json.loads(content)
         sentences = data["sentences"]
-        assert isinstance(sentences, list) and sentences
+        if not isinstance(sentences, list) or not sentences:
+            raise ValueError("Empty sentence list")
     except (ValueError, KeyError, TypeError, AssertionError):
         return [], ["Output is not JSON of the form {\"sentences\": [...]} with at least one sentence."]
     errors = []
@@ -268,6 +299,9 @@ def validate(content, items, vocabulary=()):
         section, cite = s.get("section"), s.get("cite") or []
         text = str(s.get("text", "")).translate(HYPHENS).strip()
         where = f"Sentence {n} ({section})"
+        if not isinstance(section, str) or (isinstance(cite, list) and any(not isinstance(c, str) for c in cite)):
+            errors.append(f"{where}: invalid section or citation type.")
+            continue
         if section not in SECTIONS:
             errors.append(f"{where}: unknown section.")
         if section == "paths":
@@ -276,7 +310,7 @@ def validate(content, items, vocabulary=()):
             errors.append(f"{where}: the gaps section is written by the application; do not write it.")
         if section == "overview":
             errors.append(f"{where}: the overview is written by the application; do not write it.")
-        if not text:
+        if not isinstance(s.get("text"), str) or not text:
             errors.append(f"{where}: empty text.")
         if len(text.split()) > MAX_WORDS:
             errors.append(f"{where}: longer than {MAX_WORDS} words.")
@@ -308,6 +342,12 @@ def validate(content, items, vocabulary=()):
         needed = SECTION_NEEDS.get(section)
         if needed and cite and not cited & needed:
             errors.append(f"{where}: must cite evidence of kind {sorted(needed)}.")
+        if needed and cited & needed and not any(
+                preserves_claim(text, statements[c]) and
+                not too_ungrounded(text, ungrounded(text, [texts[c]], vocabulary))
+                for c in cite if kinds.get(c) in needed):
+            errors.append(f"{where}: preserve the cited statement's quantities, units, direction and negation. "
+                          "Use the original wording if unsure.")
         for pattern, reason in FORBIDDEN:
             if re.search(pattern, text, re.I):
                 errors.append(f"{where}: {reason}.")

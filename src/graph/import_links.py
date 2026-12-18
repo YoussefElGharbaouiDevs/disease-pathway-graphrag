@@ -13,7 +13,7 @@ is checked against the same rule computed in Python.
 import argparse
 import hashlib
 import json
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 import sys
 
@@ -66,8 +66,19 @@ def validate(data, claims, diagnoses):
         for code in [node.get("narrower_than"), node.get("same_concept_as")] + node.get("members", []):
             if code and code not in diagnoses:
                 errors.append(f"{node['id']}: diagnosis {code} is not in the graph")
-    if data["review"]["status"] != "author_reviewed" and data["review"].get("clinical_review_status") == "not_reviewed":
-        errors.append("review status must say who reviewed")
+    review = data.get("review")
+    if not isinstance(review, dict):
+        return errors + ["Missing review record"]
+    if review.get("status") != "author_reviewed":
+        errors.append("Author review is required")
+    if review.get("clinical_review_status") != "not_reviewed":
+        errors.append("This workflow only accepts explicit clinical status not_reviewed")
+    if not isinstance(review.get("reviewer"), str) or not review["reviewer"].strip():
+        errors.append("Missing reviewer identity")
+    try:
+        date.fromisoformat(review.get("date"))
+    except (ValueError, TypeError):
+        errors.append("Missing or invalid review date")
     seen = set()
     for link in data["links"]:
         lid = link["link_id"]
